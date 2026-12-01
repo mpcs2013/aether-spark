@@ -10,12 +10,12 @@ RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ig
         --require-hashes --only-binary=:all: --no-deps --target /deps -r /tmp/requirements.txt
 
 FROM python:3.12.16-alpine3.24@sha256:e064671ca452259bab50e8e2c7bd896e39e9a343bb06ca25234adf6fe18d0fc7
-# The same OpenSSL fix as postgres-auth's (CVE-2026-88823, -95691, -95692 in 3.5.9-r0); drop it
-# together with that file's once the base carries 3.5.9-r1 or newer. And the base's krb5-libs
+# The same OpenSSL fix as postgres-auth's (3.5.10-r0 since 2026-12-01); drop it together with that
+# file's once the base carries 3.5.10-r0 or newer. And the base's krb5-libs
 # (nine High findings) and zlib (CVE-2026-4738, Critical) raised to Alpine's fixed releases, as
 # postgres-auth's base and step-ca carry them (the scan of 2026-11-21); drop each once the base
 # carries it
-ARG OPENSSL_VERSION=3.5.9-r1
+ARG OPENSSL_VERSION=3.5.10-r0
 ARG KRB5_VERSION=1.22.3-r0
 ARG ZLIB_VERSION=1.4-r0
 # psycopg's libpq from Alpine, linked to the OpenSSL above, so the database TLS is scanned and
