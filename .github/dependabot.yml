@@ -112,3 +112,7 @@ updates:
       # The test clients' Python is the pipeline's, 3.12 (tests/python/test_aspire_run.py checks it)
       - dependency-name: python
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # busybox 1.38.0 brings three High findings without a fix (CVE-2026-38753, -38754, -38755;
+      # 1.37.0 has none; 2026-12-01). A later release may fix them, so only this one is ignored
+      - dependency-name: busybox
+        versions: ["1.38.0"]
