@@ -8,9 +8,11 @@ ARG PGVECTOR_VERSION=0.8.7
 ARG PGVECTOR_SHA256=cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85
 # OPTFLAGS="": no -march=native, so the image runs on any CPU of its architecture; with_llvm=no: no
 # JIT bitcode, so no clang or llvm in the build
+# The download is retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
 RUN set -eu; \
+    retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
     apk add --no-cache --virtual .build build-base wget; \
-    wget -qO /tmp/pgvector.tar.gz "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz"; \
+    retry wget -qO /tmp/pgvector.tar.gz "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz"; \
     echo "${PGVECTOR_SHA256}  /tmp/pgvector.tar.gz" | sha256sum -c -; \
     mkdir /src; \
     tar -xzf /tmp/pgvector.tar.gz -C /src --strip-components=1; \

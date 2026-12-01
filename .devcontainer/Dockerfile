@@ -10,8 +10,10 @@ FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d
 FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS gitleaks-build
 ARG GITLEAKS_VERSION=8.30.1
 ARG GITLEAKS_SHA256=e90fb266d75837e75894c778bf594ab8e2787f12dce5a62651f21b893eaf9abb
+# Downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
 RUN set -eu; \
-    wget -qO /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/archive/refs/tags/v${GITLEAKS_VERSION}.tar.gz"; \
+    retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
+    retry wget -qO /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/archive/refs/tags/v${GITLEAKS_VERSION}.tar.gz"; \
     echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tar.gz" | sha256sum -c -; \
     mkdir /src; \
     tar -xzf /tmp/gitleaks.tar.gz -C /src --strip-components=1; \
@@ -19,8 +21,9 @@ RUN set -eu; \
     # v8.30.1 pins modules with fixed advisories: x/text v0.22.0 (GO-2026-5970, fixed in v0.39.0),
     # brotli (GO-2026-6888, fixed in v1.2.7), compress v1.17.11 (GO-2026-6865, fixed in v1.20.2);
     # raised here, each checked against sum.golang.org
-    GOTOOLCHAIN=local go get golang.org/x/text@v0.39.0 github.com/andybalholm/brotli@v1.2.7 \
+    retry env GOTOOLCHAIN=local go get golang.org/x/text@v0.39.0 github.com/andybalholm/brotli@v1.2.7 \
         github.com/klauspost/compress@v1.20.2; \
+    retry env GOTOOLCHAIN=local go mod download; \
     CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=readonly go build -trimpath \
         -ldflags "-s -w -X=github.com/zricethezav/gitleaks/v8/version.Version=${GITLEAKS_VERSION}" \
         -o /gitleaks .; \
@@ -49,7 +52,7 @@ RUN set -eu; \
         *) echo "unsupported architecture ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     archive="just-${JUST_VERSION}-${triple}.tar.gz"; \
-    curl -fsSLo "/tmp/${archive}" "https://github.com/casey/just/releases/download/${JUST_VERSION}/${archive}"; \
+    curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors -o "/tmp/${archive}" "https://github.com/casey/just/releases/download/${JUST_VERSION}/${archive}"; \
     echo "${sum}  /tmp/${archive}" | sha256sum -c -; \
     tar -xzf "/tmp/${archive}" -C /usr/local/bin just; \
     rm "/tmp/${archive}"

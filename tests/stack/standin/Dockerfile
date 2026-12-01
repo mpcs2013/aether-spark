@@ -10,12 +10,16 @@ ARG REST_SERVER_VERSION=0.14.0
 ARG REST_SERVER_SHA256=8b3f91d561819ba9bce454505958fcca6d61ecd12e10086954ebfc92ba163ba4
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 COPY bcrypt-login.go /tmp/bcrypt-login.go
+# Downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile (this
+# download failed CI once, 2026-11-24)
 RUN set -eu; \
-    wget -qO /tmp/src.tar.gz "https://github.com/restic/rest-server/archive/refs/tags/v$REST_SERVER_VERSION.tar.gz"; \
+    retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
+    retry wget -qO /tmp/src.tar.gz "https://github.com/restic/rest-server/archive/refs/tags/v$REST_SERVER_VERSION.tar.gz"; \
     echo "$REST_SERVER_SHA256  /tmp/src.tar.gz" | sha256sum -c -; \
     mkdir /src && tar -xzf /tmp/src.tar.gz -C /src --strip-components=1; \
     cd /src; \
     mkdir -p cmd/bcrypt-login && cp /tmp/bcrypt-login.go cmd/bcrypt-login/main.go; \
+    retry go mod download; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w" -o /out/rest-server ./cmd/rest-server; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w" -o /out/bcrypt-login ./cmd/bcrypt-login; \
     /out/rest-server --version
