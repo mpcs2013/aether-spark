@@ -115,7 +115,7 @@ def crawl(
     entries: Iterable[str],
     store: Path,
     fetch: Callable[[str], bytes],
-    limits: Limits = Limits(),  # noqa: B008 - frozen
+    limits: Limits = Limits(),
     progress: Callable[[Report], None] | None = None,
 ) -> Report:
     """Every file the entries refer to, transitively; already stored files are read, not fetched.

@@ -1,10 +1,14 @@
-# Grouped and weekly to keep Actions minutes low (lesson from Decisya, O-012)
+# Grouped and weekly to keep Actions minutes low (lesson from Decisya, O-012). Every ecosystem waits
+# 7 days after a release before it proposes it: the owner takes no version younger than that (as for
+# Keycloak 26.8.2; the Dependabot triage of 2026-11-30)
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -13,14 +17,29 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       nuget:
         patterns: ["*"]
+    ignore:
+      # Ostium's packages move only with Ostium's release notice and the consumer check (O-042, O-050)
+      - dependency-name: "Ostium.*"
+      # The Microsoft.Extensions libraries stay on the major of the .NET runtime (10); a move to the
+      # next major comes with the runtime's, not as a weekly update
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # OpenTelemetry 1.21 needs .NET 11's System.Diagnostics.DiagnosticSource on .NET 10 (2026-11-30):
+      # it comes with the runtime's move too. Drop this rule then
+      - dependency-name: "OpenTelemetry*"
+        versions: [">= 1.21.0"]
 
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       python:
         patterns: ["*"]
@@ -33,9 +52,13 @@ updates:
       - /deploy/compose/egress
       - /deploy/compose/stack/step-ca
       - /deploy/compose/stack/postgres-auth
+      - /deploy/compose/stack/postgres-data
+      - /deploy/compose/stack/clickhouse
       - /deploy/compose/stack/forward-auth
       - /deploy/compose/stack/whoami
       - /deploy/backup
+      - /src/dotnet/AetherSpark.Ingester
+      - /src/python/aetherspark-pipeline
       - /tests/stack/standin
       - /deploy/keycloak   # its base is ignored below
       - /tests/egress/lab
@@ -43,6 +66,8 @@ updates:
       - /deploy/images   # grype.Dockerfile: the scanner's pin
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       images:
         patterns: ["*"]
@@ -56,6 +81,14 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: mcr.microsoft.com/dotnet/runtime-deps
         update-types: ["version-update:semver-major"]
+      - dependency-name: mcr.microsoft.com/dotnet/aspnet
+        update-types: ["version-update:semver-major"]
+      # The pipeline's Python stays on 3.12 (its wheels and uv.lock); a new minor is a deliberate move
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # ClickHouse stays on its LTS line (26.8); the next LTS is a deliberate move
+      - dependency-name: clickhouse/clickhouse-server
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       # A Postgres major version needs its data folder upgraded (pg_upgrade or dump and restore): a
       # deliberate change with its own runbook, never a weekly bump
       - dependency-name: postgres
@@ -70,6 +103,12 @@ updates:
       - /deploy/compose/stack   # Traefik
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       compose-images:
         patterns: ["*"]
+    ignore:
+      # The test clients' Python is the pipeline's, 3.12 (tests/python/test_aspire_run.py checks it)
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
