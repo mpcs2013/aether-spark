@@ -8,9 +8,11 @@ ARG PGVECTOR_VERSION=0.8.7
 ARG PGVECTOR_SHA256=cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85
 # OPTFLAGS="": no -march=native, so the image runs on any CPU of its architecture; with_llvm=no: no
 # JIT bitcode, so no clang or llvm in the build
+# The download is retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
 RUN set -eu; \
+    retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
     apk add --no-cache --virtual .build build-base wget; \
-    wget -qO /tmp/pgvector.tar.gz "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz"; \
+    retry wget -qO /tmp/pgvector.tar.gz "https://github.com/pgvector/pgvector/archive/refs/tags/v${PGVECTOR_VERSION}.tar.gz"; \
     echo "${PGVECTOR_SHA256}  /tmp/pgvector.tar.gz" | sha256sum -c -; \
     mkdir /src; \
     tar -xzf /tmp/pgvector.tar.gz -C /src --strip-components=1; \
@@ -20,9 +22,9 @@ RUN set -eu; \
     test -f /out/usr/local/lib/postgresql/vector.so
 
 FROM postgres:18.7-alpine3.24@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff
-# The same fix as postgres-auth/Dockerfile (OpenSSL); drop it together with that file's once the
-# base image carries 3.5.9-r1 or newer
-ARG OPENSSL_VERSION=3.5.9-r1
+# The same fix as postgres-auth/Dockerfile (OpenSSL 3.5.10-r0 since 2026-12-01); drop it together
+# with that file's once the base image carries 3.5.10-r0 or newer
+ARG OPENSSL_VERSION=3.5.10-r0
 # libxml2 fixed for CVE-2026-86144 (High), as in postgres-auth/Dockerfile (the owner's choice of
 # 2026-11-21; 2.13.9-r5 since 2026-11-26, as there); drop it together with that file's
 ARG LIBXML2_VERSION=2.13.9-r5
