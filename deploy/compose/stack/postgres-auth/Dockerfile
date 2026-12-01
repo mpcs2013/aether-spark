@@ -6,9 +6,11 @@
 # and libxslt 1.1.43-r4 itself, so their pins are gone.
 FROM postgres:18.7-alpine3.24@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff
 
-# OpenSSL fixed for CVE-2026-88823, -95691 and -95692 (High) in Alpine, not yet in the base image
-# (scan of 2026-11-19); drop this once the base carries 3.5.9-r1 or newer
-ARG OPENSSL_VERSION=3.5.9-r1
+# OpenSSL fixed in Alpine, not yet in the base image: 3.5.9-r1 since the scan of 2026-11-19, and
+# 3.5.10-r0 since 2026-12-01 (the owner's choice), which fixes the five later High findings
+# (CVE-2026-84786, -107493, -107494, -121482, -124709). Alpine keeps only the newest build, so
+# 3.5.9-r1 could no longer be installed. Drop this once the base carries 3.5.10-r0 or newer
+ARG OPENSSL_VERSION=3.5.10-r0
 # libxml2 fixed for CVE-2026-86144 (High) in Alpine, not yet in the base image (scan of
 # 2026-11-21, the owner's choice that day). Raised to 2.13.9-r5 on 2026-11-26 (the owner's choice):
 # Alpine keeps only the newest build, and r4 and r5 added only security fixes, so r3 could no
