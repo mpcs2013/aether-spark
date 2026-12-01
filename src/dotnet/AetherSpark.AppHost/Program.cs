@@ -51,7 +51,7 @@ var postgres = builder.AddDockerfile("postgres-data", postgresFolder)
 // (tests/egress/compose.layer3.yaml; tests/python/test_aspire_run.py keeps the two equal)
 const int Nobody = 65534;
 var secStub = builder.AddContainer("sec-stub", "python", "3.12.16-alpine3.24")
-    .WithImageSHA256("e064671ca452259bab50e8e2c7bd896e39e9a343bb06ca25234adf6fe18d0fc7")
+    .WithImageSHA256("c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89")
     .WithEntrypoint("python3")
     .WithArgs("-I", "/stub/stub_sec.py")
     .WithContainerName($"aetherspark-dev-sec-stub-{Guid.NewGuid():N}"[..36])
