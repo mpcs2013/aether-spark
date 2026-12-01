@@ -3,7 +3,7 @@
 # the other images (ADR-0005): both stages by digest, packages from the lock files (--locked-mode).
 # No compiler at run time: Wolverine's handler code is generated into the project beforehand
 # (`codegen write`, TypeLoadMode.Static) and the runtime image is ASP.NET's, without the SDK.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24@sha256:0294f285d062afacc8b5f6d7febb0cd4ee879320e5585fa15f2f4ebf1feb9ba7 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.100-alpine3.24@sha256:52556c0fb9d0f609ae9aeab9efeeba96f4acc2f7038f7696f2235ccbdbb8e290 AS build
 WORKDIR /src
 COPY global.json nuget.config Directory.Build.props Directory.Packages.props ./
 COPY src/dotnet/AetherSpark.ServiceDefaults/AetherSpark.ServiceDefaults.csproj src/dotnet/AetherSpark.ServiceDefaults/packages.lock.json src/dotnet/AetherSpark.ServiceDefaults/
@@ -13,7 +13,7 @@ COPY src/dotnet/AetherSpark.ServiceDefaults/ src/dotnet/AetherSpark.ServiceDefau
 COPY src/dotnet/AetherSpark.Ingester/ src/dotnet/AetherSpark.Ingester/
 RUN dotnet publish src/dotnet/AetherSpark.Ingester --no-restore -c Release -o /app
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-alpine3.24@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.0-alpine3.24@sha256:d39b72ad1534fa0faf52b488bffb0762df7ba269d120f0338713d4dda2a41bf5
 # The base carries OpenSSL 3.5.9-r0 with High findings fixed in Alpine (the scan of 2026-11-20;
 # 3.5.10-r0 since 2026-12-01; the same fix as postgres-auth's, the owner's decision); drop this
 # once the base carries 3.5.10-r0 or newer

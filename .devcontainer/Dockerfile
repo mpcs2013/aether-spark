@@ -1,7 +1,7 @@
 # Dev container: Ubuntu 24.04, the DGX OS userland, with the repo's pinned toolchain (WP2.4).
 # Every input is pinned by digest or checksum (ADR-0005); builds for amd64 and arm64.
 
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.11@sha256:1ea230654c80de5037be1cee4885211349a1cbae3606d4d69c9bd975783759e1 AS uv
 
 # gitleaks from its tagged source, built with a current Go: the release image and binaries carry an
 # old Alpine and Go 1.24's standard library, with fixed High/Critical findings (#31). The source
