@@ -1016,10 +1016,13 @@ for p in /admin/ /admin/master/console/ /admin/realms/aetherspark /realms/master
     /health/ready /metrics /; do
     check "Traefik refuses $p on $auth" traefik_refuses "$auth" "$p"
 done
-semicolon() { # passes Traefik's path rule, so Keycloak's own check must refuse it
-    answers 400 "$auth" '/realms/aetherspark/..;/..;/admin/' && grep -q invalidCharacter "$work/kc.body"
+semicolon() { # Traefik 3.8 refuses it itself (measured 2026-12-01); up to 3.7 it passed Traefik's
+    # path rule, and Keycloak's own check refused it. Either refusal holds; anything else fails
+    local p='/realms/aetherspark/..;/..;/admin/'
+    traefik_refuses "$auth" "$p" >/dev/null && return 0
+    answers 400 "$auth" "$p" && grep -q invalidCharacter "$work/kc.body"
 }
-check "a ..;/ path is refused by Keycloak's invalid-character check, never an admin page" semicolon
+check "a ..;/ path is refused (by Traefik, or by Keycloak's invalid-character check), never an admin page" semicolon
 check "Traefik refuses the sign-in realm on $admin" traefik_refuses "$admin" /realms/aetherspark/
 check "the admin console on $admin from the allowed source" answers 200 "$admin" /admin/master/console/
 kc_tls() { tls_py auth-front keycloak-tls "$kc" 8443 no "$@"; }

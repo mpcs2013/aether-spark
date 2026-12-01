@@ -94,7 +94,7 @@ Placement in WP3.1:
   6. **Routes** `deploy/compose/stack/traefik/dynamic/keycloak.yml`, as planned; Traefik checks Keycloak's certificate against the root and the internal name. Measured refusals:
      - `/admin/`, `/realms/master/`, `..`, `%2e%2e` and doubled-slash variants, health and metrics get Traefik's own 404 on the sign-in name;
      - encoded slashes get Traefik's 400;
-     - a `..;/` path starts with an allowed prefix, so it reaches Keycloak, which refuses it (400, `invalidCharacter`). The test records which of the two refuses each variant.
+     - a `..;/` path starts with an allowed prefix, so up to Traefik 3.7 it reached Keycloak, which refuses it (400, `invalidCharacter`). Since Traefik 3.8.0 (2026-12-01), Traefik refuses it itself (404). The test accepts either refusal, nothing else. It records which of the two refuses each other variant.
   7. **The realm file** carries the realm-wide settings: TLS required, no self-registration, brute-force detection, password policy, TOTP settings, events. Import keeps an existing realm (`IGNORE_EXISTING`), so a later change to the file reaches a new database only; how changes reach a running realm is decided with Ostium's realm checks (PR 5b).
   8. **Moved to later pull requests:**
      - **PR 5b:** the master-realm hardening, the break-glass runbook and the bootstrap-admin removal, a hands-on session with the owner, and the decision on Ostium's realm checks (done: see "Recovery and lock-out", as built in PR 5b, which also corrects item 6: the administrators' sign-in needed the master realm's own address);
