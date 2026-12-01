@@ -12,20 +12,24 @@ ARG WHOAMI_SHA256=ed07fcf7005cef51d74e42bc34bfec9e76965fe1efb972d6d28e8ce84ed11e
 # one stays below its target
 ARG RAISE="golang.org/x/net@v0.62.0 google.golang.org/grpc@v1.83.2"
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
+# Downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
 RUN set -eu; \
+    retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
     at_least() { [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }; \
-    wget -qO /tmp/src.tar.gz "https://github.com/traefik/whoami/archive/refs/tags/v$WHOAMI_VERSION.tar.gz"; \
+    retry wget -qO /tmp/src.tar.gz "https://github.com/traefik/whoami/archive/refs/tags/v$WHOAMI_VERSION.tar.gz"; \
     echo "$WHOAMI_SHA256  /tmp/src.tar.gz" | sha256sum -c -; \
     mkdir /src && tar -xzf /tmp/src.tar.gz -C /src --strip-components=1; \
     cd /src; \
+    retry go mod download; \
     for m in $RAISE; do \
         cur="$(go list -m -f '{{.Version}}' "${m%@*}")"; \
-        at_least "$cur" "${m#*@}" || go get "$m"; \
+        at_least "$cur" "${m#*@}" || retry go get "$m"; \
     done; \
     for m in $RAISE; do \
         cur="$(go list -m -f '{{.Version}}' "${m%@*}")"; \
         at_least "$cur" "${m#*@}" || { echo "${m%@*} is $cur, below ${m#*@}" >&2; exit 1; }; \
     done; \
+    retry go mod download; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w" -o /out/whoami .; \
     /out/whoami --help 2>&1 | head -1
 
