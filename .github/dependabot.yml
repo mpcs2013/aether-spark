@@ -77,12 +77,18 @@ updates:
     ignore:
       - dependency-name: ubuntu
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: mcr.microsoft.com/dotnet/sdk
+      # The .NET images by any name Dependabot gives them (with or without the registry): the full
+      # name alone did not match, and #156/#160 proposed .NET 11 for the ingester (2026-12-01). The
+      # second rule names the versions too, in case the -alpine3.24 tags hide the major. Raise its
+      # bound with the runtime's deliberate move
+      - dependency-name: "*dotnet/sdk"
         update-types: ["version-update:semver-major"]
-      - dependency-name: mcr.microsoft.com/dotnet/runtime-deps
+      - dependency-name: "*dotnet/runtime-deps"
         update-types: ["version-update:semver-major"]
-      - dependency-name: mcr.microsoft.com/dotnet/aspnet
+      - dependency-name: "*dotnet/aspnet"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "*dotnet/*"
+        versions: [">= 11"]
       # The pipeline's Python stays on 3.12 (its wheels and uv.lock); a new minor is a deliberate move
       - dependency-name: python
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
@@ -94,7 +100,8 @@ updates:
       - dependency-name: postgres
         update-types: ["version-update:semver-major"]
       # Keycloak's base moves only with Ostium's release notice (exchange D-008, ADR-0009 amendment 3)
-      - dependency-name: quay.io/keycloak/keycloak
+      # (by any name, as for .NET above)
+      - dependency-name: "*keycloak/keycloak"
 
   # Test client images in the egress tests' Compose files
   - package-ecosystem: docker-compose
