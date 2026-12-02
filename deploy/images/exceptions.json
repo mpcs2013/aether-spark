@@ -1700,6 +1700,357 @@
       "issue": 31,
       "approved": "2026-11-26",
       "expires": "2027-01-04"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     }
   ]
 }
