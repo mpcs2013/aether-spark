@@ -1,5 +1,7 @@
 # LLM serving, first light — runbook
 
+**Retired on 2026-12-02:** the trial has ended (see [llm-trial.md](../architecture/llm-trial.md), Status). Its Compose file and `ask.py` are no longer in the repository, so this runbook can only be followed from a release tag that has them. It stays as the record of how the first run was done; WP5b.1 writes its own.
+
 The order of work for the first model on the Spark. The design and its reasons are in [llm-trial.md](../architecture/llm-trial.md). Everything runs over SSH from the admin desktop; nothing here needs the console, since no step changes SSH or the host firewall.
 
 **Before:** the release tag with this runbook is signed and pushed, and the home infrastructure has been told about the heavy job (A-012).
