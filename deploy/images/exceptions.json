@@ -55,157 +55,76 @@
       "expires": "2027-02-24"
     },
     {
-      "id": "CVE-2026-107696",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Fixed in ffmpeg 9 (one without a fix); NVIDIA's 26.10 is its latest vLLM image. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-70632",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Fixed in ffmpeg 9 (one without a fix); NVIDIA's 26.10 is its latest vLLM image. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "GHSA-6757-hggm-hp2w",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. Both need multimodal or image requests (shared-memory multimodal cache, which the trial does not enable; image decoding); the trial serves a text-only model and only the owner sends requests. Fixed in vLLM 0.32.0; NVIDIA's latest image (26.10) ships 0.31.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "GHSA-h3rc-j82p-2c3h",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. Both need multimodal or image requests (shared-memory multimodal cache, which the trial does not enable; image decoding); the trial serves a text-only model and only the owner sends requests. Fixed in vLLM 0.32.0; NVIDIA's latest image (26.10) ships 0.31.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-109518",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "apt",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. apt is never run in the serving container; fixed in Ubuntu (2.8.4ubuntu0.1), not yet in NVIDIA's image. Same advisory as the other Ubuntu images.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-109518",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "apt-utils",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. apt is never run in the serving container; fixed in Ubuntu (2.8.4ubuntu0.1), not yet in NVIDIA's image. Same advisory as the other Ubuntu images.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-109518",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libapt-pkg6.0t64",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. apt is never run in the serving container; fixed in Ubuntu (2.8.4ubuntu0.1), not yet in NVIDIA's image. Same advisory as the other Ubuntu images.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-111497",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libbrotli1",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. Nothing in the trial decompresses untrusted Brotli data; fixed in Ubuntu, not yet in NVIDIA's image. Same advisory as the dev container.",
-      "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
       "id": "CVE-2026-4738",
       "target": "traefik",
       "package": "zlib",
-      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but Traefik's image (v3.7.17) is not rebuilt yet. Traefik is a Go program and does not use the system zlib. Dependabot moves the pin when a rebuilt image ships.",
+      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but Traefik's image (v3.8.0, the latest, 2026-11-24) is built on Alpine's base image, which still carries zlib 1.3.2-r1 (alpine:3.24.4, re-checked 2026-12-02). Traefik is a Go program and does not use the system zlib. Dependabot moves the pin when a rebuilt image ships, and the scan then reports this entry as stale.",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-4738",
       "target": "curlimages/curl",
       "package": "zlib",
-      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but the curl image is not rebuilt yet. curl uses zlib only to decompress, which neither the egress tests nor the model pull job ask for (no --compressed). Dependabot moves the pin when a rebuilt image ships.",
+      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but the curl image (8.23.0, the latest, 2026-10-28) is built on Alpine's base image, which still carries zlib 1.3.2-r1 (re-checked 2026-12-02). curl uses zlib only to decompress, which the egress tests never ask for (no --compressed); the LLM trial's model pull that also used it ended on 2026-12-02. Dependabot moves the pin when a rebuilt image ships.",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-4738",
       "target": "python",
       "package": "zlib",
-      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but the Python image is not rebuilt yet. Egress tests' UDP test client only (socket, struct and sys), on throwaway CI runners and the desktop. Dependabot moves the pin when a rebuilt image ships.",
+      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but even the Python image rebuilt on 2026-12-01 (digest c5ba3dee) still carries zlib 1.3.2-r1 from Alpine's base image (re-checked 2026-12-02). Egress tests' UDP test client only (socket, struct and sys), on throwaway CI runners and the desktop; the pipeline's own image installs zlib 1.4-r0 over it. Dependabot moves the pin when a rebuilt image ships.",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-91403",
       "target": "keycloak",
       "package": "java-21-openjdk-headless",
-      "reason": "Java's default trust store includes roots that signed weak eMudhra intermediates, so a Java client could be fooled when it connects out. Keycloak has no way out: only the internal networks auth-front (Traefik) and db-auth (postgres-auth), whose certificates come from AetherSpark's own CA, and its database client checks against that root only. Red Hat marks it won't fix; the Keycloak base moves only with Ostium's next notice (D-008; O-035 and O-047 list it).",
+      "reason": "Java's default trust store includes roots that signed weak eMudhra intermediates, so a Java client could be fooled when it connects out. Keycloak has no way out: only the internal networks auth-front (Traefik) and db-auth (postgres-auth), whose certificates come from AetherSpark's own CA, and its database client checks against that root only. Red Hat marks it won't fix. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (D-008; O-035 and O-047 list it).",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "GHSA-xxph-c9ww-hj94",
       "target": "keycloak",
       "package": "guava",
-      "reason": "Uncontrolled memory allocation when guava's compact maps are deserialized. Keycloak reads requests as JSON and forms; Java serialization happens only between cluster nodes, and AetherSpark's Keycloak runs as one node with cache=local (no cluster port). Fixed in guava 33.7.2, not yet in a Keycloak release Ostium has noticed (O-035, O-047).",
+      "reason": "Uncontrolled memory allocation when guava's compact maps are deserialized. Keycloak reads requests as JSON and forms; Java serialization happens only between cluster nodes, and AetherSpark's Keycloak runs as one node with cache=local (no cluster port). Fixed in guava 33.7.2, not yet in a Keycloak release Ostium has noticed. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035, O-047).",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-119373",
       "target": "keycloak",
       "package": "sqlite-libs",
-      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted FTS5 table and query. No fixed package yet (O-035 and O-047 list it).",
+      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted FTS5 table and query. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-119379",
       "target": "keycloak",
       "package": "sqlite-libs",
-      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted changeset for SQLite's session extension. No fixed package yet (O-035 and O-047 list it).",
+      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted changeset for SQLite's session extension. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-119586",
       "target": "keycloak",
       "package": "sqlite-libs",
-      "reason": "The SQLite command line's recovery command on a crafted database; the image has no use for it, rpm never runs in the container, and Keycloak (Java) never loads the system SQLite library. No fixed package yet (O-035 and O-047 list it).",
+      "reason": "The SQLite command line's recovery command on a crafted database; the image has no use for it, rpm never runs in the container, and Keycloak (Java) never loads the system SQLite library. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
       "issue": 31,
-      "approved": "2026-11-08",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "GHSA-vvf4-9x63-8xvv",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "dnspython",
-      "reason": "CVE-2026-128089: excessive memory and CPU when dnspython's text parser reads a crafted WKS record from zone-file text. The LLM trial's model server reads no zone files: it answers the owner's chat requests only, on the internal llm network, with no port and no way out. Fixed in dnspython 2.9.2; NVIDIA has no rebuilt image yet. Ends with the image's other exceptions.",
-      "issue": 31,
-      "approved": "2026-11-16",
-      "expires": "2026-12-08"
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-107778",
@@ -1025,447 +944,6 @@
       "issue": 31,
       "approved": "2026-11-18",
       "expires": "2026-12-18"
-    },
-    {
-      "id": "CVE-2026-125181",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125196",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125201",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125202",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125203",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125204",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125208",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125209",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125210",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125211",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125212",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125213",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125214",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125218",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125219",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125222",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125227",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125229",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125233",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125235",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125239",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125241",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125244",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125248",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125249",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125250",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125251",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125256",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125257",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125259",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125260",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125262",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125267",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-125269",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Five of these are fixed in ffmpeg 8.1.3 and 9.0.2, the others have no fix; the image moves when NVIDIA ships one with the fixes. The trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-18",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135706",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135709",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135722",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135723",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135725",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135734",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135736",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135737",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135738",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135739",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135740",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135742",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-135743",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "ffmpeg",
-      "reason": "LLM trial on the Spark (docs/architecture/llm-trial.md), served on the internal llm network only: no port, no way out, reached only from an admin SSH session. ffmpeg decodes audio and video for multimodal requests; the trial's model is text-only and no such request is sent. Thirteen findings of 2026-11-26 (two Critical), all fixed in ffmpeg 9.1; NVIDIA's latest vLLM image (26.10) ships ffmpeg 8.1.3 and 9.0.1. Ends with the image's other exceptions; the trial's Compose file goes when WP5b.1 brings the real serving.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-130685",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "GHSA-q9v9-qpjp-fc24: an out-of-range prompt token id crashes the engine, but only when vLLM is served with --skip-tokenizer-init (clients send raw token ids). The LLM trial's server keeps its tokenizer (deploy/compose/llm-trial/compose.yaml) and answers only the owner's chat requests, on the internal llm network, with no port and no way out. Fixed in vLLM 0.33.0; NVIDIA's latest image (26.10) ships 0.31. Ends with the image's other exceptions.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
-    },
-    {
-      "id": "CVE-2026-130686",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "GHSA-5r3c-5x4v-8gjh: one request with many remote images exhausts the frontend (no request-wide media budget). The LLM trial serves a text-only model, only the owner sends requests, and the server has no way out to fetch any image (internal llm network, no port). Fixed in vLLM 0.33.0; NVIDIA's latest image (26.10) ships 0.31. Ends with the image's other exceptions.",
-      "issue": 31,
-      "approved": "2026-11-26",
-      "expires": "2026-12-08"
     },
     {
       "id": "CVE-2026-107493",
@@ -2222,6 +1700,357 @@
       "issue": 31,
       "approved": "2026-11-26",
       "expires": "2027-01-04"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "curlimages/curl",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "python",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "traefik",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
     }
   ]
 }
