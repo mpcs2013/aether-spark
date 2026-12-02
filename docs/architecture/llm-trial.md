@@ -1,6 +1,6 @@
 # LLM serving, first light on the Spark
 
-*Status: **run on 2026-11-08, both speed targets met** (see Results). Owner's decision 2026-11-07: AetherSpark's own serving first, as a trial before WP3.1 PR 4; personal use later through the same serving, decided separately.*
+*Status: **ended on 2026-12-02** (owner's decision): run on 2026-11-08 with both speed targets met (see Results), not used since. Its Compose file and chat client are removed from the repository (they remain in the history before this change), and so are the image's scan and its 58 exceptions. The model stays in `/srv/models` on the Spark. WP5b.1 brings serving back on a then-current image (NVIDIA's `26.11-py3` ships vLLM 0.33.0) with a fresh scan. Owner's decision 2026-11-07: AetherSpark's own serving first, as a trial before WP3.1 PR 4; personal use later through the same serving, decided separately.*
 
 **In plain words.** The Spark runs a language model for the first time, the way AetherSpark will run models for good: the model's files come in through the ops proxy and are checked byte for byte; the model server runs in a container that has no way out and no door in; and we measure whether the Spark is as fast as the plan assumes. Nothing else of the stack is needed yet: no LiteLLM gateway, no Keycloak, no browser page. It is the first slice of WP5b.1 (the engine and model benchmark), done early.
 

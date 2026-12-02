@@ -26,7 +26,8 @@ jobs:
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    # The vLLM image (docs/architecture/llm-trial.md) alone unpacks to roughly 25-30 GB
+    # Room for big pulled images: the vLLM trial's (docs/architecture/llm-trial.md, ended 2026-12-02)
+    # unpacked to roughly 25-30 GB, and WP5b.1's serving image will be as large
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
