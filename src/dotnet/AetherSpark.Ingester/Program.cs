@@ -20,6 +20,7 @@ builder.Services.AddSecClient(settings);
 builder.Services.AddSingleton<IFilingRecorder, FilingRecorder>();
 builder.Services.AddSingleton<WalkProgress>();
 builder.Services.AddSingleton<CompanyFetcher>();
+builder.Services.AddSingleton<FilersBackfill>();
 
 builder.UseWolverine(opts => Messaging.Configure(opts, settings));
 
@@ -27,6 +28,24 @@ builder.Services.AddHostedService<Heartbeat>();
 builder.Services.AddHostedService<WalkTimer>();
 
 var host = builder.Build();
+
+// `just filers-backfill` (data-plane.md, 4c1) runs this command in the running ingester's container:
+// the same database login, SEC contact, proxy and pace; the host's services (walk, Wolverine) are
+// never started, so it does its one job and ends
+if (args is ["filers-backfill"])
+{
+    await SchemaGuard.CheckAsync(host.Services, CancellationToken.None).ConfigureAwait(false);
+    _ = host.Services.GetRequiredService<SecIdentity>();
+    try
+    {
+        return await host.Services.GetRequiredService<FilersBackfill>().RunAsync(CancellationToken.None).ConfigureAwait(false);
+    }
+    catch (SecStoppedException e)
+    {
+        Console.Error.WriteLine($"filers backfill stopped: {e.Message}");
+        return 2;
+    }
+}
 
 // A plain start (no command) checks the database first; Wolverine's commands (`codegen write`,
 // `db-dump`) run at build time without a server

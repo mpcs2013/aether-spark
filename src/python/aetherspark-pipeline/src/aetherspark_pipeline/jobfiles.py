@@ -39,10 +39,25 @@ class CopiedFile:
     size: int
 
 
+def upgrade_v1(contract: object) -> object:
+    """A version-1 contract (before 4c, data-plane.md) read as version 2: its one filer is the
+    company it is stored under, so its facts keep that company. Anything else is returned as is."""
+    if (
+        isinstance(contract, dict)
+        and contract.get("version") == 1
+        and "filers" not in contract
+        and "cik" in contract
+    ):
+        return {**contract, "version": 2, "filers": [{"cik": contract["cik"]}]}
+    return contract
+
+
 def read_contract(accession_no: str, contract: object) -> FilingJob:
-    """The job's contract, strictly; it must name the job row's own filing."""
+    """The job's contract, strictly; it must name the job row's own filing. Version 1 is read as
+    version 2 with the stored-under company as its only filer (upgrade_v1); the backfill of 4c1
+    gives every stored job version 2."""
     try:
-        job = FilingJob.model_validate(contract)
+        job = FilingJob.model_validate(upgrade_v1(contract))
     except ValidationError as error:
         problems = "; ".join(
             f"{'.'.join(str(p) for p in e['loc']) or 'contract'}: {e['msg']}"

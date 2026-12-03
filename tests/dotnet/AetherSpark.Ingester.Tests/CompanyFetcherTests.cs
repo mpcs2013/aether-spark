@@ -283,6 +283,10 @@ public sealed class CompanyFetcherTests
         {
             Assert.Empty(job.Validate());
             Assert.Equal(AcceptanceTime.ToContract(knownAt), job.KnownAt);
+
+            // Contract version 2: the header's filers (data-plane.md, 4c1)
+            Assert.Equal(2, job.Version);
+            Assert.Equal([1234567L], job.Filers.Select(f => f.Cik));
             foreach (var file in job.Files)
             {
                 var stored = await File.ReadAllBytesAsync(System.IO.Path.Combine(raw, "1234567", row.AccessionNo, file.Name), Token);
@@ -402,6 +406,38 @@ public sealed class CompanyFetcherTests
 
         Assert.True(result.Stopped);
         Assert.Equal([H.Accession, A.Accession], folders);
+    }
+
+    // B's header with other <FILER> blocks (data-plane.md, 4c1)
+    private static readonly string BHeader = Folder + Dashless(B.Accession) + "/" + B.Accession + ".hdr.sgml";
+
+    private static LoopbackAnswer HeaderWithFilers(params string[] ciks) => LoopbackAnswer.Ok(Encoding.UTF8.GetBytes(
+        $"<SEC-HEADER>{B.Accession}.hdr.sgml : 20250801\n<ACCEPTANCE-DATETIME>{B.HeaderTime}\n"
+        + $"<ACCESSION-NUMBER>{B.Accession}\n<TYPE>{B.Form}\n<FILING-DATE>20250801\n"
+        + string.Concat(ciks.Select(c => $"<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Co\n<CIK>{c}\n</COMPANY-DATA>\n</FILER>\n"))));
+
+    [Fact]
+    public async Task ACombinedFilingsContractListsEveryFilerFromItsHeader()
+    {
+        var recorder = new Recorder(G.Accession);
+        await WalkAsync(p => p == BHeader ? HeaderWithFilers("0007654321", "0001234567") : null, recorder);
+
+        var job = recorder.Filings.Single(f => f.Row.AccessionNo == B.Accession).Job;
+        Assert.Equal([7654321L, 1234567L], job.Filers.Select(f => f.Cik));
+        Assert.Empty(job.Validate());
+    }
+
+    [Fact]
+    public async Task AHeaderThatDoesNotListTheCompanyRefusesTheFilingBeforeItsFiles()
+    {
+        var recorder = new Recorder(G.Accession);
+        var (result, folders, log) = await WalkAsync(p => p == BHeader ? HeaderWithFilers("0007654321") : null, recorder);
+
+        Assert.DoesNotContain(recorder.Filings, f => f.Row.AccessionNo == B.Accession);
+        Assert.DoesNotContain(B.Accession, folders);
+        Assert.Contains(log.Lines, l => l.Contains(B.Accession, StringComparison.Ordinal)
+                                        && l.Contains("does not list the company among its filers", StringComparison.Ordinal));
+        Assert.False(result.Stopped);
     }
 
     [Fact]

@@ -122,6 +122,26 @@ namespace AetherSpark.Ingester.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AetherSpark.Ingester.Persistence.FilingFiler", b =>
+                {
+                    b.Property<string>("AccessionNo")
+                        .HasColumnType("text")
+                        .HasColumnName("accession_no");
+
+                    b.Property<long>("Cik")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cik");
+
+                    b.HasKey("AccessionNo", "Cik");
+
+                    b.HasIndex("Cik");
+
+                    b.ToTable("filing_filers", "ref", t =>
+                        {
+                            t.HasCheckConstraint("ck_filing_filers_cik", "cik BETWEEN 1 AND 9999999999");
+                        });
+                });
+
             modelBuilder.Entity("AetherSpark.Ingester.Persistence.Issuer", b =>
                 {
                     b.Property<long>("Cik")
@@ -272,6 +292,15 @@ namespace AetherSpark.Ingester.Persistence.Migrations
                 {
                     b.HasOne("AetherSpark.Ingester.Persistence.Filing", null)
                         .WithMany("Files")
+                        .HasForeignKey("AccessionNo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AetherSpark.Ingester.Persistence.FilingFiler", b =>
+                {
+                    b.HasOne("AetherSpark.Ingester.Persistence.Filing", null)
+                        .WithMany()
                         .HasForeignKey("AccessionNo")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();

@@ -10,6 +10,27 @@ using System.Text.RegularExpressions;
 
 namespace AetherSpark.Contracts;
 
+/// <summary>One company that filed the filing, as the SEC's header lists it.</summary>
+/// <param name="Cik">The filer's CIK (the header's CIK line, leading zeros dropped).</param>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed partial record Filer(
+    [property: JsonPropertyName("cik"), JsonRequired] long Cik)
+{
+    /// <summary>Every way this value breaks its schema; empty when it holds.</summary>
+    public IReadOnlyList<string> Validate()
+    {
+        var problems = new List<string>();
+        AddProblems(problems, "");
+        return problems;
+    }
+
+    internal void AddProblems(List<string> problems, string at)
+    {
+        if (Cik < 1 || Cik > 9999999999)
+            problems.Add($"{at}cik: out of range");
+    }
+}
+
 /// <summary>One stored file of the filing.</summary>
 /// <param name="Name">The file name from the SEC's index; never a path, never starting with a dot.</param>
 /// <param name="Kind">What the file is to the pipeline.</param>
@@ -52,13 +73,14 @@ public sealed partial record JobFile(
 }
 
 /// <summary>One filing for the pipeline (ADR-0002 rules 1 and 2; data-plane.md, section 3). The ingester writes it into ingest_ops.job_runs.contract after storing and hashing the files. It holds no paths: the pipeline reads each file at &lt;raw folder&gt;/&lt;cik&gt;/&lt;accession_no&gt;/&lt;name&gt; and hashes it again.</summary>
-/// <param name="Version">The contract's version; a change that a reader of version 1 cannot read raises it.</param>
+/// <param name="Version">The contract's version; a change that a reader of the previous version cannot read raises it. Version 2 (2026-12-03, data-plane.md 4c) adds filers.</param>
 /// <param name="AccessionNo">The SEC's accession number.</param>
 /// <param name="Cik">The filing company's CIK (ADR-0020).</param>
 /// <param name="Form">The form type as the SEC gives it.</param>
 /// <param name="KnownAt">The SEC's acceptance time in UTC, to the second (ADR-0007 change 2).</param>
 /// <param name="FiledDate">The SEC's filing date; after 17:30 ET it is the next business day, so it may follow known_at's date.</param>
 /// <param name="Files">The stored files: the primary document and, for an XBRL filing, its instance, schemas and linkbases.</param>
+/// <param name="Filers">Every company that filed it, from the SEC's header (one &lt;FILER&gt; block each; data-plane.md 4c): the company it is stored under and, for a combined filing, its co-registrants, also those outside the universe. The pipeline attributes a fact to a company only if it is one of these.</param>
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed partial record FilingJob(
     [property: JsonPropertyName("version"), JsonRequired] int Version,
@@ -67,7 +89,8 @@ public sealed partial record FilingJob(
     [property: JsonPropertyName("form"), JsonRequired] string Form,
     [property: JsonPropertyName("known_at"), JsonRequired] string KnownAt,
     [property: JsonPropertyName("filed_date"), JsonRequired] string FiledDate,
-    [property: JsonPropertyName("files"), JsonRequired] IReadOnlyList<JobFile> Files)
+    [property: JsonPropertyName("files"), JsonRequired] IReadOnlyList<JobFile> Files,
+    [property: JsonPropertyName("filers"), JsonRequired] IReadOnlyList<Filer> Filers)
 {
     private static readonly string[] FormValues = ["10-K", "10-Q", "10-K/A", "10-Q/A"];
 
@@ -81,8 +104,8 @@ public sealed partial record FilingJob(
 
     internal void AddProblems(List<string> problems, string at)
     {
-        if (Version != 1)
-            problems.Add($"{at}version: must be 1");
+        if (Version != 2)
+            problems.Add($"{at}version: must be 2");
         if (AccessionNo is null || !AccessionNoPattern().IsMatch(AccessionNo))
             problems.Add($"{at}accession_no: does not match its pattern");
         if (Cik < 1 || Cik > 9999999999)
@@ -101,6 +124,14 @@ public sealed partial record FilingJob(
                     problems.Add($"{at}files[{i}]: missing");
                 else
                     Files[i].AddProblems(problems, $"{at}files[{i}].");
+        if (Filers is null || Filers.Count < 1 || Filers.Count > 1000)
+            problems.Add($"{at}filers: number of items out of range");
+        else
+            for (var i = 0; i < Filers.Count; i++)
+                if (Filers[i] is null)
+                    problems.Add($"{at}filers[{i}]: missing");
+                else
+                    Filers[i].AddProblems(problems, $"{at}filers[{i}].");
     }
 
     [GeneratedRegex(@"^[0-9]{10}-[0-9]{2}-[0-9]{6}\z", RegexOptions.CultureInvariant)]

@@ -72,6 +72,57 @@ public sealed class SecParsingTests
         Assert.Throws<FormatException>(() => AcceptanceTime.FromIndex(index));
 
     [Fact]
+    public void TheHeaderListsItsFiler() =>
+        Assert.Equal([320193L], FilingHeader.Parse(Fixture("0000320193-24-000081.hdr.sgml")).Filers);
+
+    // A combined filing (data-plane.md, 4c): one <FILER> block per registrant, in the header's order;
+    // a CIK outside a FILER block (here a later SUBJECT-COMPANY block) is not a filer
+    private const string Top = "<SEC-HEADER>x\n<ACCEPTANCE-DATETIME>20260203161500\n<ACCESSION-NUMBER>0001751788-26-000018\n"
+        + "<TYPE>10-K\n<FILING-DATE>20260203\n";
+
+    private static string Filer(string cik) =>
+        $"<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Co\n<CIK>{cik}\n</COMPANY-DATA>\n<FILING-VALUES>\n<FORM-TYPE>10-K\n</FILING-VALUES>\n</FILER>\n";
+
+    [Fact]
+    public void ACombinedFilingListsEveryFilerOnce()
+    {
+        var header = FilingHeader.Parse(Encoding.Latin1.GetBytes(
+            Top + Filer("0001751788") + Filer("0000029915") + Filer("0000029915")
+            + "<SUBJECT-COMPANY>\n<COMPANY-DATA>\n<CIK>0000320193\n</COMPANY-DATA>\n</SUBJECT-COMPANY>\n</SEC-HEADER>\n"));
+
+        Assert.Equal([1751788L, 29915L], header.Filers);
+        Assert.Equal("0001751788-26-000018", header.AccessionNo);
+    }
+
+    [Fact]
+    public void AFilerBlockWithoutItsClosingTagStillCountsOnce()
+    {
+        var header = FilingHeader.Parse(Encoding.Latin1.GetBytes(
+            Top + "<FILER>\n<COMPANY-DATA>\n<CIK>0001751788\n<CIK>0000000001\n<FILER>\n<COMPANY-DATA>\n<CIK>0000029915\n"));
+
+        Assert.Equal([1751788L, 29915L], header.Filers);
+    }
+
+    [Theory]
+    [InlineData("0000000000")] // 0
+    [InlineData("12345678901")] // eleven digits
+    [InlineData("12a45")]
+    [InlineData("")]
+    [InlineData("-1")]
+    public void AMalformedFilerCikIsRefused(string cik) =>
+        Assert.Throws<FormatException>(() => FilingHeader.Parse(Encoding.Latin1.GetBytes(Top + Filer(cik))));
+
+    [Fact]
+    public void AHeaderWithoutAFilerOrAFilerWithoutACikIsRefused()
+    {
+        Assert.Throws<FormatException>(() => FilingHeader.Parse(Encoding.Latin1.GetBytes(Top + "</SEC-HEADER>\n")));
+        Assert.Throws<FormatException>(() => FilingHeader.Parse(Encoding.Latin1.GetBytes(
+            Top + "<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Co\n</COMPANY-DATA>\n</FILER>\n")));
+        Assert.Throws<FormatException>(() => FilingHeader.Parse(Encoding.Latin1.GetBytes(
+            Top + "<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Co\n" + Filer("0000029915"))));
+    }
+
+    [Fact]
     public void AHeaderWithoutItsTagsIsRefused()
     {
         Assert.Throws<FormatException>(() => FilingHeader.Parse("<SEC-HEADER>x\n<TYPE>10-K\n"u8));

@@ -12,6 +12,17 @@ _FILINGJOB_KNOWN_AT = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$
 _FILINGJOB_FILED_DATE = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 
 
+class Filer(BaseModel):
+    """
+    One company that filed the filing, as the SEC's header lists it.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+    # The filer's CIK (the header's CIK line, leading zeros dropped).
+    cik: Annotated[int, Field(ge=1, le=9999999999)]
+
+
 class JobFile(BaseModel):
     """
     One stored file of the filing.
@@ -42,8 +53,9 @@ class FilingJob(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
-    # The contract's version; a change that a reader of version 1 cannot read raises it.
-    version: Literal[1]
+    # The contract's version; a change that a reader of the previous version cannot read raises it.
+    # Version 2 (2026-12-03, data-plane.md 4c) adds filers.
+    version: Literal[2]
 
     # The SEC's accession number.
     accession_no: Annotated[str, Field(pattern=_FILINGJOB_ACCESSION_NO)]
@@ -64,3 +76,8 @@ class FilingJob(BaseModel):
     # The stored files: the primary document and, for an XBRL filing, its instance, schemas and
     # linkbases.
     files: Annotated[list[JobFile], Field(min_length=1, max_length=64)]
+
+    # Every company that filed it, from the SEC's header (one <FILER> block each; data-plane.md 4c):
+    # the company it is stored under and, for a combined filing, its co-registrants, also those
+    # outside the universe. The pipeline attributes a fact to a company only if it is one of these.
+    filers: Annotated[list[Filer], Field(min_length=1, max_length=1000)]

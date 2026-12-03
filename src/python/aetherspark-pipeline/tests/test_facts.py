@@ -14,13 +14,14 @@ from aetherspark_pipeline.facts import LoadRefused, fact_hash, load, prepare, si
 
 JOB = FilingJob.model_validate(
     {
-        "version": 1,
+        "version": 2,
         "accession_no": "0000320193-24-000123",
         "cik": 320193,
         "form": "10-K",
         "known_at": "2024-11-01T20:30:15Z",
         "filed_date": "2024-11-01",
         "files": [{"name": "a.htm", "kind": "primary", "sha256": "0" * 64, "size": 1}],
+        "filers": [{"cik": 320193}],
     }
 )
 REPORT = {"ok": True, "facts": 0, "fiscal_year": 2024, "fiscal_period": "FY"}
