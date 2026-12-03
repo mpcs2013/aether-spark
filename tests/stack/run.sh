@@ -670,10 +670,16 @@ ingester_no_gss() { # TLS only: no attempt at GSS encryption, which printed a mi
     case $log in *libgssapi*) echo "the log names libgssapi"; return 1 ;; esac
 }
 check "the ingester's log names no Kerberos library (its connections ask for no GSS encryption)" ingester_no_gss
-check "the ingester's migrations are applied and recorded (EF Core's, Wolverine's, the rights, the filings' companies)" owner_is t \
-    "select (select count(*) from meta.migrations where name in ('0002_ingester_tables.sql', '0003_ingester_wolverine.sql', '0004_ingester_rights.sql', '0005_ingester_filing_companies.sql')) = 4 and (select count(*) from meta.ef_migrations) = 2"
+check "the ingester's migrations are applied and recorded (EF Core's, Wolverine's, the rights, the filings' companies, their filers)" owner_is t \
+    "select (select count(*) from meta.migrations where name in ('0002_ingester_tables.sql', '0003_ingester_wolverine.sql', '0004_ingester_rights.sql', '0005_ingester_filing_companies.sql', '0006_ingester_filing_filers.sql')) = 5 and (select count(*) from meta.ef_migrations) = 3"
 refuse "the pipeline cannot read which companies list a filing (ref)" pgdc pipeline pipeline "$pgd_tls" \
     "select count(*) from ref.filing_companies"
+refuse "the pipeline cannot read a filing's filers (ref; 4c1: the contract carries them)" pgdc pipeline pipeline "$pgd_tls" \
+    "select count(*) from ref.filing_filers"
+check "the ingester records a filer outside the universe (no foreign key to ref.issuers), in one transaction it rolls back" pgdc ingester ingester "$pgd_tls" \
+    "begin; insert into ref.issuers values (9999999999, 'stack test', now(), now()); insert into ref.filings values ('0009999999-26-000001', 9999999999, '10-K', now(), current_date, null, now()); insert into ref.filing_filers values ('0009999999-26-000001', 9999999999), ('0009999999-26-000001', 8888888888); rollback"
+refuse "the database refuses a filer's CIK of 0 (its check constraint)" pgdc ingester ingester "$pgd_tls" \
+    "insert into ref.issuers values (9999999999, 'stack test', now(), now()); insert into ref.filings values ('0009999999-26-000001', 9999999999, '10-K', now(), current_date, null, now()); insert into ref.filing_filers values ('0009999999-26-000001', 0)"
 check "the ingester writes and removes a company in ref (rows)" pgdc ingester ingester "$pgd_tls" \
     "insert into ref.issuers values (9999999999, 'stack test', now(), now()); delete from ref.issuers where cik = 9999999999"
 refuse "the database refuses a malformed accession number (its check constraint)" pgdc ingester ingester "$pgd_tls" \
@@ -819,6 +825,36 @@ stub_stored() {
         && sec_stub_check stored "$work/raw" "$work/stub/contracts.jsonl" "$work/stub/files.txt"
 }
 check "each job's contract names its stored files with their SHA-256, as ref.filing_files does (the pipeline reads it)" stub_stored
+# 4c1 (data-plane.md, 4c): the header's filers, recorded with each filing and in its contract
+stub_filers="0001234567-25-000001 1234567,0001234567-25-000001 2345678,0001234567-25-000002 1234567"
+filers_are() {
+    pgd_is "$stub_filers" ingester ingester "$pgd_tls" \
+        "select string_agg(accession_no || ' ' || cik, ',' order by accession_no, cik) from ref.filing_filers where accession_no like '0001234567-%'"
+}
+check "ref.filing_filers lists the joint 10-K's two filers from its header, the other filing's one" filers_are
+# The backfill, on the stub's filings made as if stored before 4c1 (no filers, contract version 1)
+filers_backfill() {
+    owner_sql "delete from ref.filing_filers where accession_no like '0001234567-%';
+        update ingest_ops.job_runs set contract = (contract - 'filers') || '{\"version\": 1}'::jsonb
+         where accession_no like '0001234567-%'" >/dev/null || return 1
+    local out
+    out="$(dc run --rm -e Ingester__SecArchives=http://sec-stub:8080/ -e Ingester__SecData=http://sec-stub:8080/ \
+        -e Ingester__Proxy= ingester filers-backfill 2>&1)" || { echo "$out" | tail -n 8; return 1; }
+    case $out in
+        *"filers backfill done: 2 of 2 filings recorded (1 combined, more than one filer), 0 left at version 1"*) ;;
+        *) echo "$out" | tail -n 8; return 1 ;;
+    esac
+}
+check "just filers-backfill fetches the stored filings' headers again, records their filers and gives their jobs contract version 2" filers_backfill
+check "... the filers are back, the joint 10-K's two included" filers_are
+check "... and each contract is version 2 with them, as a new filing's is" stub_stored
+filers_backfill_again() {
+    local out
+    out="$(dc run --rm -e Ingester__SecArchives=http://sec-stub:8080/ -e Ingester__SecData=http://sec-stub:8080/ \
+        -e Ingester__Proxy= ingester filers-backfill 2>&1)" || { echo "$out" | tail -n 8; return 1; }
+    case $out in *"filers backfill done: 0 of 0 filings recorded"*) ;; *) echo "$out" | tail -n 8; return 1 ;; esac
+}
+check "... a second run finds nothing to do" filers_backfill_again
 check "known_at keeps the true acceptance time of a filing accepted after 17:30 ET (D3)" pgd_is \
     "2025-07-31T22:03:34Z 2025-08-01" ingester ingester "$pgd_tls" \
     "select to_char(known_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') || ' ' || filed_date from ref.filings where accession_no = '0001234567-25-000002'"
@@ -836,6 +872,7 @@ stub_down() {
     docker rm -f "$sec_stub_name" >/dev/null 2>&1
     owner_sql "delete from ingest_ops.job_runs where accession_no like '0001234567-%';
         delete from ref.filing_files where accession_no like '0001234567-%';
+        delete from ref.filing_filers where accession_no like '0001234567-%';
         delete from ref.filing_companies where cik in (1234567, 2345678);
         delete from ref.filings where cik = 1234567; delete from ref.tickers where cik in (1234567, 2345678);
         delete from ref.issuers where cik in (1234567, 2345678)" >/dev/null \

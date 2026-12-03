@@ -150,6 +150,11 @@ public sealed partial class CompanyFetcher(
                 return "the header disagrees with the index (accession number, form or filing date)";
             }
 
+            if (!header.Filers.Contains(cik))
+            {
+                return "the header does not list the company among its filers";
+            }
+
             var knownAt = AcceptanceTime.FromHeader(header.AcceptanceDateTime);
             var indexTime = AcceptanceTime.FromIndex(row.AcceptanceDateTime);
             if (knownAt != indexTime)
@@ -172,8 +177,9 @@ public sealed partial class CompanyFetcher(
                 files.Add(new JobFile(stored.Name, stored.Kind, stored.Sha256, checked((int)stored.Size)));
             }
 
-            var job = new FilingJob(1, row.AccessionNo, cik, row.Form, AcceptanceTime.ToContract(knownAt),
-                row.FilingDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), files);
+            var job = new FilingJob(2, row.AccessionNo, cik, row.Form, AcceptanceTime.ToContract(knownAt),
+                row.FilingDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), files,
+                [.. header.Filers.Select(c => new Filer(c))]);
             var problems = job.Validate();
             if (problems.Count > 0)
             {

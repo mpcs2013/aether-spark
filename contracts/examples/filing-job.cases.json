@@ -2,9 +2,14 @@
   "description": "Cases both languages must judge alike: C# (tests/dotnet/AetherSpark.Ingester.Tests/ContractTests.cs) and Pydantic (contracts/tests/test_generate.py). Hashes are placeholders; the accession number and sizes are from the SEC's index (2026-11-20).",
   "valid": {
     "a 10-Q accepted after 17:30 ET, filed the next day": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -36,9 +41,14 @@
       ]
     },
     "an amendment without XBRL: the primary document only": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-K/A",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -52,9 +62,14 @@
       ]
     },
     "the largest CIK": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 9999999999,
+      "filers": [
+        {
+          "cik": 9999999999
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -84,13 +99,139 @@
           "size": 498596
         }
       ]
+    },
+    "a combined filing: stored under the subsidiary, its parent a co-registrant (placeholder time and file)": {
+      "version": 2,
+      "accession_no": "0001751788-26-000018",
+      "cik": 29915,
+      "form": "10-K",
+      "known_at": "2026-02-03T21:15:00Z",
+      "filed_date": "2026-02-03",
+      "files": [
+        {
+          "name": "dow-20251231.htm",
+          "kind": "primary",
+          "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "size": 1000
+        }
+      ],
+      "filers": [
+        {
+          "cik": 1751788
+        },
+        {
+          "cik": 29915
+        }
+      ]
     }
   },
   "invalid": {
+    "no filers": {
+      "version": 2,
+      "accession_no": "0000320193-24-000081",
+      "cik": 320193,
+      "form": "10-Q",
+      "known_at": "2024-08-01T22:03:34Z",
+      "filed_date": "2024-08-02",
+      "files": [
+        {
+          "name": "aapl-20240629.htm",
+          "kind": "primary",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 765973
+        }
+      ],
+      "filers": []
+    },
+    "filers missing": {
+      "version": 2,
+      "accession_no": "0000320193-24-000081",
+      "cik": 320193,
+      "form": "10-Q",
+      "known_at": "2024-08-01T22:03:34Z",
+      "filed_date": "2024-08-02",
+      "files": [
+        {
+          "name": "aapl-20240629.htm",
+          "kind": "primary",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 765973
+        }
+      ]
+    },
+    "a filer's CIK 0": {
+      "version": 2,
+      "accession_no": "0000320193-24-000081",
+      "cik": 320193,
+      "form": "10-Q",
+      "known_at": "2024-08-01T22:03:34Z",
+      "filed_date": "2024-08-02",
+      "files": [
+        {
+          "name": "aapl-20240629.htm",
+          "kind": "primary",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 765973
+        }
+      ],
+      "filers": [
+        {
+          "cik": 0
+        }
+      ]
+    },
+    "a filer's CIK as a string": {
+      "version": 2,
+      "accession_no": "0000320193-24-000081",
+      "cik": 320193,
+      "form": "10-Q",
+      "known_at": "2024-08-01T22:03:34Z",
+      "filed_date": "2024-08-02",
+      "files": [
+        {
+          "name": "aapl-20240629.htm",
+          "kind": "primary",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 765973
+        }
+      ],
+      "filers": [
+        {
+          "cik": "0000320193"
+        }
+      ]
+    },
+    "a name added to a filer": {
+      "version": 2,
+      "accession_no": "0000320193-24-000081",
+      "cik": 320193,
+      "form": "10-Q",
+      "known_at": "2024-08-01T22:03:34Z",
+      "filed_date": "2024-08-02",
+      "files": [
+        {
+          "name": "aapl-20240629.htm",
+          "kind": "primary",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 765973
+        }
+      ],
+      "filers": [
+        {
+          "cik": 320193,
+          "name": "Apple Inc."
+        }
+      ]
+    },
     "accession number without dashes": {
-      "version": 1,
+      "version": 2,
       "accession_no": "000032019324000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -122,9 +263,14 @@
       ]
     },
     "known_at with an offset instead of Z": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T18:03:34-04:00",
       "filed_date": "2024-08-02",
@@ -156,9 +302,14 @@
       ]
     },
     "known_at with a line end after Z": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z\n",
       "filed_date": "2024-08-02",
@@ -190,9 +341,14 @@
       ]
     },
     "known_at with fractions of a second": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34.000Z",
       "filed_date": "2024-08-02",
@@ -224,9 +380,14 @@
       ]
     },
     "filed_date with a time": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02T00:00:00Z",
@@ -258,9 +419,14 @@
       ]
     },
     "a form outside the four": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "8-K",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -291,10 +457,15 @@
         }
       ]
     },
-    "version 2": {
-      "version": 2,
+    "version 1 (the reader of version 2 refuses it)": {
+      "version": 1,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -326,9 +497,14 @@
       ]
     },
     "CIK 0": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 0,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -360,9 +536,14 @@
       ]
     },
     "CIK above ten digits": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 10000000000,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -394,9 +575,14 @@
       ]
     },
     "CIK as a string": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": "320193",
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -428,9 +614,14 @@
       ]
     },
     "a file name ..": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -462,9 +653,14 @@
       ]
     },
     "a file name with a path": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -496,9 +692,14 @@
       ]
     },
     "a file name starting with a dot": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -530,9 +731,14 @@
       ]
     },
     "a file name with a line end": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -564,9 +770,14 @@
       ]
     },
     "an upper-case hash": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -598,9 +809,14 @@
       ]
     },
     "a short hash": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -632,9 +848,14 @@
       ]
     },
     "a kind outside the four": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -666,9 +887,14 @@
       ]
     },
     "a negative size": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -700,9 +926,14 @@
       ]
     },
     "a file without its hash": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -733,26 +964,41 @@
       ]
     },
     "no files": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
       "files": []
     },
     "files missing": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02"
     },
     "a path added to the contract": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -785,9 +1031,14 @@
       "path": "/raw/320193"
     },
     "a URL added to a file": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",
@@ -820,9 +1071,14 @@
       ]
     },
     "a null name": {
-      "version": 1,
+      "version": 2,
       "accession_no": "0000320193-24-000081",
       "cik": 320193,
+      "filers": [
+        {
+          "cik": 320193
+        }
+      ],
       "form": "10-Q",
       "known_at": "2024-08-01T22:03:34Z",
       "filed_date": "2024-08-02",

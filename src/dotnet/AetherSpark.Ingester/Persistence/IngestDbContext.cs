@@ -26,6 +26,8 @@ public sealed class IngestDbContext(DbContextOptions<IngestDbContext> options) :
 
     public DbSet<FilingCompany> FilingCompanies => Set<FilingCompany>();
 
+    public DbSet<FilingFiler> FilingFilers => Set<FilingFiler>();
+
     public DbSet<FilingFile> FilingFiles => Set<FilingFile>();
 
     public DbSet<JobRun> JobRuns => Set<JobRun>();
@@ -82,6 +84,17 @@ public sealed class IngestDbContext(DbContextOptions<IngestDbContext> options) :
             e.Property(x => x.FirstSeenAt).HasColumnName("first_seen_at");
             e.HasOne<Filing>().WithMany().HasForeignKey(x => x.AccessionNo).OnDelete(DeleteBehavior.Restrict);
             e.HasOne<Issuer>().WithMany().HasForeignKey(x => x.Cik).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => x.Cik);
+        });
+
+        // No foreign key to ref.issuers: a co-registrant may be outside the universe (data-plane.md, 4c)
+        modelBuilder.Entity<FilingFiler>(e =>
+        {
+            e.ToTable("filing_filers", "ref", t => t.HasCheckConstraint("ck_filing_filers_cik", "cik BETWEEN 1 AND 9999999999"));
+            e.HasKey(x => new { x.AccessionNo, x.Cik });
+            e.Property(x => x.AccessionNo).HasColumnName("accession_no");
+            e.Property(x => x.Cik).HasColumnName("cik");
+            e.HasOne<Filing>().WithMany().HasForeignKey(x => x.AccessionNo).OnDelete(DeleteBehavior.Restrict);
             e.HasIndex(x => x.Cik);
         });
 

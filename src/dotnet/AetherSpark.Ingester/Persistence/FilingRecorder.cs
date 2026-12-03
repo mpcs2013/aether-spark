@@ -152,6 +152,7 @@ public sealed class FilingRecorder(IDbContextFactory<IngestDbContext> contexts, 
         {
             db.Filings.Add(filing);
             db.FilingCompanies.Add(new FilingCompany { AccessionNo = row.AccessionNo, Cik = cik, FirstSeenAt = now });
+            db.FilingFilers.AddRange(job.Filers.Select(f => new FilingFiler { AccessionNo = row.AccessionNo, Cik = f.Cik }));
             db.JobRuns.Add(new JobRun
             {
                 AccessionNo = row.AccessionNo,
@@ -161,7 +162,7 @@ public sealed class FilingRecorder(IDbContextFactory<IngestDbContext> contexts, 
             });
             try
             {
-                // One SaveChanges is one transaction: the filing, its files, its listing and its job, or nothing
+                // One SaveChanges is one transaction: the filing, its files, its listing, its filers and its job, or nothing
                 await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
                 return true;
             }

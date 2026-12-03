@@ -25,7 +25,7 @@ KINDS = {"a.htm": "primary", "a_htm.xml": "instance", "a.xsd": "schema"}
 
 def contract(files: dict[str, bytes] = FILES, **change: Any) -> dict[str, Any]:
     doc: dict[str, Any] = {
-        "version": 1,
+        "version": 2,
         "accession_no": ACC,
         "cik": CIK,
         "form": "10-K",
@@ -40,6 +40,7 @@ def contract(files: dict[str, bytes] = FILES, **change: Any) -> dict[str, Any]:
             }
             for n, b in files.items()
         ],
+        "filers": [{"cik": CIK}],
     }
     doc.update(change)
     return doc
@@ -155,4 +156,27 @@ def test_an_unknown_field_or_version_refuses_the_contract() -> None:
     with pytest.raises(JobRefused, match="the contract does not hold"):
         read_contract(ACC, contract(path="/run/secrets"))
     with pytest.raises(JobRefused, match="the contract does not hold"):
-        read_contract(ACC, contract(version=2))
+        read_contract(ACC, contract(version=3))
+
+
+def test_a_version_1_contract_reads_with_its_company_as_the_only_filer() -> None:
+    # Every job stored before 4c has one until the filers backfill (data-plane.md, 4c1)
+    v1 = contract(version=1)
+    del v1["filers"]
+    job = read_contract(ACC, v1)
+    assert job.version == 2
+    assert [f.cik for f in job.filers] == [CIK]
+
+
+def test_a_combined_filing_keeps_every_filer() -> None:
+    job = read_contract(ACC, contract(filers=[{"cik": 1751788}, {"cik": CIK}]))
+    assert [f.cik for f in job.filers] == [1751788, CIK]
+
+
+def test_a_version_1_contract_with_filers_or_a_version_2_without_refuses() -> None:
+    with pytest.raises(JobRefused, match="the contract does not hold"):
+        read_contract(ACC, contract(version=1))
+    without = contract()
+    del without["filers"]
+    with pytest.raises(JobRefused, match="the contract does not hold"):
+        read_contract(ACC, without)

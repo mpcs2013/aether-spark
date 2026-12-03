@@ -95,8 +95,12 @@ def stored(raw: str, contracts: str, files: str) -> list[str]:
         problems.append(f"jobs: {sorted(j['accession_no'] for j in jobs)}")
     for job in jobs:
         acc = job["accession_no"]
-        if job["version"] != 1 or job["cik"] != CIK:
+        if job["version"] != 2 or job["cik"] != CIK:
             problems.append(f"{acc}: version or CIK")
+        # 4c1: the header's filers; the joint 10-K names the partner too
+        want = [CIK, PARTNER] if acc == A else [CIK]
+        if [f["cik"] for f in job.get("filers", [])] != want:
+            problems.append(f"{acc}: filers {job.get('filers')}, not {want}")
         if not re.fullmatch(
             r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", job["known_at"]
         ):

@@ -91,6 +91,12 @@ taxonomies:
 retry-failed:
     bash deploy/compose/stack/retry-failed.sh
 
+# Once after 4c1: every stored filing's filers from its SEC header, its contract to version 2
+# (data-plane.md, 4c; after `just up`; about 16 minutes of SEC requests at the walk's pace)
+[unix]
+filers-backfill:
+    bash deploy/compose/stack/filers-backfill.sh
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -170,6 +176,11 @@ taxonomies:
 [windows]
 retry-failed:
     {{ wsl }} retry-failed
+
+# Once after 4c1, in WSL2: every stored filing's filers (data-plane.md, 4c; after `just up`)
+[windows]
+filers-backfill:
+    {{ wsl }} filers-backfill
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

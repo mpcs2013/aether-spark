@@ -122,10 +122,16 @@ def _routes() -> dict[str, bytes]:
             columns[key].append(value)
         folder = FOLDER + acc.replace("-", "") + "/"
         day = filed.replace("-", "")
+        # One <FILER> block per company; the joint 10-K (the first filing) names both (4c1)
+        filers = [CIK, PARTNER] if acc == FILINGS[0][0] else [CIK]
         routes[folder + acc + ".hdr.sgml"] = (
             f"<SEC-HEADER>{acc}.hdr.sgml : {day}\n<ACCEPTANCE-DATETIME>{header_time}\n"
             f"<ACCESSION-NUMBER>{acc}\n<TYPE>{form}\n<FILING-DATE>{day}\n"
-            f"<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Stub Co\n<CIK>{CIK:010d}\n"
+            + "".join(
+                f"<FILER>\n<COMPANY-DATA>\n<CONFORMED-NAME>Stub Co\n<CIK>{c:010d}\n"
+                "</COMPANY-DATA>\n</FILER>\n"
+                for c in filers
+            )
         ).encode()
         items = [{"name": n, "type": "text.gif", "size": ""} for n in [*files, *others]]
         routes[folder + "index.json"] = json.dumps({"directory": {"item": items}}).encode()

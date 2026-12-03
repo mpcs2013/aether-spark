@@ -63,6 +63,19 @@ public sealed class FilingCompany
     public DateTimeOffset FirstSeenAt { get; set; }
 }
 
+/// <summary>
+/// A company that filed a filing, as the SEC's header lists it (data-plane.md, 4c): one row per
+/// `&lt;FILER&gt;` block. A combined filing has a row for each registrant, also those outside the
+/// universe, so there is no foreign key to `ref.issuers`. The pipeline attributes a fact only to one
+/// of these (job contract version 2).
+/// </summary>
+public sealed class FilingFiler
+{
+    public required string AccessionNo { get; set; }
+
+    public long Cik { get; set; }
+}
+
 /// <summary>A stored file of a filing, with the SHA-256 it was stored with (lineage, NFR-DQ-01).</summary>
 public sealed class FilingFile
 {
