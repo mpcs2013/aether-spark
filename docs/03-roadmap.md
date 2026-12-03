@@ -102,7 +102,7 @@ Risk: a Windows update can change WSL2 or GPU-driver behaviour → pin the NVIDI
 
 ### P4a — Data plane, CPU *(started 2026-11-19 after Gate G3; ≈ 19 Nov – 23 Dec; planned 10 Nov – 1 Dec)*
 Design: [data-plane.md](architecture/data-plane.md) (owner's decisions of 2026-11-19).
-- WP4.1 Schema: ClickHouse bitemporal fact table (`period_end` = valid time, `known_at` = SEC acceptance time, ADR-0007), Postgres reference data and lineage
+- WP4.1 Schema: ClickHouse bitemporal fact table (`period_end` = valid time, `known_at` = SEC acceptance time, ADR-0007), Postgres reference data and lineage. Membership is a view over the stored floats (data-plane.md, 4c). *Open item (2026-12-03):* linking a successor's CIK to its predecessor's, so a series runs across a holding-company change (Google Inc. → Alphabet); not in P4a.
 - WP4.2 EDGAR ingester (.NET Wolverine: SEC fair-access rate limit, declared User-Agent, retry/backoff, idempotent by accession no.); it hands each filing to the pipeline as a `job_runs` row (ADR-0002 amendment 2)
 - WP4.3 XBRL normalizer (Python/Polars, CPU; Arelle offline with downloaded taxonomies): concept mapping, unit scaling, sign conventions, context dedup
 - WP4.4 Validation & anomaly quarantine (NFR-DQ-04); golden-file set (≥ 30 tricky filings); G5v on every data-pipeline PR and Gate G4 checked by the owner until the quant-validator agent comes with WP2.6

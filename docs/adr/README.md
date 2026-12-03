@@ -20,4 +20,4 @@
 | 0017 | Runtime agent governance: server-side lanes, quarantine, verifier; roster grows by evidence | Accepted (conditional) |
 | 0018 | VS Code as the primary IDE (docs: VS Code \| CLI) | Accepted; note 2026-10-26 (the Spark is a runtime host) |
 | 0019 | Agent oversight: prevent, detect, respond (no interpreters, deny → freeze, honeytokens, kill switch) | Accepted |
-| 0020 | Research universe: float ≥ USD 700M point-in-time, two tiers, FY2011+, CIK identity | Accepted |
+| 0020 | Research universe: float ≥ USD 700M point-in-time, two tiers, FY2011+, CIK identity | Accepted (amendment 1, 2026-12-03: 10-K/As count from their acceptance) |

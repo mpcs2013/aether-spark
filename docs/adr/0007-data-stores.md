@@ -31,6 +31,13 @@ Nothing in the design requires it (Wolverine keeps durable state in Postgres). A
 
 *Note (2026-11-19, accepted 2026-11-19 with P4a's design, #112, [data-plane.md](../architecture/data-plane.md) section 2):* "latest row" in change 3 is per **full context**: `(cik, concept, unit, period_start, period_end, dimensions)`. Per `period_end` alone, a 10-Q's three-month and year-to-date values, two units or two segments would replace each other. The table's sort key is unchanged.
 
+*Note (2026-12-03, the owner's choice; [data-plane.md](../architecture/data-plane.md), 4c):* "append-only" protects versions, not mistakes. A row whose **label** is wrong is removed, not kept beside its correction: the facts of the combined filings loaded before 4c (291 filings) carried the company they were stored under, or a dimension of it, rather than the company they describe. The removal is limited:
+- whole filings only, named in a reviewed list and in data-plane.md with the date and count;
+- only by the migration owner (`just reload`);
+- only after the filing's stored files match their recorded SHA-256;
+- the same files are then loaded again.
+No value changes, a restatement is still never an overwrite, and no running program may delete. Any other use needs a new dated note.
+
 ### Migrations
 EF Core 10 migrations (Postgres); versioned SQL scripts (ClickHouse).
 
