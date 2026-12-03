@@ -8,8 +8,10 @@ ARG IPTABLES_VERSION=1.8.10-3ubuntu2
 ARG IPROUTE2_VERSION=6.1.0-1ubuntu6.4
 ARG PYTHON3_VERSION=3.12.3-0ubuntu2.1
 ARG SOCAT_VERSION=1.8.0.0-4ubuntu0.1
-# For one test only: deleting the tables (`nft flush ruleset`), the case the rules cannot survive
-ARG NFTABLES_VERSION=1.0.9-1ubuntu0.1
+# For one test only: deleting the tables (`nft flush ruleset`), the case the rules cannot survive.
+# .2 (noble-updates 2026-12-03, a bug fix, LP #2175626, no CVE) replaced .1 the same day; taken
+# before the 7-day cooldown, as .1 can no longer be installed (the owner, 2026-12-03)
+ARG NFTABLES_VERSION=1.0.9-1ubuntu0.2
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
 ARG APT_VERSION=2.8.4ubuntu0.1
 
