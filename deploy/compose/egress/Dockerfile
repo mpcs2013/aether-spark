@@ -13,7 +13,7 @@ FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1
 # version of a package per pocket, so a new Ubuntu security notice for squid or openssl makes this
 # build fail until the pin is bumped: deliberate, the notice is the trigger for the bump.
 ARG SQUID_VERSION=6.14-0ubuntu0.24.04.5
-ARG OPENSSL_VERSION=3.0.13-0ubuntu3.16
+ARG OPENSSL_VERSION=3.0.13-0ubuntu3.18
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
 ARG APT_VERSION=2.8.4ubuntu0.1
 
