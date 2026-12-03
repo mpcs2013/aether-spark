@@ -36,3 +36,11 @@ Companies are keyed by **CIK** everywhere; tickers are time-ranged attributes (t
 
 ## Consequences
 Good: free, survivorship-free, point-in-time universe; storage and vector budgets known. Bad: float is reported once a year (mid-year value), so intra-year size changes are not reflected; float is not market cap (excludes insider holdings) — acceptable for universe membership, not for valuation.
+
+## Amendment 1 (2026-12-03, the owner's choices; [data-plane.md](../architecture/data-plane.md), 4c)
+**The float for Y is read from the latest 10-K or 10-K/A for Y accepted by the moment asked about that states a float.** An amendment changes membership from its own acceptance onward, never before it. This replaces "the value as known at that 10-K's acceptance time" in the membership rule. In the dev universe, 5 of 37 amendments change the float, and 2 move a company across USD 700 M.
+
+How the rule reads real 10-Ks:
+- **Which value:** the float stated without dimensions, at the earliest date among that filing's float values (the mid-year value the rule means; 3M states two). When the filing gives none, or 0, but states it per share class, the classes' sum at that date (Fox, Under Armour).
+- **A combined 10-K** gives each registrant its own float, in its own context, under its own CIK (Google Inc.'s USD 311 bn in Alphabet's 10-K for 2015). A wholly owned co-registrant states 0 (Dow Chemical, EIDP), so it is never a member.
+- **A company in its first year after a spin-off or an IPO** usually reports a float of 0, since it had no public market at mid-year, and so joins with its second 10-K. That costs about 11 company-years in the dev universe. Every fallback would use a later filing, which a point-in-time universe must not.
