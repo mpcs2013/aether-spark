@@ -9,6 +9,10 @@ using Wolverine;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.AddServiceDefaults();
+// EF Core logs every command it sends at Information, two to six lines each: in the backfill of
+// 2026-12-03 tens of thousands of lines buried the 4 that mattered. A failed command is still
+// logged (an error); the SQL of the ones that worked is not needed in the log
+builder.Logging.AddFilter("Microsoft.EntityFrameworkCore.Database.Command", LogLevel.Warning);
 
 var settings = IngesterSettings.FromConfiguration(builder.Configuration);
 builder.Services.AddSingleton(settings);

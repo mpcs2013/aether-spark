@@ -29,6 +29,11 @@ public sealed partial class FilersBackfill(IDbContextFactory<IngestDbContext> co
     [LoggerMessage(Level = LogLevel.Information, Message = "filers backfill: {Seen} of {Count}")]
     private static partial void LogProgress(ILogger logger, int seen, int count);
 
+    // Repeated together just before the end line, so that a long run's few failures are the last
+    // lines on the screen, not lost among its progress (2026-12-03: 4 of 3,879, reasons not found)
+    [LoggerMessage(Level = LogLevel.Warning, Message = "filers backfill: left at version 1, again with a second run: {Failure}")]
+    private static partial void LogLeftAgain(ILogger logger, string failure);
+
     [LoggerMessage(Level = LogLevel.Information,
         Message = "filers backfill done: {Recorded} of {Count} filings recorded ({Combined} combined, more than one filer), {Failed} left at version 1, in {Minutes} min")]
     private static partial void LogDone(ILogger logger, int recorded, int count, int combined, int failed, double minutes);
@@ -86,6 +91,11 @@ public sealed partial class FilersBackfill(IDbContextFactory<IngestDbContext> co
             {
                 LogProgress(log, seen, todo.Count);
             }
+        }
+
+        foreach (var failure in failed)
+        {
+            LogLeftAgain(log, failure);
         }
 
         var minutes = Math.Round((DateTimeOffset.UtcNow - started).TotalMinutes, 1);

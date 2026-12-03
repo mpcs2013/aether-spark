@@ -832,20 +832,37 @@ filers_are() {
         "select string_agg(accession_no || ' ' || cik, ',' order by accession_no, cik) from ref.filing_filers where accession_no like '0001234567-%'"
 }
 check "ref.filing_filers lists the joint 10-K's two filers from its header, the other filing's one" filers_are
-# The backfill, on the stub's filings made as if stored before 4c1 (no filers, contract version 1)
+# The backfill, on the stub's filings made as if stored before 4c1 (no filers, contract version 1),
+# and on a filing whose header the stub does not have (404): that one is left at version 1, named
+# again just before the end line (2026-12-03: 4 such lines were lost in a long run), exit 1
+lost=0001234567-25-000009
 filers_backfill() {
     owner_sql "delete from ref.filing_filers where accession_no like '0001234567-%';
         update ingest_ops.job_runs set contract = (contract - 'filers') || '{\"version\": 1}'::jsonb
-         where accession_no like '0001234567-%'" >/dev/null || return 1
-    local out
-    out="$(dc run --rm -e Ingester__SecArchives=http://sec-stub:8080/ -e Ingester__SecData=http://sec-stub:8080/ \
-        -e Ingester__Proxy= ingester filers-backfill 2>&1)" || { echo "$out" | tail -n 8; return 1; }
-    case $out in
-        *"filers backfill done: 2 of 2 filings recorded (1 combined, more than one filer), 0 left at version 1"*) ;;
-        *) echo "$out" | tail -n 8; return 1 ;;
+         where accession_no like '0001234567-%';
+        insert into ref.filings (accession_no, cik, form, known_at, filed_date, period_of_report, stored_at)
+        select '$lost', cik, form, known_at, filed_date, period_of_report, stored_at
+          from ref.filings where accession_no = '0001234567-25-000002'" >/dev/null || return 1
+    local status=0
+    dc run --rm -e Ingester__SecArchives=http://sec-stub:8080/ -e Ingester__SecData=http://sec-stub:8080/ \
+        -e Ingester__Proxy= ingester filers-backfill >"$work/backfill.out" 2>&1 || status=$?
+    [ "$status" -eq 1 ] || { echo "exit $status, expected 1"; tail -n 8 "$work/backfill.out"; return 1; }
+    grep -F "filers backfill done: 2 of 3 filings recorded (1 combined, more than one filer), 1 left at version 1" \
+        "$work/backfill.out" >/dev/null || { tail -n 8 "$work/backfill.out"; return 1; }
+}
+check "just filers-backfill fetches the stored filings' headers again, records their filers and gives their jobs contract version 2; one it cannot fetch is left at version 1 (exit 1)" filers_backfill
+backfill_lists_lost() { # the last two message lines: the one left behind, then the end line
+    local last
+    last="$(grep -F 'filers backfill' "$work/backfill.out" | tail -n 2 | head -n 1)"
+    case $last in
+        *"filers backfill: left at version 1, again with a second run: $lost: "*"404"*) ;;
+        *) echo "before the end line: $last"; return 1 ;;
     esac
 }
-check "just filers-backfill fetches the stored filings' headers again, records their filers and gives their jobs contract version 2" filers_backfill
+check "... the filing left behind is named again, with its reason, just before the end line" backfill_lists_lost
+refuse "... and the output holds no database command (EF Core's command log is off)" \
+    grep -F "Executed DbCommand" "$work/backfill.out"
+owner_sql "delete from ref.filings where accession_no = '$lost'" >/dev/null
 check "... the filers are back, the joint 10-K's two included" filers_are
 check "... and each contract is version 2 with them, as a new filing's is" stub_stored
 filers_backfill_again() {
