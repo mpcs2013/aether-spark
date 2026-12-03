@@ -23,6 +23,10 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 
+# The owner's one-off commands keep their output here (deploy/compose/stack/owner-log.sh): filing
+# numbers and reasons, no secret, but a record of this installation, not of the repository
+/logs/
+
 # Agent logs and local Claude settings
 .agent-logs/
 .claude/settings.local.json
