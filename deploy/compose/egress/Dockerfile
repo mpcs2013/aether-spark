@@ -5,7 +5,7 @@
 # could not use it.
 
 # CA bundle only: the Ubuntu base has none, and apt must fetch over HTTPS (the ops proxy allows 443 only)
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble@sha256:e6702e45635272155c2aa35568bcbdb975595c0afa73e2656a973d0a87703282 AS ca
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble@sha256:79e0513834a4c614656507f698eb5f117918a87cbabb825f6b6421abd02f5259 AS ca
 
 FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
 
