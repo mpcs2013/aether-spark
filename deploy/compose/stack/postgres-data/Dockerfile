@@ -3,7 +3,7 @@
 # package fixes) with the pgvector extension compiled in from its tagged source. The extension is
 # built in now and created in the database only when the embeddings come (P5a). The start script,
 # migrations and pg_hba.conf are mounted from this folder at run time, not copied in.
-FROM postgres:18.7-alpine3.24@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff AS build
+FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71 AS build
 ARG PGVECTOR_VERSION=0.8.7
 ARG PGVECTOR_SHA256=cac0b10c360f05b2d521200105ba3697e773d4cd3731f5a915a7e37ebe0bea85
 # OPTFLAGS="": no -march=native, so the image runs on any CPU of its architecture; with_llvm=no: no
@@ -21,7 +21,7 @@ RUN set -eu; \
     make OPTFLAGS="" with_llvm=no install DESTDIR=/out; \
     test -f /out/usr/local/lib/postgresql/vector.so
 
-FROM postgres:18.7-alpine3.24@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff
+FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
 # The same fix as postgres-auth/Dockerfile (OpenSSL 3.5.10-r0 since 2026-12-01); drop it together
 # with that file's once the base image carries 3.5.10-r0 or newer
 ARG OPENSSL_VERSION=3.5.10-r0
