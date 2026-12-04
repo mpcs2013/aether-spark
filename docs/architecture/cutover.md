@@ -34,13 +34,24 @@ The roadmap planned the cutover as "a deployment, not a project". A review of th
    | `/srv/aetherspark/packages` | root, 0755 | the local package feed |
    | `/run/aetherspark/secrets` | `aetherspark`, 0700, tmpfs | the opened values (ADR-0010 note of 2026-11-04); made at every boot |
 
-7. **The Spark's settings** in one root-only file, `/etc/aetherspark/stack.env` (0600), next to `host.yml`: `AETHERSPARK_PLACE=home.arpa`, `AETHERSPARK_ADMIN_SOURCE` (the owner's desktop), `AETHERSPARK_PUBLISH_ADDRESS` (the Spark's Home-facing address), the store, key and in-memory paths, the package feed, the raw and taxonomy folders and `AETHERSPARK_BACKUP_HOST=aetherspark-spark`. Addresses stay in the owner's local settings (`.local.ref/spark/`), never in the repository. The boot service reads this file; `up.sh` refuses to start for `home.arpa` without the admin source, as today.
+7. **The Spark's settings** in one root-only file, `/etc/aetherspark/stack.env` (0600), **written by the host role from `host.yml`**, so the owner keeps no second file (PR 2):
+   - `AETHERSPARK_PLACE=home.arpa`;
+   - `AETHERSPARK_ADMIN_SOURCE`: the admin desktop's address, which `host.yml` already holds;
+   - `AETHERSPARK_PUBLISH_ADDRESS`: the Spark's own address on the AetherSpark network, a new `host.yml` key;
+   - the stack account's uid and gid;
+   - the store, key and in-memory paths, the package feed, the raw and taxonomy folders and `AETHERSPARK_BACKUP_HOST=aetherspark-spark`;
+   - `AETHERSPARK_SECRETS_RECIPIENTS`: the recovery key's public half, which the role writes from `host.yml` to `/etc/aetherspark/age/recovery.pub`. Its private half never reaches the Spark.
+
+   Addresses stay in the owner's local settings (`.local.ref/spark/`), never in the repository. The boot service reads this file; `up.sh` refuses to start for `home.arpa` without the admin source, as today.
 8. **Memory limits:** a Spark overlay file applies the planned budget ([c4.md](c4.md)): Postgres 10 GB, ClickHouse 12 GB, the platform services 8 GB together. The model server's share (`--gpu-memory-utilization`) comes with WP5b.1.
 9. **A new certificate authority** for `aether.home.arpa` (`just ca init` with `AETHERSPARK_PLACE=home.arpa`). Its root goes into the owner's browsers; its root key leaves the volume into the production store, sealed to both keys.
 10. **Keycloak starts fresh** from the realm in the repository. The owner registers the security keys again in the stage 1 session: a security key is bound to the address it was registered at, and the address changes from `auth.aether.localhost` to `auth.aether.home.arpa`, so the desktop's registration cannot be carried over.
 
 ### Open, settled in the pull request named
-- **Where Keycloak's tool runs on the Spark (PR 4).** On the desktop, `up.sh` runs `admin.py apply` from WSL through Traefik. On the Spark the host may reach only the ops proxy and the telemetry collector among the containers (host flows H7 and H8, [spark-host.md](spark-host.md)), and the admin route admits only the owner's desktop. Proposal: the tool runs in a one-off container on the `ingress` network, whose fixed address the admin route admits as its second source. The host firewall stays as it is.
+- **Where Keycloak's tool runs on the Spark (PR 4b; the owner's decision pending).** On the desktop, `up.sh` runs `admin.py apply` from WSL through Traefik's published port. On the Spark, Docker forwards that connection into Traefik's container, and the host may reach only the ops proxy and the telemetry collector among the containers (host flows H7 and H8, [spark-host.md](spark-host.md)).
+  - *Proposal, revised 2026-12-04:* a host flow H12, from root only, to Traefik's fixed address on `ingress`, TCP 443, like H7. The admin route then admits the owner's desktop and the host itself, as the desktop admits the host today.
+  - *First proposal, dropped:* a one-off tool container on `ingress`. It would need Python in an image of AetherSpark's, the CA root and the right secret files mounted in, and an interactive prompt for `setup`.
+- **Images on the Spark are built only in the owner's sessions (PR 4a).** `up.sh` builds every image at each start, through Docker Desktop's network on the desktop. On the Spark a build reaches the internet only through the ops proxy, with a `buildx` builder on `egress-ops` ([egress.md](egress.md), "Builds and image pulls"). So the build becomes a command of its own for the session, and on the Spark the boot service starts only images that are already built; it refuses, naming the image, if one is missing.
 - **The CPU/GPU parity test** that WP6.4 asks to re-run on Blackwell (ADR-0014) does not exist yet; it comes with the first GPU data work, not with stage 1.
 
 ## Stage 1 — the stack on the Spark
@@ -48,10 +59,12 @@ The roadmap planned the cutover as "a deployment, not a project". A review of th
 1. This design note, ADR-0010's note and the runbook index (documents only).
 2. **The host role:** the account, the folders, the in-memory folder at boot, the boot service, the settings file's check (present, root-only, the required keys set), Docker's `userland-proxy: false`; the host-role test covers each.
 3. **Two-key sealing:** the secret store seals to every recipient listed for the place (the host key and the recovery key on the Spark; the dev key alone on the desktop), and `unseal` runs as root and gives the opened files to the stack's account; tests for both.
-4. **The Spark overlay and Keycloak's tool:** the memory limits, the published address, the tool's container (above).
+4. **The Spark overlay**, in two parts:
+   - **4a:** the memory limits and the session's build command (above);
+   - **4b:** Keycloak's tool on the Spark (above).
 5. **The stage 1 runbook** `docs/runbooks/cutover.md`.
 
-PRs 3 and 4 change the stack and get the desktop stack test; PR 2 gets the host-role test.
+PRs 3 and 4 change the stack and get the desktop stack test; PR 2 gets the host-role test, and 4b also the host lab.
 
 ### The session (the runbook gives the commands)
 1. On the desktop: the release tag signed and verified; the recovery key created and its copy stored with the recovery sheet.
