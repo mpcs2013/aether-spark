@@ -12,7 +12,9 @@ if [ "${AETHERSPARK_PLACE:-localhost}" != localhost ] && [ -z "${AETHERSPARK_ADM
     exit 2
 fi
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
-extra=()
+# shellcheck source=deploy/compose/stack/images.sh
+. "$repo/deploy/compose/stack/images.sh"
+mapfile -t extra < <(stack_overlay "$repo")
 for arg in "$@"; do
     if [ -f "$repo/$arg" ]; then extra+=("$repo/$arg"); else extra+=("$arg"); fi
 done
@@ -41,10 +43,22 @@ case "$AETHERSPARK_TAXONOMY_DIR" in /mnt/*) mkdir -p "$AETHERSPARK_TAXONOMY_DIR"
     exit 2
 }
 
-# The local images: step (step-ca and the step CLI, built from source; the first build takes
-# minutes), postgres-auth's and Keycloak's, the data stores', the runtime egress proxy's, the
-# ingester's and the pipeline's
-dc build step-ca postgres-auth keycloak forward-auth whoami backup postgres-data clickhouse egress-runtime ingester pipeline
+# The local images (images.sh). On the Spark they are built only in the owner's session, through the
+# ops proxy (build.sh; docs/architecture/cutover.md): the boot service starts what is built there
+if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
+    missing=()
+    for service in "${stack_images[@]}"; do
+        image="$(dc config --images "$service")"
+        docker image inspect "$image" >/dev/null 2>&1 || missing+=("$image")
+    done
+    if [ "${#missing[@]}" -gt 0 ]; then
+        echo "up: not built on this machine: ${missing[*]}; build them in an owner session" \
+            "(deploy/compose/stack/build.sh, docs/runbooks/cutover.md)" >&2
+        exit 2
+    fi
+else
+    dc build "${stack_images[@]}"
+fi
 python3 -I "$repo/deploy/secret-store/secret_store.py" generate
 python3 -I "$repo/deploy/secret-store/secret_store.py" unseal
 python3 -I "$repo/deploy/ca/ca.py" prepare

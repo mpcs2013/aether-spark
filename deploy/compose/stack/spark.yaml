@@ -1,0 +1,14 @@
+# The Spark's overlay (docs/architecture/cutover.md, decision 8): what differs from the desktop on
+# the Spark, today the data stores' memory from c4.md's unified-memory budget. up.sh and down.sh add
+# it when AETHERSPARK_PLACE is home.arpa; the egress lint renders the stack with it, as on the Spark.
+# The platform services keep their desktop limits, about 5 GB together, inside the budget's 8 GB.
+services:
+  # 10 GB, with shared_buffers 4 GB as the budget says; more shared memory for parallel queries
+  postgres-data:
+    mem_limit: 10g
+    shm_size: 1g
+    environment:
+      AETHERSPARK_PG_SHARED_BUFFERS: "4GB"
+  # 12 GB; the server stops queries at 80 % of it (config.xml)
+  clickhouse:
+    mem_limit: 12g
