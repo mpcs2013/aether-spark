@@ -191,6 +191,7 @@ def lint_compose(rendered: dict[str, Any], policy: dict[str, Any]) -> list[str]:
     label: str = policy["role_label"]
     model_store: dict[str, Any] = policy["model_store"]
     cap_add_allowed: set[str] = set(policy["cap_add_allowed"])
+    build_host_network: set[str] = set(policy.get("build_network_host", []))
     role_images: dict[str, str] = policy["role_images"]
     members: dict[str, set[str]] = {}
 
@@ -221,8 +222,12 @@ def lint_compose(rendered: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         if isinstance(build, dict):
             for key in BUILD_KEYS:
                 value = build.get(key)
-                if value and not (key == "network" and value in ("default", "none")):
-                    findings.append(f"{where}: build {key} {value} is not allowed")
+                if not value or (key == "network" and value in ("default", "none")):
+                    continue
+                # The Spark's session builds of the stack's own images (policy.json)
+                if key == "network" and value == "host" and name in build_host_network:
+                    continue
+                findings.append(f"{where}: build {key} {value} is not allowed")
         findings.extend(
             f"{where}: cap_add {cap} is not allowed"
             for cap in service.get("cap_add") or []

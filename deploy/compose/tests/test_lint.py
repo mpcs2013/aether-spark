@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -231,9 +232,14 @@ CASES: list[tuple[str, Mutation, str]] = [
     ("host devices", _svc("ingester", devices=[{"source": "/dev/net/tun"}]), "host devices"),
     ("device cgroup rules", _svc("ingester", device_cgroup_rules=["c 10:200 rwm"]), "host devices"),
     (
+        "build network host, a service not on the Spark's build list",
+        _svc("grafana", build={"context": ".", "network": "host"}),
         "build network host",
-        _svc("ingester", build={"context": ".", "network": "host"}),
-        "build network host",
+    ),
+    (
+        "build network bridge, a listed service (host only is allowed)",
+        _svc("ingester", build={"context": ".", "network": "bridge"}),
+        "build network bridge",
     ),
     (
         "build privileged",
@@ -461,6 +467,22 @@ def test_each_forbidden_setting_fails(mutate: Mutation, expected: str) -> None:
     mutate(project)
     findings = _findings(project)
     assert any(expected in f for f in findings), findings
+
+
+def test_the_stacks_own_images_may_build_in_the_hosts_network() -> None:
+    """The Spark's session builds (cutover.md, the owner's decision D4): host network for a listed
+    service, and for nothing else on it."""
+    project = _valid()
+    _svc("ingester", build={"context": ".", "network": "host"})(project)
+    assert _findings(project) == []
+
+
+def test_the_build_list_is_the_stacks_image_list() -> None:
+    """policy.json's build_network_host names exactly the images build.sh builds (images.sh)."""
+    images = (lint.ROOT / "deploy" / "compose" / "stack" / "images.sh").read_text(encoding="utf-8")
+    listed = re.search(r"^stack_images=\(([^)]*)\)$", images, re.M)
+    assert listed is not None
+    assert sorted(POLICY["build_network_host"]) == sorted(listed.group(1).split())
 
 
 def test_pair_rule_holds_even_if_the_matrix_is_widened() -> None:

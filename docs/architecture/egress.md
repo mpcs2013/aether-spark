@@ -97,10 +97,12 @@ L2 compares each proxy's file with this table. Rows marked *to confirm* are redi
 | ops | `nvcr.io`, `layers.nvcr.io` | NGC images: index and token on `nvcr.io`, layers redirected to `layers.nvcr.io` (observed 2026-11-07) |
 | ops | `registry.ollama.ai`; its blob CDN, *to confirm* | dev models (Ollama) |
 | ops | `registry-1.docker.io`, `auth.docker.io`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com` | Docker Hub images: blobs come from either CDN (`cloudfront` observed on the Spark on 2026-11-08) |
-| ops | `quay.io`; its CDN, *to confirm* | Keycloak image |
-| ops | `mcr.microsoft.com`; its data host, *to confirm* | .NET images |
+| ops | `quay.io`, `cdn01.quay.io` | Keycloak and oauth2-proxy images: layers redirected to the CDN (observed 2026-12-04 by the session's build through the ops proxy, cutover.md) |
+| ops | `mcr.microsoft.com`, `westeurope.data.mcr.microsoft.com` | .NET images: layers redirected to the regional data host (observed 2026-12-04 from the home network, as above) |
 | ops | `ghcr.io`, `pkg-containers.githubusercontent.com` | GitHub container images |
-| ops | `github.com`; release-asset host, *to confirm* | release downloads, tags |
+| ops | `dl-cdn.alpinelinux.org` | Alpine packages in the stack's image builds (`apk add`; observed 2026-12-04 by the session's build through the ops proxy, cutover.md) |
+| ops | `github.com`, `codeload.github.com`; release-asset host, *to confirm* | release downloads, tags; source archives of tags redirect to `codeload` (step-ca, restic and whoami are built from them; observed 2026-12-04 by the session's build through the ops proxy, cutover.md) |
+| ops | `proxy.golang.org`, `sum.golang.org`, `storage.googleapis.com` | Go modules for the images built from source (step-ca, restic, whoami): the module proxy, the checksum database, and the storage the proxy redirects downloads to (observed 2026-12-04 by the session's build through the ops proxy, cutover.md). `storage.googleapis.com` is all of Google Cloud Storage, any bucket: a residual accepted for the ops proxy only, which runs in owner sessions alone; the runtime proxy never gets it |
 | ops | `api.nuget.org` | NuGet packages |
 | ops | `nuget.pkg.github.com` | private feed (ADR-0009 amendment 1) |
 | ops | `pypi.org`, `files.pythonhosted.org` | Python packages |
@@ -111,7 +113,7 @@ L2 compares each proxy's file with this table. Rows marked *to confirm* are redi
 | ops | `xbrl.fasb.org`, `xbrl.sec.gov`, `www.xbrl.org` | XBRL taxonomies for the offline store (the taxonomy job, owner sessions only; measured on the stored filings 2026-11-21: every file they refer to sits on these three) |
 
 ## Builds and image pulls
-- **Image builds** (WP6.4 on the Spark): a `buildx` builder with the `docker-container` driver on `egress-ops` (`--driver-opt network=egress-ops`, `env.HTTPS_PROXY`, `env.NO_PROXY`), plus the proxy as build arguments for `RUN` steps. The default bridge has no way out (layer 3).
+- **Image builds** (WP6.4 on the Spark; [cutover.md](cutover.md), the owner's decision D4 of 2026-12-04): `deploy/compose/stack/build.sh` in an owner session. Docker's own builder runs each build step in the host's network (the Spark overlay's `build: { network: host }`), where host flow H7 lets root reach the ops proxy and nothing else outside, and the steps get the proxy as build arguments. The default bridge has no way out (layer 3). *Replaced:* a `buildx` builder container on `egress-ops`, which runs privileged and whose pinned image carried 49 Critical and High fixed findings (scan of 2026-12-04). The hosts the stack's builds need were observed on 2026-12-04 through the ops proxy (the table above); source archives come through BuildKit's `ADD --checksum`, since BusyBox's `wget` sends a plain request to a proxy, which the proxy refuses.
 - **HTTPS-only apt in builds:** base images without `ca-certificates` get the CA bundle copied from a pinned stage before any `apt-get`; no plain-HTTP fetches.
 - **Image pulls** by the Docker daemon go through the ops proxy on the Spark. On the desktop, Docker Desktop pulls directly: development images only, an accepted residual.
 

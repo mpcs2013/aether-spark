@@ -129,8 +129,8 @@ def load_targets(
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         raise InputError(f"{path.name}: {error}") from error
-    if not isinstance(data, dict) or not set(data) <= {"build", "local_images", "exclude"}:
-        raise InputError(f"{path.name}: expected the keys build, local_images and exclude")
+    if not isinstance(data, dict) or not set(data) <= {"build", "local_images", "exclude", "pull"}:
+        raise InputError(f"{path.name}: expected the keys build, local_images, exclude and pull")
     tracked = repo_files(root) if files is None else files
     targets: list[Target] = []
     for entry in data.get("build", []):
@@ -167,6 +167,17 @@ def load_targets(
                 raise InputError(f"{compose}: image {ref} is not pinned by digest")
             if refs.setdefault(image_name(ref), ref) != ref:
                 raise InputError(f"{compose}: {image_name(ref)} is pinned to two references")
+    # Images a script runs outside Compose (none today; added for the Spark's builder container,
+    # which the owner's decision D4 dropped, cutover.md): each names the tracked file that uses it,
+    # and that file must hold exactly this pinned reference
+    for entry in data.get("pull", []):
+        ref, used_by = entry.get("ref", ""), entry.get("used_by", "")
+        if set(entry) != {"ref", "used_by"} or not DIGEST_REF.match(ref) or used_by not in tracked:
+            raise InputError(f"{path.name}: unusable pull entry {entry}")
+        if ref not in (root / used_by).read_text(encoding="utf-8"):
+            raise InputError(f"{path.name}: {used_by} does not use {ref}")
+        if refs.setdefault(image_name(ref), ref) != ref:
+            raise InputError(f"{path.name}: {image_name(ref)} is pinned to two references")
     for name, ref in sorted(refs.items()):
         if any(t.name == name for t in targets):
             raise InputError(f"{path.name}: {name} is both built and pulled")

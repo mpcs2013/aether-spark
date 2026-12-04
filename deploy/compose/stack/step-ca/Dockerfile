@@ -16,14 +16,17 @@ ARG STEP_CLI_SHA256=cc79207697f733eade1017a2be0da067362bf3bc0c05a6c68eeb7bbd2887
 ARG RAISE_CA="golang.org/x/net@v0.62.0 golang.org/x/crypto@v0.52.0 golang.org/x/text@v0.41.0 google.golang.org/grpc@v1.83.2 github.com/go-jose/go-jose/v3@v3.0.5 github.com/go-jose/go-jose/v4@v4.1.6 github.com/jackc/pgx/v5@v5.9.0 github.com/klauspost/compress@v1.20.2 go.opentelemetry.io/otel@v1.41.0"
 ARG RAISE_CLI="golang.org/x/net@v0.62.0 github.com/klauspost/compress@v1.20.2 github.com/go-jose/go-jose/v4@v4.1.6"
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
-# Downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
+# The source archives, fetched and checked by BuildKit itself: on the Spark builds reach out only
+# through the ops proxy, which takes tunnels only, and BusyBox's wget sends a plain GET to a proxy
+# (cutover.md, 2026-12-04)
+ADD --checksum=sha256:${STEP_CA_SHA256} https://github.com/smallstep/certificates/archive/refs/tags/v${STEP_CA_VERSION}.tar.gz /tmp/certificates.tar.gz
+ADD --checksum=sha256:${STEP_CLI_SHA256} https://github.com/smallstep/cli/archive/refs/tags/v${STEP_CLI_VERSION}.tar.gz /tmp/cli.tar.gz
+# Module downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
 RUN set -eu; \
     retry() { n=1; until "$@"; do [ "$n" -lt 4 ] || return 1; echo "retry $n of 3: $1" >&2; sleep $((n * 10)); n=$((n + 1)); done; }; \
     at_least() { [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }; \
     fetch() { \
-        retry wget -qO /tmp/src.tar.gz "https://github.com/smallstep/$1/archive/refs/tags/v$2.tar.gz"; \
-        echo "$3  /tmp/src.tar.gz" | sha256sum -c -; \
-        rm -rf /src && mkdir /src && tar -xzf /tmp/src.tar.gz -C /src --strip-components=1; \
+        rm -rf /src && mkdir /src && tar -xzf "/tmp/$1.tar.gz" -C /src --strip-components=1; \
         cd /src; \
         retry go mod download; \
         for m in $4; do \
