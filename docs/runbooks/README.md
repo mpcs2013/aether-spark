@@ -14,4 +14,4 @@
 | [taxonomies.md](taxonomies.md) | P4a (WP4.3) | **Ready** (2026-11-21), not run yet: fill the XBRL taxonomy store in an ops session (`just taxonomies`), what its summary means, when to run it again |
 | [certificates.md](certificates.md) | P3a (WP3.1) | **Ready** (2026-11-06): the CA (`just up`, `just ca status / root / renew-intermediate`), trusting the root in Edge, Chrome and Firefox and removing it, what to do when something expires, re-init; the Spark's CA follows with WP6.4 |
 
-Planned (P3a–P7): `bootstrap.md`, `agent-kill-switch.md`, `cutover.md`, `model-update.md`, `patching.md`.
+Planned (P3a–P7): `bootstrap.md`, `agent-kill-switch.md`, `model-update.md`, `patching.md`. `cutover.md` comes with P6 stage 1 ([cutover design](../architecture/cutover.md), PR 5).
