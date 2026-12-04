@@ -332,3 +332,62 @@
     fail_msg: "aetherspark-egress-check.timer is {{ spark_host_assert_timer.stdout }}, not enabled"
     quiet: true
   when: spark_host_apply_rules | bool
+
+# --- The stack (cutover.md): its account stays a system account, its folders keep their owners --
+- name: Read the stack's account, its groups and its password state
+  ansible.builtin.command: >-
+    sh -c 'getent passwd {{ spark_host_stack_user }} | cut -d: -f7; id -nG {{ spark_host_stack_user }};
+    passwd -S {{ spark_host_stack_user }} | cut -d" " -f2'
+  register: spark_host_assert_account
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: spark_host_stack | bool
+
+- name: Assert the stack's account has no login, no password and no other group
+  ansible.builtin.assert:
+    that: spark_host_assert_account.stdout_lines == ['/usr/sbin/nologin', spark_host_stack_user, 'L']
+    fail_msg: >-
+      the stack's account {{ spark_host_stack_user }} has drifted (shell, groups, password state:
+      {{ spark_host_assert_account.stdout_lines | join(', ') }}); expected no login, its own group
+      only and a locked password
+    quiet: true
+  when: spark_host_stack | bool
+
+- name: Read the stack's folders
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+  loop: "{{ spark_host_stack_folders + [{'path': '/run/aetherspark/secrets', 'owner': spark_host_stack_user, 'mode': '0700'}] }}"
+  loop_control:
+    label: "{{ item.path }}"
+  register: spark_host_assert_folders
+  when: spark_host_stack | bool
+
+- name: Assert each of the stack's folders has its owner and mode
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - item.stat.isdir
+      - item.stat.pw_name == item.item.owner
+      - item.stat.mode == item.item.mode
+    fail_msg: "{{ item.item.path }} is missing or not {{ item.item.owner }} {{ item.item.mode }}"
+    quiet: true
+  loop: "{{ spark_host_assert_folders.results }}"
+  loop_control:
+    label: "{{ item.item.path }}"
+  when: spark_host_stack | bool
+
+- name: Read whether the stack starts at boot
+  ansible.builtin.command: systemctl is-enabled aetherspark-stack.service  # noqa: command-instead-of-module
+  register: spark_host_assert_stack_unit
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: spark_host_stack | bool
+
+- name: Assert the stack starts at boot
+  ansible.builtin.assert:
+    that: spark_host_assert_stack_unit.stdout == 'enabled'
+    fail_msg: "aetherspark-stack.service is {{ spark_host_assert_stack_unit.stdout }}, not enabled"
+    quiet: true
+  when: spark_host_stack | bool

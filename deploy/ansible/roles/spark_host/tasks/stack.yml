@@ -1,0 +1,119 @@
+---
+# The stack's account, folders, settings and boot service (docs/architecture/cutover.md, decisions
+# 4–7). The account owns what the containers write. It has no login and is never in `docker`
+# (membership there is root; the assertions check that nobody is), so a root-owned service drives
+# Docker and runs the containers as this account's uid and gid.
+- name: The stack's group exists
+  ansible.builtin.group:
+    name: "{{ spark_host_stack_user }}"
+    system: true
+
+- name: The stack's account exists, with no login, no password and no other group
+  ansible.builtin.user:
+    name: "{{ spark_host_stack_user }}"
+    group: "{{ spark_host_stack_user }}"
+    groups: []
+    append: false
+    system: true
+    shell: /usr/sbin/nologin
+    home: /nonexistent
+    create_home: false
+    password: "!"
+
+- name: Read the stack's account
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ spark_host_stack_user }}"
+    # Check mode before the first run: the account is not there yet
+    fail_key: false
+
+# What the stack reads and writes on the host. The sealed store and the package feed are root's:
+# the boot service, as root, seals and opens the secrets and restores the packages.
+- name: The stack's folders exist
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.owner }}"
+    mode: "{{ item.mode }}"
+  loop: "{{ spark_host_stack_folders }}"
+  loop_control:
+    label: "{{ item.path }}"
+
+# /run is a tmpfs: the opened secrets never reach a disk (ADR-0010, note of 2026-11-04). systemd
+# makes the folders at every boot, before the stack's service starts.
+- name: The in-memory secrets folder is made at every boot
+  ansible.builtin.copy:
+    dest: /etc/tmpfiles.d/aetherspark.conf
+    content: |
+      # The stack's opened secrets (docs/architecture/cutover.md), written by the host role
+      d /run/aetherspark 0755 root root -
+      d /run/aetherspark/secrets 0700 {{ spark_host_stack_user }} {{ spark_host_stack_user }} -
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Create the in-memory folders
+
+# Addresses and paths only, no secret; root-only like the host's other settings. The admin route
+# admits the admin desktop (compose-base.md, "The admin route's source").
+- name: The stack's settings
+  ansible.builtin.copy:
+    dest: /etc/aetherspark/stack.env
+    content: |
+      # Written by the host role from host.yml (docs/architecture/cutover.md); read by
+      # aetherspark-stack.service. Change host.yml and run the role, not this file.
+      AETHERSPARK_PLACE=home.arpa
+      AETHERSPARK_ADMIN_SOURCE={{ spark_host_admin_addr }}/32
+      AETHERSPARK_PUBLISH_ADDRESS={{ spark_host_lan_addr }}
+      AETHERSPARK_UID={{ spark_host_stack_ids[0] }}
+      AETHERSPARK_GID={{ spark_host_stack_ids[1] }}
+      AETHERSPARK_SECRETS_DIR=/run/aetherspark/secrets
+      AETHERSPARK_SECRETS_STORE=/srv/aetherspark/secrets
+      AETHERSPARK_SECRETS_KEY=/etc/aetherspark/age/host.key
+      AETHERSPARK_PACKAGE_FEED=/srv/aetherspark/packages
+      AETHERSPARK_RAW_DIR=/srv/raw
+      AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies
+      AETHERSPARK_BACKUP_HOST=aetherspark-spark
+    owner: root
+    group: root
+    mode: "0600"
+  vars:
+    spark_host_stack_ids: >-
+      {{ ((ansible_facts.getent_passwd | default({})).get(spark_host_stack_user) or ['', '', ''])[1:3] }}
+
+# `just up` at boot, after Docker and the egress rules (Docker requires those); stopped before
+# Docker at shutdown. Enabled, not started: the role never starts the stack itself.
+- name: The stack's boot service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-stack.service
+    content: |
+      # Written by the host role (docs/architecture/cutover.md): the stack at boot, `just up`
+      [Unit]
+      Description=AetherSpark stack (just up)
+      Documentation=https://github.com/mpcs2013/aether-spark/blob/main/docs/architecture/cutover.md
+      Requires=docker.service
+      After=docker.service aetherspark-egress-rules.service systemd-tmpfiles-setup.service network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      EnvironmentFile=/etc/aetherspark/stack.env
+      WorkingDirectory={{ spark_host_checkout }}
+      ExecStart=/usr/bin/bash {{ spark_host_checkout }}/deploy/compose/stack/up.sh
+      ExecStop=/usr/bin/bash {{ spark_host_checkout }}/deploy/compose/stack/down.sh
+      TimeoutStartSec=30min
+
+      [Install]
+      WantedBy=multi-user.target
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_stack_unit
+
+# A new or changed unit file is read first, or systemd does not know it yet
+- name: The stack starts at boot
+  ansible.builtin.systemd_service:
+    name: aetherspark-stack.service
+    enabled: true
+    daemon_reload: "{{ spark_host_stack_unit is changed }}"

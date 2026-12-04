@@ -5,6 +5,11 @@
   ansible.builtin.systemd_service:
     daemon_reload: true
 
+# The stack's in-memory folders now, not only at the next boot
+- name: Create the in-memory folders
+  ansible.builtin.command: systemd-tmpfiles --create /etc/tmpfiles.d/aetherspark.conf
+  changed_when: true
+
 - name: Restart systemd-resolved
   ansible.builtin.systemd_service:
     name: systemd-resolved.service
