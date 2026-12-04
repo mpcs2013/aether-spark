@@ -64,3 +64,9 @@ With the backup job ([backup-job.md](../architecture/backup-job.md); exchange A-
 
 ## Note (2026-11-19, accepted 2026-11-19 with P4a's design, #112) — the owner's own entered values
 An entered secret may also be **the owner's own value that must stay out of the public repository**, not only one issued by another party: the first is the contact address the SEC asks for in the ingester's User-Agent ([data-plane.md](../architecture/data-plane.md) decision 8). It is personal data (ADR-0004), entered and sealed like the others, never written to a log or trace, and replaced by a dummy value in CI. *Replaces*, in the note of 2026-11-11, "a value issued by another party" with "a value issued by another party, or the owner's own value that must stay out of the repository".
+
+## Note (2026-12-04, accepted 2026-12-04 with the cutover design) — the production store's path; the recovery key
+With the cutover's design ([cutover.md](../architecture/cutover.md), the owner's decision D2):
+- **The production store is `/srv/aetherspark/secrets/`** (root only), the path the stack's Compose file and the secrets tool already use; the Spark's other AetherSpark folders sit next to it under `/srv/aetherspark/`. *Replaces* `/srv/secrets/prod/` in the table "Where secrets live" and `/srv/secrets` in the checks and consequences.
+- **Change 1 is built as written:** every production value is sealed to the Spark's host key (`/etc/aetherspark/age/host.key`, made by the host role) and to the off-line recovery key. The owner creates the recovery key once, before the first production values are sealed, and keeps it with the recovery sheet, like the dev key's off-line copy; only its public half is on the Spark. Until the cutover's PR 3 the tool sealed to one key only.
+- **The Spark generates its own values.** No value sealed on the desktop is used on the Spark, entered secrets included: the owner enters them again on the Spark.
