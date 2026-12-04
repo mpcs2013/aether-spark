@@ -70,7 +70,13 @@ dc up -d --wait --force-recreate step-ca
 mapfile -t renewers < <(dc config --services | grep -- '-renewer$')
 dc stop "${renewers[@]}"
 dc run --rm cert-bootstrap
-dc up -d --wait --force-recreate "${without[@]}"
+# The renewers start right after the bootstrap, before the rest, and the round after it leaves them
+# running: a certificate the bootstrap kept must not expire before its renewer runs, since the
+# renewal authenticates with it. With the test's 3-minute certificates the whole round took over a
+# minute on the desktop, longer than a kept one had left (#170, 2026-12-03)
+dc up -d --wait --force-recreate "${renewers[@]}"
+mapfile -t others < <(dc config --services | grep -v -- '-renewer$')
+dc up -d --wait --force-recreate "${without[@]}" "${others[@]}"
 # The aetherspark realm as the repository says (deploy/keycloak/admin.py apply): Keycloak imports
 # the realm file only into an empty database. Skipped before `just keycloak setup` has run
 python3 -I "$repo/deploy/keycloak/admin.py" apply --if-ready \

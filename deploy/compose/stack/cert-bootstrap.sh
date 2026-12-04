@@ -6,14 +6,16 @@
 set -eu
 umask 077
 root=/ca-certs/root_ca.crt
-# Less than 75 % of the lifetime has passed: the renewers' health threshold (compose.yaml). A
-# certificate past it may expire before its renewer starts, and an expired one cannot be renewed
-# (the renewal authenticates with it): the renewer would stay unhealthy (desktop, 2026-11-18)
-fresh() { step certificate needs-renewal "$1" --expires-in 75% >/dev/null 2>&1; [ $? -eq 1 ]; }
+# Less than half of the lifetime has passed. A certificate kept past that may expire before its
+# renewer starts, and an expired one cannot be renewed (the renewal authenticates with it): the
+# renewer would stay unhealthy (desktop, 2026-11-18). The renewers' health threshold, 75 %
+# (compose.yaml), left too little: a test certificate kept at under 75 % expired before its
+# renewer started (#170, 2026-12-03). Half leaves 12 hours of a 24-hour certificate, 2 minutes in the test
+fresh() { step certificate needs-renewal "$1" --expires-in 50% >/dev/null 2>&1; [ $? -eq 1 ]; }
 for service in $SERVICES; do
     name="$service.svc.aether.$PLACE"
     dir="/tls/$service"
-    # Usable means: chains to this CA's root, names the service, not past the renewal point
+    # Usable means: chains to this CA's root, names the service, less than half its life passed
     if [ -f "$dir/tls.crt" ] && step certificate verify "$dir/tls.crt" --roots "$root" \
         --host "$name" >/dev/null 2>&1 && fresh "$dir/tls.crt"; then
         echo "cert-bootstrap: $service has a valid certificate"
