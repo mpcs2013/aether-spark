@@ -31,6 +31,10 @@ spark_host_use_ops_proxy: true
 # (required then, in host.yml); the admin route admits the admin desktop's address above.
 spark_host_stack: false
 spark_host_lan_addr: ""
+# The off-line recovery key's public half (`age1...`; ADR-0010 change 1, its note of 2026-12-04):
+# every production secret is sealed to it besides the host key. Its private half never reaches the
+# Spark; it stays with the recovery sheet. Required with the stack.
+spark_host_recovery_recipient: ""
 # A system account, never a person's; the containers run as its uid and gid
 spark_host_stack_user: aetherspark
 # The release checkout run.sh runs from (docs/runbooks/spark-host.md)

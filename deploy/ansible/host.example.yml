@@ -29,6 +29,8 @@ spark_host_radio_modules: []
 # Traefik publishes 443 there)
 spark_host_stack: false
 spark_host_lan_addr: ""
+# The off-line recovery key's public half (age-keygen -y on the recovery key, docs/runbooks/cutover.md)
+spark_host_recovery_recipient: ""
 
 # The UPS client, from the home-infrastructure owner at cutover; empty port: no UPS client
 spark_host_nas_addr: ""

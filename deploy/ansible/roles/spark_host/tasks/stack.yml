@@ -54,6 +54,16 @@
     mode: "0644"
   notify: Create the in-memory folders
 
+# The recovery key's public half, next to the host key: the secrets tool seals to both
+# (AETHERSPARK_SECRETS_RECIPIENTS below). Public, so readable; the folder itself is root's only.
+- name: The recovery key's public half
+  ansible.builtin.copy:
+    dest: /etc/aetherspark/age/recovery.pub
+    content: "{{ spark_host_recovery_recipient }}\n"
+    owner: root
+    group: root
+    mode: "0644"
+
 # Addresses and paths only, no secret; root-only like the host's other settings. The admin route
 # admits the admin desktop (compose-base.md, "The admin route's source").
 - name: The stack's settings
@@ -70,6 +80,7 @@
       AETHERSPARK_SECRETS_DIR=/run/aetherspark/secrets
       AETHERSPARK_SECRETS_STORE=/srv/aetherspark/secrets
       AETHERSPARK_SECRETS_KEY=/etc/aetherspark/age/host.key
+      AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub
       AETHERSPARK_PACKAGE_FEED=/srv/aetherspark/packages
       AETHERSPARK_RAW_DIR=/srv/raw
       AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies
