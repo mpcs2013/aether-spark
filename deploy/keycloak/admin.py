@@ -75,6 +75,7 @@ MASTER = "master"
 REALM = "aetherspark"
 REALM_FILE = Path(__file__).resolve().parent / "aetherspark-realm.json"
 BOOTSTRAP_USER = "bootstrap-admin"  # KC_BOOTSTRAP_ADMIN_USERNAME in the stack's Compose file
+TRAEFIK_INGRESS = "172.30.30.2"  # Traefik's fixed address on `ingress` (the stack's Compose file)
 BOOTSTRAP_SECRET = "keycloak-bootstrap-admin-password"  # noqa: S105 - a secret's name
 CONFIG_CLIENT = "aetherspark-config"
 CONFIG_SECRET = "keycloak-config-client-secret"  # noqa: S105 - a secret's name
@@ -248,7 +249,12 @@ def admin_route(wait: float = 90) -> Admin:
     where = ca.place()
     root = ca.run_in_ca("cat /ca/certs/root_ca.crt").decode("ascii")
     context = ssl.create_default_context(cadata=root)  # AetherSpark's root only
-    address = os.environ.get("AETHERSPARK_PUBLISH_ADDRESS", "127.0.0.1")
+    # The desktop: the published port. The Spark: Traefik's fixed address on `ingress`, the one
+    # path its host firewall opens to it, for root only (flow H12, docs/architecture/cutover.md)
+    if where == "home.arpa":
+        address = TRAEFIK_INGRESS
+    else:
+        address = os.environ.get("AETHERSPARK_PUBLISH_ADDRESS", "127.0.0.1")
     admin = Admin(f"auth-admin.aether.{where}", address, context)
     deadline = time.monotonic() + wait
     while True:

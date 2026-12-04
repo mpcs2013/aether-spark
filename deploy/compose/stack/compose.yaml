@@ -606,7 +606,9 @@ services:
     ports:
       - { target: 443, published: "443", host_ip: "${AETHERSPARK_PUBLISH_ADDRESS:-127.0.0.1}", protocol: tcp }
     networks:
-      ingress: {}
+      # Fixed: on the Spark the host reaches the admin route here, root only (flow H12, cutover.md)
+      ingress:
+        ipv4_address: 172.30.30.2
       # Keycloak's only caller; Keycloak trusts forwarded headers from this address only
       auth-front:
         ipv4_address: 172.30.61.2

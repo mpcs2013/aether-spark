@@ -11,6 +11,11 @@ if [ "${AETHERSPARK_PLACE:-localhost}" != localhost ] && [ -z "${AETHERSPARK_ADM
     echo "up: set AETHERSPARK_ADMIN_SOURCE to the owner's desktop address (.local.ref/) first" >&2
     exit 2
 fi
+# On the Spark the host itself too (the ingress gateway), for Keycloak's tool below: the host
+# firewall lets only root reach Traefik there (flow H12, docs/architecture/cutover.md)
+if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
+    export AETHERSPARK_ADMIN_SOURCE="$AETHERSPARK_ADMIN_SOURCE,172.30.30.1/32"
+fi
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
 # shellcheck source=deploy/compose/stack/images.sh
 . "$repo/deploy/compose/stack/images.sh"

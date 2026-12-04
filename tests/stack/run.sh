@@ -1234,6 +1234,18 @@ admin_source() { # Traefik with another allowed source: the desktop is refused, 
     [ "$code" = 403 ] || { echo "forged header: status $code"; return 1; }
 }
 check "the admin route refuses a source outside its allowlist, also with a forged X-Forwarded-For" admin_source
+admin_sources() { # a list, as on the Spark (the owner's desktop, then this machine): admitted again
+    AETHERSPARK_ADMIN_SOURCE="192.0.2.1/32,172.30.30.1/32" dc up -d --no-deps --force-recreate traefik >/dev/null 2>&1 || return 1
+    local code=""
+    for _ in $(seq 1 45); do
+        code="$(via "$admin" /admin/master/console/ 2>/dev/null)"
+        [ "$code" = 200 ] && return 0
+        sleep 2
+    done
+    echo "status $code"
+    return 1
+}
+check "... and a list of sources (the owner's desktop and this machine, as on the Spark) admits this machine" admin_sources
 dc up -d --no-deps --force-recreate --wait traefik >/dev/null 2>&1
 check "Traefik is back with the stack's allowlist, with all its names" all_names_ready
 
