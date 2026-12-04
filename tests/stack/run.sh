@@ -50,15 +50,52 @@ ca_py() {
     python3 -I -c "import sys; sys.path.insert(0, sys.argv[1] + '/deploy/ca'); import ca; $code" "$repo" "$@"
 }
 step_image() { ca_py 'print(ca.image())'; }
-up() { # `just up` with the test route; its output goes to up.log. On failure: its last lines, and
-    # the last lines of every container that stopped (CI once lost postgres-auth here, 2026-11-09)
-    bash "$repo/deploy/compose/stack/up.sh" "${overlay[@]}" >"$work/up.log" 2>&1 && return 0
-    tail -8 "$work/up.log"
-    local id
-    for id in $(docker ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" --filter status=exited); do
-        echo "--- $(docker inspect -f '{{.Name}} exit {{.State.ExitCode}}' "$id")"
-        docker logs --tail 12 "$id" 2>&1
+# The test's own output: the report on a failed just up goes there in full, as `check` keeps only
+# the last 20 lines of what it captures
+exec 4>&1
+# Every container of the project that is not running and healthy (one-shots that finished, exit 0,
+# left out): its state, Docker's last health checks, its last log lines; for a renewer also the
+# certificate on its volume and what this just up's bootstrap did with it. Twice on 2026-12-03 a
+# renewer stayed unhealthy after C9b's just up, and the run kept nothing to tell why (#170). Logs
+# and health output hold no secret (C5), and the certificate is public.
+up_report() {
+    local id cname state code health svc service
+    echo "--- just up failed: the containers not running and healthy, $(date -u +'now %Y-%m-%dT%H:%M:%SZ')"
+    for id in $(docker ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME"); do
+        # Gone since the listing: nothing to report
+        read -r cname state code health svc < <(docker inspect -f '{{.Name}} {{.State.Status}} {{.State.ExitCode}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} {{index .Config.Labels "com.docker.compose.service"}}' "$id" 2>/dev/null) || continue
+        if [ "$state" = running ] && [ "$health" != unhealthy ] && [ "$health" != starting ]; then continue; fi
+        if [ "$state" = exited ] && [ "$code" = 0 ] && [ "$health" = none ]; then continue; fi
+        echo "--- ${cname#/}: $state$([ "$state" = exited ] && echo " $code"), health $health"
+        if [ "$health" != none ]; then
+            echo "health checks (start, exit, output):"
+            docker inspect -f '{{range .State.Health.Log}}{{.Start}} exit {{.ExitCode}} {{printf "%.160q" .Output}}{{"\n"}}{{end}}' "$id"
+        fi
+        if [ "$state" = created ]; then
+            echo "(never started: no log)"
+        else
+            echo "log (last 40 lines):"
+            docker logs --tail 40 "$id" 2>&1
+        fi
+        case $svc in
+            *-renewer)
+                service=${svc%-renewer}
+                echo "its certificate, /tls/$service/tls.crt:"
+                on_pki "f=/tls/$service/tls.crt
+                    step certificate inspect \$f --short 2>&1
+                    step certificate verify \$f --roots /ca-certs/root_ca.crt >/dev/null 2>&1 && echo 'chains to the root: yes' || echo 'chains to the root: no'
+                    step certificate needs-renewal \$f --expires-in 75% >/dev/null 2>&1
+                    case \$? in 0) echo 'past the renewal point (75 %): yes, so the health check fails';; 1) echo 'past the renewal point (75 %): no';; *) echo 'past the renewal point: cannot tell (missing or unreadable)';; esac" 2>&1
+                grep -F "cert-bootstrap: $service " "$work/up.log" || echo "cert-bootstrap: no line for $service in this just up"
+                ;;
+        esac
     done
+}
+up() { # `just up` with the test route; its output goes to up.log. On failure: the report above,
+    # in full, then just up's last lines (CI once lost postgres-auth here, 2026-11-09)
+    bash "$repo/deploy/compose/stack/up.sh" "${overlay[@]}" >"$work/up.log" 2>&1 && return 0
+    up_report >&4
+    tail -8 "$work/up.log"
     return 1
 }
 
@@ -210,6 +247,33 @@ if ! up; then
     exit 1
 fi
 pass "just up reaches healthy (CA initialised, postgres-auth bootstrapped and started, Traefik ordered)"
+# The report on a failed just up (#170) runs only on a failure: here on a renewer stopped on purpose,
+# then started again (its certificate stays valid for the few seconds)
+up_report_shows() {
+    local out
+    dc stop whoami-renewer >/dev/null 2>&1 || { echo "could not stop whoami-renewer"; return 1; }
+    out="$(up_report 2>&1)"
+    dc start whoami-renewer >/dev/null 2>&1
+    local want
+    for want in "--- as-stack-test-whoami-renewer-1: exited" "log (last 40 lines):" \
+        "its certificate, /tls/whoami/tls.crt:" "Subject:" "chains to the root: yes" \
+        "past the renewal point (75 %): " "cert-bootstrap: whoami issued"; do
+        grep -F -- "$want" <<<"$out" >/dev/null || { printf 'missing: %s\n%s\n' "$want" "$out" | tail -20; return 1; }
+    done
+    grep -F -- "--- as-stack-test-whoami-1" <<<"$out" >/dev/null && { echo "a healthy container was reported"; return 1; }
+    return 0
+}
+check "a failed just up reports each container not running and healthy: state, health, log, and a renewer's certificate (#170)" up_report_shows
+renewer_back() {
+    local i
+    for i in $(seq 1 60); do
+        [ "$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q whoami-renewer)" 2>/dev/null)" = healthy ] && return 0
+        sleep 1
+    done
+    echo "whoami-renewer is not healthy again"
+    return 1
+}
+check "... and the renewer stopped for it is healthy again" renewer_back
 ingester_left_out() { # no container, a message, and no folder where the secret file belongs
     grep -F 'the ingester is not started until the SEC contact is entered' "$work/up.log" >/dev/null \
         || { echo "no message in up.log"; return 1; }
