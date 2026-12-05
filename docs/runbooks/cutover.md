@@ -1,6 +1,6 @@
 # Cutover, stage 1 — the stack on the Spark (P6)
 
-The owner's session that starts AetherSpark's stack on the Spark, next to the desktop's ([cutover design](../architecture/cutover.md)). About 3 to 4 hours, most of it waiting for the image builds. **Status:** ready; not run yet. Target: the weekend of 2026-12-19/20, announced to the home infrastructure at least seven days ahead (exchange A-012).
+The owner's session that starts AetherSpark's stack on the Spark, next to the desktop's ([cutover design](../architecture/cutover.md)). About 2 to 3 hours. **Status:** in progress since 2026-12-05 (the owner moved it forward from 2026-12-19, with the home infrastructure's agreement in exchange A-012): at `v0.2.0` the first start stopped at the image check, fixed in `v0.2.1`. A later session is announced to the home infrastructure at least seven days ahead.
 
 **In plain words.** The Spark gets its own copy of the stack: its own certificate authority for `*.aether.home.arpa`, its own secrets, a fresh Keycloak with your security key registered again. It starts by itself at every boot. Nothing moves from the desktop, and the desktop stays the system of record with its backups. If anything goes wrong, the Spark can be wiped and set up again at no cost ("Start over" below).
 
@@ -13,12 +13,12 @@ The owner's session that starts AetherSpark's stack on the Spark, next to the de
 - **Built only in your sessions.** The Spark reaches the internet only through the ops proxy. Its image builds run in your session through that proxy; the boot service starts only images that are already built.
 
 ## Before the session (desktop)
-1. **Merged:** the cutover pull requests #175 to #178 and this runbook's.
-2. **The release tag.** In the main folder, `git pull`, then check that `git log -1` shows the last merged pull request (a tag on the wrong commit had to be redone once). Then:
+1. **Merged:** the cutover pull requests #175 to #179 and the first session's fix.
+2. **The release tag.** In the main folder, `git pull`, then check that `git log -1` shows the last merged pull request (a tag on the wrong commit had to be redone once). Then (`v0.2.0` stopped at the first start, 2026-12-05):
 
    ```powershell
-   git tag -s v0.2.0 -m "v0.2.0: the stack on the Spark (cutover stage 1)"
-   git push origin v0.2.0
+   git tag -s v0.2.1 -m "v0.2.1: the stack on the Spark (cutover stage 1), the Spark's image check fixed"
+   git push origin v0.2.1
    ```
 
 3. **The recovery key.** In WSL (`wsl -d Ubuntu-24.04`):
@@ -44,14 +44,15 @@ The owner's session that starts AetherSpark's stack on the Spark, next to the de
 cd /opt/aetherspark
 sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops up -d --wait egress-ops
 sudo git -c http.proxy=http://172.30.20.2:3128 fetch --tags
-sudo git checkout v0.2.0
-sudo git -c gpg.ssh.allowedSignersFile=/etc/aetherspark/allowed_signers verify-tag v0.2.0
+sudo git checkout v0.2.1
+sudo git -c gpg.ssh.allowedSignersFile=/etc/aetherspark/allowed_signers verify-tag v0.2.1
 sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops rm -sf egress-ops
+sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops up -d --wait egress-ops
 ```
 
-`verify-tag` must print `Good "git" signature for <your git email>`. Anything else: stop.
+`verify-tag` must print `Good "git" signature for <your git email>`. Anything else: stop. (`git log` as `spark-admin` answers "dubious ownership": the checkout is root's. Use `sudo git log`, never the `safe.directory` exception it suggests.)
 
-The last line stops the proxy: a running proxy keeps the allowlist it started with, and this release adds hosts the builds need. Step 5 starts it again with the new list.
+The last two lines start the proxy again: a running proxy keeps the allowlist it started with, and this release adds hosts. It stays up for step 3, whose run downloads the role's tools through it.
 
 ## 2. The settings (desktop, then Spark)
 ```powershell
@@ -66,7 +67,7 @@ rm ~/host.yml
 ```
 
 ## 3. The role (Spark, at the console)
-A full run of the role happens at the console: it can restart SSH and the network (spark-host.md, "Ops sessions").
+A full run of the role happens at the console: it can restart SSH and the network (spark-host.md, "Ops sessions"). The ops proxy from step 1 must be running. If the console shows "no signal", the monitor was connected after the Spark started: `sudo reboot` over SSH with the monitor connected (2026-12-05).
 
 ```bash
 sudo /opt/aetherspark/deploy/ansible/run.sh
@@ -87,17 +88,22 @@ It must end with `failed=0`. Run it a second time: now `changed=0`. Then:
 sudo -i
 cd /opt/aetherspark
 set -a; . /etc/aetherspark/stack.env; set +a
+docker compose -f deploy/compose/egress/compose.yaml --profile '*' down
 ```
 
-Every command until step 9 runs in this shell.
+Every command until step 9 runs in this shell. The last line removes step 1's proxy **and its networks**: it belongs to the egress proxies' own Compose project, and the stack's project, which the next steps use, makes networks with the same names and addresses. `docker network ls` then lists no `aetherspark-egress_…` network.
 
-## 5. Build the images (about 1 to 2 hours)
+## 5. Pull and build the images (a heavy job)
+The home infrastructure counts the build as a heavy job: the equipment room's door open, the intake thermometer read during it, stopped (Ctrl+C) at 28 °C.
+
 ```bash
 bash deploy/compose/stack/build.sh
 echo "exit $?"
 ```
 
-It must end with `exit 0`. If the ops proxy refused a host, it lists the host before it ends: note the list and stop. A new host goes onto the allowlist only after review. Two things are confirmed here for the first time (cutover.md, decision D4): that Docker's builder sends `ADD` downloads through the proxy, and that the runtime proxy's image builds for arm64 from `ports.ubuntu.com`.
+It first pulls the images the builds start from, and Traefik's, through the ops proxy (several GB the first time), then builds the stack's 11 images: on 2026-12-05 the build took 1 to 2 minutes, the intake stayed at 25.7 °C at most. It must end with `exit 0`. If the ops proxy refused a host, it lists the host before it ends: note the list and stop. A new host goes onto the allowlist only after review.
+
+Confirmed in the first session (cutover.md, decision D4): Docker's builder sends `ADD` downloads through the proxy, and the runtime proxy's image builds for arm64 from `ports.ubuntu.com`; but it fetches a `FROM` line's image itself, without the proxy, so `build.sh` pulls those first.
 
 ## 6. Start the stack
 ```bash

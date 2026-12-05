@@ -3,8 +3,9 @@
 # "Builds and image pulls"; roadmap WP6.4). The Spark reaches the internet only through the ops
 # proxy, so Docker's own builder runs each build step in the host's network (the Spark overlay,
 # spark.yaml), where host flow H7 lets root reach the ops proxy and nothing else outside, and the
-# steps get the proxy's address. Image pulls already go through it (the daemon's settings, host
-# role). The ops proxy starts for the build and is removed afterwards, whatever the outcome, as for
+# steps get the proxy's address. Docker's own image pulls go through it (the daemon's settings, host
+# role), so the base images and Traefik's are pulled first, the builder's own fetch not (images.sh,
+# stack_base_images). The ops proxy starts for the build and is removed afterwards, whatever the outcome, as for
 # `just taxonomies`. Run as root from the release checkout (docs/runbooks/cutover.md); on the
 # desktop `just up` builds the images itself.
 #
@@ -39,6 +40,13 @@ finish() {
 }
 trap finish EXIT
 dc --profile egress-ops up -d --wait egress-ops
+# Pulled by Docker itself, through the proxy: the images the builds start from (the builder would
+# fetch them without the proxy, images.sh) and the images the stack runs without building (Traefik);
+# at boot there is no proxy to pull them through
+mapfile -t pulled < <(stack_base_images "$repo"; dc config --images | grep -v ':local$' || true)
+for image in "${pulled[@]}"; do
+    docker pull --quiet "$image"
+done
 services=("$@")
 [ "${#services[@]}" -gt 0 ] || services=("${stack_images[@]}")
 # The proxy for build steps (apk, apt, dotnet, pip, go): Docker passes these predefined build

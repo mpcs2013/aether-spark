@@ -48,16 +48,13 @@ case "$AETHERSPARK_TAXONOMY_DIR" in /mnt/*) mkdir -p "$AETHERSPARK_TAXONOMY_DIR"
     exit 2
 }
 
-# The local images (images.sh). On the Spark they are built only in the owner's session, through the
-# ops proxy (build.sh; docs/architecture/cutover.md): the boot service starts what is built there
+# The images (images.sh). On the Spark they are built and pulled only in the owner's session,
+# through the ops proxy (build.sh; docs/architecture/cutover.md): at boot no proxy runs, so the boot
+# service starts only what is already there, Traefik's pulled image included
 if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
-    missing=()
-    for service in "${stack_images[@]}"; do
-        image="$(dc config --images "$service")"
-        docker image inspect "$image" >/dev/null 2>&1 || missing+=("$image")
-    done
+    mapfile -t missing < <(stack_missing_images dc)
     if [ "${#missing[@]}" -gt 0 ]; then
-        echo "up: not built on this machine: ${missing[*]}; build them in an owner session" \
+        echo "up: not on this machine: ${missing[*]}; build and pull them in an owner session" \
             "(deploy/compose/stack/build.sh, docs/runbooks/cutover.md)" >&2
         exit 2
     fi
