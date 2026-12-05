@@ -59,6 +59,19 @@ check R1 "first run applies the role" "rc=0 failed=0" "$(echo "$first" | counts 
 check R2 "second run changes nothing" "rc=0 changed=0 failed=0" "$(role | counts)"
 check R3 "check mode finds no difference" "rc=0 changed=0 failed=0" "$(role --check --diff | counts)"
 
+# The stack's settings file (cutover.md): the account's own ids, the place, the addresses from host.yml
+# shellcheck disable=SC2016 # expands inside the container
+env_ok=$(inside 'f=/etc/aetherspark/stack.env; u=$(id -u aetherspark); g=$(id -g aetherspark)
+    [ "$(stat -c "%U %a" $f)" = "root 600" ] && grep -qx "AETHERSPARK_UID=$u" $f && grep -qx "AETHERSPARK_GID=$g" $f \
+        && grep -qx AETHERSPARK_PLACE=home.arpa $f && grep -qx AETHERSPARK_ADMIN_SOURCE=192.0.2.50/32 $f \
+        && grep -qx AETHERSPARK_PUBLISH_ADDRESS=192.0.2.10 $f \
+        && grep -qx AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub $f && echo yes || echo no')
+check S "the stack's settings hold the account's ids, the place and host.yml's addresses, root-only" yes "$env_ok"
+# shellcheck disable=SC2016 # expands inside the container
+pub_ok=$(inside '[ "$(cat /etc/aetherspark/age/recovery.pub)" = "age1$(printf "q%.0s" $(seq 58))" ] \
+    && [ "$(stat -c "%U %a" /etc/aetherspark/age/recovery.pub)" = "root 644" ] && echo yes || echo no')
+check S "the recovery key's public half is next to the host key, from host.yml" yes "$pub_ok"
+
 # Each break: the assertions (check mode, tag assert) must fail, and name what drifted
 breaks=(
     "motd-news.timer unmasked|systemctl unmask motd-news.timer|systemctl mask motd-news.timer|not masked: motd-news.timer"
@@ -71,6 +84,12 @@ breaks=(
     "a member in the docker group|groupadd docker && usermod -aG docker spark-admin|groupdel docker|the docker group has members"
     "IPv6 switched on|sysctl -qw net.ipv6.conf.all.disable_ipv6=0|sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1|disable_ipv6 (all, default): 0"
     "the age key readable by all|chmod 0644 /etc/aetherspark/age/host.key|chmod 0400 /etc/aetherspark/age/host.key|not root-only 0400"
+    "the stack's account given a login shell|usermod -s /bin/bash aetherspark|usermod -s /usr/sbin/nologin aetherspark|the stack's account aetherspark has drifted"
+    "the stack's account in another group|usermod -aG adm aetherspark|gpasswd -d aetherspark adm >/dev/null|the stack's account aetherspark has drifted"
+    "the sealed store readable by all|chmod 0755 /srv/aetherspark/secrets|chmod 0700 /srv/aetherspark/secrets|/srv/aetherspark/secrets is missing or not root 0700"
+    "the raw folder given to root|chown root:root /srv/raw|chown aetherspark:aetherspark /srv/raw|/srv/raw is missing or not aetherspark 0750"
+    "the in-memory folder readable by all|chmod 0755 /run/aetherspark/secrets|chmod 0700 /run/aetherspark/secrets|/run/aetherspark/secrets is missing or not aetherspark 0700"
+    "the stack not started at boot|systemctl disable -q aetherspark-stack.service|systemctl enable -q aetherspark-stack.service|aetherspark-stack.service is disabled"
     "node-exporter on every address|sed -i 's/127.0.0.1:9100/:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|sed -i 's/=:9100/=127.0.0.1:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|listens beyond loopback"
 )
 for b in "${breaks[@]}"; do
@@ -133,6 +152,7 @@ gate_check "a file others may write" refused 'chmod o+w deploy/ansible/spark.yml
 inside 'chmod o-w /trust/deploy/ansible/spark.yml'
 
 echo "not in this container (the Spark's own tests): radios, held packages, Ubuntu Pro news,"
-echo "the LAN connection and resolv.conf, Docker's proxy, the UPS client, the rules (the host lab)"
+echo "the LAN connection and resolv.conf, Docker's proxy, the UPS client, the rules (the host lab),"
+echo "the stack's start at boot (no Docker here: the unit is enabled, not run)"
 if [ "$fails" -eq 0 ]; then echo "host role: all passed"; else echo "host role: $fails failed"; fi
 [ "$fails" -eq 0 ]
