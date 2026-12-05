@@ -490,6 +490,36 @@ def test_compose_files_anywhere_are_read(tmp_path: Path) -> None:
         _targets(repo)
 
 
+def test_an_image_a_script_runs_is_a_target_while_the_script_uses_it(tmp_path: Path) -> None:
+    """The Spark's builder (cutover.md): pulled by build.sh, not by Compose."""
+    ref = f"moby/buildkit:v0.34.2@{DIGEST}"
+    repo = _repo(tmp_path, "", ("deploy/build.sh",))
+    (tmp_path / "deploy/build.sh").write_text(f'buildkit="{ref}"\n', encoding="utf-8")
+    entry = {"ref": ref, "used_by": "deploy/build.sh"}
+    targets = _targets(repo, pull=[entry])
+    assert [(t.kind, t.name, t.source) for t in targets if t.kind == "pull"] == [
+        ("pull", "moby/buildkit", ref)
+    ]
+    (tmp_path / "deploy/build.sh").write_text('buildkit="moby/buildkit:latest"\n', encoding="utf-8")
+    with pytest.raises(policy.InputError, match="does not use"):
+        _targets(repo, pull=[entry])
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        {"ref": "moby/buildkit:v0.34.2", "used_by": "deploy/build.sh"},
+        {"ref": f"moby/buildkit@{DIGEST}", "used_by": "deploy/missing.sh"},
+        {"ref": f"moby/buildkit@{DIGEST}"},
+        {"ref": f"moby/buildkit@{DIGEST}", "used_by": "deploy/build.sh", "name": "x"},
+    ],
+)
+def test_an_unusable_pull_entry_is_refused(tmp_path: Path, entry: dict[str, str]) -> None:
+    repo = _repo(tmp_path, "", ("deploy/build.sh",))
+    with pytest.raises(policy.InputError, match="unusable pull entry"):
+        _targets(repo, pull=[entry])
+
+
 def test_an_image_pinned_twice_is_refused(tmp_path: Path) -> None:
     other = "sha256:" + "b" * 64
     compose = f"  image: busybox:1.37.0@{DIGEST}\n  image: busybox:1.36.1@{other}\n"

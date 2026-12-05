@@ -1,0 +1,31 @@
+# The Spark's overlay (docs/architecture/cutover.md, decision 8): what differs from the desktop on
+# the Spark, today the data stores' memory from c4.md's unified-memory budget. up.sh and down.sh add
+# it when AETHERSPARK_PLACE is home.arpa; the egress lint renders the stack with it, as on the Spark.
+# The platform services keep their desktop limits, about 5 GB together, inside the budget's 8 GB.
+#
+# Builds (build.sh, in an owner session): each step in the host's network, where host flow H7 lets
+# root reach the ops proxy and nothing else outside (the owner's decision D4, cutover.md)
+x-spark-build: &spark-build
+  build: { network: host }
+
+services:
+  # 10 GB, with shared_buffers 4 GB as the budget says; more shared memory for parallel queries
+  postgres-data:
+    <<: *spark-build
+    mem_limit: 10g
+    shm_size: 1g
+    environment:
+      AETHERSPARK_PG_SHARED_BUFFERS: "4GB"
+  # 12 GB; the server stops queries at 80 % of it (config.xml)
+  clickhouse:
+    <<: *spark-build
+    mem_limit: 12g
+  step-ca: *spark-build
+  postgres-auth: *spark-build
+  keycloak: *spark-build
+  forward-auth: *spark-build
+  whoami: *spark-build
+  backup: *spark-build
+  egress-runtime: *spark-build
+  ingester: *spark-build
+  pipeline: *spark-build

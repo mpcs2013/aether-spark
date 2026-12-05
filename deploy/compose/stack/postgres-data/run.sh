@@ -20,8 +20,11 @@ umask 077
 secrets=/run/secrets
 socket=/var/run/postgresql
 reload="${AETHERSPARK_PG_RELOAD_SECONDS:-3600}"
+# 256 MB on the desktop; the Spark's overlay sets 4 GB (c4.md's budget, docs/architecture/cutover.md)
+buffers="${AETHERSPARK_PG_SHARED_BUFFERS:-256MB}"
 data="${PGDATA:?the image sets PGDATA}"
 log() { echo "postgres-data: $*"; }
+[[ "$buffers" =~ ^[1-9][0-9]{0,4}(MB|GB)$ ]] || { log "AETHERSPARK_PG_SHARED_BUFFERS must be like 256MB or 4GB"; exit 2; }
 
 if [ ! -s "$data/PG_VERSION" ]; then
     mkdir -p "$data"
@@ -51,7 +54,7 @@ postgres -D "$data" \
     -c ssl_key_file=/tls/tls.key \
     -c ssl_min_protocol_version=TLSv1.2 \
     -c log_connections=on \
-    -c shared_buffers=256MB \
+    -c shared_buffers="$buffers" \
     -c max_connections=50 &
 server=$!
 stopping=0

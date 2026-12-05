@@ -16,7 +16,8 @@ http:
         certResolver: stepca
 
     # Administration: the console, the admin API and the master realm (where administrators sign
-    # in), from the owner's address only (AETHERSPARK_ADMIN_SOURCE)
+    # in), from the owner's address only (AETHERSPARK_ADMIN_SOURCE, comma-separated; on the Spark
+    # also the host itself, for Keycloak's tool: cutover.md, flow H12)
     keycloak-admin:
       rule: >-
         Host(`auth-admin.aether.{{ env "AETHERSPARK_PLACE" }}`) &&
@@ -30,7 +31,7 @@ http:
   middlewares:
     keycloak-admin-source:
       ipAllowList:
-        sourceRange: ['{{ env "AETHERSPARK_ADMIN_SOURCE" }}']
+        sourceRange: [{{ range $i, $source := splitList "," (env "AETHERSPARK_ADMIN_SOURCE") }}{{ if $i }}, {{ end }}'{{ trim $source }}'{{ end }}]
 
   services:
     keycloak:

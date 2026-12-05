@@ -8,10 +8,17 @@ auth.docker.io
 production.cloudflare.docker.com
 production.cloudfront.docker.com
 quay.io
+cdn01.quay.io
 mcr.microsoft.com
+westeurope.data.mcr.microsoft.com
+dl-cdn.alpinelinux.org
 ghcr.io
 pkg-containers.githubusercontent.com
 github.com
+codeload.github.com
+proxy.golang.org
+sum.golang.org
+storage.googleapis.com
 api.nuget.org
 nuget.pkg.github.com
 pypi.org

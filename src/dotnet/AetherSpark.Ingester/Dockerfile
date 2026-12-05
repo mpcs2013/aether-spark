@@ -5,6 +5,11 @@
 # (`codegen write`, TypeLoadMode.Static) and the runtime image is ASP.NET's, without the SDK.
 FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24@sha256:0294f285d062afacc8b5f6d7febb0cd4ee879320e5585fa15f2f4ebf1feb9ba7 AS build
 WORKDIR /src
+# No SDK telemetry, and NuGet's certificate revocation checks offline: they are plain-HTTP requests
+# to the signers' CRL and OCSP hosts, which the Spark's ops proxy refuses (it takes tunnels only).
+# The packages stay checked by their signatures and by the lock files' content hashes
+# (--locked-mode); seen in the session's build through the ops proxy (cutover.md, 2026-12-04)
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_CERT_REVOCATION_MODE=offline
 COPY global.json nuget.config Directory.Build.props Directory.Packages.props ./
 COPY src/dotnet/AetherSpark.ServiceDefaults/AetherSpark.ServiceDefaults.csproj src/dotnet/AetherSpark.ServiceDefaults/packages.lock.json src/dotnet/AetherSpark.ServiceDefaults/
 COPY src/dotnet/AetherSpark.Ingester/AetherSpark.Ingester.csproj src/dotnet/AetherSpark.Ingester/packages.lock.json src/dotnet/AetherSpark.Ingester/

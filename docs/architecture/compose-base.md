@@ -350,7 +350,7 @@ Two different situations, documented in `docs/runbooks/certificates.md` and test
      - `bootstrap-admin` deleted.
 
      One lesson from it: `just` echoed the recipe's command line, which printed the administrator's name. The Keycloak recipes no longer echo, and the tool's messages no longer name the user.
-  6. **On the Spark** (WP6.4): the admin route admits only `AETHERSPARK_ADMIN_SOURCE`, so `setup` runs where that route admits it. How, an SSH tunnel from the owner's desktop or a source address for the Spark itself, is decided with the Spark's deployment unit.
+  6. **On the Spark** (WP6.4): the admin route admits `AETHERSPARK_ADMIN_SOURCE`, the owner's desktop, and the host itself, which `up.sh` adds there (the `ingress` gateway). The tool reaches Traefik at its fixed address on `ingress`, `172.30.30.2`, through host flow H12, root only ([cutover.md](cutover.md), the owner's decision of 2026-12-04; [spark-host.md](spark-host.md)). `AETHERSPARK_ADMIN_SOURCE` is a comma-separated list since then; the stack test checks a list of two.
 - **A lost CA password or root:** a re-init runbook (new CA, new root distributed, old root removed).
 - **The intermediate's expiry:** the alert above and its runbook.
 - **Observe, then allow:** each new service's first run follows the egress design's rule: it is observed first, then its flows are allowed.

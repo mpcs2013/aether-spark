@@ -2,13 +2,13 @@
 # Inside the lab container (tests/egress/host-lab.sh): the rule script in host mode against a LAN of
 # network namespaces. The container's own namespace is the Spark; the router, the NAS, the admin
 # desktop and another Home device sit on one bridge, and three Docker-style bridges hold stand-ins
-# for the ops proxy, the runtime proxy and the stack collector. Every service answers "ok".
+# for the ops proxy, the runtime proxy, the stack collector and Traefik. Every service answers "ok".
 # Test ids as in docs/architecture/spark-host.md; LAB is the lab itself, B the baseline, L3 the lint.
 set -uo pipefail
 R=/repo/deploy/host/egress-rules.sh
 ENV=/etc/aetherspark/egress-rules.env
 SPARK=192.0.2.10 ROUTER=192.0.2.1 NAS=192.0.2.20 DESKTOP=192.0.2.50 OTHER=192.0.2.60
-PUBLIC=203.0.113.10 OPS=172.30.20.2 RUNTIME=172.30.10.2 COLLECTOR=172.30.40.2
+PUBLIC=203.0.113.10 OPS=172.30.20.2 RUNTIME=172.30.10.2 COLLECTOR=172.30.40.2 TRAEFIK=172.30.30.2
 # A public time server on the list, and one that is not
 TIME=203.0.113.123 TIME_OFF=203.0.113.20
 SPARK6=fd00:a::10 ROUTER6=fd00:a::1
@@ -104,6 +104,7 @@ dockerish() { # bridge, host address, container, container address: a Docker-sty
 dockerish as-eg-ops 172.30.20.1 opsproxy "$OPS"
 dockerish as-eg-runtime 172.30.10.1 rtproxy "$RUNTIME"
 dockerish as-obs-edge 172.30.40.1 collector "$COLLECTOR"
+dockerish as-ingress 172.30.30.1 traefik "$TRAEFIK"
 
 # Services, each waited for. The router's DHCP service writes down each sender's port, so a test
 # can tell what reached it.
@@ -130,6 +131,8 @@ listen opsproxy tcp "$OPS" 3128;       listening opsproxy "sport = :3128"
 listen rtproxy tcp "$RUNTIME" 3128;    listening rtproxy "sport = :3128"
 listen collector tcp "$COLLECTOR" 4317; listening collector "sport = :4317"
 listen collector tcp "$COLLECTOR" 9999; listening collector "sport = :9999"
+listen traefik tcp "$TRAEFIK" 443;     listening traefik "sport = :443"
+listen traefik tcp "$TRAEFIK" 8443;    listening traefik "sport = :8443"
 listening router "src $ROUTER:53" && sleep 0.2
 
 # Before any rule, every path answers: a "fail" below is the rules' doing, not the lab's
@@ -140,10 +143,11 @@ lab_paths=$(
         "$(tcp_out root "$NAS" 8002)" "$(udp_out root "$OTHER" 123)" "$(tcp_out root "$OTHER" 3493)" \
         "$(tcp_out root "$OPS" 3128)" "$(tcp_out root "$RUNTIME" 3128)" "$(tcp_out root "$COLLECTOR" 4317)" \
         "$(tcp_out root "$COLLECTOR" 9999)" "$(udp_out root "$TIME" 123)" "$(udp_out root "$TIME_OFF" 123)" \
+        "$(tcp_out root "$TRAEFIK" 443)" "$(tcp_out root "$TRAEFIK" 8443)" \
         "$(answer "$(timeout 8 socat -t3 -T3 - "TCP6:[$ROUTER6]:443,connect-timeout=3" </dev/null 2>/dev/null)")" \
         "$(answer "$(ip netns exec router timeout 8 socat -t3 -T3 - "TCP6:[$SPARK6]:22,connect-timeout=3" </dev/null 2>/dev/null)")"
     do echo "$p"; done | sort | uniq -c | tr -s ' ' | sed 's/^ //')
-check LAB "every path answers before any rule (20 paths)" "20 ok" "$lab_paths"
+check LAB "every path answers before any rule (22 paths)" "22 ok" "$lab_paths"
 
 # --- Baseline: host mode on, no settings yet ---------------------------------------------------
 mkdir -p /etc/aetherspark /etc/docker
@@ -201,6 +205,9 @@ check S4 "NTP to another device as the time user" fail "$(udp_out systemd-timesy
 check S5 "ops proxy as root" ok "$(tcp_out root "$OPS" 3128)"
 check S5 "ops proxy as apt" ok "$(tcp_out _apt "$OPS" 3128)"
 check S5 "ops proxy as an unprivileged user" fail "$(tcp_out nobody "$OPS" 3128)"
+check S5 "Traefik's admin route as root (Keycloak's tool, H12)" ok "$(tcp_out root "$TRAEFIK" 443)"
+check S5 "Traefik's admin route as an unprivileged user" fail "$(tcp_out nobody "$TRAEFIK" 443)"
+check S5 "another Traefik port as root" fail "$(tcp_out root "$TRAEFIK" 8443)"
 check S6 "HTTPS to a public address as root" fail "$(tcp_out root "$PUBLIC" 443)"
 check S6 "the runtime proxy as root" fail "$(tcp_out root "$RUNTIME" 3128)"
 check S6 "IPv6 out, to the router" fail \
