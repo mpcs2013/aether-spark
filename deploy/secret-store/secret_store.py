@@ -16,6 +16,11 @@ by the owner. Sealed values live in the store (default ~/.aetherspark/secrets/de
 only in the in-memory folder (default $XDG_RUNTIME_DIR/aetherspark/secrets, which must be a tmpfs).
 No value is ever printed, logged, passed in an argument or placed in an environment variable.
 
+On the Spark (docs/architecture/cutover.md; ADR-0010 change 1 and its note of 2026-12-04) every
+value is also sealed to the keys listed in $AETHERSPARK_SECRETS_RECIPIENTS (the off-line recovery
+key's public half), and the boot service opens them as root: the files then belong to the stack's
+account ($AETHERSPARK_UID, $AETHERSPARK_GID), which the services run as.
+
 Exit codes: 0 done, 1 findings or a refused folder, 2 unusable input or a missing tool.
 """
 
@@ -28,7 +33,6 @@ import os
 import re
 import secrets as token
 import shutil
-import stat
 import subprocess
 import sys
 import urllib.parse
@@ -57,6 +61,9 @@ ENTERED = {
 }
 # Tests and CI give an entered value through this file descriptor instead of a terminal
 ENTER_FD = "AETHERSPARK_SECRETS_ENTER_FD"
+# A file listing the other keys every value is sealed to (the Spark's recovery key); unset: none
+RECIPIENTS = "AETHERSPARK_SECRETS_RECIPIENTS"
+AGE_RECIPIENT = re.compile(r"^age1[02-9ac-hj-np-z]{58}$")
 
 
 class InputError(Exception):
@@ -238,11 +245,37 @@ def _recipient(key: Path) -> str:
     return out.stdout.strip()
 
 
+def extra_recipients() -> list[str]:
+    """The other public keys every value is sealed to, from the file that
+    $AETHERSPARK_SECRETS_RECIPIENTS names (one `age1...` per line; `#` lines are comments).
+    Unset: none (the desktop). Named but missing, empty or holding anything else: refused, so
+    nothing is sealed to fewer keys than asked."""
+    named = os.environ.get(RECIPIENTS)
+    if not named:
+        return []
+    path = Path(named)
+    try:
+        lines = path.read_text(encoding="ascii").splitlines()
+    except (OSError, ValueError) as error:
+        raise InputError(
+            f"{path}: the recipients file cannot be read ({error}); nothing was sealed"
+        ) from error
+    keys = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
+    if not keys or not all(AGE_RECIPIENT.match(k) for k in keys):
+        raise InputError(
+            f"{path} must list one or more age public keys (age1...), one per line;"
+            " nothing was sealed"
+        )
+    return keys
+
+
 def seal(value: bytes, sealed: Path, recipient: str | None = None) -> None:
-    """Encrypts `value` to the dev key into `sealed` (0600); the value goes over stdin only."""
+    """Encrypts `value` to this machine's key and every extra recipient into `sealed` (0600); the
+    value goes over stdin only. Either key opens it."""
     _private_dir(sealed.parent)
+    keys = [recipient or _recipient(key_file()), *extra_recipients()]
     subprocess.run(  # noqa: S603 - fixed tool, no shell
-        [_tool("age"), "-r", recipient or _recipient(key_file()), "-o", str(sealed)],
+        [_tool("age"), *[arg for key in keys for arg in ("-r", key)], "-o", str(sealed)],
         input=value,
         check=True,
         capture_output=True,
@@ -328,10 +361,38 @@ def not_entered(manifest: list[Secret]) -> list[str]:
     return [s.name for s in manifest if s.entered and not (store / f"{s.name}.age").is_file()]
 
 
-def _write_private(path: Path, text: str) -> None:
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o400)
+def stack_owner() -> tuple[int, int] | None:
+    """Who owns the opened files: None when not root (they are the caller's, as on the desktop);
+    as root (the Spark's boot service), the stack's account from $AETHERSPARK_UID and
+    $AETHERSPARK_GID, since the services run as it and read the files at 0400. Root without
+    them is refused: root's files would stop every service later, with a less clear error."""
+    if sys.platform == "win32" or os.getuid() != 0:
+        return None
+    uid, gid = os.environ.get("AETHERSPARK_UID", ""), os.environ.get("AETHERSPARK_GID", "")
+    if not (uid.isdigit() and gid.isdigit()) or int(uid) == 0:
+        raise InputError(
+            "as root, set AETHERSPARK_UID and AETHERSPARK_GID to the stack's account (on the Spark"
+            " in /etc/aetherspark/stack.env); the services cannot read root's files"
+        )
+    return int(uid), int(gid)
+
+
+def _write_private(path: Path, text: str, owner: tuple[int, int] | None = None) -> None:
+    """A new file only, never through a link (the folder may belong to the stack's account while
+    root writes); its owner is set on the open file, not by name."""
+    nofollow = getattr(os, "O_NOFOLLOW", 0)  # Linux only, where the in-memory folder is
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | nofollow, 0o400)
     with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+        if owner is not None and sys.platform != "win32":
+            os.fchown(handle.fileno(), *owner)
         handle.write(text)
+
+
+def _remove(path: Path) -> None:
+    """Removes a file or a link itself, never what a link points to (no chmod: unlinking needs
+    only the folder's write permission)."""
+    if path.is_symlink() or path.exists():
+        path.unlink()
 
 
 def _docker_made(target: Path) -> Path | None:
@@ -341,7 +402,8 @@ def _docker_made(target: Path) -> Path | None:
     None when the folder is ours and holds no folder (secret files are never folders)."""
     if sys.platform == "win32" or not target.is_dir():
         return None  # the in-memory folder exists only on Linux (WSL2, the Spark)
-    mine = os.getuid()
+    owner = stack_owner()
+    mine = owner[0] if owner else os.getuid()
     if target.stat().st_uid == mine and not any(p.is_dir() for p in target.iterdir()):
         return None
     # Climb to the topmost folder that is not ours, but never above the runtime folder
@@ -378,6 +440,7 @@ def unseal(
     """Decrypts every secret into the in-memory folder, which must be a tmpfs; returns the names.
     With `only`: just those secrets and what a derived one is built from, nothing else touched (a
     machine whose store holds only the backup login, before its store is restored)."""
+    owner = stack_owner()
     if only is not None:
         unknown = only - {s.name for s in manifest}
         if unknown:
@@ -392,6 +455,8 @@ def unseal(
     _private_dir(target)
     if not is_tmpfs(target, mountinfo):
         raise InputError(f"{target} is not on a tmpfs: secrets are never decrypted to disk")
+    if owner is not None and sys.platform != "win32":
+        os.chown(target, *owner, follow_symlinks=False)
     store = store_dir()
     missing = set(not_entered(manifest))
     values: dict[str, str] = {}
@@ -405,14 +470,12 @@ def unseal(
     written = []
     for s in manifest:
         path = target / s.name
-        if path.exists():
-            path.chmod(stat.S_IWUSR | stat.S_IRUSR)
-            path.unlink()
+        _remove(path)
         # A missing entered value, and every file built from one, are left out (and an older copy
         # removed): the stack starts without them, and the job that needs them says so
         if s.name in missing or references(s.derived) & missing:
             continue
-        _write_private(path, render(s.derived, values) if s.derived else values[s.name])
+        _write_private(path, render(s.derived, values) if s.derived else values[s.name], owner)
         written.append(s.name)
     return written
 
@@ -425,8 +488,7 @@ def clear() -> bool:
         return False
     _refuse_docker_made(target, "nothing else is needed")
     for item in target.iterdir():
-        item.chmod(stat.S_IWUSR | stat.S_IRUSR)
-        item.unlink()
+        _remove(item)
     target.rmdir()
     return True
 

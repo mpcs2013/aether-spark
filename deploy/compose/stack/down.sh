@@ -3,7 +3,9 @@
 # are added to the Compose call, as for up.sh.
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../../.." && pwd -P)"
-extra=()
+# shellcheck source=deploy/compose/stack/images.sh
+. "$repo/deploy/compose/stack/images.sh"
+mapfile -t extra < <(stack_overlay "$repo")
 for arg in "$@"; do
     if [ -f "$repo/$arg" ]; then extra+=("$repo/$arg"); else extra+=("$arg"); fi
 done

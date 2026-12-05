@@ -33,6 +33,8 @@
 #   AS_ADMIN_ADDR    the admin desktop: the only source of SSH
 #   AS_UPS_PORT      UPS status port on AS_NAS_ADDR (empty: no UPS flow)
 #   AS_OPS_PROXY     the ops proxy's fixed address:port (default the egress overlay's)
+#   AS_TRAEFIK_ADMIN Traefik's fixed address:port on `ingress` (default the stack's), for Keycloak's
+#                    tool, root only (flow H12, docs/architecture/cutover.md)
 #   AS_COLLECTOR     the stack collector's fixed address:port (empty: no host telemetry flow)
 #   AS_COLLECTOR_IF  the bridge of the collector's network (needed with AS_COLLECTOR)
 #   AS_RESOLVER_USER, AS_TIME_USER, AS_UPS_USER, AS_APT_USER, AS_COLLECTOR_USER
@@ -142,8 +144,8 @@ host_rules_v4() {
 
     # Out: replies, loopback; DHCP to the router and to broadcast (renewals are plain UDP); DNS
     # to the router and NTP to the public time servers, each for its service's user only; the UPS
-    # client to the NAS; root and apt to the ops proxy only; the host collector to the stack's
-    # collector only
+    # client to the NAS; root and apt to the ops proxy only; root to Traefik's admin route only
+    # (Keycloak's tool, H12); the host collector to the stack's collector only
     echo '-A AETHERSPARK-OUTPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT'
     echo '-A AETHERSPARK-OUTPUT -m conntrack --ctstate INVALID -j DROP'
     echo '-A AETHERSPARK-OUTPUT -o lo -j ACCEPT'
@@ -160,6 +162,7 @@ host_rules_v4() {
     for i in root "$AS_APT_USER"; do
         echo "-A AETHERSPARK-OUTPUT -o as-eg-ops -d ${AS_OPS_PROXY%:*} -p tcp --dport ${AS_OPS_PROXY##*:} -m owner --uid-owner $i -j ACCEPT"
     done
+    echo "-A AETHERSPARK-OUTPUT -o as-ingress -d ${AS_TRAEFIK_ADMIN%:*} -p tcp --dport ${AS_TRAEFIK_ADMIN##*:} -m owner --uid-owner root -j ACCEPT"
     if [ -n "$AS_COLLECTOR" ]; then
         echo "-A AETHERSPARK-OUTPUT -o $AS_COLLECTOR_IF -d ${AS_COLLECTOR%:*} -p tcp --dport ${AS_COLLECTOR##*:} -m owner --uid-owner $AS_COLLECTOR_USER -j ACCEPT"
     fi
@@ -238,7 +241,7 @@ settings() {
     : "${AS_LAN_IF:?host mode needs AS_LAN_IF}" "${AS_ROUTER:?host mode needs AS_ROUTER}" \
         "${AS_ADMIN_ADDR:?host mode needs AS_ADMIN_ADDR}" "${AS_NTP_SERVERS:?host mode needs AS_NTP_SERVERS}"
     AS_UPS_PORT=${AS_UPS_PORT:-} AS_COLLECTOR=${AS_COLLECTOR:-}
-    AS_OPS_PROXY=${AS_OPS_PROXY:-172.30.20.2:3128}
+    AS_OPS_PROXY=${AS_OPS_PROXY:-172.30.20.2:3128} AS_TRAEFIK_ADMIN=${AS_TRAEFIK_ADMIN:-172.30.30.2:443}
     AS_RESOLVER_USER=${AS_RESOLVER_USER:-systemd-resolve} AS_TIME_USER=${AS_TIME_USER:-systemd-timesync}
     AS_UPS_USER=${AS_UPS_USER:-nut} AS_APT_USER=${AS_APT_USER:-_apt}
     [ -z "$AS_UPS_PORT" ] || [ -n "$AS_NAS_ADDR" ] || die "AS_UPS_PORT needs AS_NAS_ADDR"
@@ -253,7 +256,7 @@ settings() {
     for v in "$AS_ROUTER" "$AS_ADMIN_ADDR" ${AS_NAS_ADDR:+"$AS_NAS_ADDR"} $AS_NTP_SERVERS; do
         [[ $v =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] || die "not a single IPv4 address: $v"
     done
-    for v in "$AS_OPS_PROXY" ${AS_COLLECTOR:+"$AS_COLLECTOR"}; do
+    for v in "$AS_OPS_PROXY" "$AS_TRAEFIK_ADMIN" ${AS_COLLECTOR:+"$AS_COLLECTOR"}; do
         [[ $v =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}:[0-9]{1,5}$ ]] || die "not an IPv4 address:port: $v"
     done
     for v in "$AS_LAN_IF" ${AS_COLLECTOR_IF:+"$AS_COLLECTOR_IF"}; do
@@ -420,7 +423,7 @@ remove() {
 lint() {
     local mode nas nas_addr ns=aetherspark-lint-$$ bad=0
     # The example alone, never a host's own settings or defaults left in the environment
-    unset AS_OPS_PROXY AS_COLLECTOR_IF AS_RESOLVER_USER AS_TIME_USER AS_UPS_USER AS_APT_USER AS_COLLECTOR_USER
+    unset AS_OPS_PROXY AS_TRAEFIK_ADMIN AS_COLLECTOR_IF AS_RESOLVER_USER AS_TIME_USER AS_UPS_USER AS_APT_USER AS_COLLECTOR_USER
     set -a
     # shellcheck source=/dev/null
     . "$(dirname "$0")/egress-rules.env.example"

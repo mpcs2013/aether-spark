@@ -26,11 +26,12 @@ step() { # [-s] description, command...; prints the output on failure, and with 
 # L1: the project as Compose renders it, every profile
 l1() { dc --profile '*' config --format json | "${py[@]}" deploy/compose/lint.py compose -; }
 step -s "L1 rendered Compose, egress" l1
-# The stack (WP3.1), rendered as on the Spark: its secrets come from the Spark's in-memory folder.
-# Git Bash on Windows would rewrite that path for docker.exe; MSYS2_ENV_CONV_EXCL keeps it as is.
+# The stack (WP3.1), rendered as on the Spark: its secrets come from the Spark's in-memory folder,
+# with the Spark's overlay (cutover.md). Git Bash on Windows would rewrite that path for docker.exe;
+# MSYS2_ENV_CONV_EXCL keeps it as is.
 stack() {
     MSYS2_ENV_CONV_EXCL=AETHERSPARK_SECRETS_DIR AETHERSPARK_SECRETS_DIR=/run/aetherspark/secrets \
-        docker compose -f deploy/compose/stack/compose.yaml "$@"
+        docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml "$@"
 }
 l1_stack() { stack --profile '*' config --format json | "${py[@]}" deploy/compose/lint.py compose -; }
 step -s "L1 rendered Compose, stack" l1_stack
