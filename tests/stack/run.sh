@@ -105,6 +105,13 @@ as_service() {
     done < <(compgen -e | grep -E '^(AETHERSPARK_[A-Z0-9_]+|COMPOSE_PROJECT_NAME)$')
     env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "${settings[@]}" "$@"
 }
+# A missing setting in a log written that way: the shell's own stops and Compose's "variable is not
+# set". Except one: Compose reads the inner default of "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/…}"
+# even when the setting is there, and some versions warn about it (CI's, not the desktop's 5.7.0;
+# #184); the service always sets AETHERSPARK_SECRETS_DIR (stack.env), so that warning says nothing
+missing_settings() {
+    grep -E 'unbound variable|is not set' "$1" | grep -vE 'XDG_RUNTIME_DIR\\?" variable is not set'
+}
 up() { # `just up` with the test route; its output goes to up.log. On failure: the report above,
     # in full, then just up's last lines (CI once lost postgres-auth here, 2026-11-09). Arguments:
     # a command to run it through (as_service)
@@ -263,7 +270,7 @@ if ! up as_service; then
 fi
 pass "just up reaches healthy (CA initialised, postgres-auth bootstrapped and started, Traefik ordered)"
 # A missing setting in a step up.sh only warns about (the backup) would otherwise pass unseen
-boot_log_clean() { ! grep -E 'unbound variable|is not set|^up: .*failed' "$work/up.log"; }
+boot_log_clean() { ! missing_settings "$work/up.log" && ! grep -E '^up: .*failed' "$work/up.log"; }
 check "the boot service's way leaves no missing-setting error and no failed step in just up's log (#182)" boot_log_clean
 # The report on a failed just up (#170) runs only on a failure: here on a renewer stopped on purpose,
 # then started again (its certificate stays valid for the few seconds)
@@ -1948,7 +1955,7 @@ check "B6: ... and by default the newest real one is chosen, but never over live
 service_stop() {
     as_service bash "$repo/deploy/compose/stack/down.sh" "${overlay[@]}" >"$work/down.log" 2>&1 \
         || { tail -8 "$work/down.log"; return 1; }
-    ! grep -E 'unbound variable|is not set' "$work/down.log" || return 1
+    ! missing_settings "$work/down.log" || return 1
     [ -z "$(dc --profile '*' ps -aq)" ] || { echo "containers left: $(dc --profile '*' ps -a --format '{{.Name}}' | tr '\n' ' ')"; return 1; }
     [ -z "$(ls -A "$AETHERSPARK_SECRETS_DIR" 2>/dev/null)" ] || { echo "secrets left in memory"; return 1; }
 }
