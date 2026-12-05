@@ -7,10 +7,10 @@ The order of work for the first model on the Spark. The design and its reasons a
 **Before:** the release tag with this runbook is signed and pushed, and the home infrastructure has been told about the heavy job (A-012).
 
 ## 1. Log in and start an ops session
-From the desktop (daily YubiKey plugged in):
+From the desktop (daily YubiKey plugged in), with `<you>@<spark>` as in [spark-host.md](spark-host.md) step 6:
 
 ```powershell
-ssh -i $HOME\.ssh\spark_key1_ed25519_sk spark-admin@10.20.0.20
+ssh -i $HOME\.ssh\spark_key1_ed25519_sk <you>@<spark>
 ```
 
 On the Spark: start the ops proxy, fetch the new tag through it, check its signature, then restart the proxy so it reads the new allowlist from that tag:
