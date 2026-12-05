@@ -25,6 +25,28 @@ spark_host_docker: true
 spark_host_apply_rules: true
 spark_host_use_ops_proxy: true
 
+# --- The stack (P6 stage 1, docs/architecture/cutover.md) ---------------------------------------
+# Off until the cutover session; then the stack's account, its folders, its settings file and the
+# boot service. The Spark's own address on the AetherSpark network is where Traefik publishes 443
+# (required then, in host.yml); the admin route admits the admin desktop's address above.
+spark_host_stack: false
+spark_host_lan_addr: ""
+# The off-line recovery key's public half (`age1...`; ADR-0010 change 1, its note of 2026-12-04):
+# every production secret is sealed to it besides the host key. Its private half never reaches the
+# Spark; it stays with the recovery sheet. Required with the stack.
+spark_host_recovery_recipient: ""
+# A system account, never a person's; the containers run as its uid and gid
+spark_host_stack_user: aetherspark
+# The release checkout run.sh runs from (docs/runbooks/spark-host.md)
+spark_host_checkout: /opt/aetherspark
+# The stack's host folders (cutover.md, decision 6); the in-memory one is made at boot (tmpfiles)
+spark_host_stack_folders:
+  - { path: /srv/raw, owner: "{{ spark_host_stack_user }}", mode: "0750" }
+  - { path: /srv/taxonomies, owner: "{{ spark_host_stack_user }}", mode: "0750" }
+  - { path: /srv/aetherspark, owner: root, mode: "0755" }
+  - { path: /srv/aetherspark/secrets, owner: root, mode: "0700" }
+  - { path: /srv/aetherspark/packages, owner: root, mode: "0755" }
+
 # --- Flows -----------------------------------------------------------------------------------
 # The ops proxy's fixed address (deploy/compose/egress/compose.yaml); flow H7
 spark_host_ops_proxy: "172.30.20.2:3128"
