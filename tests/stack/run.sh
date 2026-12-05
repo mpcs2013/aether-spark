@@ -34,6 +34,8 @@ mkdir -p "$AETHERSPARK_RAW_DIR"
 # taxonomies into it (tests/stack/pipeline_jobs.py), so just up leaves the pipeline out at first
 export AETHERSPARK_TAXONOMY_DIR="$work/taxonomies"
 mkdir -p "$AETHERSPARK_TAXONOMY_DIR"
+# The backup's day marker, set from the start as the Spark's settings set it (a service has no HOME)
+export AETHERSPARK_BACKUP_MARKER="$work/backup-last"
 overlay=(-f "$repo/tests/stack/compose.test.yaml")
 name=whoami.aether.localhost
 auth=auth.aether.localhost
@@ -91,9 +93,29 @@ up_report() {
         esac
     done
 }
+# The Spark's boot service (aetherspark-stack.service, docs/architecture/cutover.md) gives its scripts
+# no HOME, no XDG_RUNTIME_DIR and no login environment: systemd's default PATH and only the stack's
+# settings (/etc/aetherspark/stack.env). The Spark's first start stopped at a missing HOME in
+# backup.sh (#181), which no test had run that way (#182). Here as the test's own user, not root:
+# the root paths are the secret store's unit tests' (#177)
+as_service() {
+    local settings=() name
+    while IFS= read -r name; do
+        settings+=("$name=${!name}")
+    done < <(compgen -e | grep -E '^(AETHERSPARK_[A-Z0-9_]+|COMPOSE_PROJECT_NAME)$')
+    env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "${settings[@]}" "$@"
+}
+# A missing setting in a log written that way: the shell's own stops and Compose's "variable is not
+# set". Except one: Compose reads the inner default of "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/…}"
+# even when the setting is there, and some versions warn about it (CI's, not the desktop's 5.7.0;
+# #184); the service always sets AETHERSPARK_SECRETS_DIR (stack.env), so that warning says nothing
+missing_settings() {
+    grep -E 'unbound variable|is not set' "$1" | grep -vE 'XDG_RUNTIME_DIR\\?" variable is not set'
+}
 up() { # `just up` with the test route; its output goes to up.log. On failure: the report above,
-    # in full, then just up's last lines (CI once lost postgres-auth here, 2026-11-09)
-    bash "$repo/deploy/compose/stack/up.sh" "${overlay[@]}" >"$work/up.log" 2>&1 && return 0
+    # in full, then just up's last lines (CI once lost postgres-auth here, 2026-11-09). Arguments:
+    # a command to run it through (as_service)
+    "$@" bash "$repo/deploy/compose/stack/up.sh" "${overlay[@]}" >"$work/up.log" 2>&1 && return 0
     up_report >&4
     tail -8 "$work/up.log"
     return 1
@@ -241,12 +263,15 @@ if [ -n "$layer3" ]; then
     [ -n "$klog_start" ] || { echo "FAIL  the kernel log is readable (sudo dmesg)"; exit 1; }
 fi
 
-echo "--- setup: just up with the test route"
-if ! up; then
+echo "--- setup: just up with the test route, the boot service's way (only the settings, no HOME)"
+if ! up as_service; then
     fail "just up reaches healthy" "$(dc logs --tail 15 2>&1 | tail -40)"
     exit 1
 fi
 pass "just up reaches healthy (CA initialised, postgres-auth bootstrapped and started, Traefik ordered)"
+# A missing setting in a step up.sh only warns about (the backup) would otherwise pass unseen
+boot_log_clean() { ! missing_settings "$work/up.log" && ! grep -E '^up: .*failed' "$work/up.log"; }
+check "the boot service's way leaves no missing-setting error and no failed step in just up's log (#182)" boot_log_clean
 # The report on a failed just up (#170) runs only on a failure: here on a renewer stopped on purpose,
 # then started again (its certificate stays valid for the few seconds)
 up_report_shows() {
@@ -1667,7 +1692,6 @@ feed_pkg=ostium.stack-test.0.0.1.nupkg
 mkdir -p "$AETHERSPARK_PACKAGE_FEED"
 printf 'a stand-in package\n' >"$AETHERSPARK_PACKAGE_FEED/$feed_pkg"
 restic_t() { t_stage && dc --profile backup run --rm --no-deps -T backup "$@"; }
-export AETHERSPARK_BACKUP_MARKER="$work/backup-last"
 standin_dir="$work/standin"
 mkdir -p "$standin_dir/data" "$standin_dir/login" "$work/owner"
 if [ -n "${AETHERSPARK_BACKUP_STANDIN:-}" ]; then
@@ -1923,6 +1947,19 @@ not_over_live() {
     grep 'is not empty' <<<"$out" >/dev/null || { printf '%s\n' "$out" | tail -8; return 1; }
 }
 check "B6: ... and by default the newest real one is chosen, but never over live volumes" not_over_live
+
+# Last, the stop as the boot service's ExecStop does it (down.sh, the same way as the setup's
+# start): containers removed, volumes kept, the in-memory secrets emptied. Nothing runs after it: a
+# container that mounts a secret file while the folder is empty makes Docker put a root-owned
+# folder in its place (2026-12-05, when this check ran before C9b)
+service_stop() {
+    as_service bash "$repo/deploy/compose/stack/down.sh" "${overlay[@]}" >"$work/down.log" 2>&1 \
+        || { tail -8 "$work/down.log"; return 1; }
+    ! missing_settings "$work/down.log" || return 1
+    [ -z "$(dc --profile '*' ps -aq)" ] || { echo "containers left: $(dc --profile '*' ps -a --format '{{.Name}}' | tr '\n' ' ')"; return 1; }
+    [ -z "$(ls -A "$AETHERSPARK_SECRETS_DIR" 2>/dev/null)" ] || { echo "secrets left in memory"; return 1; }
+}
+check "down.sh, the boot service's stop, the same way: no container and no secret in memory left (#182)" service_stop
 
 echo "stack-test: $fails failed"
 [ "$fails" -eq 0 ]
