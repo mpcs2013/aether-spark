@@ -502,3 +502,146 @@ def test_unseal_only_writes_one_secret_and_what_it_is_built_from(
     finally:
         store.clear()
         shutil.rmtree(memory, ignore_errors=True)
+
+
+# The Spark (cutover.md; ADR-0010 change 1): two keys, and root opening for the stack's account
+
+RECOVERY = "age1" + "q" * 58  # a well-formed public key nobody holds
+
+
+def test_no_extra_recipient_unless_a_file_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(store.RECIPIENTS, raising=False)
+    assert store.extra_recipients() == []
+
+
+def test_the_recipients_file_lists_keys_and_comments(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    listed = tmp_path / "recipients.txt"
+    listed.write_text(f"# the off-line recovery key\n\n  {RECOVERY}  \n", encoding="ascii")
+    monkeypatch.setenv(store.RECIPIENTS, str(listed))
+    assert store.extra_recipients() == [RECOVERY]
+
+
+@pytest.mark.parametrize(
+    "content",
+    [None, "", "# only a comment\n", "age1notakey\n", f"{RECOVERY} extra\n", "ssh-ed25519 AAAA\n"],
+)
+def test_an_unusable_recipients_file_seals_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, content: str | None
+) -> None:
+    """Named but missing, empty or wrong: refused, never sealed to fewer keys than asked."""
+    listed = tmp_path / "recipients.txt"
+    if content is not None:
+        listed.write_text(content, encoding="ascii")
+    monkeypatch.setenv(store.RECIPIENTS, str(listed))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_STORE", str(tmp_path / "store"))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(tmp_path / "keys" / "host.key"))
+    with pytest.raises(store.InputError, match="nothing was sealed"):
+        store.extra_recipients()
+
+
+@pytest.mark.skipif(shutil.which("age") is None, reason="age is not installed (CI installs it)")
+def test_a_value_sealed_to_two_keys_opens_with_either(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The host key and the off-line recovery key: losing the Spark loses no secret."""
+    recovery_key = tmp_path / "recovery.key"
+    recovery_pub = tmp_path / "recovery.pub"
+    recovery_pub.write_text(store._recipient(recovery_key) + "\n", encoding="ascii")
+    monkeypatch.setenv(store.RECIPIENTS, str(recovery_pub))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_STORE", str(tmp_path / "store"))
+    host_key = tmp_path / "keys" / "host.key"
+    monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(host_key))
+    assert store.generate(_manifest(tmp_path, GEN)) == ["db-password"]
+    sealed = tmp_path / "store" / "db-password.age"
+    by_host = store.open_sealed(sealed)
+    monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(recovery_key))
+    assert store.open_sealed(sealed) == by_host
+    assert len(by_host) >= 40
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the in-memory folder exists only on Linux")
+@pytest.mark.parametrize(("uid", "gid"), [(None, None), ("0", "0"), ("x", "1"), ("1001", None)])
+def test_root_without_the_stacks_account_opens_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, uid: str | None, gid: str | None
+) -> None:
+    monkeypatch.setattr(store.os, "getuid", lambda: 0)
+    for name, value in (("AETHERSPARK_UID", uid), ("AETHERSPARK_GID", gid)):
+        if value is None:
+            monkeypatch.delenv(name, raising=False)
+        else:
+            monkeypatch.setenv(name, value)
+    monkeypatch.setenv("AETHERSPARK_SECRETS_DIR", str(tmp_path / "secrets"))
+    with pytest.raises(store.InputError, match="as root, set AETHERSPARK_UID"):
+        store.unseal([], mountinfo="22 1 0:25 / / rw - tmpfs tmpfs rw\n")
+    assert not (tmp_path / "secrets").exists()
+
+
+def _round_trip_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, memory: Path) -> None:
+    monkeypatch.setenv("AETHERSPARK_SECRETS_DIR", str(memory / "secrets"))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_STORE", str(tmp_path / "store"))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(tmp_path / "keys" / "host.key"))
+
+
+@pytest.mark.skipif(shutil.which("age") is None, reason="age is not installed (CI installs it)")
+def test_root_gives_the_opened_files_to_the_stacks_account(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """As the Spark's boot service: the folder and each file belong to the account the services
+    run as, set on the open file (no real root here: the calls are recorded)."""
+    if sys.platform == "win32":
+        pytest.skip("the in-memory folder exists only on Linux")
+    tmpfs = _usable_tmpfs()
+    if tmpfs is None:
+        pytest.skip("no tmpfs on this machine")
+    memory = tmpfs / f"aetherspark-test-owner-{os.getpid()}"
+    _round_trip_env(tmp_path, monkeypatch, memory)
+    manifest = _manifest(tmp_path, GEN, DERIVED)
+    store.generate(manifest)
+    real_uid = os.getuid()
+    calls: list[tuple[str, Any, int, int]] = []
+    monkeypatch.setattr(store.os, "getuid", lambda: 0)
+    monkeypatch.setenv("AETHERSPARK_UID", str(real_uid))
+    monkeypatch.setenv("AETHERSPARK_GID", "4321")
+    monkeypatch.setattr(store.os, "fchown", lambda fd, u, g: calls.append(("file", fd, u, g)))
+    monkeypatch.setattr(
+        store.os, "chown", lambda p, u, g, follow_symlinks=True: calls.append(("folder", p, u, g))
+    )
+    try:
+        assert store.unseal(manifest) == ["db-password", "keycloak-db.conf"]
+        assert ("folder", memory / "secrets", real_uid, 4321) in calls
+        assert [c[0] for c in calls].count("file") == 2
+        assert {(c[2], c[3]) for c in calls} == {(real_uid, 4321)}
+    finally:
+        monkeypatch.undo()
+        shutil.rmtree(memory, ignore_errors=True)
+
+
+@pytest.mark.skipif(shutil.which("age") is None, reason="age is not installed (CI installs it)")
+def test_a_link_planted_in_the_folder_is_removed_never_followed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Root writes into a folder the stack's account owns: a link the account placed where a
+    secret file belongs must not make root change or write what it points to."""
+    tmpfs = _usable_tmpfs()
+    if tmpfs is None:
+        pytest.skip("no tmpfs on this machine")
+    memory = tmpfs / f"aetherspark-test-link-{os.getpid()}"
+    _round_trip_env(tmp_path, monkeypatch, memory)
+    manifest = _manifest(tmp_path, GEN, DERIVED)
+    store.generate(manifest)
+    elsewhere = tmp_path / "a-system-file"
+    elsewhere.write_text("untouched\n", encoding="utf-8")
+    elsewhere.chmod(0o644)
+    (memory / "secrets").mkdir(parents=True)
+    (memory / "secrets" / "db-password").symlink_to(elsewhere)
+    try:
+        assert store.unseal(manifest) == ["db-password", "keycloak-db.conf"]
+        planted = memory / "secrets" / "db-password"
+        assert not planted.is_symlink() and planted.is_file()
+        assert elsewhere.read_text(encoding="utf-8") == "untouched\n"
+        assert oct(elsewhere.stat().st_mode & 0o777) == "0o644"
+        assert store.clear() is True
+    finally:
+        shutil.rmtree(memory, ignore_errors=True)

@@ -24,6 +24,14 @@ spark_host_lan_connection: "Wired connection 1"
 spark_host_snaps_removed: []
 spark_host_radio_modules: []
 
+# The stack (docs/architecture/cutover.md): false until the cutover session, then true with the
+# Spark's own address on the AetherSpark network (the address the home infrastructure reserved;
+# Traefik publishes 443 there)
+spark_host_stack: false
+spark_host_lan_addr: ""
+# The off-line recovery key's public half (age-keygen -y on the recovery key, docs/runbooks/cutover.md)
+spark_host_recovery_recipient: ""
+
 # The UPS client, from the home-infrastructure owner at cutover; empty port: no UPS client
 spark_host_nas_addr: ""
 spark_host_ups_port: ""

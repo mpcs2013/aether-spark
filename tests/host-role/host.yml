@@ -14,3 +14,8 @@ spark_host_manage_network: false
 spark_host_docker: false
 spark_host_apply_rules: false
 spark_host_use_ops_proxy: false
+# The stack's account, folders, settings and boot service (enabled, never started here: no Docker)
+spark_host_stack: true
+spark_host_lan_addr: 192.0.2.10
+# Well-formed, held by nobody
+spark_host_recovery_recipient: age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
