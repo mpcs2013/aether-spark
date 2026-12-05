@@ -85,6 +85,7 @@
       AETHERSPARK_RAW_DIR=/srv/raw
       AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies
       AETHERSPARK_BACKUP_HOST=aetherspark-spark
+      AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last
     owner: root
     group: root
     mode: "0600"

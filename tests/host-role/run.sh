@@ -65,8 +65,9 @@ env_ok=$(inside 'f=/etc/aetherspark/stack.env; u=$(id -u aetherspark); g=$(id -g
     [ "$(stat -c "%U %a" $f)" = "root 600" ] && grep -qx "AETHERSPARK_UID=$u" $f && grep -qx "AETHERSPARK_GID=$g" $f \
         && grep -qx AETHERSPARK_PLACE=home.arpa $f && grep -qx AETHERSPARK_ADMIN_SOURCE=192.0.2.50/32 $f \
         && grep -qx AETHERSPARK_PUBLISH_ADDRESS=192.0.2.10 $f \
-        && grep -qx AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub $f && echo yes || echo no')
-check S "the stack's settings hold the account's ids, the place and host.yml's addresses, root-only" yes "$env_ok"
+        && grep -qx AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub $f \
+        && grep -qx AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last $f && echo yes || echo no')
+check S "the stack's settings hold the account's ids, the place, host.yml's addresses and the backup marker, root-only" yes "$env_ok"
 # shellcheck disable=SC2016 # expands inside the container
 pub_ok=$(inside '[ "$(cat /etc/aetherspark/age/recovery.pub)" = "age1$(printf "q%.0s" $(seq 58))" ] \
     && [ "$(stat -c "%U %a" /etc/aetherspark/age/recovery.pub)" = "root 644" ] && echo yes || echo no')
