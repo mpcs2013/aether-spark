@@ -54,7 +54,9 @@ export AETHERSPARK_PACKAGE_FEED="${AETHERSPARK_PACKAGE_FEED:-$HOME/.aetherspark/
 export AETHERSPARK_BACKUP_DIR="${AETHERSPARK_BACKUP_DIR:-$(dirname "$secrets_dir")/backup}"
 host="${AETHERSPARK_BACKUP_HOST:-aetherspark-desktop}"
 tag=aetherspark-stack
-marker="${AETHERSPARK_BACKUP_MARKER:-$HOME/.aetherspark/backup-last}"
+# The day of the last snapshot (--if-due). A service has no HOME: the Spark's boot service gets the
+# marker's place from its settings (stack.env, host role); its first start, 2026-12-05, stopped here
+marker="${AETHERSPARK_BACKUP_MARKER:-${HOME:?HOME is not set: set AETHERSPARK_BACKUP_MARKER}/.aetherspark/backup-last}"
 paths=(/backup/ca /backup/keycloak /backup/sealed /backup/feed)
 
 say() { echo "backup: $*"; }

@@ -39,7 +39,7 @@ The roadmap planned the cutover as "a deployment, not a project". A review of th
    - `AETHERSPARK_ADMIN_SOURCE`: the admin desktop's address, which `host.yml` already holds;
    - `AETHERSPARK_PUBLISH_ADDRESS`: the Spark's own address on the AetherSpark network, a new `host.yml` key;
    - the stack account's uid and gid;
-   - the store, key and in-memory paths, the package feed, the raw and taxonomy folders and `AETHERSPARK_BACKUP_HOST=aetherspark-spark`;
+   - the store, key and in-memory paths, the package feed, the raw and taxonomy folders, `AETHERSPARK_BACKUP_HOST=aetherspark-spark` and the backup's day marker `/srv/aetherspark/backup-last` (a service has no `HOME`; added after the first session, 2026-12-05);
    - `AETHERSPARK_SECRETS_RECIPIENTS`: the recovery key's public half, which the role writes from `host.yml` to `/etc/aetherspark/age/recovery.pub`. Its private half never reaches the Spark.
 
    Addresses stay in the owner's local settings (`.local.ref/spark/`), never in the repository. The boot service reads this file; `up.sh` refuses to start for `home.arpa` without the admin source, as today.

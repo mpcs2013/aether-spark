@@ -1,6 +1,6 @@
 # Cutover, stage 1 — the stack on the Spark (P6)
 
-The owner's session that starts AetherSpark's stack on the Spark, next to the desktop's ([cutover design](../architecture/cutover.md)). About 2 to 3 hours. **Status:** in progress since 2026-12-05 (the owner moved it forward from 2026-12-19, with the home infrastructure's agreement in exchange A-012): at `v0.2.0` the first start stopped at the image check, fixed in `v0.2.1`. A later session is announced to the home infrastructure at least seven days ahead.
+The owner's session that starts AetherSpark's stack on the Spark, next to the desktop's ([cutover design](../architecture/cutover.md)). About 2 to 3 hours. **Status:** run on 2026-12-05, at `v0.2.1` ("Record" below). The owner moved it forward from 2026-12-19, with the home infrastructure's agreement in exchange A-012; at `v0.2.0` the first start stopped at the image check, fixed in `v0.2.1` the same day. Updates and new releases on the Spark from now on: [spark-host.md](spark-host.md), "Ops sessions".
 
 **In plain words.** The Spark gets its own copy of the stack: its own certificate authority for `*.aether.home.arpa`, its own secrets, a fresh Keycloak with your security key registered again. It starts by itself at every boot. Nothing moves from the desktop, and the desktop stays the system of record with its backups. If anything goes wrong, the Spark can be wiped and set up again at no cost ("Start over" below).
 
@@ -53,6 +53,8 @@ sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops u
 `verify-tag` must print `Good "git" signature for <your git email>`. Anything else: stop. (`git log` as `spark-admin` answers "dubious ownership": the checkout is root's. Use `sudo git log`, never the `safe.directory` exception it suggests.)
 
 The last two lines start the proxy again: a running proxy keeps the allowlist it started with, and this release adds hosts. It stays up for step 3, whose run downloads the role's tools through it.
+
+These lines use the egress proxies' own Compose project, which works only while the stack has never run on this Spark. Once it has (a "Start over", say), its networks have the same names and addresses: start the proxy from the stack's project instead, as in [spark-host.md](spark-host.md), "Ops sessions".
 
 ## 2. The settings (desktop, then Spark)
 ```powershell
@@ -176,4 +178,17 @@ This removes the stack's volumes (its CA and Keycloak's database) and the sealed
 - **Next on the Spark:** the data, after 4c2 (two announced night jobs); then stage 2 (backups, alerts, Gate G6).
 
 ## Record
-*(empty until the session)*
+**2026-12-05, the owner at the Spark's console, `v0.2.1` (commit `1b8090f`).** Stage 1 runs: the stack on the Spark, started by its boot service, and again by itself after a reboot.
+
+| Step | Result |
+|---|---|
+| 1 | `v0.2.0`, then `v0.2.1`, fetched through the ops proxy; `verify-tag` Good with AetherSpark's tag key |
+| 2–3 | `host.yml` with the three new keys; the role's second run `ok=118 changed=0 failed=0`; the five checks as expected (the recovery key's public half on the Spark, the egress rules in place). The firmware's After Power Loss Behavior checked at the console: Auto Boot |
+| 4–5 | The base images pulled by hand at `v0.2.0` (11), since in `build.sh`; all 11 images built in 1 to 2 minutes; the intake at 25.7 °C at most (the owner's reading). `ADD` downloads through the proxy and the arm64 runtime proxy confirmed (decision D4) |
+| 6 | At `v0.2.0` the start stopped at the image check (every image "not built"); fixed in #180, `v0.2.1`. Then `active (exited)` at 15:00: 15 containers healthy (9 services, 6 certificate renewers), no ingester and no pipeline; 21 sealed files, each to two keys; the intermediate valid 364 days |
+| 7 | The root's SHA-256 fingerprint `ec49ef3c0e207b5849e7a93332711079bdc164cba4e6f8baff3dcf820e85b6e8`, the same on the desktop; trusted in Windows' store and Firefox; `auth.aether.home.arpa` without a warning |
+| 8 | The owner's administrator with YubiKey 1 ("USB, NFC"); `bootstrap-admin` deleted; sign-in with the key |
+| 9 | After the reboot: `active`, the same 15 containers healthy, the egress rules in place, sign-in with YubiKey 1 |
+| 10 | A-012, 2026-12-05: TCP 443 listens; the home infrastructure's allow test follows |
+
+**Found in the session, fixed:** the builder fetches a `FROM` line's image without the proxy, and `up.sh`'s image check read several lines as one name (#180); step 1's proxy had to stay up for step 3, and the egress project's networks clash with the stack's (this runbook, #180, and "Ops sessions" in spark-host.md); the backup job stopped at a missing `HOME` under the boot service (harmless in stage 1: no backup login; the role now sets the marker's place, applied with the role's next run).

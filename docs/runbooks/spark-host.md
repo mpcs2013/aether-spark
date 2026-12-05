@@ -2,7 +2,7 @@
 
 How to set up the Spark's host after first boot, and how to run an ops session later. The design is [spark-host.md](../architecture/spark-host.md); this page is the order of work. Run it at the Spark's own keyboard and screen: the last step switches on the host firewall, and a mistake there must not cut off the session you are typing in. When something here goes wrong, [spark-console.md](spark-console.md) is the way back.
 
-**Status:** ready for arrival, not run yet. Steps marked *(arrival)* read facts that are only known on the Spark; write each result into the Spark section of `.local.ref/site.md`.
+**Status:** run at arrival on 2026-11-07, at `v0.1.3`: steps 1 to 6 with YubiKey 1. Still open: the spare's login and `ssh-keygen -K` (step 6, when the spare is at home) and step 7's rehearsal. Ops sessions run from the stack's Compose project since the cutover's stage 1 (2026-12-05, below). Steps marked *(arrival)* read facts that are only known on the Spark; write each result into the Spark section of `.local.ref/site.md`.
 
 ## Before the Spark arrives
 - **Two hardware security keys** (FIDO2; two YubiKey 5 NFC, bought): the first for daily use, the second a spare kept apart from it, so a lost or broken key does not lock you out. On the desktop, in PowerShell, once per key, with only that key plugged in: `ssh-keygen -t ed25519-sk -O resident -O application=ssh:spark-key1 -C spark-key1 -f $HOME\.ssh\spark_key1_ed25519_sk` (then `key2` for the spare). It asks for the key's FIDO2 PIN; touch the key only when asked (a touch at any other time types a one-time password). **Resident** means the key lives on the YubiKey, protected by its PIN, so the YubiKey alone can restore the small `_sk` file if the desktop is lost (`ssh-keygen -K`; Windows' built-in OpenSSH cannot do that, Linux can: step 6). Each `.pub` file is a line the Spark will accept; the `_sk` file is useless without its key. Until step 6 proves the restore, the two `_sk` files go on the offline USB copies with the tag key (rule L-002). The register of keys and where the spare is kept are the home infrastructure's (a request to it). Done 2026-10-29.
@@ -105,17 +105,38 @@ With [spark-console.md](spark-console.md) printed next to the Spark: follow its 
 ## Ops sessions (updates, about weekly)
 The host reaches the internet only while the ops proxy runs, so every update starts and ends with it. Updates and the drift check work over SSH. **A full run of the role (`run.sh` without `--check`) happens at the console**: it can restart SSH and the network, and a run cut off halfway leaves the host closed.
 
+**Since the stack runs on the Spark (2026-12-05, [cutover.md](cutover.md))**, the ops proxy comes from the stack's Compose project. The egress proxies' own project, used at arrival, makes networks with the same names and addresses, and Docker refuses the second set. The stack's project needs the Spark's settings, so the session runs in a root shell:
+
 ```bash
+sudo -i
 cd /opt/aetherspark
-sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops up -d --wait egress-ops
-sudo apt update && sudo apt upgrade                  # held packages (Docker, NVIDIA toolkit) stay
-# firmware: the client downloads itself, and sudo drops proxy settings, so name the proxy here;
-# install only in a planned session
-sudo https_proxy=http://172.30.20.2:3128 fwupdmgr refresh && sudo fwupdmgr get-updates
-sudo deploy/ansible/run.sh --check --diff            # drift: "changed=0 failed=0" means none
-sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops rm -sf egress-ops
+set -a; . /etc/aetherspark/stack.env; set +a
+dc="docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml"
+$dc --profile egress-ops up -d --wait egress-ops
+apt update && apt upgrade                  # held packages (Docker, NVIDIA toolkit) stay
+# firmware: the client downloads itself and needs the proxy named; install only in a planned session
+https_proxy=http://172.30.20.2:3128 fwupdmgr refresh && fwupdmgr get-updates
+deploy/ansible/run.sh --check --diff       # drift: "changed=0 failed=0" means none
+$dc --profile egress-ops rm -sf egress-ops
+exit
 ```
 
-Check mode means something only after the role has been applied once (step 5); before that it stops at files that do not exist yet. If check mode reports a change after an upgrade, a package switched something back on: run `sudo deploy/ansible/run.sh` once **at the console**, then check mode again.
+Check mode means something only after the role has been applied once (step 5); before that it stops at files that do not exist yet. If check mode reports a change after an upgrade, a package switched something back on: run `deploy/ansible/run.sh` once **at the console**, then check mode again.
 
-**A new release tag:** with the ops proxy up, `sudo git -c http.proxy=http://172.30.20.2:3128 fetch --tags`, `sudo git checkout <new tag>`, then step 5, **at the console**.
+**A new release tag** (the whole session at the console). In the root shell above, with the ops proxy up:
+
+```bash
+git -c http.proxy=http://172.30.20.2:3128 fetch --tags
+git checkout <new tag>
+git -c gpg.ssh.allowedSignersFile=/etc/aetherspark/allowed_signers verify-tag <new tag>
+deploy/ansible/run.sh                      # twice: failed=0, then changed=0
+bash deploy/compose/stack/build.sh         # pulls and builds through the proxy, then removes it
+systemctl restart aetherspark-stack
+systemctl status aetherspark-stack --no-pager
+```
+
+`verify-tag` must print `Good "git" signature …`; anything else: stop. The restart stops the stack (its volumes stay) and starts it with the new images and settings; it ends `active (exited)`, and `docker ps` shows every container healthy. The build is a heavy job for the home infrastructure (exchange A-012): the equipment room's door open, stopped at 28 °C at the intake.
+
+## The Spark's firmware and console
+- **After Power Loss Behavior: Auto Boot** (Advanced → Power On Behavior; Esc or Del at power-on, then Save and Exit). The owner's choice of 2026-11-09, checked at the console on 2026-12-05: after a power cut the Spark starts by itself, and the stack with it. The home infrastructure's test of the UPS's shutdown signal (A-012, requirement 19) checks the real case.
+- **"No signal" on the console's screen:** the monitor was connected after the Spark started. `sudo reboot` over SSH with the monitor connected.

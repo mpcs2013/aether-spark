@@ -45,7 +45,16 @@ Print this page and keep it next to the Spark. It is for the day the Spark's fir
    sudo deploy/ansible/run.sh
    ```
 
-   If `run.sh` stops with a download error, the two releases pin different Ansible versions: start the ops proxy first (`sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops up -d --wait egress-ops`), then run it again.
+   If `run.sh` stops with a download error, the two releases pin different Ansible versions: start the ops proxy first, then run it again. Since the stack runs on the Spark (2026-12-05), the proxy comes from the stack's Compose project, in a root shell with the Spark's settings:
+
+   ```bash
+   sudo -i
+   cd /opt/aetherspark
+   set -a; . /etc/aetherspark/stack.env; set +a
+   docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml --profile egress-ops up -d --wait egress-ops
+   ```
+
+   (Before the stack ever ran: `sudo docker compose -f deploy/compose/egress/compose.yaml --profile egress-ops up -d --wait egress-ops`. The two projects' networks have the same names, so only one of them works on a given Spark.) Afterwards `… --profile egress-ops rm -sf egress-ops` with the same files, and `exit`.
 
 5. **The rules are fine, SSH still fails.** Usual causes, in order:
    - **the desktop's address changed** (the router reservation). The firewall refuses it before SSH sees it, so look in the firewall's drop log: `sudo journalctl -k -g aetherspark-host-drop -n 20` shows `SRC=` with the address it came from. If that is your desktop's new address, put it into both settings files (`AS_ADMIN_ADDR` in `/etc/aetherspark/egress-rules.env`, `spark_host_admin_addr` in `/etc/aetherspark/host.yml`, with `sudoedit`) and in `.local.ref/site.md`, then run `sudo /opt/aetherspark/deploy/ansible/run.sh`;
