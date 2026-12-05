@@ -3,7 +3,7 @@
 # Go 1.26 and old Alpine libraries with 10 Critical and 60 High fixed findings (scan of 2026-11-11).
 # The static binary goes onto the stack's pinned Alpine (zlib fixed), whose busybox gives the job its
 # shell, `cp`, `sed` and `nc`. Builds for amd64 and arm64.
-FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 ARG RESTIC_VERSION=0.19.1
 ARG RESTIC_SHA256=bb9b1a19040744d26d8a79be029d4e6b189c45ccc9d8831d7fe367d3c33df725
 # Modules with fixed advisories, raised to the scan's fix versions, only upwards; the build fails if
@@ -35,7 +35,7 @@ RUN set -eu; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w -X main.version=$RESTIC_VERSION" -o /out/restic ./cmd/restic; \
     /out/restic version
 
-FROM alpine:3.24.4@sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08); drop once the base carries 1.4 or newer
 ARG ZLIB_VERSION=1.4-r0
 RUN apk add --no-cache "zlib=${ZLIB_VERSION}"
