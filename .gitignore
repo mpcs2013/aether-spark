@@ -38,9 +38,11 @@ Thumbs.db
 
 # Site-specific details of the home installation (public repo, ADR-0004), local only (exchange
 # N-016, L-004): .local.ref/ holds what Claude reads (site facts, the Spark's settings),
-# .local.ops/ the personal items Claude may not read. ops.local/ (the old name) stays ignored.
+# .local.ops/ the personal items Claude may not read, .local.docs/ local notes and drafts.
+# ops.local/ (the old name) stays ignored.
 .local.ref/
 .local.ops/
+.local.docs/
 ops.local/
 # Every other local-only folder of that naming (N-016), at the top level: for example the owner's
 # Norma notice checker (.local.norma-check/, N-025) or a later capture folder
