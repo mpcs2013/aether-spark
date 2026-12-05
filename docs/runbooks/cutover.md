@@ -27,7 +27,7 @@ The owner's session that starts AetherSpark's stack on the Spark, next to the de
    age-keygen
    ```
 
-   It prints three lines: a comment with the date, `# public key: age1…`, and `AGE-SECRET-KEY-1…`. Copy **all three** into a new secure note in your password manager (the name goes in chat, never in the repository), and keep a printed copy with the recovery sheet, as for the dev key. Then `clear`, and close the terminal: the key exists nowhere else. The `age1…` line is the public half.
+   It prints three lines: a comment with the date, `# public key: age1…`, and `AGE-SECRET-KEY-1…`. Copy **all three** into a new secure note in your password manager (the name goes in chat, never in the repository), and keep a printed copy with the recovery sheet, as for the dev key. Then `clear`, and close the terminal: the key exists nowhere else. The `age1…` line is the public half: give it to AetherSpark in chat, for exchange A-012, so that the home infrastructure can check the recovery sheet against it (requirement 14). Never the `AGE-SECRET-KEY-1…` line.
 4. **The Spark's settings.** In the site folder's `spark/host.yml` (`.local.ref/`), add:
 
    ```yaml
