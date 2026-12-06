@@ -23,6 +23,8 @@ sudo apt-get update && sudo apt-get install -y age just
 
 `sudo` asks for your WSL password. `age` seals and opens the values; `just` runs the recipes. Docker comes from Docker Desktop's WSL integration (Settings → Resources → WSL integration).
 
+**The keys are classic age keys** (`age1…`, 62 characters, X25519), which every age version opens; Ubuntu 24.04's age is 1.1.1. From age 1.3 on, `age-keygen` makes a post-quantum hybrid key by default (`age1pq1…`, about 1,950 characters) unless given `-pq=false`. The store asks for the classic key itself where its `age-keygen` offers the flag, and refuses to seal to a key that is not classic. So a key you make by hand with age 1.3 or later (`age --version`) needs `age-keygen -pq=false`.
+
 **Prove the in-memory folder once** on this machine (and after Docker Desktop or WSL updates):
 
 ```bash

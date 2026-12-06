@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -539,6 +540,60 @@ def test_an_unusable_recipients_file_seals_nothing(
     monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(tmp_path / "keys" / "host.key"))
     with pytest.raises(store.InputError, match="nothing was sealed"):
         store.extra_recipients()
+
+
+# age 1.3 and later make post-quantum keys (age1pq1...) unless given -pq=false; age 1.1.1 (the
+# Spark's, WSL's, CI's) has no such flag. A stand-in age-keygen answers as each version does.
+USAGE_1_1 = "Usage:\n    age-keygen [-o OUTPUT]\n    age-keygen -y [-o OUTPUT] [INPUT]\n"
+USAGE_1_4 = "Usage:\n    age-keygen [-pq=false] [-o OUTPUT]\n    age-keygen -y [INPUT]\n"
+POST_QUANTUM = "age1pq1" + "q" * 1952  # the shape of age 1.4's default public key
+
+
+class _Keygen:
+    """age-keygen as the store calls it: --help, a new key (-o) or a key's public half (-y)."""
+
+    def __init__(self, usage: str, recipient: str) -> None:
+        self.usage = usage
+        self.recipient = recipient
+        self.calls: list[list[str]] = []
+
+    def __call__(self, args: list[str], **_: object) -> subprocess.CompletedProcess[Any]:
+        self.calls.append(list(args[1:]))
+        if args[1:] == ["--help"]:
+            return subprocess.CompletedProcess(args, 0, "", self.usage)
+        if args[1] == "-y":
+            return subprocess.CompletedProcess(args, 0, self.recipient + "\n", "")
+        Path(args[-1]).write_text("AGE-SECRET-KEY-1 from the stand-in\n", encoding="ascii")
+        return subprocess.CompletedProcess(args, 0, b"", b"")
+
+
+@pytest.mark.parametrize(("usage", "flags"), [(USAGE_1_4, ["-pq=false"]), (USAGE_1_1, [])])
+def test_a_new_key_is_a_classic_one_on_every_age_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, usage: str, flags: list[str]
+) -> None:
+    keygen = _Keygen(usage, RECOVERY)
+    monkeypatch.setattr(store, "_tool", lambda name: name)
+    monkeypatch.setattr(store.subprocess, "run", keygen)
+    key = tmp_path / "keys" / "host.key"
+    assert store._recipient(key) == RECOVERY
+    assert keygen.calls == [["--help"], [*flags, "-o", str(key)], ["-y", str(key)]]
+
+
+def test_a_post_quantum_key_seals_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A key made by hand with age 1.3 or later without -pq=false: refused before age runs."""
+    key = tmp_path / "keys" / "host.key"
+    key.parent.mkdir()
+    key.write_text("AGE-SECRET-KEY-PQ-1 made by hand\n", encoding="ascii")
+    keygen = _Keygen(USAGE_1_4, POST_QUANTUM)
+    monkeypatch.setattr(store, "_tool", lambda name: name)
+    monkeypatch.setattr(store.subprocess, "run", keygen)
+    monkeypatch.setenv("AETHERSPARK_SECRETS_KEY", str(key))
+    monkeypatch.delenv(store.RECIPIENTS, raising=False)
+    sealed = tmp_path / "store" / "db-password.age"
+    with pytest.raises(store.InputError, match=r"not a classic age key.*nothing was sealed"):
+        store.seal(b"a value", sealed)
+    assert not sealed.exists()
+    assert keygen.calls == [["-y", str(key)]]
 
 
 @pytest.mark.skipif(shutil.which("age") is None, reason="age is not installed (CI installs it)")
