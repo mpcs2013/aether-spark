@@ -10,6 +10,9 @@ public sealed class RealmFileTests
     {
         var result = RealmChecks.CheckExport(Realm.Rendered(), Realm.Profile);
         Assert.True(result.Passed, result.ToString());
+        // Every finding, not only those that fail the check: a rule that only reports (as 0.7.0's
+        // webauthn.undeclared may) would otherwise pass unseen (exchange O-053)
+        Assert.True(result.Findings.Count == 0, result.ToString());
     }
 
     [Fact]
