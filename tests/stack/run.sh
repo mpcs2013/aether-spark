@@ -633,9 +633,59 @@ users_match() { # users.xml admits the pipeline from exactly the ingest network'
 }
 check "users.xml admits the pipeline from the ingest network's subnet, nothing wider" users_match
 check "the migrations are applied and recorded with their SHA-256" \
-    owner_ch "SELECT throwIf(count() != 2) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql') AND length(sha256) = 64"
+    owner_ch "SELECT throwIf(count() != 3) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql') AND length(sha256) = 64"
 check "the as-of view exists (migration 0002) and the owner reads it" \
     owner_ch "SELECT count() FROM research.facts_as_of(as_of = '2000-01-01 00:00:00.000')"
+# D14 (4c2b): membership as known on a moment, through the view (migration 0003), on made-up float
+# facts of companies 7654330 to 7654342 (membership_cases.sql), inserted by the owner and removed
+# after. Each answer row reads 'cik/fiscal year=float member|not float date accession number'.
+check "the membership view exists (migration 0003) and the owner reads it" \
+    owner_ch "SELECT count() FROM research.membership_as_of(as_of = '2000-01-01 00:00:00.000')"
+check "D14: the owner inserts the cases' float facts" owner_ch "$(cat "$repo/tests/stack/membership_cases.sql")"
+members() { # moment, the CIKs (comma separated), then the expected rows ('; ' between them)
+    local got
+    got="$(owner_ch "SELECT arrayStringConcat(arraySort(groupArray(concat(toString(cik), '/', toString(fiscal_year), '=', toString(public_float), if(member, ' member ', ' not '), toString(float_date), ' ', accession_no))), '; ') FROM research.membership_as_of(as_of = '$1') WHERE cik IN ($2)")" || return 1
+    [ "$got" = "$3" ] || { echo "as of $1: $got"; return 1; }
+}
+later="2026-06-01 00:00:00.000"
+check "D14: a millisecond before the first 10-K's acceptance, no company" \
+    members "2025-02-03 20:59:59.999" "$(seq -s, 7654330 7654342)" ""
+check "D14: one float: a member (USD 900 M) and a non-member (USD 500 M)" members "$later" 7654330,7654331 \
+    "7654330/2025=900000000 member 2025-06-30 0007654330-26-000001; 7654331/2025=500000000 not 2025-06-30 0007654331-26-000001"
+check "D14: two values in one 10-K: the earliest counts (3M)" members "$later" 7654332 \
+    "7654332/2025=800000000 member 2025-06-30 0007654332-26-000001"
+check "D14: per share class only: the classes' sum at the earliest date; a total of 0 beside them: their sum too" \
+    members "$later" 7654333,7654334 \
+    "7654333/2025=750000000 member 2025-06-30 0007654333-26-000001; 7654334/2025=800000000 member 2025-06-30 0007654334-26-000001"
+check "D14: a float of 0 in a spin-off's first year: not a member" members "$later" 7654335 \
+    "7654335/2025=0 not 2025-06-30 0007654335-26-000001"
+d14_amendment() { # the old answer until the 10-K/A's acceptance, the new one from it, and after a later 10-K/A without a float
+    members "2026-04-01 19:59:59.999" 7654336 "7654336/2025=650000000 not 2025-06-30 0007654336-26-000001" &&
+        members "2026-04-01 20:00:00.000" 7654336 "7654336/2025=720000000 member 2025-06-30 0007654336-26-000002" &&
+        members "$later" 7654336 "7654336/2025=720000000 member 2025-06-30 0007654336-26-000002"
+}
+check "D14: a 10-K/A that crosses USD 700 M: the old answer before its acceptance, the new one from it; a later 10-K/A without a float changes nothing" d14_amendment
+check "D14: a combined 10-K: each registrant its own float (Alphabet's 0 and Google Inc.'s in 2015)" \
+    members "$later" 7654337,7654338 \
+    "7654337/2025=0 not 2025-06-30 0007654337-26-000001; 7654338/2025=311000000000 member 2025-06-30 0007654337-26-000001"
+d14_one_year() { # Honeywell: its second 10-K states the first one's fiscal year (the owner's choice A of 2026-12-06)
+    members "2025-02-03 21:00:00.000" 7654339 "7654339/2024=900000000 member 2024-06-28 0007654339-25-000001" &&
+        members "$later" 7654339 "7654339/2024=1500000000 member 2025-06-30 0007654339-26-000001"
+}
+check "D14: two 10-Ks stating one fiscal year: the later one counts for that year, no row for the next (Honeywell)" d14_one_year
+check "D14: a 10-Q's float never counts" members "$later" 7654340 \
+    "7654340/2025=500000000 not 2025-06-30 0007654340-26-000001"
+check "D14: another member's float (a joint venture) neither adds nor moves the date" members "$later" 7654341 \
+    "7654341/2025=650000000 not 2025-06-30 0007654341-26-000001"
+check "D14: two 10-K/As accepted the same millisecond: the later accession number" members "$later" 7654342 \
+    "7654342/2025=640000000 not 2025-06-30 0007654342-26-000003"
+refuse "the pipeline cannot read the membership view (for the readers to come)" chc pipeline pipeline \
+    "SELECT count() FROM research.membership_as_of(as_of = '2000-01-01 00:00:00.000')"
+d14_removed() {
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654330 AND 7654342 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654330 AND 7654342"
+}
+check "D14: the cases' facts are removed" d14_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
 check "the pipeline inserts and reads a fact" chc_is 1 pipeline pipeline \
     "INSERT INTO research.facts (cik, value, period_start, period_end, known_at, filed_date, fiscal_year, fact_hash) VALUES (4294967295, 1.5, '2024-01-01', '2024-12-31', now64(3), today(), 2024, repeat('0', 64)); SELECT count() FROM research.facts WHERE cik = 4294967295"
