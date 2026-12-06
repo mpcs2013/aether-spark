@@ -45,33 +45,67 @@ STORE = {
    type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
  <xs:element name="DocumentFiscalPeriodFocus" id="dei_DocumentFiscalPeriodFocus"
    type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+ <xs:element name="EntityCentralIndexKey" id="dei_EntityCentralIndexKey"
+   type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
 </xs:schema>
 """.encode(),
 }
+# 4c2: the co-registrant (D13), and the axis and members of a combined filing, in the filing's own
+# schema as Dow's are (dei:LegalEntityAxis there; the rule does not depend on the axis's name)
+SUB = 7654322
+XBRLDT = (
+    '<xs:import namespace="http://xbrl.org/2005/xbrldt"'
+    ' schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>'
+    '<xs:import namespace="http://www.xbrl.org/2003/instance"'
+    ' schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>'
+    '<xs:element name="LegalEntityAxis" id="q_LegalEntityAxis" type="xbrli:stringItemType"'
+    ' abstract="true" substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration"'
+    ' nillable="true"/>'
+    + "".join(
+        f'<xs:element name="{m}" id="q_{m}" type="xbrli:stringItemType" abstract="true"'
+        ' substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true"/>'
+        for m in ("SubMember", "JointVentureMember")
+    )
+)
 
 
-def company(imports: str = TAXONOMY) -> bytes:
-    """The filing's own schema, importing dei and the taxonomy from `imports`."""
+def company(imports: str = TAXONOMY, dims: bool = False) -> bytes:
+    """The filing's own schema, importing dei and the taxonomy from `imports`; with `dims`, the
+    combined filing's axis and members."""
     return (
         '<?xml version="1.0"?><xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"'
+        ' xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldt="http://xbrl.org/2005/xbrldt"'
         ' targetNamespace="http://example.com/q" elementFormDefault="qualified">'
         f'<xs:import namespace="http://xbrl.sec.gov/dei/2024" schemaLocation="{DEI}"/>'
-        f'<xs:import namespace="http://fasb.org/test/2024" schemaLocation="{imports}"/></xs:schema>'
+        f'<xs:import namespace="http://fasb.org/test/2024" schemaLocation="{imports}"/>'
+        + (XBRLDT if dims else "")
+        + "</xs:schema>"
     ).encode()
 
 
-def context(cid: str, start: str, end: str) -> str:
+def context(cid: str, start: str, end: str, member: str = "") -> str:
+    segment = (
+        '<xbrli:segment><xbrldi:explicitMember dimension="q:LegalEntityAxis">'
+        f"q:{member}</xbrldi:explicitMember></xbrli:segment>"
+        if member
+        else ""
+    )
     return (
         f'<xbrli:context id="{cid}"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">'
-        f"0007654321</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>{start}"
-        f"</xbrli:startDate><xbrli:endDate>{end}</xbrli:endDate></xbrli:period></xbrli:context>"
+        f"0007654321</xbrli:identifier>{segment}</xbrli:entity><xbrli:period><xbrli:startDate>"
+        f"{start}</xbrli:startDate><xbrli:endDate>{end}</xbrli:endDate></xbrli:period>"
+        "</xbrli:context>"
     )
 
 
-def instance(facts: list[tuple[str, str]], dei: bool = True, linkbase: str = "") -> bytes:
+def instance(
+    facts: list[tuple[str, str]], dei: bool = True, linkbase: str = "", ciks: str = ""
+) -> bytes:
     """A filing for fiscal 2025 (FY): its fourth quarter, third quarter and year (the year and the
     fourth quarter end on the same day), and `facts` as (context, value) of test:Revenues; with
-    `linkbase`, a linkbaseRef to that file."""
+    `linkbase`, a linkbaseRef to that file. With `ciks`, a combined filing (4c2): the year also for
+    a co-registrant's member (`sub`) and a member that is not a registrant (`jv`), and `ciks` as
+    dei:EntityCentralIndexKey facts."""
     ref = (
         f'<link:linkbaseRef xlink:type="simple" xlink:href="{linkbase}"'
         ' xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase"/>'
@@ -88,21 +122,54 @@ def instance(facts: list[tuple[str, str]], dei: bool = True, linkbase: str = "")
         f'<test:Revenues contextRef="{c}" unitRef="usd" decimals="-3">{v}</test:Revenues>'
         for c, v in facts
     )
+    combined = (
+        (
+            context("sub", "2025-01-01", "2025-12-31", "SubMember")
+            + context("jv", "2025-01-01", "2025-12-31", "JointVentureMember")
+        )
+        if ciks
+        else ""
+    )
     return (
         '<?xml version="1.0"?>\n<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance"'
         ' xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink"'
         ' xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:test="http://fasb.org/test/2024"'
-        ' xmlns:dei="http://xbrl.sec.gov/dei/2024">'
+        ' xmlns:dei="http://xbrl.sec.gov/dei/2024" xmlns:xbrldi="http://xbrl.org/2006/xbrldi"'
+        ' xmlns:q="http://example.com/q">'
         '<link:schemaRef xlink:type="simple" xlink:href="q.xsd"/>'
         + ref
         + context("q4", "2025-10-01", "2025-12-31")
         + context("q3", "2025-07-01", "2025-09-30")
         + context("ytd", "2025-01-01", "2025-12-31")
+        + combined
         + '<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>'
         + fiscal
+        + ciks
         + revenues
         + "</xbrli:xbrl>\n"
     ).encode()
+
+
+def stated(*pairs: tuple[str, int]) -> str:
+    """dei:EntityCentralIndexKey facts, (context, CIK) each, written as the SEC's ten digits."""
+    return "".join(
+        f'<dei:EntityCentralIndexKey contextRef="{c}">{cik:010d}</dei:EntityCentralIndexKey>'
+        for c, cik in pairs
+    )
+
+
+# A combined filing (4c2, D13): the parent's year, its co-registrant's, and a joint venture's that
+# is no registrant; accepted after D1's moments, so D1 reads none of it
+COMBINED_FACTS = [("ytd", "4800000"), ("sub", "1000000"), ("jv", "50000")]
+COMBINED_AT = "2026-06-01T21:00:00Z"
+
+
+def combined(ciks: str) -> dict[str, bytes | str]:
+    return {
+        "q.htm": b"<html><p>q</p></html>",
+        "q_htm.xml": instance(COMBINED_FACTS, ciks=ciks),
+        "q.xsd": company(dims=True),
+    }
 
 
 # The values D1 reads back (run.sh): the filing of 2026-01-30, and its restatement of 2026-03-02
@@ -131,7 +198,9 @@ LOADED = (
 class Case:
     """A filing's files on disk (a str starting with `link:` is a symbolic link), a change to its
     contract, its acceptance time and form, the job row as written, and the end it must reach
-    (status, attempts, reason parts of which one must appear)."""
+    (status, attempts, reason parts of which one must appear). With `filers`, a version-2 contract
+    with those filers (4c), and the filing's files in ref.filing_files (`just reload` hashes them);
+    without, version 1 as before 4c."""
 
     status: str
     attempts: int
@@ -142,6 +211,7 @@ class Case:
     row_attempts: int = 0
     known_at: str = KNOWN_AT
     form: str = "10-K"
+    filers: tuple[int, ...] = ()
 
 
 CASES = {
@@ -220,6 +290,38 @@ CASES = {
         ("q_htm.xml: a reference refused (not an XML file of the job: q.htm",),
         files={**GOOD, "q_htm.xml": instance(ORIGINAL, linkbase="q.htm")},
     ),
+    # Whose facts (4c2, D13). Both companies in the SEC's header: the parent's year and the joint
+    # venture's under the parent, the co-registrant's under its own CIK without its member
+    17: Case(
+        "done",
+        1,
+        ("3 numeric facts; 3 facts loaded, 0 already stored",),
+        files=combined(stated(("ytd", CIK), ("sub", SUB))),
+        known_at=COMBINED_AT,
+        filers=(CIK, SUB),
+    ),
+    # The co-registrant missing from the header (Revlon's case, the owner's choice of 2026-12-06):
+    # every fact the parent's, the member kept, the CIK named in the reason
+    18: Case(
+        "done",
+        1,
+        (
+            "3 facts loaded, 0 already stored; co-registrant CIK 7654322 not among the SEC's"
+            " filers: its member kept as a dimension of the parent's facts",
+        ),
+        files=combined(stated(("ytd", CIK), ("sub", SUB))),
+        known_at=COMBINED_AT,
+        filers=(CIK,),
+    ),
+    # A parent the header does not list: no fact is given to a company that did not file it
+    19: Case(
+        "failed",
+        1,
+        ("not loaded: its CIK 7654399 is not one of the filers in the SEC's header",),
+        files=combined(stated(("ytd", 7654399), ("sub", SUB))),
+        known_at=COMBINED_AT,
+        filers=(CIK, SUB),
+    ),
 }
 
 
@@ -267,20 +369,29 @@ def prepare(raw: Path) -> str:
         folder = raw / str(CIK) / acc
         folder.mkdir(parents=True, exist_ok=True)
         filed = case.known_at[:10]
-        contract = {
-            "version": 1,
+        files = _files(folder, case)
+        contract: dict[str, object] = {
+            "version": 2 if case.filers else 1,
             "accession_no": acc,
             "cik": CIK,
             "form": case.form,
             "known_at": case.known_at,
             "filed_date": filed,
-            "files": _files(folder, case),
+            "files": files,
         }
+        if case.filers:
+            contract["filers"] = [{"cik": c} for c in case.filers]
         started = "now() - interval '2 hours'" if case.row_status == "running" else "null"
         sql.append(
             f"insert into ref.filings values ('{acc}', {CIK}, '{case.form}', "  # noqa: S608
             f"'{case.known_at}', '{filed}', null, now());"
         )
+        if case.filers:
+            sql.extend(
+                "insert into ref.filing_files values"  # noqa: S608
+                f" ('{acc}', '{f['name']}', '{f['kind']}', '{f['sha256']}', {f['size']});"
+                for f in files
+            )
         sql.append(
             "insert into ingest_ops.job_runs"  # noqa: S608
             " (accession_no, contract, status, attempts, created_at, started_at)"

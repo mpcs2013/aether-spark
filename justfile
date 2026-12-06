@@ -97,6 +97,12 @@ retry-failed:
 filers-backfill:
     bash deploy/compose/stack/filers-backfill.sh
 
+# The listed filings loaded again under the current rules, once, by name (data-plane.md, 4c2; after
+# `just up`): checks, raw files hashed, facts deleted, jobs queued (reload.sh)
+[unix]
+reload list:
+    bash deploy/compose/stack/reload.sh {{ quote(list) }}
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -181,6 +187,12 @@ retry-failed:
 [windows]
 filers-backfill:
     {{ wsl }} filers-backfill
+
+# The listed filings loaded again, in WSL2 (data-plane.md, 4c2; after `just up`; a path relative to
+# the repository, with forward slashes)
+[windows]
+reload list:
+    {{ wsl }} reload {{ quote(list) }}
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

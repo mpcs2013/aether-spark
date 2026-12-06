@@ -17,7 +17,7 @@ import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -40,9 +40,11 @@ COLUMNS = (
     "fact_hash",
 )
 _INSERT = f"INSERT INTO research.facts ({', '.join(COLUMNS)}) FORMAT JSONEachRow"
+# Every company the filing's facts may carry (4c): its filers, the stored-under company among them
 _HASHES = (
     "SELECT fact_hash FROM research.facts"
-    " WHERE cik = {cik:UInt32} AND accession_no = {accession_no:String} FORMAT TabSeparated"
+    " WHERE cik IN {ciks:Array(UInt32)} AND accession_no = {accession_no:String}"
+    " FORMAT TabSeparated"
 )
 _SETTINGS = {"wait_end_of_query": "1", "input_format_parallel_parsing": "0"}
 
@@ -103,9 +105,10 @@ class ClickHouse:
             reason = getattr(error, "reason", error)
             raise StoreUnavailable(f"ClickHouse unreachable: {reason}") from None
 
-    def hashes(self, cik: int, accession_no: str) -> set[str]:
-        """The fact hashes already stored for this filing."""
-        text = self._post(_HASHES, {"cik": str(cik), "accession_no": accession_no})
+    def hashes(self, ciks: Collection[int], accession_no: str) -> set[str]:
+        """The fact hashes already stored for this filing, under any of these companies."""
+        listed = "[" + ",".join(str(int(c)) for c in sorted(set(ciks))) + "]"
+        text = self._post(_HASHES, {"ciks": listed, "accession_no": accession_no})
         return {line for line in text.decode("ascii").splitlines() if line}
 
     def insert(self, rows: Iterable[Mapping[str, Any]]) -> None:

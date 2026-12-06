@@ -52,13 +52,20 @@ def process(settings: Settings, job: jobs.Job, store: facts.FactStore) -> Outcom
         parsed = parse_job(folder, instances[0], settings.taxonomy_dir, limits)
         if not parsed.ok:
             return parsed
-        prepared = facts.prepare(contract, parsed.report, parsed.rows)
+        # A version-1 contract (its header could not be read, 4c1) keeps the stored-under company
+        labelled = not (isinstance(job.contract, dict) and job.contract.get("version") == 1)
+        prepared = facts.prepare(contract, parsed.report, parsed.rows, labelled=labelled)
         inserted, stored = facts.load(store, contract, prepared)
         loaded = f"{inserted} facts loaded, {stored} already stored"
         if prepared.duplicates:
             loaded += f", {prepared.duplicates} equal duplicates loaded once"
         if prepared.conflicting:
             loaded += f", {prepared.conflicting} left out (the same context, different values)"
+        if prepared.not_filers:
+            loaded += (
+                f"; co-registrant CIK {', '.join(map(str, sorted(prepared.not_filers)))} not among"
+                " the SEC's filers: its member kept as a dimension of the parent's facts"
+            )
         return Outcome(True, f"{checked}; {parsed.reason}; {loaded}", parsed.report, parsed.rows)
     except JobRefused as refused:
         return Outcome(False, str(refused))

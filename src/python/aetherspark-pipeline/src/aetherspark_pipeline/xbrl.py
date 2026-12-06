@@ -54,6 +54,25 @@ class Parsed:
     invalid_non_numeric: int = 0
     fiscal_year: int | None = None
     fiscal_period: str | None = None
+    # dei:EntityCentralIndexKey (4c2): in the contexts without dimensions, and per co-registrant
+    # member (the one dimension of the context that states it); the loader checks them against
+    # the SEC's filers (facts.py)
+    default_ciks: set[int] = field(default_factory=set)
+    member_ciks: dict[tuple[str, str], int] = field(default_factory=dict)
+
+
+MAX_CIK = 4294967295  # research.facts.cik is UInt32
+
+
+def cik_of(text: object) -> int:
+    """A stated CIK: 1 to 10 digits, not 0, at most 4294967295; anything else fails the job."""
+    value = str(text).strip()
+    if not (1 <= len(value) <= 10 and value.isascii() and value.isdigit()):
+        raise LoadFailed(f"dei:EntityCentralIndexKey {value[:20]!r} is not a CIK")
+    cik = int(value)
+    if not 0 < cik <= MAX_CIK:
+        raise LoadFailed(f"dei:EntityCentralIndexKey {value!r} is out of range")
+    return cik
 
 
 def _text_date(context: Any, tag: str) -> dt.date | None:
@@ -168,6 +187,24 @@ def _tolerated(model: Any, record: Any) -> bool:
     return True
 
 
+def _stated_cik(parsed: Parsed, fact: Any) -> None:
+    """Records a dei:EntityCentralIndexKey by its context: none (the parent's), or one member (a
+    co-registrant's, keyed as the facts' dimensions are); one member stating two CIKs, or a CIK in
+    a context of several dimensions, fails the job."""
+    cik = cik_of(fact.value)
+    pairs = _dimensions(fact.context)
+    if not pairs:
+        parsed.default_ciks.add(cik)
+        return
+    if len(pairs) > 1:
+        raise LoadFailed(
+            f"dei:EntityCentralIndexKey {cik} is stated in a context of {len(pairs)} dimensions"
+        )
+    known = parsed.member_ciks.setdefault(pairs[0], cik)
+    if known != cik:
+        raise LoadFailed(f"the member {pairs[0][1]} states two CIKs: {known}, {cik}")
+
+
 def _facts(model: Any) -> Parsed:
     parsed = Parsed()
     for fact in model.facts:
@@ -182,6 +219,8 @@ def _facts(model: Any) -> Parsed:
                     parsed.fiscal_year = int(year)
             elif name.localName == "DocumentFiscalPeriodFocus" and fact.value:
                 parsed.fiscal_period = str(fact.value).strip()
+            elif name.localName == "EntityCentralIndexKey" and not fact.isNil:
+                _stated_cik(parsed, fact)
         if not fact.isNumeric:
             parsed.non_numeric += 1
             continue

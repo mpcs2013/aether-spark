@@ -14,17 +14,25 @@ owner_logged() {
     local name=$1
     shift
     local dir="${AETHERSPARK_LOG_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd -P)/logs}"
-    local file status=0 statuses
+    local file status=0 statuses tries=0
     if ! (umask 077 && mkdir -p "$dir") || [ ! -w "$dir" ]; then
         echo "$name: cannot write its log to $dir; nothing was run" >&2
         return 3
     fi
-    file="$dir/$name-$(date -u +%Y%m%dT%H%M%SZ).log"
-    # Never over an earlier log (two runs within the same second): noclobber
-    (umask 077 && set -C && : >"$file") 2>/dev/null || {
-        echo "$name: cannot create $file (or it exists already); nothing was run" >&2
-        return 3
-    }
+    # Never over an earlier log: noclobber. A run within the same second as the last one (the stack
+    # test's runs on CI, PR #186; the owner's quick second try) waits for the next second's name;
+    # four tries half a second apart span more than one second
+    until
+        file="$dir/$name-$(date -u +%Y%m%dT%H%M%SZ).log"
+        (umask 077 && set -C && : >"$file") 2>/dev/null
+    do
+        tries=$((tries + 1))
+        if [ "$tries" -ge 4 ]; then
+            echo "$name: cannot create $file (or it exists already); nothing was run" >&2
+            return 3
+        fi
+        sleep 0.5
+    done
     # PIPESTATUS is read inside the || block, before any other command replaces it
     "$@" 2>&1 | tee -a "$file" || {
         statuses=("${PIPESTATUS[@]}")
