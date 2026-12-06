@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from typing import Any
 
 import pytest
@@ -46,11 +46,11 @@ class Store:
         self.rows: list[dict[str, Any]] = []
         self.inserts = 0
 
-    def hashes(self, cik: int, accession_no: str) -> set[str]:
+    def hashes(self, ciks: Collection[int], accession_no: str) -> set[str]:
         return {
             r["fact_hash"]
             for r in self.rows
-            if (r["cik"], r["accession_no"]) == (cik, accession_no)
+            if r["cik"] in ciks and r["accession_no"] == accession_no
         }
 
     def insert(self, rows: Iterable[Mapping[str, Any]]) -> None:
@@ -166,3 +166,133 @@ def test_a_partly_stored_filing_gets_only_its_missing_rows() -> None:
 
     assert load(store, JOB, prepared) == (1, 1)
     assert [r["unit"] for r in store.rows] == ["iso4217:USD", "shares"]
+
+
+# Whose facts (4c2, D13): a combined filing of a made-up parent (1111111) and co-registrant
+# (2222222), stored under the co-registrant as Dow Chemical's are; members modelled on Dow's
+PARENT, SUB, OTHER = 1111111, 2222222, 3333333
+SUB_PAIR = ["dei:LegalEntityAxis", "co:SubMember"]
+NON_REGISTRANT = ["dei:LegalEntityAxis", "co:JointVentureMember"]
+COMBINED = FilingJob.model_validate(
+    {
+        **JOB.model_dump(mode="json"),
+        "accession_no": "0001111111-24-000010",
+        "cik": SUB,
+        "filers": [{"cik": PARENT}, {"cik": SUB}],
+    }
+)
+STATED = {**REPORT, "default_ciks": [PARENT], "member_ciks": [[*SUB_PAIR, SUB]]}
+
+
+def by_cik(prepared: Any) -> dict[int, list[dict[str, Any]]]:
+    out: dict[int, list[dict[str, Any]]] = {}
+    for row in prepared.rows:
+        out.setdefault(row["cik"], []).append(row)
+    return out
+
+
+def test_each_fact_carries_the_company_it_describes() -> None:
+    prepared = prepare(
+        COMBINED,
+        STATED,
+        [
+            fact("100"),  # the parent's
+            fact("40", dimensions=[SUB_PAIR]),  # the co-registrant's
+            fact("40", dimensions=[SUB_PAIR, ["co:SegmentAxis", "co:EuropeMember"]]),
+            fact("5", dimensions=[NON_REGISTRANT]),  # a member that is not a registrant
+        ],
+    )
+
+    rows = by_cik(prepared)
+    assert sorted(rows) == [PARENT, SUB]
+    parent = {r["value"]: r["dimensions"] for r in rows[PARENT]}
+    assert parent == {
+        "100.000000": [],
+        "5.000000": [{"axis": "dei:LegalEntityAxis", "member": "co:JointVentureMember"}],
+    }
+    # The co-registrant's facts lose that one dimension, and only that one
+    sub = sorted((r["dimensions"] for r in rows[SUB]), key=len)
+    assert sub == [[], [{"axis": "co:SegmentAxis", "member": "co:EuropeMember"}]]
+    assert prepared.not_filers == frozenset()
+
+
+def test_the_hash_is_of_the_context_as_reported_member_included() -> None:
+    (row,) = prepare(COMBINED, STATED, [fact("40", dimensions=[SUB_PAIR])]).rows
+    reported = {**json.loads(fact("40", dimensions=[SUB_PAIR])), "value": "40.000000"}
+
+    assert row["dimensions"] == []
+    assert row["fact_hash"] == fact_hash(COMBINED.accession_no, reported)
+
+
+def test_a_parents_and_a_co_registrants_fact_for_one_line_stay_two_rows() -> None:
+    for sub_value in ("100", "40"):  # equal and different
+        prepared = prepare(COMBINED, STATED, [fact("100"), fact(sub_value, dimensions=[SUB_PAIR])])
+        assert (prepared.duplicates, prepared.conflicting) == (0, 0)
+        assert sorted(r["cik"] for r in prepared.rows) == [PARENT, SUB]
+        assert len({r["fact_hash"] for r in prepared.rows}) == 2
+
+
+def test_a_co_registrant_the_sec_does_not_list_stays_a_dimension_of_the_parent() -> None:
+    # Revlon's combined filings of 2019-2021 name Revlon Consumer Products; their SEC headers list
+    # only Revlon, Inc. (the owner's choice of 2026-12-06)
+    only_parent = COMBINED.model_copy(update={"filers": COMBINED.filers[:1], "cik": PARENT})
+    prepared = prepare(only_parent, STATED, [fact("100"), fact("40", dimensions=[SUB_PAIR])])
+
+    assert [r["cik"] for r in prepared.rows] == [PARENT, PARENT]
+    kept = [r["dimensions"] for r in prepared.rows if r["value"] == "40.000000"]
+    assert kept == [[{"axis": "dei:LegalEntityAxis", "member": "co:SubMember"}]]
+    assert prepared.not_filers == frozenset({SUB})
+
+
+@pytest.mark.parametrize(
+    ("report", "message"),
+    [
+        ({"default_ciks": [OTHER]}, "its CIK 3333333 is not one of the filers in the SEC's header"),
+        (
+            {"default_ciks": [PARENT, SUB]},
+            "its contexts without dimensions state different CIKs: 1111111, 2222222",
+        ),
+        ({"default_ciks": ["1111111"]}, "the child's CIKs of the contexts without dimensions"),
+        ({"member_ciks": [[*SUB_PAIR, "2222222"]]}, "the child's co-registrant CIKs do not hold"),
+    ],
+)
+def test_no_fact_is_given_to_a_company_that_did_not_file(
+    report: dict[str, Any], message: str
+) -> None:
+    with pytest.raises(LoadRefused, match=re.escape(message)):
+        prepare(COMBINED, {**STATED, **report}, [fact("100")])
+
+
+def test_a_fact_naming_two_co_registrants_fails_the_job() -> None:
+    three = COMBINED.model_copy(update={"filers": [*COMBINED.filers, *JOB.filers]})
+    other_pair = ["co:OtherAxis", "co:OtherSubMember"]
+    report = {**STATED, "member_ciks": [[*SUB_PAIR, SUB], [*other_pair, JOB.cik]]}
+
+    with pytest.raises(LoadRefused, match="a fact names two co-registrants' members"):
+        prepare(three, report, [fact("1", dimensions=[other_pair, SUB_PAIR])])
+
+
+def test_a_filing_that_states_no_cik_keeps_the_stored_under_company() -> None:
+    (row,) = prepare(COMBINED, REPORT, [fact("100")]).rows
+
+    assert row["cik"] == SUB
+
+
+def test_a_version_1_contract_keeps_the_stored_under_company_for_every_fact() -> None:
+    prepared = prepare(
+        COMBINED, STATED, [fact("100"), fact("40", dimensions=[SUB_PAIR])], labelled=False
+    )
+
+    assert [r["cik"] for r in prepared.rows] == [SUB, SUB]
+    assert prepared.rows[1]["dimensions"] == [
+        {"axis": "dei:LegalEntityAxis", "member": "co:SubMember"}
+    ]
+
+
+def test_a_second_load_of_a_combined_filing_adds_nothing_under_either_company() -> None:
+    store = Store()
+    prepared = prepare(COMBINED, STATED, [fact("100"), fact("40", dimensions=[SUB_PAIR])])
+
+    assert load(store, COMBINED, prepared) == (2, 0)
+    assert load(store, COMBINED, prepared) == (0, 2)
+    assert {r["cik"] for r in store.rows} == {PARENT, SUB}

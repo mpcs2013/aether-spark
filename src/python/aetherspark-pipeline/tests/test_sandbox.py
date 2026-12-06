@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import sys
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -168,12 +168,12 @@ class FakeStore:
     def __init__(self) -> None:
         self.inserts: list[list[dict[str, Any]]] = []
 
-    def hashes(self, cik: int, accession_no: str) -> set[str]:
+    def hashes(self, ciks: Collection[int], accession_no: str) -> set[str]:
         return {
             r["fact_hash"]
             for rows in self.inserts
             for r in rows
-            if (r["cik"], r["accession_no"]) == (cik, accession_no)
+            if r["cik"] in ciks and r["accession_no"] == accession_no
         }
 
     def insert(self, rows: Iterable[Mapping[str, Any]]) -> None:
@@ -249,7 +249,7 @@ def test_a_filing_without_its_fiscal_period_is_not_loaded(tmp_path: Path) -> Non
 
 def test_a_store_that_does_not_answer_gives_the_job_back(tmp_path: Path) -> None:
     class Down(FakeStore):
-        def hashes(self, cik: int, accession_no: str) -> set[str]:
+        def hashes(self, ciks: Collection[int], accession_no: str) -> set[str]:
             raise StoreUnavailable("ClickHouse unreachable: refused")
 
     settings = worker_settings(tmp_path)

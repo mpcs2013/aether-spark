@@ -1017,7 +1017,19 @@ pipeline_results() {
     owner_sql "select accession_no || '|' || status || '|' || attempts || '|' || coalesce(reason, '') from ingest_ops.job_runs where accession_no like '0007654321-%' order by accession_no" \
         >"$work/pipeline-results.txt" && pipeline_jobs check "$work/pipeline-results.txt"
 }
-check "each job ends as its case says: 3 facts loaded; a changed file, a traversing name, a link to the worker's own secret, an entity bomb, a remote DTD, a missing file fail with their reasons; a stuck job is queued again once, then fails; a taxonomy file the store lacks, an import out of the job folder, an import from another host, a link to the filing's own .htm document fail; equal duplicates load once, different values for one context are left out; a filing without its fiscal year fails (D5, D6)" pipeline_results
+check "each job ends as its case says: 3 facts loaded; a changed file, a traversing name, a link to the worker's own secret, an entity bomb, a remote DTD, a missing file fail with their reasons; a stuck job is queued again once, then fails; a taxonomy file the store lacks, an import out of the job folder, an import from another host, a link to the filing's own .htm document fail; equal duplicates load once, different values for one context are left out; a filing without its fiscal year fails; combined filings load or fail by their filers (D5, D6, D13)" pipeline_results
+# D13 (4c2): whose facts, read back from research.facts per combined filing (pipeline_jobs.py, cases
+# 17 to 19) as a sorted 'cik:axis=member' list
+combined_rows() { # case number, then the expected list
+    local got
+    got="$(owner_ch "SELECT arrayStringConcat(arraySort(groupArray(concat(toString(cik), ':', arrayStringConcat(arrayMap(d -> concat(d.1, '=', d.2), dimensions), ',')))), ' ') FROM research.facts WHERE accession_no = '$(printf '0007654321-26-%06d' "$1")'")" || return 1
+    [ "$got" = "$2" ] || { echo "case $1: $got"; return 1; }
+}
+check "D13: a combined filing's facts carry the company each describes: the co-registrant's under its own CIK without its member, a joint venture's a dimension of the parent's" \
+    combined_rows 17 "7654321: 7654321:q:LegalEntityAxis=q:JointVentureMember 7654322:"
+check "D13: a co-registrant the SEC's header does not list stays a dimension of the parent's fact (Revlon's case, the owner's choice of 2026-12-06)" \
+    combined_rows 18 "7654321: 7654321:q:LegalEntityAxis=q:JointVentureMember 7654321:q:LegalEntityAxis=q:SubMember"
+check "D13: a filing whose own CIK the header does not list loads nothing" combined_rows 19 ""
 # D1, point in time, through the view every reader uses (migration 0002): before the first filing
 # nothing; from its acceptance its three values, the quarter and the year that end the same day both
 # among them; after the restatement the restated values; both versions stay in research.facts
@@ -1047,7 +1059,7 @@ never_later() { # for each moment, no fact accepted after it
 check "D1: at none of six moments does the view return a fact accepted later" never_later
 # D2: the same filings processed again leave research.facts as it was (count and a hash of every
 # row) and each job says it loaded nothing new
-facts_digest() { owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE cik = 7654321"; }
+facts_digest() { owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE cik IN (7654321, 7654322)"; }
 pipeline_again() {
     local before after nothing
     before="$(facts_digest)" || return 1
@@ -1056,9 +1068,9 @@ pipeline_again() {
     after="$(facts_digest)" || return 1
     [ "$before" = "$after" ] || { echo "facts before: $before, after: $after"; return 1; }
     nothing="$(owner_sql "select count(*) from ingest_ops.job_runs where accession_no like '0007654321-%' and status = 'done' and reason like '%; 0 facts loaded, %'")"
-    [ "$nothing" = 4 ] || { echo "jobs done again without new facts: $nothing of 4"; return 1; }
+    [ "$nothing" = 6 ] || { echo "jobs done again without new facts: $nothing of 6"; return 1; }
 }
-check "D2: the four loaded filings processed again: research.facts unchanged (count and row hash), each job loads 0 new facts" pipeline_again
+check "D2: the six loaded filings processed again, two of them combined: research.facts unchanged (count and row hash), each job loads 0 new facts" pipeline_again
 # just retry-failed: every failed job back to the queue and processed again; done jobs untouched
 pipeline_retry() {
     local failed mark out again untouched
@@ -1074,6 +1086,59 @@ pipeline_retry() {
     [ "$untouched" = "$failed" ] || { echo "jobs started after the retry: $untouched, failed before: $failed"; return 1; }
 }
 check "just retry-failed queues every failed job again and the worker processes each once more; done jobs stay as they were" pipeline_retry
+# just reload (4c2, reload.sh): each refusal deletes nothing and queues nothing; a good run on the
+# combined filing (case 17) hashes, deletes, checks and queues in that order, and the worker loads the
+# same facts again (D2 holds)
+c17=0007654321-26-000017
+reload_() { AETHERSPARK_LOG_DIR="$work/logs" bash "$repo/deploy/compose/stack/reload.sh" "$@"; }
+c17_rows() { owner_ch "SELECT count(), sum(cityHash64(cik, concept, value, dimensions, fact_hash)) FROM research.facts WHERE accession_no = '$c17'"; }
+c17_before="$(c17_rows)"
+reload_refuses() { # the list file's content, then the message expected
+    local out
+    printf '%s' "$1" >"$work/reload.txt"
+    out="$(reload_ "$work/reload.txt" 2>&1)" && { echo "accepted: $out"; return 1; }
+    case $out in *"$2"*) ;; *) echo "output: $out"; return 1 ;; esac
+    [ "$(c17_rows)" = "$c17_before" ] || { echo "case 17's facts changed"; return 1; }
+    [ "$(owner_sql "select status from ingest_ops.job_runs where accession_no = '$c17'")" != queued ] \
+        || { echo "case 17's job queued"; return 1; }
+}
+check "just reload refuses an empty list" reload_refuses "" "the list is empty"
+check "... a line that is not an accession number" reload_refuses "$c17 x"$'\n' "line 1 is not an accession number"
+check "... a filing that is not stored" reload_refuses "0007654321-26-000099"$'\n' "0007654321-26-000099: not a stored filing"
+check "... a filing named twice" reload_refuses "$c17"$'\n'"$c17"$'\n' "the list names a filing twice"
+reload_refuses_running() {
+    local status=0
+    owner_sql "update ingest_ops.job_runs set status = 'running', started_at = now() where accession_no = '$c17'" >/dev/null || return 1
+    reload_refuses "$c17"$'\n' "$c17: its job is running" || status=1
+    owner_sql "update ingest_ops.job_runs set status = 'done' where accession_no = '$c17'" >/dev/null || status=1
+    return "$status"
+}
+check "... a filing whose job is running" reload_refuses_running
+reload_refuses_changed() {
+    local file="$work/raw/7654321/$c17/q.htm" status=0
+    cp "$file" "$work/q.htm.saved" && printf 'x' >>"$file" || return 1
+    reload_refuses "$c17"$'\n' "$c17: q.htm differs from its recorded SHA-256" || status=1
+    cp "$work/q.htm.saved" "$file" || status=1
+    return "$status"
+}
+check "... a filing whose raw file changed (the whole run refused)" reload_refuses_changed
+reload_good() {
+    local out n prev=0 phrase
+    printf '%s\n' "$c17" >"$work/reload.txt"
+    out="$(reload_ "$work/reload.txt" 2>&1)" || { echo "$out" | tail -8; return 1; }
+    for phrase in "3 raw files hashed, all as recorded" "3 rows to delete in total" \
+        "0 rows left for the listed filings" "1 jobs queued again"; do
+        n="$(printf '%s\n' "$out" | grep -nF "$phrase" | head -1 | cut -d: -f1)"
+        [ -n "$n" ] && [ "$n" -gt "$prev" ] || { echo "not in order: $phrase"; printf '%s\n' "$out"; return 1; }
+        prev=$n
+    done
+    pipeline_settled || return 1
+    [ "$(c17_rows)" = "$c17_before" ] || { echo "case 17 after the reload: $(c17_rows), before: $c17_before"; return 1; }
+    [ "$(owner_sql "select count(*) from ingest_ops.job_runs where accession_no = '$c17' and status = 'done' and reason like '%; 3 facts loaded, 0 already stored%'")" = 1 ] \
+        || { echo "job: $(owner_sql "select status || ' ' || reason from ingest_ops.job_runs where accession_no = '$c17'")"; return 1; }
+    ls "$work"/logs/reload-*.log >/dev/null 2>&1 || { echo "no log in $work/logs"; return 1; }
+}
+check "just reload: a good run hashes, deletes, checks 0 rows and queues, in that order; the worker loads the same facts again (D2); its output kept in a log" reload_good
 pipeline_alive() {
     [ "$(docker inspect -f '{{.State.Health.Status}} {{.RestartCount}}' "$(dc ps -q pipeline)")" = "healthy 0" ]
 }
@@ -1112,9 +1177,10 @@ check "no secret value in the worker's process environments, inspect output or l
 pipeline_down() { # the store emptied as it was, so the restart below leaves the pipeline out again
     dc rm -sf pipeline >/dev/null 2>&1
     owner_sql "delete from ingest_ops.job_runs where accession_no like '0007654321-%';
+        delete from ref.filing_files where accession_no like '0007654321-%';
         delete from ref.filings where cik = 7654321; delete from ref.issuers where cik = 7654321" >/dev/null \
         && rm -rf "$work/raw/7654321" "$work/taxonomies/https" "$work/taxonomies/MANIFEST.sha256" \
-            "$work/pipeline-jobs.sql" "$work/pipeline-results.txt"
+            "$work/pipeline-jobs.sql" "$work/pipeline-results.txt" "$work/reload.txt" "$work/q.htm.saved"
 }
 check "the worker is removed with its test jobs and files" pipeline_down
 

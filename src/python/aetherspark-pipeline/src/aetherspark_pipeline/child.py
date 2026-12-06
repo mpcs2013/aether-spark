@@ -174,6 +174,9 @@ def main(argv: list[str]) -> int:
         "facts": len(parsed.rows),
         "fiscal_year": parsed.fiscal_year,
         "fiscal_period": parsed.fiscal_period,
+        # Whose facts (4c2): the filing's own statements; the loader checks them (facts.py)
+        "default_ciks": sorted(parsed.default_ciks),
+        "member_ciks": [[a, m, c] for (a, m), c in sorted(parsed.member_ciks.items())],
     }
     out = sys.stdout
     out.write(json.dumps(report) + "\n")

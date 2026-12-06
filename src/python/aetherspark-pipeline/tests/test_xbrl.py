@@ -5,6 +5,7 @@ file."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -103,6 +104,8 @@ DEI_SCHEMA = """<?xml version="1.0"?>
  <xs:element name="DocumentFiscalYearFocus" id="dei_DocumentFiscalYearFocus"
    type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
  <xs:element name="DocumentFiscalPeriodFocus" id="dei_DocumentFiscalPeriodFocus"
+   type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+ <xs:element name="EntityCentralIndexKey" id="dei_EntityCentralIndexKey"
    type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
 </xs:schema>
 """
@@ -397,4 +400,67 @@ def test_arelle_loading_a_job_file_the_pre_parse_did_not_check_fails_the_load(
     _link_to_htm(folder)
 
     with pytest.raises(LoadFailed, match="neither an XML file of the job nor a taxonomy file"):
+        load(folder, "co-20241231_htm.xml", store)
+
+
+def instance_ciks(*stated: tuple[str, str]) -> str:
+    """instance_dei with dei:EntityCentralIndexKey facts: (context id, CIK text) each."""
+    facts = "".join(
+        f'<dei:EntityCentralIndexKey contextRef="{c}">{v}</dei:EntityCentralIndexKey>'
+        for c, v in stated
+    )
+    return instance_dei().replace("</xbrli:xbrl>", facts + "</xbrli:xbrl>")
+
+
+def ciks_job(job: tuple[Path, Path], text: str) -> tuple[Path, Path]:
+    folder, store = job
+    put(store, DEI, DEI_SCHEMA)
+    (folder / "co-20241231.xsd").write_text(COMPANY_DEI, encoding="utf-8")
+    write_instance(folder, text)
+    return folder, store
+
+
+def test_the_child_reads_whose_facts_the_filing_states(job: tuple[Path, Path]) -> None:
+    # 4c2: the parent's CIK in a context without dimensions, a co-registrant's in its member's
+    # context; the loader checks both against the SEC's filers (facts.py)
+    folder, store = ciks_job(job, instance_ciks(("fy", "0001234567"), ("eu", "7654321")))
+
+    parsed = load(folder, "co-20241231_htm.xml", store)
+
+    assert parsed.default_ciks == {1234567}
+    assert parsed.member_ciks == {("co:SegmentAxis", "co:EuropeMember"): 7654321}
+    assert len(parsed.rows) == 3  # the facts themselves are unchanged here
+
+
+def test_a_filing_that_states_no_cik_leaves_it_to_the_contract(job: tuple[Path, Path]) -> None:
+    folder, store = ciks_job(job, instance_ciks())
+
+    parsed = load(folder, "co-20241231_htm.xml", store)
+
+    assert (parsed.default_ciks, parsed.member_ciks) == (set(), {})
+
+
+@pytest.mark.parametrize(
+    ("value", "message"),
+    [
+        ("0", "'0' is out of range"),
+        ("0000000000", "'0000000000' is out of range"),
+        ("12345678901", "'12345678901' is not a CIK"),
+        ("4294967296", "'4294967296' is out of range"),
+        ("12-34", "'12-34' is not a CIK"),
+    ],
+)
+def test_a_stated_cik_that_is_not_one_fails_the_load(
+    job: tuple[Path, Path], value: str, message: str
+) -> None:
+    folder, store = ciks_job(job, instance_ciks(("fy", value)))
+
+    with pytest.raises(LoadFailed, match=re.escape(message)):
+        load(folder, "co-20241231_htm.xml", store)
+
+
+def test_one_member_stating_two_ciks_fails_the_load(job: tuple[Path, Path]) -> None:
+    folder, store = ciks_job(job, instance_ciks(("eu", "7654321"), ("eu", "7654322")))
+
+    with pytest.raises(LoadFailed, match="co:EuropeMember states two CIKs: 7654321, 7654322"):
         load(folder, "co-20241231_htm.xml", store)

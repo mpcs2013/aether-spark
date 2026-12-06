@@ -66,13 +66,20 @@ def test_the_hashes_query_is_parameterized_and_signed_in(
     opener = Opener(b"a" * 64 + b"\n" + b"b" * 64 + b"\n")
     use(monkeypatch, client, opener)
 
-    assert client.hashes(320193, "0000320193-24-000123") == {"a" * 64, "b" * 64}
+    # Every company the filing's facts may carry (4c), each once and in order
+    assert client.hashes([1652044, 1288776, 1652044], "0001652044-16-000012") == {
+        "a" * 64,
+        "b" * 64,
+    }
 
     (request,) = opener.requests
     assert request.full_url.startswith("https://clickhouse.svc.aether.localhost:8443/?")
     q = query_of(request)
-    assert "{cik:UInt32}" in q["query"][0] and "{accession_no:String}" in q["query"][0]
-    assert (q["param_cik"], q["param_accession_no"]) == (["320193"], ["0000320193-24-000123"])
+    assert "{ciks:Array(UInt32)}" in q["query"][0] and "{accession_no:String}" in q["query"][0]
+    assert (q["param_ciks"], q["param_accession_no"]) == (
+        ["[1288776,1652044]"],
+        ["0001652044-16-000012"],
+    )
     assert request.get_header("X-clickhouse-user") == "pipeline"
     assert request.get_header("X-clickhouse-key") == "s3cret"  # in a header, never in the URL
     assert "s3cret" not in request.full_url
@@ -138,7 +145,7 @@ def test_errors_tell_a_store_that_is_down_from_a_refusal(
 ) -> None:
     use(monkeypatch, client, Opener(error))
     with pytest.raises(kind, match=text) as raised:
-        client.hashes(1, "0000000001-24-000001")
+        client.hashes([1], "0000000001-24-000001")
     assert "s3cret" not in str(raised.value)
     assert "\n" not in str(raised.value)
 
