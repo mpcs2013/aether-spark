@@ -92,6 +92,28 @@ up_report() {
                 ;;
         esac
     done
+    # The TLS servers on the data networks, checked as their clients check them: chain to the
+    # stack's root, the name, and the certificate served being the one in the volume. After C9b's new
+    # intermediate the ingester refused postgres-data's certificate, and nothing said why (#188)
+    if [ -f "$work/pg/root.crt" ]; then
+        echo "--- the TLS servers now (tls.py against the stack's root: ok, or the reason):"
+        up_tls postgres-data ingest postgres-data-tls "${pgd:-}" 5432 yes
+        up_tls clickhouse ingest clickhouse-tls "${ch:-}" 9440 no
+        up_tls postgres-auth db-auth postgres-auth-tls "${pg:-}" 5432 yes
+        echo "the CA: $(ca status 2>&1 | tr '\n' ' ' | cut -c1-300)"
+    fi
+}
+up_tls() { # service, network, certificate volume, host (empty: not set up yet), port, postgres
+    local out
+    [ -n "$4" ] || return 0
+    if out="$(tls_py "$2" "$3" "$4" "$5" "$6" /test/root.crt 2>&1)"; then
+        echo "$1: ok"
+    else
+        echo "$1: ${out##*$'\n'}"
+    fi
+    on_pki "f=/tls/$1/tls.crt
+        step certificate inspect \$f --short 2>&1 | sed -n '1,4p'
+        step certificate verify \$f --roots /ca-certs/root_ca.crt --host $4 >/dev/null 2>&1 && echo '  its file verifies against the root' || echo '  its file does NOT verify against the root'" 2>&1
 }
 # The Spark's boot service (aetherspark-stack.service, docs/architecture/cutover.md) gives its scripts
 # no HOME, no XDG_RUNTIME_DIR and no login environment: systemd's default PATH and only the stack's
