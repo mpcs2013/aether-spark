@@ -33,12 +33,23 @@ builder.Services.AddHostedService<WalkTimer>();
 
 var host = builder.Build();
 
+// The start's database check, tried again for about a minute while the server cannot be reached or
+// its handshake fails, with the reason written each time (#188)
+Task CheckDatabaseAsync() => StartCheck.RunAsync(
+    ct => SchemaGuard.CheckAsync(host.Services, ct),
+    async e => StartCheck.HandshakeRefused(e)
+        ? await TlsDiagnosis.ProbeAsync(settings.DatabaseHost, settings.DatabasePort, settings.RootCertificateFile, TimeProvider.System, CancellationToken.None).ConfigureAwait(false)
+        : null,
+    Console.Error.WriteLine,
+    (pause, ct) => Task.Delay(pause, ct),
+    CancellationToken.None);
+
 // `just filers-backfill` (data-plane.md, 4c1) runs this command in the running ingester's container:
 // the same database login, SEC contact, proxy and pace; the host's services (walk, Wolverine) are
 // never started, so it does its one job and ends
 if (args is ["filers-backfill"])
 {
-    await SchemaGuard.CheckAsync(host.Services, CancellationToken.None).ConfigureAwait(false);
+    await CheckDatabaseAsync().ConfigureAwait(false);
     _ = host.Services.GetRequiredService<SecIdentity>();
     try
     {
@@ -55,7 +66,7 @@ if (args is ["filers-backfill"])
 // `db-dump`) run at build time without a server
 if (args.Length == 0)
 {
-    await SchemaGuard.CheckAsync(host.Services, CancellationToken.None).ConfigureAwait(false);
+    await CheckDatabaseAsync().ConfigureAwait(false);
 
     // The SEC contact is read and checked now, so a bad one stops the start instead of a walk
     _ = host.Services.GetRequiredService<SecIdentity>();
