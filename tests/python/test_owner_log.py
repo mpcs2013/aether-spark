@@ -9,6 +9,7 @@ import shutil
 import stat
 import subprocess
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -66,6 +67,35 @@ def test_the_commands_exit_status_is_kept_and_the_log_written(tmp_path: Path, st
     [log] = _logs(logs)
     assert log.read_text() == "left at version 1: x\n"
     assert f"demo: exit {status}; the full output is in {log}" in done.stderr
+
+
+def test_runs_within_one_second_each_keep_their_own_log(tmp_path: Path) -> None:
+    # PR #186: the stack test's `just reload` runs followed each other within one second on CI,
+    # and every run after the first was refused
+    logs = tmp_path / "logs"
+    for n in range(3):
+        done = _run(logs, "echo", f"run {n}")
+        assert done.returncode == 0, done.stderr
+    found = _logs(logs)
+    assert len(found) == 3
+    assert sorted(log.read_text() for log in found) == ["run 0\n", "run 1\n", "run 2\n"]
+
+
+def test_an_earlier_log_is_never_written_over(tmp_path: Path) -> None:
+    # Logs already there for every second the helper may try: it refuses and keeps them
+    logs = tmp_path / "logs"
+    logs.mkdir(mode=0o700)
+    now = datetime.now(UTC)
+    taken = [logs / f"demo-{now + timedelta(seconds=s):%Y%m%dT%H%M%SZ}.log" for s in range(-1, 6)]
+    for log in taken:
+        log.write_text("an earlier run\n")
+    marker = tmp_path / "ran"
+    done = _run(logs, "touch", str(marker))
+    assert done.returncode == 3
+    assert not marker.exists()
+    assert "(or it exists already); nothing was run" in done.stderr
+    assert all(log.read_text() == "an earlier run\n" for log in taken)
+    assert _logs(logs) == sorted(taken)
 
 
 @pytest.mark.skipif(getattr(os, "geteuid", lambda: 1)() == 0, reason="root writes anywhere")
