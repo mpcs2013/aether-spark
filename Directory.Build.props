@@ -8,6 +8,10 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <Deterministic>true</Deterministic>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- TreatWarningsAsErrors covers the compiler's warnings, not those a package's build targets
+         raise: Ostium's test-kit guard (an Ostium test kit outside a test project) fails the build
+         (Ostium 0.7.0, exchange O-053) -->
+    <MSBuildWarningsAsErrors>$(MSBuildWarningsAsErrors);OSTIUM0100</MSBuildWarningsAsErrors>
   </PropertyGroup>
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>

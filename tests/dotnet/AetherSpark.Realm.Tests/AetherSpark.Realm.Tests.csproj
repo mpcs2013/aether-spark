@@ -4,6 +4,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
+    <!-- Said outright: xunit.v3 without Microsoft.NET.Test.Sdk does not set it, and Ostium's
+         test-kit guard (OSTIUM0100, 0.7.0) treats a project without it as an application -->
+    <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
     <Using Include="Xunit" />
