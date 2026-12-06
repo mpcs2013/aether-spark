@@ -17,6 +17,6 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.20.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
 
-    <PackageVersion Include="Ostium.Keycloak.Realm" Version="[0.6.1]" />
+        <PackageVersion Include="Ostium.Keycloak.Realm" Version="[0.7.0]" />
   </ItemGroup>
 </Project>

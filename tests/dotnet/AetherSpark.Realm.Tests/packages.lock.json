@@ -4,9 +4,9 @@
     "net10.0": {
       "Ostium.Keycloak.Realm": {
         "type": "Direct",
-        "requested": "[0.6.1, 0.6.1]",
-        "resolved": "0.6.1",
-        "contentHash": "QErk+nmYfP4IODA4v4CAlfSPuBkYyImjg6YiQpqiC3WpmeAiaGQWza0dwKSccHNKMj7yZ0CLXTBy5d/imgi9xA=="
+        "requested": "[0.7.0, 0.7.0]",
+        "resolved": "0.7.0",
+        "contentHash": "0Js71TfMN/jYPNgmajZGyihZQQOvzGEF/XajoATwsAIn84ymG2ykQfbuLaB48J1P15ZgeeWByPpoeItCuGDYvg=="
       },
       "xunit.v3": {
         "type": "Direct",
