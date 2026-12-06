@@ -48,11 +48,14 @@ RUN set -eu; \
     /out/step-ca version; /out/step version
 
 FROM alpine:3.24.4@sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4
-# zlib fixed for CVE-2026-4738 (Critical, 2026-11-08); Alpine 3.24.4 still ships 1.3.2. Drop this
-# line once the base digest carries 1.4 or later. The services run as the stack user (`user:` in
-# Compose); the user created here owns nothing they need.
+# zlib fixed for CVE-2026-4738 (Critical, 2026-11-08); Alpine 3.24.4 still ships 1.3.2. OpenSSL
+# 3.5.10-r0 (2026-12-01) clears nine CVEs the base's OpenSSL has (issue #31, the owner's choice of
+# 2026-12-06), as in clickhouse/Dockerfile. Drop these pins once the base digest carries them. The
+# services run as the stack user (`user:` in Compose); the user created here owns nothing they need.
 ARG ZLIB_VERSION=1.4-r0
-RUN apk add --no-cache "zlib=${ZLIB_VERSION}" && adduser -D -u 1000 step
+ARG OPENSSL_VERSION=3.5.10-r0
+RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
+    && adduser -D -u 1000 step
 COPY --from=build /out/step-ca /out/step /usr/local/bin/
 USER step
 ENV STEPPATH=/home/step
