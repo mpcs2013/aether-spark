@@ -234,15 +234,35 @@ def _private_dir(path: Path) -> None:
     path.chmod(0o700)
 
 
+CLASSIC_KEY = "-pq=false"
+
+
+def _classic(keygen: str) -> list[str]:
+    """age 1.3 and later make a post-quantum hybrid key (age1pq1...) unless asked for a classic
+    X25519 one; age 1.1.1, the Spark's and WSL's, knows no other and no such flag. The store seals
+    to classic keys only, so it asks where its age-keygen offers the flag (its help names it)."""
+    usage = subprocess.run(  # noqa: S603 - fixed tool, no shell
+        [keygen, "--help"], check=False, capture_output=True, text=True
+    )
+    return [CLASSIC_KEY] if CLASSIC_KEY in usage.stdout + usage.stderr else []
+
+
 def _recipient(key: Path) -> str:
     if not key.is_file():
         _private_dir(key.parent)
-        subprocess.run([_tool("age-keygen"), "-o", str(key)], check=True, capture_output=True)  # noqa: S603
+        keygen = _tool("age-keygen")
+        subprocess.run([keygen, *_classic(keygen), "-o", str(key)], check=True, capture_output=True)  # noqa: S603
         key.chmod(0o600)
     out = subprocess.run(  # noqa: S603 - fixed tool, no shell
         [_tool("age-keygen"), "-y", str(key)], check=True, capture_output=True, text=True
     )
-    return out.stdout.strip()
+    recipient = out.stdout.strip()
+    if not AGE_RECIPIENT.match(recipient):
+        raise InputError(
+            f"{key} is not a classic age key (age1..., X25519): the store seals to such keys only,"
+            " which every age version opens; nothing was sealed (docs/runbooks/secrets.md)"
+        )
+    return recipient
 
 
 def extra_recipients() -> list[str]:
