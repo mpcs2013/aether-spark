@@ -702,11 +702,11 @@
       },
       "WolverineFx.RDBMS": {
         "type": "Transitive",
-        "resolved": "6.65.1",
-        "contentHash": "zklh+4haPfQmxYCo5qfXrBe765i5lvjkJ2fY49q8Tk2hdFYiFwrrXxwyKhN8VvG4oQr1r5JSXbBYxaUKu0EJIg==",
+        "resolved": "6.66.1",
+        "contentHash": "+MiWw0jZazV6ah7eaWwZ82WFwdDiRiFphn4krvjuiFStFOqFdlXXQy0iqRojf2Nti7ifaXt34LRcYh6FaVvwgg==",
         "dependencies": {
           "Weasel.Core": "9.50.0",
-          "WolverineFx": "6.65.1"
+          "WolverineFx": "6.66.1"
         }
       },
       "xunit.analyzers": {
@@ -784,8 +784,8 @@
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, )",
           "Microsoft.Extensions.Http.Resilience": "[10.11.1, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )",
-          "WolverineFx": "[6.65.1, )",
-          "WolverineFx.Postgresql": "[6.65.1, )"
+          "WolverineFx": "[6.66.1, )",
+          "WolverineFx.Postgresql": "[6.66.1, )"
         }
       },
       "aetherspark.servicedefaults": {
@@ -894,9 +894,9 @@
       },
       "WolverineFx": {
         "type": "CentralTransitive",
-        "requested": "[6.65.1, )",
-        "resolved": "6.65.1",
-        "contentHash": "e1QGJy/kn+N5T5L40jJFWvj1pyHiXkVT5w2F4yLvnjiDrQmchO+Cyixgbjfvh08WfLm1iYyhjATos0Q024jKSQ==",
+        "requested": "[6.66.1, )",
+        "resolved": "6.66.1",
+        "contentHash": "DHx/zR3dKd3GMB9CwBTf5Nj75AlHwh+cBLyXX2JaDFS/p7XVPwPoC4OasfiwMNBOQvdk5PC8W5VjqOxKBB7SRw==",
         "dependencies": {
           "Cronos": "0.11.0",
           "JasperFx": "2.102.0",
@@ -916,12 +916,12 @@
       },
       "WolverineFx.Postgresql": {
         "type": "CentralTransitive",
-        "requested": "[6.65.1, )",
-        "resolved": "6.65.1",
-        "contentHash": "Qlq8G2hVUR4nJc5d60i8mfVpLSNHXxW21xpXAovzQile+quyCRX3+ll3v6XINvIiUWiY35df7GD44xX65sq32A==",
+        "requested": "[6.66.1, )",
+        "resolved": "6.66.1",
+        "contentHash": "ll5qzRDDS4WQ7WEZ79NuCPgS1nYj0FqsJ2BLLYJEUcu8YOdjb/mREY0VUg6VzyF8c0c5lB60fDtEDfbAludPGQ==",
         "dependencies": {
           "Weasel.Postgresql": "9.50.0",
-          "WolverineFx.RDBMS": "6.65.1"
+          "WolverineFx.RDBMS": "6.66.1"
         }
       }
     }
