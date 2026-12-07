@@ -5,7 +5,7 @@
 # and 141 High fixed findings (scan of 2026-11-11). bcrypt-login (bcrypt-login.go, built in the same
 # module) makes the test's login line, so the image needs no apache2-utils: an exact pin of an Alpine
 # package breaks as soon as Alpine replaces it (2026-11-12). Builds for amd64 and arm64.
-FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 ARG REST_SERVER_VERSION=0.14.0
 ARG REST_SERVER_SHA256=8b3f91d561819ba9bce454505958fcca6d61ecd12e10086954ebfc92ba163ba4
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
@@ -24,7 +24,7 @@ RUN set -eu; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w" -o /out/bcrypt-login ./cmd/bcrypt-login; \
     /out/rest-server --version
 
-FROM alpine:3.24.4@sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib for CVE-2026-4738 and OpenSSL 3.5.10-r0 for nine CVEs of the base's (issue #31), as in the
 # stack's images; drop once the base carries them
 ARG ZLIB_VERSION=1.4-r0
