@@ -4,7 +4,7 @@
 # The start script and pg_hba.conf are mounted from this folder at run time, not copied in.
 # 18.7 (2026-11-18) fixes 38 High findings in 18.6 and carries zlib 1.4-r0, krb5-libs 1.22.3-r0
 # and libxslt 1.1.43-r4 itself, so their pins are gone.
-FROM postgres:18.7-alpine3.24@sha256:ff64c9e3bdf8e2120107d3559de8db314e8305f7e38c5105903c6295876738ff
+FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
 
 # OpenSSL fixed in Alpine, not yet in the base image: 3.5.9-r1 since the scan of 2026-11-19, and
 # 3.5.10-r0 since 2026-12-01 (the owner's choice), which fixes the five later High findings

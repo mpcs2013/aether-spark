@@ -5,7 +5,7 @@
 # The static binary goes onto the stack's pinned Alpine (zlib fixed) because it reads its TLS
 # certificate only at start, and deploy/compose/stack/cert-watch/cert-watch.sh, which restarts it
 # after each renewal, needs a shell. Builds for amd64 and arm64.
-FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 ARG WHOAMI_VERSION=1.12.0
 ARG WHOAMI_SHA256=ed07fcf7005cef51d74e42bc34bfec9e76965fe1efb972d6d28e8ce84ed11e8c
 # Modules with fixed advisories, raised to the scan's fix versions, only upwards; the build fails if
@@ -35,7 +35,7 @@ RUN set -eu; \
     GOFLAGS=-mod=mod go build -trimpath -ldflags "-s -w" -o /out/whoami .; \
     /out/whoami --help 2>&1 | head -1
 
-FROM alpine:3.24.4@sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08), and OpenSSL 3.5.10-r0 (2026-12-01) for nine
 # CVEs of the base's OpenSSL (issue #31, the owner's choice of 2026-12-06); drop once the base
 # carries them
