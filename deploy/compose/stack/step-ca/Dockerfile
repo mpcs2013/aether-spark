@@ -5,7 +5,7 @@
 # the kernel refuses to run with cap_drop: [ALL] and no-new-privileges. This image has neither: two
 # static binaries on Alpine, no curl, no jq, no plugin. Source archives are checked by SHA-256,
 # modules by go.sum and sum.golang.org. Builds for amd64 and arm64.
-FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 ARG STEP_CA_VERSION=0.30.2
 ARG STEP_CA_SHA256=327391f301b79818f2418302516b4f6b41bdf08e38edc9011cc7f1b351e19452
 ARG STEP_CLI_VERSION=0.31.0
@@ -47,7 +47,7 @@ RUN set -eu; \
         -o /out/step ./cmd/step; \
     /out/step-ca version; /out/step version
 
-FROM alpine:3.24.4@sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08); Alpine 3.24.4 still ships 1.3.2. OpenSSL
 # 3.5.10-r0 (2026-12-01) clears nine CVEs the base's OpenSSL has (issue #31, the owner's choice of
 # 2026-12-06), as in clickhouse/Dockerfile. Drop these pins once the base digest carries them. The

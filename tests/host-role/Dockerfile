@@ -3,7 +3,7 @@
 # (ADR-0005): the base and uv by digest, packages by exact version; a newer Ubuntu update makes the
 # build fail until the pin is bumped. Hardware the container lacks (radios, the LAN port, Docker)
 # is left to the Spark's own tests.
-FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 FROM ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
 
