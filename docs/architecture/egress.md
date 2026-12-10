@@ -15,14 +15,14 @@ No **stack container**, and on the Spark no host process, sends anything to the 
 | Flow | Who | Network | Allowed | From |
 |---|---|---|---|---|
 | Ingress (users) | Traefik | `ingress` | Inbound TCP 443 from the Home subnet; replies only | P3a |
-| Ingress (alerts) | NAS → ntfy behind Traefik | `ingress` | Inbound TCP 443 from the NAS's AetherSpark-network address; Alertmanager-style fixed templates, ntfy accepts only this sender | WP6.6 |
+| Ingress (alerts) | NAS → ntfy behind Traefik; the Spark host's health check → ntfy (host flow H12) | `ingress` | Inbound TCP 443 from the NAS's AetherSpark-network address, and from the host as root; fixed messages; each sender with its own token, write-only on its own topic; only `POST`/`PUT` on the topic path ([cutover.md](cutover.md), stage 2, decision 9) | WP6.6 |
 | Runtime egress | EDGAR ingester, price-data job | `egress-runtime` → runtime proxy → `out-runtime` | `CONNECT` 443 to the runtime allowlist, SNI checked | P4a |
 | Ops egress | Owner-started jobs: model pulls, taxonomy download, image builds, package restores incl. the private feed; on the Spark also apt and the Docker daemon | `egress-ops` → ops proxy → `out-ops` | `CONNECT` 443 to the ops allowlist, SNI checked; the ops proxy runs only while such a job runs | P3a |
 | Backup | restic job | `backup` | TCP to the NAS rest-server only: the Home address in the desktop phase, the AetherSpark-network address with TLS from WP6.6 (addresses in `.local.ref/`) | P3a |
 | Proxy name resolution | the two proxies | `out-runtime`, `out-ops` | DNS (UDP/TCP 53) to the host's upstream resolver only (the router on the Spark), through Docker's embedded resolver with the upstream set in `daemon.json` (see DNS) | P3a |
 | Host time and names (Spark) | host | — | DNS for `home.arpa` to the router only; NTP to the listed public time servers only (ADR-0012 amendment 2026-10-30); every host flow in [spark-host.md](spark-host.md) | WP6.2 |
 | Internal | services among themselves | internal networks per the membership matrix | Only the pairs in the matrix (OIDC discovery/JWKS/tokens through Traefik, Traefik → Keycloak on `auth-front`, Keycloak → its database on `db-auth`, step-ca renewal, telemetry, queries) | P3a–P5a |
-| Phone delivery of alerts | — | — | Decided with ADR-0011 change 3 before WP6.6 | — |
+| Phone delivery of alerts | — | — | None yet (the owner, 2026-12-10, ADR-0011 note): alerts are read in the admin desktop's browser; a later Android app connects on the home network, with no outside relay | — |
 | Everything else | agents, LLM serving, MCP servers, verifier, databases, Keycloak, observability | internal networks only | Nothing out | — |
 
 ## Network membership matrix
@@ -34,7 +34,7 @@ Internal networks are cut so that a compromised container reaches only what its 
 | `edge` (internal) | Traefik; UI/API services; Grafana; ntfy | Routing to user-facing endpoints. Keycloak is reached through Traefik, never directly (2026-11-04) |
 | `auth-front` (internal) | Traefik; Keycloak | The only network on which Keycloak's listener can be reached: Keycloak serves its admin API on the same port as sign-in, so Traefik's path rules protect it only if Traefik is the only way in ([compose-base.md](compose-base.md), 2026-11-04) |
 | `auth-<group>` (internal, one per group) | Traefik's back-channel entrypoint; the services of one group that validate tokens or get client-credentials tokens | OIDC discovery, JWKS, tokens, through Traefik, which forwards only the realm's protocol paths to Keycloak on `auth-front`. *Corrected 2026-11-04:* Keycloak has no separate admin listener, so it joins only `auth-front` and `db-auth`, and no service reaches it but Traefik |
-| `pki` (internal) | step-ca; Traefik; one renewer per service that holds its own certificate (role `cert-renewer`; the service itself does not join) | Certificate issuance and renewal. Only Traefik carries network aliases here (its served names, for the ACME challenge). The NAS (from WP6.6) renews through Traefik on the ingress rule |
+| `pki` (internal) | step-ca; Traefik; one renewer per service that holds its own certificate (role `cert-renewer`; the service itself does not join) | Certificate issuance and renewal. Only Traefik carries network aliases here (its served names, for the ACME challenge). The NAS's backup certificate (from WP6.6) is not renewed here: the NAS makes a request, signed by hand on the Spark (cutover.md, stage 2, decision 7) |
 | `db-auth` (internal) | Keycloak; its own Postgres (`postgres-auth`) | Keycloak's database on a server of its own; it accepts the `keycloak` role from this network only (2026-11-04) |
 | `llm` (internal) | LiteLLM; vLLM/Ollama; agent host; embed worker (from P5a). *Changed 2026-11-19:* the pipeline, which parses untrusted filings, never joins `llm`; embeddings run in a worker of their own that reads finished chunks ([data-plane.md](data-plane.md) decision 5) | Model calls through the gateway only |
 | `mcp` (internal) | agent host; MCP servers | Tool calls |
