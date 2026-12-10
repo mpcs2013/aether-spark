@@ -74,15 +74,16 @@ SQL
         [ -f "$list" ] && [ -r "$list" ] || { echo "reload: no list file $list" >&2; return 1; }
         stored="$(cat -- "$list")"
     fi
+    # printf, not a here-string: an empty list must give no line at all (a here-string gives one
+    # empty line, and the run then named line 1 instead of the empty list; CI, PR #201)
     while IFS= read -r line || [ -n "$line" ]; do
-        [ -n "$line" ] || [ "$list" != --all ] || continue
         n=$((n + 1))
         [[ "$line" =~ $ACCESSION ]] || {
             echo "reload: line $n is not an accession number: ${line:0:40}" >&2
             return 1
         }
         accs+=("$line")
-    done <<<"$stored"
+    done < <(printf '%s' "$stored")
     [ "${#accs[@]}" -gt 0 ] || { echo "reload: the list is empty" >&2; return 1; }
     if [ "$(printf '%s\n' "${accs[@]}" | sort -u | wc -l)" -ne "${#accs[@]}" ]; then
         echo "reload: the list names a filing twice" >&2
