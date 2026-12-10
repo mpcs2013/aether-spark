@@ -1,5 +1,6 @@
 """The loader (PR 4b2): fiscal year and period required, the same fact twice in one filing, six
-decimal places never rounded, the hash, and D2 on the worker's side (a second load adds nothing)."""
+decimal places never rounded, the hash, and D2 on the worker's side (a second load adds nothing);
+5a: the anomaly records, their company and their stable key."""
 
 from __future__ import annotations
 
@@ -115,11 +116,96 @@ def test_equal_duplicates_load_once_with_the_most_precise_decimals() -> None:
     assert len(prepared.rows) == 2
 
 
-def test_different_values_for_one_context_are_all_left_out() -> None:
+def test_different_values_for_one_context_are_all_left_out_as_one_anomaly() -> None:
+    # The child groups duplicates by XBRL's rule first (xbrl.py); this is the loader's second line
     prepared = prepare(JOB, REPORT, [fact("100"), fact("101"), fact("5", period_end="2023-09-30")])
 
     assert prepared.conflicting == 2
     assert [r["value"] for r in prepared.rows] == ["5.000000"]
+    (anomaly,) = prepared.anomalies
+    assert anomaly["rule"] == "inconsistent-duplicates"
+    assert anomaly["cik"] == JOB.cik
+    assert anomaly["facts"] == [
+        {"value": "100.000000", "decimals": -6},
+        {"value": "101.000000", "decimals": -6},
+    ]
+
+
+def kept_out(rule: str = "too-precise", **changes: Any) -> dict[str, Any]:
+    return {
+        "rule": rule,
+        "concept": "us-gaap:EarningsPerShareBasic",
+        "unit": "iso4217:USD/xbrli:shares",
+        "period_start": "2023-10-01",
+        "period_end": "2024-09-28",
+        "dimensions": [],
+        "facts": [{"value": "6.1123456", "decimals": None}],
+        **changes,
+    }
+
+
+def test_the_childs_kept_out_facts_become_anomaly_records_with_a_stable_key() -> None:
+    report = {**REPORT, "kept_out": [kept_out(), kept_out("too-large", concept="us-gaap:Assets")]}
+
+    first = prepare(JOB, report, [fact()]).anomalies
+    again = prepare(JOB, report, [fact()]).anomalies
+
+    assert [a["rule"] for a in first] == ["too-precise", "too-large"]
+    assert all(a["cik"] == JOB.cik for a in first)
+    assert all(re.fullmatch(r"[0-9a-f]{64}", a["anomaly_hash"]) for a in first)
+    assert [a["anomaly_hash"] for a in first] == [a["anomaly_hash"] for a in again]  # D2
+    assert len({a["anomaly_hash"] for a in first}) == 2
+
+
+def test_the_same_anomaly_twice_in_a_filing_is_one_record() -> None:
+    report = {**REPORT, "kept_out": [kept_out(), kept_out()]}
+
+    assert len(prepare(JOB, report, [fact()]).anomalies) == 1
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        "not a record",
+        {**kept_out(), "rule": "made-up"},
+        {**kept_out(), "concept": 7},
+        {**kept_out(), "concept": "x" * 513},
+        {**kept_out(), "period_start": "2024-13-01"},
+        {**kept_out(), "period_end": None},
+        {**kept_out(), "dimensions": "none"},
+        {**kept_out(), "dimensions": [["co:SegmentAxis"]]},
+        {**kept_out(), "dimensions": [["co:SegmentAxis", 5]]},
+        {**kept_out(), "dimensions": [["co:SegmentAxis", "m" * 257]]},
+        {**kept_out(), "facts": []},
+        {**kept_out(), "facts": [{"value": "1"}]},
+        {**kept_out(), "facts": [{"value": "1", "decimals": "2"}]},
+        {**kept_out(), "facts": [{"value": "1" * 65, "decimals": None}]},
+        {**kept_out(), "facts": [{"value": "1", "decimals": None, "x": 1}]},
+        {**kept_out(), "facts": [{"value": str(i), "decimals": 0} for i in range(101)]},
+        {**kept_out(), "more_values": -1},
+        {**kept_out(), "more_values": "3"},
+    ],
+)
+def test_a_kept_out_record_that_does_not_hold_refuses_the_filing(record: Any) -> None:
+    # The child may be one a crafted filing took over (T20): its output refuses the filing, and
+    # never crashes the worker (D6)
+    with pytest.raises(LoadRefused, match="kept-out records do not hold"):
+        prepare(JOB, {**REPORT, "kept_out": [record]}, [fact()])
+
+
+def test_more_kept_out_records_than_the_child_may_send_refuse_the_filing() -> None:
+    records = [kept_out(concept=f"us-gaap:C{i}") for i in range(2001)]
+    with pytest.raises(LoadRefused, match="kept-out records do not hold"):
+        prepare(JOB, {**REPORT, "kept_out": records}, [fact()])
+
+
+def test_an_anomaly_keeps_at_most_a_hundred_values_and_counts_the_rest() -> None:
+    lines = [fact(str(100 + i)) for i in range(130)]
+
+    (anomaly,) = prepare(JOB, REPORT, lines).anomalies
+
+    assert len(anomaly["facts"]) == 100
+    assert anomaly["more_values"] == 30
 
 
 def test_six_places_are_kept_and_more_are_refused_never_rounded() -> None:
@@ -214,6 +300,21 @@ def test_each_fact_carries_the_company_it_describes() -> None:
     sub = sorted((r["dimensions"] for r in rows[SUB]), key=len)
     assert sub == [[], [{"axis": "co:SegmentAxis", "member": "co:EuropeMember"}]]
     assert prepared.not_filers == frozenset()
+
+
+def test_an_anomaly_carries_the_company_it_describes_as_its_fact_would() -> None:
+    report = {
+        **STATED,
+        "kept_out": [
+            kept_out(dimensions=[SUB_PAIR]),
+            kept_out(dimensions=[NON_REGISTRANT]),
+        ],
+    }
+
+    anomalies = prepare(COMBINED, report, [fact("100")]).anomalies
+
+    by = {a["cik"]: a["dimensions"] for a in anomalies}
+    assert by == {SUB: [], PARENT: [NON_REGISTRANT]}
 
 
 def test_the_hash_is_of_the_context_as_reported_member_included() -> None:

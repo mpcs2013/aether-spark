@@ -28,6 +28,8 @@ TAX_SCHEMA = """<?xml version="1.0"?>
    substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true"/>
  <xs:element name="ServicePeriod" id="test_ServicePeriod" type="xbrli:durationItemType"
    substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true"/>
+ <xs:element name="SharesOutstanding" id="test_SharesOutstanding" type="xbrli:sharesItemType"
+   substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true"/>
 </xs:schema>
 """
 COMPANY = """<?xml version="1.0"?>
@@ -175,6 +177,122 @@ def test_the_numeric_facts_become_rows(job: tuple[Path, Path]) -> None:
     assert parsed.too_precise == 1  # 1.1234567: seven places, never rounded
     assert parsed.nil == 1
     assert parsed.non_numeric == 1
+    (record,) = parsed.kept_out
+    assert (record["rule"], record["concept"], record["period_end"]) == (
+        "too-precise",
+        "test:Assets",
+        "2023-12-31",
+    )
+    assert record["facts"] == [{"value": "1.1234567", "decimals": None}]
+    assert record["more_values"] == 0
+
+
+def with_facts(extra: str, namespaces: str = "") -> str:
+    """INSTANCE with more facts (and units) at its end, and more namespace declarations."""
+    text = INSTANCE.replace("</xbrli:xbrl>", extra + "</xbrli:xbrl>")
+    return text.replace(
+        'xmlns:xbrldi="http://xbrl.org/2006/xbrldi">',
+        f'xmlns:xbrldi="http://xbrl.org/2006/xbrldi" {namespaces}>',
+    )
+
+
+@pytest.mark.parametrize(
+    ("namespace", "declared", "prefix"),
+    [
+        ("http://www.xbrl.org/2003/iso4217", "money", "iso4217"),
+        ("http://www.xbrl.org/2003/instance", None, "xbrli"),
+        ("http://www.xbrl.org/2009/utr", "u", "utr"),
+        ("http://fasb.org/us-gaap/2024", "gaap", "us-gaap"),
+        ("http://fasb.org/srt/2023", "srt1", "srt"),
+        ("http://xbrl.sec.gov/dei/2019-01-31", "dei1", "dei"),
+        ("http://xbrl.sec.gov/country/2023", "c", "country"),
+        # Quarterly releases (measured 2026-12-10): never `ext-` for a standard prefix
+        ("http://xbrl.sec.gov/dei/2024q4", "dei", "dei"),
+        ("http://fasb.org/us-gaap-sup/2023q3", "us-gaap-supplement", "us-gaap-sup"),
+        ("http://fasb.org/srt-sup/2023q3", "srt-supplement", "srt-sup"),
+        ("http://fasb.org/us-gaap/2024q5", "x", "x"),  # no fifth quarter
+        ("http://www.apple.com/20240928", "aapl", "aapl"),  # a company's own: as declared
+        ("http://example.com/co", None, None),
+        # A company's own namespace declared with a standard prefix never passes for it
+        ("http://example.com/co", "us-gaap", "ext-us-gaap"),
+        ("http://example.com/co", "dei", "ext-dei"),
+        ("http://fasb.org/us-gaap/2024/extra", "x", "x"),  # not a taxonomy's namespace
+    ],
+)
+def test_a_standard_namespace_gets_its_fixed_prefix(
+    namespace: str, declared: str | None, prefix: str | None
+) -> None:
+    assert xbrl.prefix_for(namespace, declared) == prefix
+
+
+def test_names_are_canonical_whatever_prefix_the_filing_declared(job: tuple[Path, Path]) -> None:
+    folder, store = job
+    # The test taxonomy under another prefix, the currency under another, and shares written
+    # bare (default namespace, as many filings since 2020) and prefixed (as before)
+    (folder / "co-20241231_htm.xml").write_text(
+        with_facts(
+            '<xbrli:unit id="usd2"><xbrli:measure>money:USD</xbrli:measure></xbrli:unit>'
+            '<xbrli:unit id="sh"><measure xmlns="http://www.xbrl.org/2003/instance">shares'
+            "</measure></xbrli:unit>"
+            '<xbrli:unit id="sh2"><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unit>'
+            '<gaap:Revenues contextRef="fy2" unitRef="usd2" decimals="0">7</gaap:Revenues>'
+            '<test:SharesOutstanding contextRef="end" unitRef="sh" decimals="0">15'
+            "</test:SharesOutstanding>"
+            '<gaap:SharesOutstanding contextRef="end2" unitRef="sh2" decimals="0">16'
+            "</gaap:SharesOutstanding>",
+            'xmlns:gaap="http://fasb.org/test/2024" xmlns:money="http://www.xbrl.org/2003/iso4217"',
+        ),
+        encoding="utf-8",
+    )
+
+    parsed = load(folder, "co-20241231_htm.xml", store)
+
+    names = {(r["concept"], r["unit"], r["value"]) for r in parsed.rows}
+    assert ("test:Revenues", "iso4217:USD", "7") in names
+    assert ("test:SharesOutstanding", "xbrli:shares", "15") in names
+    assert ("test:SharesOutstanding", "xbrli:shares", "16") in names
+    europe = next(r for r in parsed.rows if r["dimensions"])
+    assert europe["dimensions"] == [("co:SegmentAxis", "co:EuropeMember")]  # a company's own
+
+
+def test_consistent_duplicates_give_one_row_and_inconsistent_ones_are_kept_out(
+    job: tuple[Path, Path],
+) -> None:
+    folder, store = job
+    (folder / "co-20241231_htm.xml").write_text(
+        with_facts(
+            # The year's revenue again, to the billion: consistent with 391,035,000,000 to the
+            # million, so the row keeps the more precise value
+            '<test:Revenues contextRef="fy" unitRef="usd" decimals="-9">391000000000'
+            "</test:Revenues>"
+            # 2023's revenue twice at the same decimals with different values: inconsistent
+            '<test:Revenues contextRef="fy2" unitRef="usd" decimals="0">100</test:Revenues>'
+            '<test:Revenues contextRef="fy2" unitRef="usd" decimals="0">105</test:Revenues>'
+            # 2023's assets again, to the cent: the exact value has seven places, so the row is
+            # this one, and the exact one is kept out as too precise
+            '<test:Assets contextRef="end2" unitRef="usd" decimals="2">1.12</test:Assets>'
+        ),
+        encoding="utf-8",
+    )
+
+    parsed = load(folder, "co-20241231_htm.xml", store)
+
+    rows = {
+        (r["concept"], r["period_end"], tuple(map(tuple, r["dimensions"]))): r for r in parsed.rows
+    }
+    year = rows[("test:Revenues", "2024-12-31", ())]
+    assert (year["value"], year["decimals"]) == ("391035000000", -6)
+    assert ("test:Revenues", "2023-12-31", ()) not in rows
+    assets_2023 = rows[("test:Assets", "2023-12-31", ())]
+    assert (assets_2023["value"], assets_2023["decimals"]) == ("1.12", 2)
+    assert parsed.duplicates == 1
+    assert parsed.inconsistent == 2
+    kept = {r["rule"]: r for r in parsed.kept_out}
+    assert sorted(kept) == ["inconsistent-duplicates", "too-precise"]
+    assert kept["inconsistent-duplicates"]["facts"] == [
+        {"value": "100", "decimals": 0},
+        {"value": "105", "decimals": 0},
+    ]
 
 
 def test_a_fiscal_year_that_is_not_a_year_fails_the_load(job: tuple[Path, Path]) -> None:

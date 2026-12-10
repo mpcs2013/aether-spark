@@ -61,12 +61,15 @@ def process(settings: Settings, job: jobs.Job, store: facts.FactStore) -> Outcom
             loaded += f", {prepared.duplicates} equal duplicates loaded once"
         if prepared.conflicting:
             loaded += f", {prepared.conflicting} left out (the same context, different values)"
+        if prepared.anomalies:
+            loaded += f"; {len(prepared.anomalies)} anomaly records"
         if prepared.not_filers:
             loaded += (
                 f"; co-registrant CIK {', '.join(map(str, sorted(prepared.not_filers)))} not among"
                 " the SEC's filers: its member kept as a dimension of the parent's facts"
             )
-        return Outcome(True, f"{checked}; {parsed.reason}; {loaded}", parsed.report, parsed.rows)
+        report = {**parsed.report, "anomalies": prepared.anomalies}
+        return Outcome(True, f"{checked}; {parsed.reason}; {loaded}", report, parsed.rows)
     except JobRefused as refused:
         return Outcome(False, str(refused))
     except facts.LoadRefused as refused:
@@ -101,7 +104,14 @@ def run(settings: Settings, conn: psycopg.Connection[Any], store: facts.FactStor
             log.warning("job %d (%s) given back: %s", job.id, job.accession_no, down)
             time.sleep(settings.store_retry_seconds)
             continue
-        jobs.finish(conn, job, ok=outcome.ok, reason=outcome.reason)
+        anomalies = outcome.report.get("anomalies") if outcome.ok else None
+        jobs.finish(
+            conn,
+            job,
+            ok=outcome.ok,
+            reason=outcome.reason,
+            anomalies=anomalies if isinstance(anomalies, list) else (),
+        )
         touch(settings.heartbeat_file)
         level = logging.INFO if outcome.ok else logging.WARNING
         log.log(
