@@ -7,7 +7,7 @@ The owner's session that starts AetherSpark's stack on the Spark, next to the de
 **What this session does not do:** no data (the SEC walk and the load come later, as announced night jobs after 4c2), no backups from the Spark, no alerts. Those are stage 2.
 
 ## Concepts
-- **The boot service** (`aetherspark-stack.service`) runs `just up` at every boot, as root, from the release checkout `/opt/aetherspark`. The containers themselves run as the system account `aetherspark`, which has no login and is not in the `docker` group.
+- **The boot service** (`aetherspark-stack.service`) runs `deploy/compose/stack/up.sh` at every boot (what `just up` runs on the desktop; the Spark has no `just`), as root, from the release checkout `/opt/aetherspark`. The containers themselves run as the system account `aetherspark`, which has no login and is not in the `docker` group.
 - **Two keys for every secret.** Each production secret is sealed so that either the Spark's own key or your offline recovery key opens it. The recovery key's private half never touches the Spark; you keep it with the recovery sheet. If the Spark dies, the sealed files from a backup plus the recovery key give every secret back.
 - **A root shell for the session.** The stack's tools need root (Docker) and the Spark's settings (`/etc/aetherspark/stack.env`). Step 4 opens one root shell that has both. Close it when the session ends.
 - **Built only in your sessions.** The Spark reaches the internet only through the ops proxy. Its image builds run in your session through that proxy; the boot service starts only images that are already built.

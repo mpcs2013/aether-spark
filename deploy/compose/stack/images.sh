@@ -1,4 +1,4 @@
-# Sourced by up.sh and build.sh: the stack's services built from this repository. step (step-ca and
+# Sourced by up.sh, build.sh, down.sh and taxonomies.sh: the stack's services built from this repository. step (step-ca and
 # the step CLI, built from source; the first build takes minutes), postgres-auth's and Keycloak's,
 # the test pages', the backup job's, the data stores', the runtime egress proxy's, the ingester's
 # and the pipeline's.
