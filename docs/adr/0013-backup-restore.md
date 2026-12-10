@@ -116,5 +116,14 @@ Designed in [backup-job.md](../architecture/backup-job.md); the home infrastruct
 - **Build trials** use a separate scratch repository, removed afterwards.
 - *Replaces*, in "Desktop phase (Track A)", "local HDD `D:` as fallback": the NAS target and Amendment 5 cover the desktop.
 
+## Note (2026-12-10, proposed with cutover stage 2) — the Spark's nightly job
+The owner's decision S1 and the technical decisions 5–8, 11–13 of [cutover.md](../architecture/cutover.md), stage 2:
+- The Spark backs up by a root-owned systemd timer at 02:00 with catch-up, after its boot service and one run at a time; the desktop keeps its daily run from `just up` until its binding is removed.
+- Each Spark snapshot also holds the data Postgres (`pg_dump`, custom format, by the backup reader role of data-plane.md) and ClickHouse (`BACKUP` of `research` and `meta` to a backup volume of its own, which the job copies and empties), with the counts of both; the pipeline and the ingester pause for the dumps. A restore loads both into empty stores before the migration step. The taxonomy store's checksum manifest is backed up, its files are not; the raw files' checksums are in the dump. The raw SEC downloads stay out (fetched again). The desktop-phase repository keeps its four paths.
+- The job reaches the backup service over TLS by its name, pinned to the NAS's address in the job's hosts entry, and trusts only the Spark's root; the NAS's certificate comes from a dedicated provisioner of the Spark's CA (one name, server use, 90 days, no renewal through the CA, opened only to sign).
+- The repository's keys as for the desktop's: the original password is the owner's recovery key, made by the home infrastructure; AetherSpark adds its own generated key, sealed on the Spark.
+- The Spark has no swap or only encrypted swap (the staging folder holds Keycloak's dump during a run).
+- *Revisit:* the staging folder's size against the memory of `/run` as the data grows (0.7 GB on 2026-12-10).
+
 ## Revisit trigger
 The vendor ends security updates for the NAS operating system (dates in the local site file), either backup volume or the workstation folder quota goes above 80 %, or a co-hosted workload breaks its memory trigger.

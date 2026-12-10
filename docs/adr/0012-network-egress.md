@@ -84,3 +84,8 @@ The router does not answer time requests from the AetherSpark network, and the h
 - **Replaces** "NTP to the router" in the named flows of the amendments of 2026-10-23 and 2026-10-26: the Spark host's time service sends UDP 123 only to listed public time servers, the only process allowed to; DNS stays with the router.
 - **By address:** the host resolves no internet names, so the servers are named by address in the host's settings: Cloudflare's public time service (`time.cloudflare.com`), at the two addresses Cloudflare publishes for it. If they stop answering, the host role's "clock synchronized" check fails and the setting changes.
 - **Consequences (bad):** the clock comes from the internet over plain NTP (timesyncd has no authenticated time), so it can be shifted by an attacker on the path; addresses can change without notice. Authenticated time (NTS) would need chrony instead of timesyncd, decided later if the threat model asks for it. If the router later answers time requests on that network, the host returns to the router.
+
+## Note (2026-12-10, cutover stage 2)
+- **Phone delivery of alerts** (the named flows of 2026-10-23): none yet (ADR-0011 note of 2026-12-10). Alerts are read in the admin desktop's browser through ntfy behind Traefik; a later phone app connects on the home network over TCP 443, with no outside relay.
+- **Ingress for alerts:** from the NAS's AetherSpark-network address, and from the Spark host (flow H12) for its health check ([cutover.md](../architecture/cutover.md), stage 2, decisions 9 and 10).
+- **The deleted-tables check** of "Fail closed" alerts through that health check.

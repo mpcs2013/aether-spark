@@ -28,3 +28,7 @@ Good: one view across C# and Python; research data never duplicated into telemet
 
 ## Amendment (2026-10-11) — alerts from the NAS
 Until ntfy runs on the Spark, the NAS's scheduled jobs alert by email, only on failure. Mail is sent through the owner's own mail domain from a send-only address, with one revocable sending token per device. The NAS vendor's cloud notification channel is not used: its messages carry internal addresses through the vendor's mail service. From cutover, the NAS also notifies ntfy on the Spark; email stays as the fallback.
+
+## Note (2026-12-10, the owner's decisions S3 and S4 of cutover stage 2)
+- **Until WP3.2 runs,** the alerts of change 3 that concern the Spark (disk, memory pressure, backup, certificates, services) come from a small health check on the host, a timer every 5 minutes that posts fixed messages to ntfy ([cutover.md](../architecture/cutover.md), stage 2, decision 10). WP3.2's alert rules replace it; the agent alerts of ADR-0019 wait for WP3.2.
+- **No phone delivery yet:** alerts are read in the desktop's browser. When the owner wants them on the phone (Android), the ntfy app connects to the Spark directly on the home network, with no outside relay; away from home only the NAS's email reaches the owner.

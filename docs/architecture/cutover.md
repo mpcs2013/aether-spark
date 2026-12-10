@@ -1,6 +1,6 @@
 # Cutover to the Spark (P6) — design
 
-- **Status:** Accepted in its decisions (the owner, 2026-12-04); the steps come with the pull requests below and the runbook `docs/runbooks/cutover.md` (stage 1).
+- **Status:** Stage 1 accepted (the owner, 2026-12-04) and run (2026-12-05, `docs/runbooks/cutover.md`). Stage 2: the owner's decisions S1–S4 of 2026-12-10; its technical decisions are proposed for review in this note's stage 2 pull request.
 - **Roadmap:** P6, WP6.4–WP6.6 and Gate G6 ([03-roadmap.md](../03-roadmap.md)). WP6.1–WP6.3 are done: the host has run the role since 2026-11-07 ([spark-host.md](spark-host.md)).
 
 ## In plain words
@@ -86,15 +86,102 @@ No backup from the Spark, no alerts, no data; the desktop keeps its stack, its b
 - Gate G6's other items wait for stage 2: the 24-hour router capture (P1), E13 (the NAS's alerts), NFR-OPS-03 (the restore drill on the Spark); NFR-OPS-05's load test is P7's.
 
 ## Stage 2 — backups, alerts, and the Spark as system of record (January)
-Planned when stage 1 runs; the parts already known:
-- **WP6.6:** the Spark's repository and login on the NAS; TLS to the backup service with a certificate from the Spark's CA (90 days, the NAS makes the key and the request, installed by hand; agreed in exchange A-012); the nightly timer at 02:00; the desktop-phase binding removed only after the workstation backup holds the desktop's local-only data (ADR-0013 amendment 5; the owner's step 12 in [nas-setup.md](../runbooks/nas-setup.md) is still in progress).
-- **The data stores' backup** (`pg_dump`, ClickHouse `BACKUP`), after its request to the home infrastructure.
-- **Alerts:** the notification service and the phone delivery decision (ADR-0011 change 3), then the NAS's alerts to it (A-012 requirement 16, test E13).
-- **The home infrastructure's steps** "by cutover" in A-012: requirements 7, 8, 10, 12, 15, 16 and 19 (the UPS's shutdown signal).
-- **Then** the desktop's stack stops being the main one; the quarterly drill moves to the Spark ([backup-job.md](backup-job.md)).
+Planned 2026-12-10, after stage 1 ran (2026-12-05) and the Spark loaded its data (2026-12-08 to 12-10, [data-plane.md](data-plane.md)).
+
+### In plain words
+Today the Spark runs everything, but nothing on it is backed up and nobody hears when something breaks; the desktop is still the copy that counts. Stage 2 changes that: every night at 02:00 the Spark sends an encrypted backup of its stack **and its databases** to the NAS, over an encrypted connection; a small check every five minutes notices a full disk, a missing backup, an expiring certificate or a stopped service and posts a short message to a notification page on the Spark, which the NAS also uses for its own alarms. Then the Spark becomes the copy that counts, and the desktop goes back to being a development machine.
+
+### Concepts
+- **A timer** (systemd): the operating system starts a job at a set time, and after a boot it catches up a run the Spark missed while it was off.
+- **A certificate request (CSR):** the NAS makes its own key, keeps it, and sends only a request with its public half; the Spark's certificate authority signs it. The private key never leaves the NAS.
+- **ntfy:** a small self-hosted notification service. Programs post a short message to a *topic*; a browser tab or a phone app subscribed to the topic shows it.
+- **A database dump / ClickHouse backup:** a consistent copy of a database taken while it runs, which can be loaded into an empty one.
+
+### The owner's decisions (2026-12-10)
+1. **S1, the data stores are backed up.** Each nightly snapshot of the Spark also holds a dump of the data Postgres and a ClickHouse backup. The raw SEC downloads (about 42 GB) and the taxonomy store are not: they are fetched again from their sources (the Spark's first walk and load took about 5 hours together). Measured 2026-12-10 on the desktop: data Postgres 26 MB, ClickHouse 0.6 GB on disk. Requested from the home infrastructure in A-012 (2026-12-10).
+2. **S2, the date:** the session on the weekend of 2027-01-16/17, reserve 2027-01-23/24, announced in A-012 by 2027-01-08 (seven days ahead, requirement 18).
+3. **S3, the Spark's own alerts are a small health check,** not yet the Grafana stack of WP3.2, which was planned but never built and replaces the check when it comes (ADR-0011 change 3, a dated note).
+4. **S4, no phone delivery yet.** Alerts are read in the desktop's browser; the NAS keeps mailing its own failures, as today. When the owner wants them on the phone (Android), the ntfy app connects to the Spark directly on the home network, with no outside relay; away from home only the NAS's email reaches the owner.
+
+### Technical decisions (for review)
+*Reviewed 2026-12-10 by the architecture and security reviewers (CONSISTENT WITH FIXES; GO WITH FIXES); their fixes are folded in below.*
+
+5. **The nightly run:** a root-owned systemd timer on the Spark, `aetherspark-backup.timer`, at 02:00 with catch-up after a missed run (`Persistent=true`), runs `deploy/backup/backup.sh run` with the Spark's settings.
+   - **Order:** its unit runs only after the boot service (`After=`, `Requisite=aetherspark-stack.service`) and waits until the stack is healthy, so a catch-up at boot never races `up.sh`.
+   - **One at a time:** `up.sh` and every `backup.sh` command take one lock (`flock`), so the timer, a snapshot by hand and a restore never overlap (one run's cleanup would empty another's staging folder).
+   - **Run as root,** the job gives the staging folder to the stack's account, as `unseal` gives the secrets folder, since the job's containers run as that account.
+   - On the Spark `up.sh` no longer runs the daily backup (the line `up: the backup failed` at every start ends); on the desktop nothing changes. One snapshot a night stays inside the NAS's guard (3 in 26 hours), with room for one by hand before an upgrade.
+6. **TLS to the backup service:** restic reaches it by name, `backup.aether.home.arpa`, pinned to the NAS's address in the job's own hosts entry (the `backup` network has no name lookups, by design), and trusts only the Spark's root (`--cacert`). A certificate under another name or root fails the run. The NAS's address is now needed in three places (this hosts entry, the host firewall's, ntfy's admitted senders): the host role writes all three from `host.yml`. Each run also records the end date of the certificate the NAS actually serves, for the health check.
+7. **The NAS's certificate:** a provisioner of its own kind in the Spark's CA, `nas-backup`, unlike the services' (one per service, 24 hours, a certificate volume each):
+   - its template fixes the name `backup.aether.home.arpa` whatever the request asks; server use only; 90 days fixed (A-012, 2026-11-06); no renewal through the CA; only P-256 or RSA keys of at least 2048 bits; no volume and no bootstrap;
+   - the ACME provisioner (Traefik's) is denied that name, so only `nas-backup` can issue the certificate restic trusts;
+   - its password is a generated secret sealed to both keys and opened only for the signing (`unseal --only`), never at boot;
+   - **`ca.py sign-request nas-backup <file>`** signs the request the owner brings and prints the request's public-key SHA-256 (the home infrastructure compares it with the NAS's before installing, against a request swapped on the way), the end date and the root's fingerprint for A-012. The key stays on the NAS; renewal (about every 60 days, when the NAS's own alert fires) is the same command with a new request and a new key.
+8. **The data stores in the job,** on the Spark only (the desktop-phase repository keeps its four paths, A-015 condition c):
+   - **data Postgres:** `pg_dump` in custom format, run inside `postgres-data` over its local socket by the **backup reader** role that [data-plane.md](data-plane.md) planned (read-only on every schema, its own generated secret), streamed into the staging folder;
+   - **ClickHouse:** `BACKUP DATABASE research, DATABASE meta` as the migration owner (granted `BACKUP` on both, loopback only as today) to a named volume of its own, `clickhouse-backup`, the only path allowed in ClickHouse's backup configuration. The job's file-copy container (`backup-files`, no network) copies it into the staging folder and empties it. Plaintext on the Spark's disk is no new exposure: the live data is on the same disk. A bind of the staging folder into ClickHouse was rejected: the folder exists only during a run, the lint allows `/run` binds to the backup role alone, and ClickHouse would see the Keycloak dump;
+   - **the taxonomy store's `MANIFEST.sha256`** (22 kB) as a file: the trust-on-first-use anchor of [egress.md](egress.md). The raw files' checksums are already in the data Postgres (each job's contract names its files with their SHA-256), so the dump carries them;
+   - **consistency:** the pipeline and the ingester are stopped for the minutes of the dumps (the pipeline hands its job back on stop) and started again, as step-ca is; the daily walk is at 04:00. The job writes each store's row counts into the snapshot;
+   - **checks before the upload:** every new path non-empty and ClickHouse's backup metadata present;
+   - **restore** before the migration step, as Keycloak's dump is loaded before Keycloak starts: a restore mode of `postgres-data`'s start makes the roles and an empty database, then `pg_restore --no-owner --no-acl --single-transaction --exit-on-error` as the migration owner (never a superuser); ClickHouse `RESTORE` of `research` and `meta`, into empty databases only. The normal start then runs the migrations, which must change nothing, and the counts are compared. A snapshot is code for the restore: after an incident the rule of [backup-job.md](backup-job.md) holds (an explicit ID, checked against the NAS's arrival times);
+   - new paths in each snapshot, named in A-012 with the formal notice; the staging folder needs about 0.7 GB of memory today.
+9. **ntfy** as a stack service (pinned and scanned like every image; built from its tagged source if the release image carries findings, as restic was), on `edge` only, behind Traefik at `ntfy.aether.home.arpa`, with its own listener certificate as every service (its provisioner, renewer and certificate volume; NFR-SEC-05):
+   - **access:** everything denied by default; one ntfy user per sender, the NAS and the health check, each allowed to write only to its own topic, with a token sealed with the other secrets; anonymous read only on those two topics; sign-up, reservations, attachments, mail, web push and any upstream relay off (S4);
+   - **routes:** two publish routes that admit only `POST`/`PUT` on their exact topic path, one from the NAS's AetherSpark-network address, one from the Spark host (host flow H12, root only); one read route behind the stack's Keycloak sign-in (forward-auth, as the test pages use it; the `forward-auth` client gets ntfy's address), from the admin desktop. Traefik's and ntfy's access logs stay off, in case the NAS's webhook can only send its token in the address;
+   - **the host firewall** admits the NAS's address on `ingress` for this route;
+   - **messages kept 7 days** (ntfy's default is 12 hours), so an alert raised at night is still there when the desktop's browser opens;
+   - **test E13:** the NAS's post accepted; the same post from another Home device refused; the NAS's token on the health check's topic refused; a read through a publish route refused; a post without a token refused;
+   - a later phone app (S4) cannot pass the Keycloak sign-in and gets its own read token then.
+10. **The health check:** a short Python script (standard library) installed by the host role, run as root every 5 minutes by a timer. It posts one fixed message when a problem starts and one when it ends, never data; every open problem again once a day; and one **daily heartbeat**, so a page without today's heartbeat means the check or ntfy is broken. Conditions:
+    - the disk of `/` or `/srv` above 85 %;
+    - memory pressure (the kernel's pressure figure for memory above a set level for 5 minutes);
+    - no good snapshot for 26 hours: a timestamp file `backup-last-ok` that only a successful `run` writes (the day marker holds a date only, and `restore` writes it too);
+    - a certificate the Spark depends on with less than 14 days left: the CA's intermediate and root, and the certificate the NAS serves (decision 6);
+    - a stack container unhealthy or missing for more than 5 minutes;
+    - any `aetherspark-*` unit failed: the boot service, the backup, and the host firewall's `check` that ADR-0012 relies on to find deleted rule tables (given a timer here if it has none yet).
+    If ntfy itself is down, the check writes to the system journal and tries again at the next run. When the Spark or its stack is down, nothing alerts from the Spark: the NAS's freshness mail (within about 26 hours) is the one alert that does not depend on it (Residual risks).
+11. **The repository's keys,** as for the desktop's (A-015): the home infrastructure creates the repository and its client login and keeps the original password as the owner's recovery key; AetherSpark adds its own key (`backup.sh key-add`), whose password is generated and sealed on the Spark (A-012 requirement 12), and reports its ID in A-012.
+12. **The desktop afterwards:** once the home infrastructure removes the desktop's binding, the desktop's daily run only warns, as it already does when no backup login is entered (`--if-due`); the owner then deletes the desktop's entered backup login. The desktop holds development data; its sealed dev store and dev key keep their off-line copies (backup-job.md, decision 3).
+13. **Swap on the Spark:** the staging folder holds Keycloak's dump (password hashes, app-code seeds, signing keys) for the seconds of a run. The host role asserts that the Spark has no swap or only encrypted swap, so that folder never reaches the disk.
+14. **Consequence for agents (ADR-0019):** a denied action "alerts the phone". With no phone delivery (S4) and no WP3.2, no agent runs on the Spark in production before one of them exists.
+
+### Pull requests, in order
+1. This section, with the notes to ADR-0011 (S3, S4), ADR-0012 (phone delivery) and ADR-0013 (the Spark's job), the threat model's changes, egress.md's rows, and the roadmap's P6 dates and Gate G6 (documents only).
+2. **The backup on the Spark:** the timer with its ordering and the shared lock (decision 5), TLS and the hosts entry (decision 6), the `nas-backup` provisioner and `sign-request` (decision 7), `up.sh` without the daily run on the Spark, the swap assertion (decision 13); tests: the host-role test for the timer's ordering and the swap assertion, the CA's unit tests (the fixed name, server use only, 90 days, no renewal, refused key types, the ACME policy's denial), the stack test's backup over TLS against the stand-in with a certificate from the stack's CA, two overlapping runs refused.
+3. **The data stores in the job and the restore** (decision 8); tests B1 and B6 extended in the stack test: the new paths present for the Spark's place, the restore into empty stores before the migrations, the migrations changing nothing afterwards, the counts equal.
+4. **ntfy and the health check** (decisions 9 and 10); tests: E13 in the stack test with a stand-in sender address, every case of decision 9; the health check's unit tests for each condition, one message per change, the daily repeat and the heartbeat.
+5. **The stage 2 runbook** in `docs/runbooks/cutover.md`.
+
+PRs 2–4 change the stack or the host and get CI's stack tests and the host-role test; PR 2 and PR 4 need a run of the role **at the console** in the session. The other documents change with the PR that builds their part: [backup-job.md](backup-job.md) (the timer, TLS by name, the Spark's paths), [spark-host.md](spark-host.md) (host flow H12 also for the health check's posts; the alerts), [data-plane.md](data-plane.md) (the backup as built).
+
+### The session (the runbook gives the commands)
+**Preconditions, agreed in A-012 with the formal notice:**
+- **The desktop keeps backing up until step 6.** The NAS's certificate serves the Spark's listener only, or the desktop's binding stays plain HTTP (or a separate instance) until the binding is removed. Otherwise the TLS switch would silently stop the backups of the desktop, still the system of record, while the Spark's first snapshot is not yet proven. A desktop snapshot by hand right before the switch; "the desktop's backup still works" is the session's way back.
+- **The NAS's routing fix** (A-012, 2026-11-07) with its repeat capture, before E13's refusal half and before step 6 mean anything. If it slips, the owner accepts it explicitly for the session, with the Spark's host firewall and the one-way return path as the compensating controls.
+
+**Steps:**
+1. **Before it** (desktop and NAS): the home infrastructure creates the Spark's login and repository and makes the certificate request; the owner brings the request; AetherSpark's `sign-request` signs it on the Spark; the home infrastructure compares the request's key hash and installs the certificate (as the precondition says); A-012 states the end date and the root's fingerprint.
+2. **At the console:** the release tag, the role (timer, health check, swap assertion), the images built, the stack restarted.
+3. **The backup:** the login, address and path entered and sealed; `key-add`; one snapshot by hand; one refused delete (B3 on the NAS); the key's ID in A-012.
+4. **The alerts:** a test post from the NAS (every case of E13) and a test message from the health check (its `--test` option), seen in the desktop's browser.
+5. **The drill on the Spark:** the boot service and the stack stopped first (a second Compose project cannot run beside the live one: networks, Traefik's address and port 443 are fixed); the newest snapshot restored onto empty volumes; the stack started; the root's fingerprint and the counts compared; the time recorded as the stack's restore time. NFR-OPS-03 says "from bare DGX OS": the host part is the console rehearsal of [spark-host.md](spark-host.md), still open, and both together make the 4-hour test.
+6. **Afterwards:** AetherSpark confirms in A-012 that the desktop's local-only data is in the workstation backup (requirement 8), and only then the home infrastructure removes the desktop's binding and limits the port to the Spark. The first nightly run at 02:00 and the NAS's freshness check for the Spark's repository close the session the next morning.
+
+### Residual risks (stage 2)
+- **The Spark or its stack down means no alert from the Spark;** the NAS's freshness and failure mail (within about 26 hours) is the alert that does not depend on it.
+- **Alerts are seen only when the owner opens the desktop's browser** (S4); the 7-day cache, the daily repeat and the heartbeat, and the NAS's mail soften it.
+- **The NAS's administrators can read the data stores** in the snapshots (development data now, research content from P5), under the controls of A-012 requirement 13 (threat T16).
+- **A compromised Spark can add forged or backdated snapshots,** which a restore would run as code; append-only, the NAS's guard, and the explicit-ID rule after an incident limit it.
+- **The NAS's certificate is renewed by hand** about every 60 days; the NAS's alert 30 days ahead, the health check's 14 days, and a failed backup within a night cover a missed renewal.
+- **The staging folder grows with the data** (0.7 GB now; about five times more with the full universe): a revisit trigger against the memory of `/run`.
+
+### What stays open after stage 2
+- **Gate G6** closes when the 24-hour router capture (P1) passes, whose method is the home infrastructure's (A-012 requirement 5). NFR-OPS-05's load test is P7's (roadmap, dated change). The restore from the off-line copy without the NAS (A-012 requirement 9) follows the first weekly copy of the Spark's repository, on a date set in A-012.
+- Phone delivery (S4) and the Grafana stack (WP3.2), which replaces the health check; agents on the Spark wait for one of them (decision 14).
+- The quarterly drill moves to the Spark ([backup-job.md](backup-job.md)); the next is due by 2027-02-17.
 
 ## The home infrastructure
-Stage 1 needs from it only the 443 allow test once Traefik listens; everything else in A-012 marked "by cutover" belongs to stage 2. The stage 1 date is announced in A-012 at least seven days ahead (target: the weekend of 2026-12-19/20, announced by 2026-12-12 only if PRs 1–3 are merged by then; otherwise early January).
+Stage 1 needed from it only the 443 allow test once Traefik listened (passed 2026-12-05); everything else in A-012 marked "by cutover" belongs to stage 2: requirements 7, 8, 10, 12, 15, 16 and 19. Stage 1 ran on 2026-12-05, moved forward from the planned 2026-12-19/20 with the home infrastructure's agreement. The stage 2 date is announced in A-012 at least seven days ahead (S2).
 
 ## Document changes (this pull request)
 - **ADR-0010:** a note on the production store's path and the recovery key.
