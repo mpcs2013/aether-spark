@@ -98,7 +98,8 @@ filers-backfill:
     bash deploy/compose/stack/filers-backfill.sh
 
 # The listed filings loaded again under the current rules, once, by name (data-plane.md, 4c2; after
-# `just up`): checks, raw files hashed, facts deleted, jobs queued (reload.sh)
+# `just up`): checks, raw files hashed, facts and anomaly records deleted, jobs queued (reload.sh);
+# `just reload --all` for every filing whose job has ended (5a)
 [unix]
 reload list:
     bash deploy/compose/stack/reload.sh {{ quote(list) }}
@@ -189,7 +190,7 @@ filers-backfill:
     {{ wsl }} filers-backfill
 
 # The listed filings loaded again, in WSL2 (data-plane.md, 4c2; after `just up`; a path relative to
-# the repository, with forward slashes)
+# the repository, with forward slashes; or --all)
 [windows]
 reload list:
     {{ wsl }} reload {{ quote(list) }}

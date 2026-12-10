@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -99,10 +100,11 @@ def context(cid: str, start: str, end: str, member: str = "") -> str:
 
 
 def instance(
-    facts: list[tuple[str, str]], dei: bool = True, linkbase: str = "", ciks: str = ""
+    facts: Sequence[tuple[str, ...]], dei: bool = True, linkbase: str = "", ciks: str = ""
 ) -> bytes:
     """A filing for fiscal 2025 (FY): its fourth quarter, third quarter and year (the year and the
-    fourth quarter end on the same day), and `facts` as (context, value) of test:Revenues; with
+    fourth quarter end on the same day), and `facts` as (context, value[, decimals]) of
+    test:Revenues, decimals -3 unless given; with
     `linkbase`, a linkbaseRef to that file. With `ciks`, a combined filing (4c2): the year also for
     a co-registrant's member (`sub`) and a member that is not a registrant (`jv`), and `ciks` as
     dei:EntityCentralIndexKey facts."""
@@ -119,8 +121,9 @@ def instance(
         else ""
     )
     revenues = "".join(
-        f'<test:Revenues contextRef="{c}" unitRef="usd" decimals="-3">{v}</test:Revenues>'
-        for c, v in facts
+        f'<test:Revenues contextRef="{f[0]}" unitRef="usd"'
+        f' decimals="{f[2] if len(f) > 2 else "-3"}">{f[1]}</test:Revenues>'
+        for f in facts
     )
     combined = (
         (
@@ -250,7 +253,9 @@ CASES = {
         files={**GOOD, "q.xsd": company("https://sec-stub:8080/test-2024.xsd")},
     ),
     # Loading (PR 4b2): a restatement a month later, a second row for each fact (D1); the same fact
-    # twice, equal, loaded once, and twice with different values, left out; no fiscal year or period
+    # twice (5a): consistent within their decimals (1,250,000 to the thousand and 1,300,000 to the
+    # hundred thousand), loaded once with the more precise value; with different values at the same
+    # decimals, left out and recorded as one anomaly (run.sh reads it); no fiscal year or period
     13: Case(
         "done",
         1,
@@ -262,13 +267,16 @@ CASES = {
     14: Case(
         "done",
         1,
-        ("2 facts loaded, 0 already stored, 1 equal duplicates loaded once, 2 left out",),
+        (
+            "2 numeric facts (2 in inconsistent duplicates left out); 1 consistent duplicates"
+            " loaded once; 2 facts loaded, 0 already stored; 1 anomaly records",
+        ),
         files={
             **GOOD,
             "q_htm.xml": instance(
                 [
                     ("q4", "1250000"),
-                    ("q4", "1250000"),
+                    ("q4", "1300000", "-5"),
                     ("q3", "1175000"),
                     ("q3", "1"),
                     ("ytd", "4800000"),

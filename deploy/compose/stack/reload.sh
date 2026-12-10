@@ -14,7 +14,8 @@
 #      ingester never fetches a stored filing again);
 #   3. delete the filings' facts with one lightweight DELETE, the list passed as a parameter
 #      (Array(String)), never spliced into the SQL, and waited for; then check 0 rows per filing;
-#   4. only then put their jobs back in the queue;
+#   4. only then, in one transaction, delete their anomaly records (5a) and put their jobs back in
+#      the queue;
 #   5. print each filing's rows deleted; each job's reason then gives the facts loaded.
 #
 # Exit 0 when the jobs are queued, 1 when a check refused the run (nothing deleted, nothing queued;
@@ -32,9 +33,11 @@ fi
 ACCESSION='^[0-9]{10}-[0-9]{2}-[0-9]{6}$'
 
 [ "$#" -eq 1 ] || {
-    echo "usage: just reload <list file> (one accession number per line)" >&2
+    echo "usage: just reload <list file> (one accession number per line) | just reload --all" >&2
     exit 1
 }
+# `--all`: every stored filing whose job has ended (done or failed), after a change of the rules
+# that touches every filing (5a: names and duplicates); the same checks apply
 list=$1
 compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml")
 pg="$("${compose[@]}" ps -q postgres-data)"
@@ -60,21 +63,32 @@ owner_ch() { docker exec "$ch" clickhouse-client --config-file /tmp/clickhouse/o
 run() {
     local line n=0 accs=() csv param problems
     # 1. The list
-    [ -f "$list" ] && [ -r "$list" ] || { echo "reload: no list file $list" >&2; return 1; }
+    local source=$list stored
+    if [ "$list" = --all ]; then
+        stored="$(owner_sql <<'SQL'
+SELECT accession_no FROM ingest_ops.job_runs WHERE status IN ('done', 'failed') ORDER BY 1;
+SQL
+)" || { echo "reload: the stored filings could not be read; nothing deleted" >&2; return 1; }
+        source="every filing whose job has ended"
+    else
+        [ -f "$list" ] && [ -r "$list" ] || { echo "reload: no list file $list" >&2; return 1; }
+        stored="$(cat -- "$list")"
+    fi
     while IFS= read -r line || [ -n "$line" ]; do
+        [ -n "$line" ] || [ "$list" != --all ] || continue
         n=$((n + 1))
         [[ "$line" =~ $ACCESSION ]] || {
             echo "reload: line $n is not an accession number: ${line:0:40}" >&2
             return 1
         }
         accs+=("$line")
-    done <"$list"
+    done <<<"$stored"
     [ "${#accs[@]}" -gt 0 ] || { echo "reload: the list is empty" >&2; return 1; }
     if [ "$(printf '%s\n' "${accs[@]}" | sort -u | wc -l)" -ne "${#accs[@]}" ]; then
         echo "reload: the list names a filing twice" >&2
         return 1
     fi
-    echo "reload: ${#accs[@]} filings from $list"
+    echo "reload: ${#accs[@]} filings from $source"
     csv="$(IFS=,; echo "${accs[*]}")"
     problems="$(owner_sql -v accs="$csv" <<'SQL'
 WITH listed AS (SELECT unnest(string_to_array(:'accs', ',')) AS accession_no)
@@ -142,16 +156,23 @@ SQL
     fi
     echo "reload: 0 rows left for the listed filings"
 
-    # 4. Only then the jobs back in the queue
+    # 4. Only then, in one transaction: the filings' anomaly records deleted (5a; the worker
+    # records them again) and their jobs back in the queue
     owner_sql -v accs="$csv" <<'SQL' | sed 's/^/reload: /'
+BEGIN;
+WITH removed AS (
+    DELETE FROM pipeline.anomalies WHERE accession_no = ANY (string_to_array(:'accs', ','))
+    RETURNING 1)
+SELECT count(*) || ' anomaly records deleted' FROM removed;
 WITH queued AS (
     UPDATE ingest_ops.job_runs
        SET status = 'queued', attempts = 0, started_at = NULL, finished_at = NULL,
-           reason = left('queued again by the owner for a reload (4c) after: ' || coalesce(reason, ''), 1000)
+           reason = left('queued again by the owner for a reload after: ' || coalesce(reason, ''), 1000)
      WHERE accession_no = ANY (string_to_array(:'accs', ',')) AND status IN ('done', 'failed')
     RETURNING id)
 SELECT count(*) || ' jobs queued again; the worker loads them now, and each job''s reason gives its facts loaded'
   FROM queued;
+COMMIT;
 SQL
 }
 

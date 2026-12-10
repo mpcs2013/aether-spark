@@ -5,7 +5,9 @@ those: status, reason, attempts, started_at, finished_at."""
 from __future__ import annotations
 
 import ctypes.util
+import json
 import sys
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
@@ -141,9 +143,44 @@ def claim(conn: psycopg.Connection[Any]) -> Job | None:
     return Job(id=row[0], accession_no=row[1], contract=row[2], attempts=row[3])
 
 
-def finish(conn: psycopg.Connection[Any], job: Job, *, ok: bool, reason: str) -> None:
-    """The job's end: `done` or `failed`, with a reason either way."""
+def finish(
+    conn: psycopg.Connection[Any],
+    job: Job,
+    *,
+    ok: bool,
+    reason: str,
+    anomalies: Sequence[Mapping[str, Any]] = (),
+) -> None:
+    """The job's end: `done` or `failed`, with a reason either way; a done job's anomaly records
+    (5a) in the same transaction, each added once (its key holds a hash of its content)."""
     with conn.transaction():
+        if ok and anomalies:
+            with conn.cursor() as cur:
+                cur.executemany(
+                    """
+                    INSERT INTO pipeline.anomalies
+                        (accession_no, anomaly_hash, rule, cik, concept, unit, period_start,
+                         period_end, dimensions, facts, more_values, kept_out)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, true)
+                    ON CONFLICT (accession_no, anomaly_hash) DO NOTHING
+                    """,
+                    [
+                        (
+                            job.accession_no,
+                            a["anomaly_hash"],
+                            a["rule"],
+                            a["cik"],
+                            a["concept"],
+                            a["unit"],
+                            a["period_start"],
+                            a["period_end"],
+                            json.dumps(a["dimensions"]),
+                            json.dumps(a["facts"]),
+                            a["more_values"],
+                        )
+                        for a in anomalies
+                    ],
+                )
         conn.execute(
             """
             UPDATE ingest_ops.job_runs

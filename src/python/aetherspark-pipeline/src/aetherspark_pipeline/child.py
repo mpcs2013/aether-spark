@@ -145,7 +145,7 @@ def main(argv: list[str]) -> int:
         if not ok:
             print(json.dumps({"ok": False, "reason": reason, "facts": 0}))
             return EXIT_REFUSED
-        from .xbrl import LoadFailed, load
+        from .xbrl import MAX_KEPT_OUT, LoadFailed, load
 
         try:
             parsed = load(folder, instance, store)
@@ -159,11 +159,16 @@ def main(argv: list[str]) -> int:
         "more than six decimal places": parsed.too_precise,
         "too large": parsed.too_large,
         "no period": parsed.no_period,
+        "in inconsistent duplicates": parsed.inconsistent,
     }
     noted = ", ".join(f"{n} {why}" for why, n in left_out.items() if n)
     summary = f"{reason}; {len(parsed.rows)} numeric facts" + (
         f" ({noted} left out)" if noted else ""
     )
+    if parsed.duplicates:
+        summary += f"; {parsed.duplicates} consistent duplicates loaded once"
+    if parsed.kept_out_more:
+        summary += f"; {parsed.kept_out_more} kept-out records beyond {MAX_KEPT_OUT} only counted"
     if parsed.invalid_non_numeric:
         summary += f"; {parsed.invalid_non_numeric} invalid values of non-numeric facts tolerated"
     if parsed.fiscal_year is None or parsed.fiscal_period is None:
@@ -177,6 +182,8 @@ def main(argv: list[str]) -> int:
         # Whose facts (4c2): the filing's own statements; the loader checks them (facts.py)
         "default_ciks": sorted(parsed.default_ciks),
         "member_ciks": [[a, m, c] for (a, m), c in sorted(parsed.member_ciks.items())],
+        # Anomalies the loader records (5a): each with its rule, context and values as reported
+        "kept_out": parsed.kept_out,
     }
     out = sys.stdout
     out.write(json.dumps(report) + "\n")

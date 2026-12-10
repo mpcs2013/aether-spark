@@ -565,6 +565,8 @@ refuse "the pipeline cannot drop the owner's table" pgdc pipeline pipeline "$pgd
 refuse "the ingester cannot create a table in its own schema" pgdc ingester ingester "$pgd_tls" "create table ref.stack_test_new (id int)"
 refuse "the pipeline cannot create a table in its own schema" pgdc pipeline pipeline "$pgd_tls" "create table pipeline.stack_test_new (id int)"
 refuse "the ingester cannot create a table in public" pgdc ingester ingester "$pgd_tls" "create table public.stack_test_new (id int)"
+refuse "the pipeline cannot delete anomaly records (5a: it only adds them)" pgdc pipeline pipeline "$pgd_tls" "delete from pipeline.anomalies"
+refuse "the pipeline cannot change anomaly records" pgdc pipeline pipeline "$pgd_tls" "update pipeline.anomalies set kept_out = false"
 refuse "the ingester cannot read the pipeline's schema" pgdc ingester ingester "$pgd_tls" "select count(*) from pipeline.stack_test_probe"
 refuse "the pipeline cannot read the ingester's schema" pgdc pipeline pipeline "$pgd_tls" "select count(*) from ref.stack_test_probe"
 check "neither runtime role holds another role (no pg_* role)" pgd_is 0 ingester ingester "$pgd_tls" \
@@ -1090,6 +1092,19 @@ pipeline_results() {
         >"$work/pipeline-results.txt" && pipeline_jobs check "$work/pipeline-results.txt"
 }
 check "each job ends as its case says: 3 facts loaded; a changed file, a traversing name, a link to the worker's own secret, an entity bomb, a remote DTD, a missing file fail with their reasons; a stuck job is queued again once, then fails; a taxonomy file the store lacks, an import out of the job folder, an import from another host, a link to the filing's own .htm document fail; equal duplicates load once, different values for one context are left out; a filing without its fiscal year fails; combined filings load or fail by their filers (D5, D6, D13)" pipeline_results
+# 5a: case 14's anomaly, read back from pipeline.anomalies: one record of the two different values
+# at the same decimals, kept out; the consistent pair loaded once, with the more precise value
+case14_anomaly() {
+    local got rows
+    got="$(owner_sql "select rule || '|' || kept_out || '|' || concept || '|' || period_end || '|' || (select string_agg(e->>'value', ',' order by e->>'value') from jsonb_array_elements(facts) e) from pipeline.anomalies where accession_no = '0007654321-26-000014'")" || return 1
+    [ "$got" = "inconsistent-duplicates|true|test:Revenues|2025-09-30|1,1175000" ] \
+        || { echo "anomalies: $got"; return 1; }
+    rows="$(owner_ch "SELECT arrayStringConcat(arraySort(groupArray(concat(toString(period_end), '=', toString(toInt64(value)), '/', toString(decimals)))), ' ') FROM research.facts WHERE accession_no = '0007654321-26-000014'")" || return 1
+    [ "$rows" = "2025-12-31=1250000/-3 2025-12-31=4800000/-3" ] \
+        || { echo "case 14's rows: $rows"; return 1; }
+}
+check "5a: an inconsistent duplicate is kept out and recorded as one anomaly; a consistent pair loads once with its more precise value" \
+    case14_anomaly
 # D13 (4c2): whose facts, read back from research.facts per combined filing (pipeline_jobs.py, cases
 # 17 to 19) as a sorted 'cik:axis=member' list
 combined_rows() { # case number, then the expected list
@@ -1211,6 +1226,25 @@ reload_good() {
     ls "$work"/logs/reload-*.log >/dev/null 2>&1 || { echo "no log in $work/logs"; return 1; }
 }
 check "just reload: a good run hashes, deletes, checks 0 rows and queues, in that order; the worker loads the same facts again (D2); its output kept in a log" reload_good
+# 5a: `just reload --all` takes every filing whose job has ended. Afterwards each filing loaded
+# before has the same facts, case 14's anomaly is recorded once again (deleted with its facts, then
+# written by the worker), and case 9 (failed after two stuck attempts) loads on its fresh attempt
+c9=0007654321-26-000009
+loaded_rows() { owner_ch "SELECT count(), sum(cityHash64(accession_no, cik, concept, value, dimensions, fact_hash)) FROM research.facts WHERE accession_no LIKE '0007654321-%' AND accession_no != '$c9'"; }
+reload_all() {
+    local out before
+    before="$(loaded_rows)" || return 1
+    out="$(reload_ --all 2>&1)" || { echo "$out" | tail -8; return 1; }
+    for phrase in "filings from every filing whose job has ended" "anomaly records deleted" "jobs queued again"; do
+        printf '%s\n' "$out" | grep -qF "$phrase" || { echo "missing: $phrase"; printf '%s\n' "$out" | tail -8; return 1; }
+    done
+    pipeline_settled || return 1
+    [ "$(loaded_rows)" = "$before" ] || { echo "facts after: $(loaded_rows), before: $before"; return 1; }
+    case14_anomaly || return 1
+    [ "$(owner_sql "select status from ingest_ops.job_runs where accession_no = '$c9'")" = done ] \
+        || { echo "case 9: $(owner_sql "select status || ' ' || reason from ingest_ops.job_runs where accession_no = '$c9'")"; return 1; }
+}
+check "just reload --all: every ended filing loaded again, the same facts, its anomalies recorded once again" reload_all
 pipeline_alive() {
     [ "$(docker inspect -f '{{.State.Health.Status}} {{.RestartCount}}' "$(dc ps -q pipeline)")" = "healthy 0" ]
 }

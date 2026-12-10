@@ -4,9 +4,13 @@ choices of 2026-11-21).
 - **Fiscal year and period** come from the filing's dei facts, as reported, and are required: a
   filing without them, or with a period other than FY or Q1-Q4, is refused (all 3,607 stored
   filings had them, measured 2026-11-21).
-- **The same fact twice in one filing** (the same concept, unit, period and dimensions): equal
-  values are loaded once, with the most precise `decimals`; different values are left out, all of
-  them, and counted (PR 5 records them as anomalies).
+- **The same fact twice in one filing** (the same concept, unit, period and dimensions): the child
+  already groups them by XBRL's duplicate rule and sends one row per consistent group (xbrl.py,
+  5a). Here, as a second line, equal values are loaded once, with the most precise `decimals`;
+  different values are left out, all of them, and recorded as an anomaly.
+- **Anomalies (5a):** the child's kept-out facts (inconsistent duplicates, values that cannot be
+  stored exactly) become records for pipeline.anomalies, with the company and dimensions labelled
+  as the facts' are; the worker writes them with the job's end (jobs.py).
 - **Whose facts (4c2, D13)**: each fact carries the company it describes, from the filing's own
   `dei:EntityCentralIndexKey` statements (the child reads them, xbrl.py) checked against the SEC's
   list of filers in the job's contract:
@@ -39,7 +43,8 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Collection, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, Protocol
 
@@ -66,6 +71,121 @@ class Prepared:
     conflicting: int  # facts left out: the same context with different values
     # Co-registrants' CIKs the SEC's header does not list: their members stayed dimensions
     not_filers: frozenset[int] = frozenset()
+    # Anomaly records for pipeline.anomalies (5a): the child's kept-out facts and any group with
+    # different values the child let through
+    anomalies: list[dict[str, Any]] = field(default_factory=list)
+
+
+RULES = frozenset({"inconsistent-duplicates", "too-precise", "too-large"})
+
+
+def anomaly_hash(accession_no: str, record: Mapping[str, Any]) -> str:
+    """The SHA-256 of an anomaly's content: a job run again gives the same key (D2)."""
+    identity = [
+        accession_no,
+        record["rule"],
+        record["cik"],
+        record["concept"],
+        record["unit"],
+        record["period_start"],
+        record["period_end"],
+        [list(pair) for pair in record["dimensions"]],
+        [[f["value"], f["decimals"]] for f in record["facts"]],
+        record["more_values"],
+    ]
+    canonical = json.dumps(identity, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(canonical.encode("ascii")).hexdigest()
+
+
+def _anomaly(
+    job: FilingJob,
+    rule: str,
+    context: Mapping[str, Any],
+    values: list[dict[str, Any]],
+    relabel: Mapping[tuple[str, str], int],
+    parent: int,
+    more_values: int = 0,
+) -> dict[str, Any]:
+    """An anomaly record, its company and dimensions labelled as the facts' are (4c2); at most
+    MAX_VALUES values, the rest counted."""
+    more_values += max(0, len(values) - MAX_VALUES)
+    values = values[:MAX_VALUES]
+    dims = tuple(tuple(pair) for pair in context["dimensions"])
+    hits = [pair for pair in dims if pair in relabel]
+    record = {
+        "rule": rule,
+        "cik": relabel[hits[0]] if len(hits) == 1 else parent,
+        "concept": context["concept"],
+        "unit": context["unit"],
+        "period_start": context["period_start"],
+        "period_end": context["period_end"],
+        "dimensions": [list(p) for p in dims if len(hits) != 1 or p != hits[0]],
+        "facts": values,
+        "more_values": more_values,
+    }
+    record["anomaly_hash"] = anomaly_hash(job.accession_no, record)
+    return record
+
+
+MAX_KEPT_OUT = 2000  # as the child's limits (xbrl.py); the parent holds the child to them
+MAX_VALUES = 100
+MAX_VALUE_TEXT = 64
+MAX_NAME_TEXT = 256
+MAX_CONCEPT_TEXT = 512
+
+
+def _is_date(value: object) -> bool:
+    if not isinstance(value, str) or len(value) != 10:
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _record_holds(record: object) -> bool:
+    """A kept-out record in the child's form and within its limits (the child may be the one a
+    crafted filing took over, T20): anything else refuses the filing, never the worker."""
+    if not isinstance(record, dict) or record.get("rule") not in RULES:
+        return False
+    names = (record.get("concept"), record.get("unit"))
+    if not all(isinstance(n, str) and 0 < len(n) <= MAX_CONCEPT_TEXT for n in names):
+        return False
+    if not (_is_date(record.get("period_start")) and _is_date(record.get("period_end"))):
+        return False
+    dims = record.get("dimensions")
+    if not isinstance(dims, list) or not all(
+        isinstance(pair, list)
+        and len(pair) == 2
+        and all(isinstance(p, str) and len(p) <= MAX_NAME_TEXT for p in pair)
+        for pair in dims
+    ):
+        return False
+    values = record.get("facts")
+    if not isinstance(values, list) or not 1 <= len(values) <= MAX_VALUES:
+        return False
+    for value in values:
+        if (
+            not isinstance(value, dict)
+            or set(value) != {"value", "decimals"}
+            or not isinstance(value["value"], str)
+            or len(value["value"]) > MAX_VALUE_TEXT
+            or not (value["decimals"] is None or type(value["decimals"]) is int)
+        ):
+            return False
+    more = record.get("more_values", 0)
+    return type(more) is int and more >= 0
+
+
+def _kept_out(report: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """The child's kept-out records, each checked whole (`_record_holds`)."""
+    records = report.get("kept_out") or []
+    if not isinstance(records, list) or len(records) > MAX_KEPT_OUT:
+        raise LoadRefused("the child's kept-out records do not hold")
+    if not all(_record_holds(record) for record in records):
+        raise LoadRefused("the child's kept-out records do not hold")
+    return records
 
 
 def filer_ciks(job: FilingJob) -> frozenset[int]:
@@ -181,9 +301,21 @@ def prepare(
     known_at = job.known_at.replace("T", " ").removesuffix("Z") + ".000"
     rows: list[dict[str, Any]] = []
     duplicates = conflicting = 0
+    anomalies = [
+        _anomaly(job, r["rule"], r, r["facts"], relabel, parent, r.get("more_values", 0))
+        for r in _kept_out(report)
+    ]
     for same in groups.values():
         if len({f["value"] for f in same}) > 1:
+            # The child groups duplicates by Arelle's rule (xbrl.py); this is the second line
             conflicting += len(same)
+            values = sorted(
+                ({"value": f["value"], "decimals": f["decimals"]} for f in same),
+                key=lambda v: (v["value"], -1000 if v["decimals"] is None else v["decimals"]),
+            )
+            anomalies.append(
+                _anomaly(job, "inconsistent-duplicates", same[0], values, relabel, parent)
+            )
             continue
         duplicates += len(same) - 1
         fact = max(same, key=lambda f: _precision(f["decimals"]))
@@ -207,7 +339,9 @@ def prepare(
                 "fact_hash": fact_hash(job.accession_no, fact),
             }
         )
-    return Prepared(rows, duplicates, conflicting, not_filers)
+    # One record per content: the same anomaly twice in a filing is one row
+    unique = {a["anomaly_hash"]: a for a in anomalies}
+    return Prepared(rows, duplicates, conflicting, not_filers, list(unique.values()))
 
 
 def load(store: FactStore, job: FilingJob, prepared: Prepared) -> tuple[int, int]:
