@@ -137,6 +137,28 @@ systemctl status aetherspark-stack --no-pager
 
 `verify-tag` must print `Good "git" signature …`; anything else: stop. The restart stops the stack (its volumes stay) and starts it with the new images and settings; it ends `active (exited)`, and `docker ps` shows every container healthy. The build is a heavy job for the home infrastructure (exchange A-012): the equipment room's door open, stopped at 28 °C at the intake.
 
+**A new release tag over SSH, without the role's run.** When the release changes nothing the role writes, the session needs no console. In the same root shell, after `verify-tag`, run the role in check mode instead:
+
+```bash
+deploy/ansible/run.sh --check --diff
+```
+
+Go on over SSH only if it ends with `failed=0` and every change it shows is one the release notes name as harmless to defer (on 2026-12-08, `v0.2.2`: the one line `AETHERSPARK_BACKUP_MARKER=…` in `stack.env`). Anything else waits for the console. Then `build.sh` and the restart as above. The deferred change stays until the next run of the role at the console.
+
+**The Spark has no `just`.** In the root shell above, the desktop's commands are:
+
+| Desktop | Spark |
+|---|---|
+| `just up` | `systemctl restart aetherspark-stack` (the boot service runs `deploy/compose/stack/up.sh`) |
+| `just down` | `systemctl stop aetherspark-stack` (it runs `down.sh`) |
+| `just secrets enter <name>` | `python3 -I deploy/secret-store/secret_store.py enter <name>` |
+| `just ca status` | `python3 -I deploy/ca/ca.py status` |
+| `just taxonomies` | `bash deploy/compose/stack/taxonomies.sh` ([taxonomies.md](taxonomies.md)) |
+| `just retry-failed` | `bash deploy/compose/stack/retry-failed.sh` |
+| `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
+
+Any other Compose call names the Spark's settings file too: `docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml …` (the `$dc` above).
+
 ## The Spark's firmware and console
 - **After Power Loss Behavior: Auto Boot** (Advanced → Power On Behavior; Esc or Del at power-on, then Save and Exit). The owner's choice of 2026-11-09, checked at the console on 2026-12-05: after a power cut the Spark starts by itself, and the stack with it. The home infrastructure's test of the UPS's shutdown signal (A-012, requirement 19) checks the real case.
 - **"No signal" on the console's screen:** the monitor was connected after the Spark started. `sudo reboot` over SSH with the monitor connected.

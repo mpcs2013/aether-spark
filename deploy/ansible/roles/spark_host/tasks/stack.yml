@@ -93,7 +93,7 @@
     spark_host_stack_ids: >-
       {{ ((ansible_facts.getent_passwd | default({})).get(spark_host_stack_user) or ['', '', ''])[1:3] }}
 
-# `just up` at boot, after Docker and the egress rules (Docker requires those); stopped before
+# up.sh (the desktop's `just up`; the Spark has no `just`) at boot, after Docker and the egress rules (Docker requires those); stopped before
 # Docker at shutdown. Enabled, not started: the role never starts the stack itself.
 - name: The stack's boot service
   ansible.builtin.copy:
