@@ -394,6 +394,13 @@ def prepare(raw: Path) -> str:
             f"insert into ref.filings values ('{acc}', {CIK}, '{case.form}', "  # noqa: S608
             f"'{case.known_at}', '{filed}', null, now());"
         )
+        # The ingester records every filing's filers from its header (4c1; the backfill did the
+        # filings stored before), so the consistency check (5b, D9c) finds them for each case: the
+        # contract's filers, or for a version-1 contract (a job made before 4c1) the company alone
+        sql.extend(
+            f"insert into ref.filing_filers values ('{acc}', {c});"  # noqa: S608
+            for c in (case.filers or (CIK,))
+        )
         if case.filers:
             sql.extend(
                 "insert into ref.filing_files values"  # noqa: S608

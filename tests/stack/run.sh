@@ -1416,6 +1416,7 @@ pipeline_down() { # the store emptied as it was, so the restart below leaves the
     dc rm -sf pipeline >/dev/null 2>&1
     owner_sql "delete from ingest_ops.job_runs where accession_no like '0007654321-%';
         delete from ref.filing_files where accession_no like '0007654321-%';
+        delete from ref.filing_filers where accession_no like '0007654321-%';
         delete from ref.filings where cik = 7654321; delete from ref.issuers where cik = 7654321" >/dev/null \
         && rm -rf "$work/raw/7654321" "$work/taxonomies/https" "$work/taxonomies/MANIFEST.sha256" \
             "$work/pipeline-jobs.sql" "$work/pipeline-results.txt" "$work/reload.txt" "$work/q.htm.saved"
