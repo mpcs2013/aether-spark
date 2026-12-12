@@ -3,7 +3,7 @@
 # the other images (ADR-0005): both stages by digest, packages from the lock files (--locked-mode).
 # No compiler at run time: Wolverine's handler code is generated into the project beforehand
 # (`codegen write`, TypeLoadMode.Static) and the runtime image is ASP.NET's, without the SDK.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24@sha256:0294f285d062afacc8b5f6d7febb0cd4ee879320e5585fa15f2f4ebf1feb9ba7 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.24@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e AS build
 WORKDIR /src
 # No SDK telemetry, and NuGet's certificate revocation checks offline: they are plain-HTTP requests
 # to the signers' CRL and OCSP hosts, which the Spark's ops proxy refuses (it takes tunnels only).
@@ -18,15 +18,12 @@ COPY src/dotnet/AetherSpark.ServiceDefaults/ src/dotnet/AetherSpark.ServiceDefau
 COPY src/dotnet/AetherSpark.Ingester/ src/dotnet/AetherSpark.Ingester/
 RUN dotnet publish src/dotnet/AetherSpark.Ingester --no-restore -c Release -o /app
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-alpine3.24@sha256:21c3f9798416cba4c0576a947c286231cb71ea2884896cb968253f5c9668f930
-# The base carries OpenSSL 3.5.9-r0 with High findings fixed in Alpine (the scan of 2026-11-20;
-# 3.5.10-r0 since 2026-12-01; the same fix as postgres-auth's, the owner's decision); drop this
-# once the base carries 3.5.10-r0 or newer
-ARG OPENSSL_VERSION=3.5.10-r0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine3.24@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a
 # The time-zone database, which the base lacks: the SEC's header states the acceptance time in US
-# Eastern time, converted to UTC with daylight-saving rules (data-plane.md, section 2)
+# Eastern time, converted to UTC with daylight-saving rules (data-plane.md, section 2). The base
+# carries OpenSSL 3.5.10-r0 since 10.0.16, so the OpenSSL pin of 2026-11-20 is gone
 ARG TZDATA_VERSION=2026f-r0
-RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" "tzdata=${TZDATA_VERSION}"
+RUN apk add --no-cache "tzdata=${TZDATA_VERSION}"
 # No diagnostics socket in /tmp: the ingester has no listener of any kind (D10)
 ENV DOTNET_EnableDiagnostics=0
 COPY --from=build /app /app
