@@ -104,6 +104,12 @@ filers-backfill:
 reload list:
     bash deploy/compose/stack/reload.sh {{ quote(list) }}
 
+# Every fact checked against its filing and its company, read-only (data-plane.md, 5b; after
+# `just up`, and after a reload or retry once the queue is empty): exit 0 matches, 1 mismatches
+[unix]
+check-consistency:
+    bash deploy/compose/stack/check-consistency.sh
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -194,6 +200,11 @@ filers-backfill:
 [windows]
 reload list:
     {{ wsl }} reload {{ quote(list) }}
+
+# Every fact checked against its filing and its company, in WSL2 (data-plane.md, 5b; after `just up`)
+[windows]
+check-consistency:
+    {{ wsl }} check-consistency
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

@@ -657,7 +657,7 @@ users_match() { # users.xml admits the pipeline from exactly the ingest network'
 }
 check "users.xml admits the pipeline from the ingest network's subnet, nothing wider" users_match
 check "the migrations are applied and recorded with their SHA-256" \
-    owner_ch "SELECT throwIf(count() != 3) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql') AND length(sha256) = 64"
+    owner_ch "SELECT throwIf(count() != 4) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql') AND length(sha256) = 64"
 check "the as-of view exists (migration 0002) and the owner reads it" \
     owner_ch "SELECT count() FROM research.facts_as_of(as_of = '2000-01-01 00:00:00.000')"
 # D14 (4c2b): membership as known on a moment, through the view (migration 0003), on made-up float
@@ -710,6 +710,56 @@ d14_removed() {
         owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654330 AND 7654342"
 }
 check "D14: the cases' facts are removed" d14_removed
+# D9b (5b): flagged anomalies as known on a moment, through the view (migration 0004), on made-up
+# facts of companies 7654350 to 7654369 (anomaly_cases.sql), inserted by the owner and removed
+# after. Each answer row reads 'rule cik accession number[ vs the other's][ (detail)]'.
+check "the anomalies view exists (migration 0004) and the owner reads it" \
+    owner_ch "SELECT count() FROM research.anomalies_as_of(as_of = '2000-01-01 00:00:00.000')"
+check "the anomalies view is SQL SECURITY INVOKER, written out: a reader needs its own right on the facts" \
+    owner_ch "SELECT throwIf(count() != 1) FROM system.tables WHERE database = 'research' AND name = 'anomalies_as_of' AND create_table_query LIKE '%SQL SECURITY INVOKER%'"
+check "D9b: the owner inserts the cases' facts" owner_ch "$(cat "$repo/tests/stack/anomaly_cases.sql")"
+flags() { # moment, the CIKs (comma separated), then the expected rows ('; ' between them)
+    local got
+    got="$(owner_ch "SELECT arrayStringConcat(arraySort(groupArray(concat(rule, ' ', toString(cik), ' ', accession_no, if(other_accession_no IN ('', accession_no), '', concat(' vs ', other_accession_no)), if(detail = '', '', concat(' (', detail, ')'))))), '; ') FROM research.anomalies_as_of(as_of = '$1') WHERE cik IN ($2)")" || return 1
+    [ "$got" = "$3" ] || { echo "as of $1: $got"; return 1; }
+}
+d9_later="2026-06-01 00:00:00.000"
+check "D9b: balance-identity: off by more than its rounding, and two exact values one apart; off by less is clean" \
+    flags "$d9_later" 7654350,7654351,7654352 \
+    "balance-identity 7654350 0007654350-26-000001 (decimals -6); balance-identity 7654352 0007654352-26-000001 (both exact)"
+check "D9b: negative-value: a negative revenue; a zero one and a negative one with a dimension are clean" \
+    flags "$d9_later" 7654353,7654354 "negative-value 7654353 0007654353-26-000001"
+check "D9b: scale: nothing before the later 10-K's acceptance" \
+    flags "2026-02-02 20:59:59.999" "$(seq -s, 7654355 7654361)" ""
+check "D9b: scale: x 1,000, x 1,000,000, x 1/1,000 and x -1,000 against the first filing; x 998 is clean; later filings against the reference only; a first value of 0 is never the reference" \
+    flags "$d9_later" "$(seq -s, 7654355 7654361)" \
+    "scale 7654355 0007654355-26-000001 vs 0007654355-25-000001 (x 1000); scale 7654356 0007654356-26-000001 vs 0007654356-25-000001 (x 1000000); scale 7654357 0007654357-26-000001 vs 0007654357-25-000001 (x 0.001); scale 7654358 0007654358-26-000001 vs 0007654358-25-000001 (x 1000); scale 7654360 0007654360-26-000001 vs 0007654360-25-000001 (x 1000); scale 7654361 0007654361-26-000002 vs 0007654361-26-000001 (x 1000)"
+check "D9b: form-period: a 10-K stating Q4" \
+    flags "$d9_later" 7654362 "form-period 7654362 0007654362-26-000001 (10-K states Q4)"
+d9_label() { # nothing before the odd 10-K's acceptance; then it; then also the 10-K/A with another offset
+    flags "2025-02-03 20:59:59.999" 7654363 "" &&
+        flags "2025-03-03 20:59:59.999" 7654363 "fiscal-year-label 7654363 0007654363-25-000001 (offset -1, usual 0)" &&
+        flags "$d9_later" 7654363 "fiscal-year-label 7654363 0007654363-25-000001 (offset -1, usual 0); fiscal-year-label 7654363 0007654363-25-000002 (offset 1, usual 0)"
+}
+check "D9b: fiscal-year-label: a filing off the company's usual offset, from its acceptance on, and an amendment off it" d9_label
+check "D9b: fiscal-year-label: a tie of two flags both" \
+    flags "$d9_later" 7654364 "fiscal-year-label 7654364 0007654364-23-000001 (offset 0, usual a tie); fiscal-year-label 7654364 0007654364-24-000001 (offset -1, usual a tie)"
+check "D9b: fiscal-year-label: a 52/53-week year ending on 1 January counts as December" \
+    flags "$d9_later" 7654365,7654366 "fiscal-year-label 7654365 0007654365-23-000001 (offset -1, usual 0)"
+d9_repeat() { # nothing before the second 10-K's acceptance; then both, under both rules; a 10-K/A is no repeat
+    flags "2026-02-02 20:59:59.999" 7654367,7654368 "" &&
+        flags "$d9_later" 7654367,7654368 "fiscal-year-label 7654367 0007654367-25-000001 (offset 0, usual a tie); fiscal-year-label 7654367 0007654367-26-000001 (offset 1, usual a tie); repeated-period 7654367 0007654367-25-000001 vs 0007654367-26-000001 (2 filings state 2024 FY); repeated-period 7654367 0007654367-26-000001 vs 0007654367-25-000001 (2 filings state 2024 FY)"
+}
+check "D9b: repeated-period: two original 10-Ks stating one year (Honeywell); a 10-K with its 10-K/A is clean" d9_repeat
+check "D9b: an original corrected by a 10-K/A stays flagged" \
+    flags "$d9_later" 7654369 "negative-value 7654369 0007654369-25-000001"
+refuse "the pipeline cannot read the anomalies view (for the readers to come)" chc pipeline pipeline \
+    "SELECT count() FROM research.anomalies_as_of(as_of = '2000-01-01 00:00:00.000')"
+d9b_removed() {
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654350 AND 7654369 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654350 AND 7654369"
+}
+check "D9b: the cases' facts are removed" d9b_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
 check "the pipeline inserts and reads a fact" chc_is 1 pipeline pipeline \
     "INSERT INTO research.facts (cik, value, period_start, period_end, known_at, filed_date, fiscal_year, fact_hash) VALUES (4294967295, 1.5, '2024-01-01', '2024-12-31', now64(3), today(), 2024, repeat('0', 64)); SELECT count() FROM research.facts WHERE cik = 4294967295"
@@ -1280,10 +1330,93 @@ pipeline_secrets_hidden() { # as the ingester's C5, for both of its passwords
     done
 }
 check "no secret value in the worker's process environments, inspect output or log (C5)" pipeline_secrets_hidden
+# D9c (5b): the consistency check (check-consistency.sh) on the loaded test filings. The worker is
+# stopped first: it sends a job stuck in running back to the queue at every poll, and the stuck-job
+# case below needs one to stay. D8's fact, inserted by the pipeline itself, names no filing: the
+# check must name it, then it is removed before the clean run. Each seeded fact (concept test:D9c)
+# sits in case 17's filing, which is otherwise correct, and is removed again.
+check_() { AETHERSPARK_LOG_DIR="$work/logs" bash "$repo/deploy/compose/stack/check-consistency.sh" "$@"; }
+check "D9c: the worker stopped" dc stop pipeline
+d9c_d8_fact() {
+    local out code=0
+    out="$(check_ 2>&1)" || code=$?
+    [ "$code" -eq 1 ] || { echo "exit $code: $(printf '%s\n' "$out" | tail -4)"; return 1; }
+    case $out in *"mismatch:  4294967295: not an accession number"*) ;; *) echo "output: $out"; return 1 ;; esac
+    owner_ch "DELETE FROM research.facts WHERE cik = 4294967295 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik = 4294967295"
+}
+check "D9c: the fact the pipeline wrote without a filing (D8's) is named (exit 1), then removed" d9c_d8_fact
+d9c_clean() {
+    local out
+    out="$(check_ 2>&1)" || { echo "$out" | tail -8; return 1; }
+    case $out in *"every fact matches its filing and its company"*) ;; *) echo "output: $out"; return 1 ;; esac
+    case $out in *"check-consistency: checked: "*" filing and company rows, "*" facts"*) ;; *) echo "output: $out"; return 1 ;; esac
+    ls "$work"/logs/check-consistency-*.log >/dev/null 2>&1 || { echo "no log in $work/logs"; return 1; }
+}
+check "D9c: a clean store: exit 0, with its counts, its output kept in a log" d9c_clean
+read -r c17_ms c17_form c17_filed <<<"$(owner_sql "select round(extract(epoch from known_at) * 1000)::bigint || ' ' || form || ' ' || filed_date from ref.filings where accession_no = '$c17'")"
+d9c_seeded() { # cik, accession number (a ClickHouse literal), form, acceptance in ms, filing date, the line expected
+    local out code=0 status=0
+    owner_ch "INSERT INTO research.facts (cik, accession_no, form, concept, unit, value, period_start, period_end, known_at, filed_date, fiscal_year, fiscal_period, fact_hash) VALUES ($1, '$2', '$3', 'test:D9c', 'iso4217:USD', 1, '2024-01-01', '2024-12-31', fromUnixTimestamp64Milli(toInt64($4)), '$5', 2024, 'FY', repeat('0', 64))" || return 1
+    out="$(check_ 2>&1)" || code=$?
+    if [ "$code" -ne 1 ]; then
+        echo "exit $code: $(printf '%s\n' "$out" | tail -4)"
+        status=1
+    else
+        case $out in *"$6"*) ;; *) echo "output: $out"; status=1 ;; esac
+        case $out in *"check-consistency: 1 mismatches"*) ;; *) echo "not exactly one mismatch: $out"; status=1 ;; esac
+    fi
+    owner_ch "DELETE FROM research.facts WHERE concept = 'test:D9c' SETTINGS lightweight_deletes_sync = 2" || status=1
+    return "$status"
+}
+other_form=10-Q
+[ "$c17_form" != 10-Q ] || other_form=10-K
+check "D9c: one fact in a correct filing with an acceptance time one second off: exit 1, named" \
+    d9c_seeded 7654321 "$c17" "$c17_form" "$((c17_ms + 1000))" "$c17_filed" \
+    "mismatch: $c17 7654321: acceptance time differs from the filing's"
+check "D9c: ... with another form" \
+    d9c_seeded 7654321 "$c17" "$other_form" "$c17_ms" "$c17_filed" "mismatch: $c17 7654321: form differs from the filing's"
+check "D9c: ... with a filing date one day off" \
+    d9c_seeded 7654321 "$c17" "$c17_form" "$c17_ms" "$(date -u -d "$c17_filed + 1 day" +%F)" \
+    "mismatch: $c17 7654321: filing date differs from the filing's"
+check "D9c: ... under a company that is not one of the filing's filers" \
+    d9c_seeded 7654399 "$c17" "$c17_form" "$c17_ms" "$c17_filed" \
+    "mismatch: $c17 7654399: the company is not one of the filing's filers"
+check "D9c: a fact of a filing the ingester never recorded" \
+    d9c_seeded 7654321 0007654321-26-000098 "$c17_form" "$c17_ms" "$c17_filed" \
+    "mismatch: 0007654321-26-000098 7654321: not a filing the ingester recorded"
+check "D9c: a malformed accession number (a tab in it): named, with '?' for the tab" \
+    d9c_seeded 7654321 '0007654321-26-00001\tx' "$c17_form" "$c17_ms" "$c17_filed" \
+    "mismatch: 0007654321-26-00001?x 7654321: not an accession number"
+check "D9c: ... a NUL in it: named, with '?'" \
+    d9c_seeded 7654321 '0007654321-26-00001\0x' "$c17_form" "$c17_ms" "$c17_filed" \
+    "mismatch: 0007654321-26-00001?x 7654321: not an accession number"
+check "D9c: ... an invalid UTF-8 byte and a quote in it: named, with '?' for each" \
+    d9c_seeded 7654321 "0007654321-26-00001\\xC0\\'x" "$c17_form" "$c17_ms" "$c17_filed" \
+    "mismatch: 0007654321-26-00001??x 7654321: not an accession number"
+d9c_stuck() { # a job running for 3 hours (the worker is stopped, so it stays), then put back as it was
+    local saved out code=0 status=0
+    saved="$(owner_sql "select status || ',' || coalesce(started_at::text, '') from ingest_ops.job_runs where accession_no = '$c17'")" || return 1
+    owner_sql "update ingest_ops.job_runs set status = 'running', started_at = now() - interval '3 hours' where accession_no = '$c17'" >/dev/null || return 1
+    out="$(check_ 2>&1)" || code=$?
+    [ "$code" -eq 1 ] || { echo "exit $code: $(printf '%s\n' "$out" | tail -4)"; status=1; }
+    case $out in *"mismatch: $c17: its job has been running since "*) ;; *) echo "output: $out"; status=1 ;; esac
+    owner_sql "update ingest_ops.job_runs set status = split_part('$saved', ',', 1), started_at = nullif(split_part('$saved', ',', 2), '')::timestamptz where accession_no = '$c17'" >/dev/null || status=1
+    return "$status"
+}
+check "D9c: a job running for longer than twice the stuck-job limit: exit 1, named" d9c_stuck
+d9c_no_store() {
+    local code=0
+    COMPOSE_PROJECT_NAME=as-stack-test-none check_ >/dev/null 2>&1 || code=$?
+    [ "$code" -eq 2 ] || { echo "exit $code"; return 1; }
+}
+check "D9c: a store not running: exit 2" d9c_no_store
+check "D9c: clean again after the seeded facts are removed" d9c_clean
 pipeline_down() { # the store emptied as it was, so the restart below leaves the pipeline out again
     dc rm -sf pipeline >/dev/null 2>&1
     owner_sql "delete from ingest_ops.job_runs where accession_no like '0007654321-%';
         delete from ref.filing_files where accession_no like '0007654321-%';
+        delete from ref.filing_filers where accession_no like '0007654321-%';
         delete from ref.filings where cik = 7654321; delete from ref.issuers where cik = 7654321" >/dev/null \
         && rm -rf "$work/raw/7654321" "$work/taxonomies/https" "$work/taxonomies/MANIFEST.sha256" \
             "$work/pipeline-jobs.sql" "$work/pipeline-results.txt" "$work/reload.txt" "$work/q.htm.saved"

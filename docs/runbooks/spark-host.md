@@ -156,6 +156,7 @@ Go on over SSH only if it ends with `failed=0` and every change it shows is one 
 | `just taxonomies` | `bash deploy/compose/stack/taxonomies.sh` ([taxonomies.md](taxonomies.md)) |
 | `just retry-failed` | `bash deploy/compose/stack/retry-failed.sh` |
 | `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
+| `just check-consistency` | `bash deploy/compose/stack/check-consistency.sh` (data-plane.md, 5b; read-only, exit 0 when every fact matches its filing) |
 
 Any other Compose call names the Spark's settings file too: `docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml …` (the `$dc` above).
 
