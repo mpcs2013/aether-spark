@@ -42,3 +42,5 @@ Physics note: decode speed is bounded by memory bandwidth (~273 GB/s). Upper bou
 | NFR-DQ-02 | Point-in-time correctness: queries can be evaluated "as known on date D" (no look-ahead bias); restatements are new versions, never overwrites |
 | NFR-DQ-03 | Ingest is idempotent (re-running a filing yields identical state) |
 | NFR-DQ-04 | Validation rules (balance-sheet identity, sign conventions, unit scale, duplicate contexts) produce a quarantined anomaly record instead of failing the batch |
+
+*Note (2026-12-12, [data-plane.md](architecture/data-plane.md) 5a and 5b):* NFR-DQ-04 is met two ways. Values that cannot be stored exactly and inconsistent duplicates are kept out, each with a row in `pipeline.anomalies`. The identity, sign, scale and fiscal-calendar rules flag facts that stay loaded, through the point-in-time view `research.anomalies_as_of`, because the check cannot tell which fact is wrong. Neither fails the batch. The rules are SQL in a ClickHouse view (ADR-0002, note of 2026-12-12), so D12's parity test still waits for the first Polars step.
