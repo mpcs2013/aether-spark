@@ -4,7 +4,13 @@
 Quantitative financial research and AI-assisted software engineering currently depend on cloud LLM APIs, which conflicts with the requirement that proprietary data, research and code context never leave the owner's infrastructure.
 
 ## Goal
-A self-hosted platform where local LLMs reason over local data (filings, market data, code) through MCP servers, with production-grade reliability, observability and security.
+*Set by the owner on 2026-12-12.*
+
+**AetherSpark supports one private investor's long-term investment decisions with quantitative research.** It tests ideas on point-in-time company data before they are trusted, shows the source of every number, and runs entirely at home. It advises; it never trades.
+
+- **Horizon: long-term,** positions held for months to years. Company reports arrive every quarter, so they suit long-term decisions; short-term trading signals are out of scope.
+- **Means:** a self-hosted platform where local LLMs reason over local data (filings, market data, code) through MCP servers, with production-grade reliability, observability and security. The AI answers from the same data and tools a person can check, and every number it states is verified against the stored facts (ADR-0017, [agent-system.md](ai/agent-system.md) I8).
+- **Fair value is an estimate, never one number.** Relative valuation first (a company against its own history and its peers), then an intrinsic model with visible assumptions and scenarios. Both need prices (roadmap, Q4).
 
 ## Primary use cases
 
@@ -16,6 +22,19 @@ A self-hosted platform where local LLMs reason over local data (filings, market 
 | UC-04 | Anomaly detection: restatements, footnote changes, XBRL inconsistencies | Pipeline, agent | Validation rules, LLM summarization |
 | UC-05 | Local coding assistant over own repos (VS Code / CLI) | Developer | Coder model, MCP filesystem/git |
 | UC-06 | Scheduled agent workflows (e.g. new-filing digest) | Scheduler | Wolverine jobs, agents, MCP |
+| UC-07 | Sourced company brief: a company's core figures as known on a chosen date, each with its unit, period, filing and the time it became public *(added 2026-12-12)* | Researcher, agent | ClickHouse (`facts_as_of`), Postgres |
+| UC-08 | Valuation: price ratios against the company's own history and its peers first; an intrinsic model with scenarios later *(added 2026-12-12)* | Researcher, agent | Prices, ClickHouse, Polars |
+| UC-09 | Company events from 8-K filings, dated and linked to their source *(added 2026-12-12)* | Pipeline, agent | EDGAR ingester, Postgres |
+
+## Data sources (the owner, 2026-12-12)
+| Source | Status | Why |
+|---|---|---|
+| SEC filings: 10-K, 10-Q and their amendments (XBRL facts, text) | In use | The base: official, free, point in time |
+| Prices and corporate actions | Next (roadmap Q4: Sharadar, after a free proof of concept) | Needed for every valuation and backtest |
+| SEC 8-K filings | Planned (P4b) | Official company news (results, management changes, deals), from the same SEC hosts: no new outbound host |
+| General news | Later, a decision of its own | A licence, new outbound hosts, and untrusted text that can carry instructions aimed at the AI |
+| Analyst opinions and estimates | Not in v1 | Usually licensed and costly; ratings are weak evidence |
+| Social-media sentiment | Out of scope | A short-term signal (see the horizon); paid or restricted access, noisy, easy to manipulate |
 
 ## In scope
 - Single-node deployment on DGX Spark; interim dev on Windows 11 + WSL2 (lightweight components only).
@@ -26,6 +45,7 @@ A self-hosted platform where local LLMs reason over local data (filings, market 
 - Multi-node / clustering (second Spark via ConnectX-7) — revisit trigger in ADR-0003.
 - Model training / full fine-tuning (LoRA experiments allowed, not production).
 - Live trading / order execution. Platform is **research-only**.
+- Short-term trading signals and social-media sentiment (long-term horizon, see Goal); analyst opinions and estimates (Data sources).
 - Public internet exposure of any service.
 
 ## Explicit exceptions to "zero cloud"
