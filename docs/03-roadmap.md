@@ -10,7 +10,7 @@
 
 | Track | Starts | Contains | Blocked by Spark? |
 |---|---|---|---|
-| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P5a** intelligence-plane code against a tiny CPU model | No |
+| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P4b** first research results, **P5a** intelligence-plane code against a tiny CPU model | No |
 | **B — On arrival** | D | P6 cutover, **P5b** model serving + tuning + evals, P7 hardening | Yes |
 
 ```mermaid
@@ -110,9 +110,18 @@ Design: [data-plane.md](architecture/data-plane.md) (owner's decisions of 2026-1
 - **Dev universe:** ~100 deliberately hard companies × 10 years (ADR-0020); the full universe (numbers tier + text tier) is ingested on the Spark in WP5b.2
 - **Gate G4:** golden tests green; point-in-time test proves no look-ahead; CPU baseline recorded as a regression baseline (not an NFR-PERF-05 measurement, which is a Spark target).
 
+### P4b — First research results *(added 2026-12-12, the owner; dates planned at its start)*
+Why: the goal is investment decisions ([00-vision.md](00-vision.md), Goal), and so far nothing answers an investment question. P4b turns the stored facts into results a person can check, before any model is involved. Each result later becomes a tool the advisor calls: WP5a.1's `fundamentals` query catalogue starts from P4b's queries. The order follows an external review of 2026-12-12, with the owner's adjustments.
+- WP4b.1 **Sourced company brief** (UC-07, smallest first): one company, one as-of date, a few core figures (revenue, operating income, cash, debt) read through `research.facts_as_of`. *Done when:* every figure carries its unit, period, filing (accession number) and `known_at`; the brief for an earlier date shows no later restatement; until Gate G4 it is labelled "data not yet validated". It may start before G4: it tests the source trail and the point-in-time view end to end.
+- WP4b.2 **Standard items and a small screener** (UC-03): WP4.3's house mapping (reported concepts → a short, documented list of standard items, as a mapping table and view, [data-plane.md](architecture/data-plane.md) section 4) applied across the dev universe; a few measures over several years (revenue growth, operating margin, debt to equity). *Done when:* missing values show as missing, anomalies from `pipeline.anomalies` are flagged beside the result, and every result traces to its filing. The mapping sets its size: companies report the same item under different concepts.
+- WP4b.3 **Prices and relative valuation** (UC-08, Q4's price source): the proof of concept on the free tier; the provider-neutral price schema keyed by CIK, with corporate actions; ratios such as P/E and price to sales against the company's own history and its peers, point in time. *Done when:* prices, corporate actions and filing times line up, delisted companies included. The paid tier is bought only after the proof of concept (Q4).
+- WP4b.4 **Company events from 8-K filings** (UC-09): the ingester also fetches 8-Ks (the same SEC hosts; the runtime proxy's list does not change), with their item codes and acceptance time; their text is chunked as in WP4.5. *Done when:* each event is dated by its `known_at` and linked to its filing.
+- **Later, not in P4b:** an intrinsic valuation model with scenarios (assumptions visible and changeable, sensitivity shown, a range rather than one number; after P5a); general news (a decision of its own: licence, outbound hosts, untrusted text). **Not in v1:** analyst opinions and social-media sentiment ([00-vision.md](00-vision.md), Data sources).
+- No gate of its own: the owner checks each work package's *Done when*, and G5v applies to every data-pipeline PR as in P4a.
+
 ### P5a — Intelligence plane, build against stub *(≈ 10 Nov – 8 Dec, desktop)* — **moved forward**
 Deterministic parts don't need a real model:
-- WP5a.1 MCP servers (.NET, streamable HTTP): `filings`, `fundamentals`, `vector-search` (pgvector, test embeddings), `repo` (no `fetch`, ADR-0008); `fundamentals` as a fixed query-template catalogue; contracts, pagination, size caps; Keycloak scope authZ + negative tests; token validation with `Ostium.Authentication.Jwt` (fail-closed audience per server); protected-resource metadata and `WWW-Authenticate` from `AetherSpark.Identity`
+- WP5a.1 MCP servers (.NET, streamable HTTP): `filings`, `fundamentals`, `vector-search` (pgvector, test embeddings), `repo` (no `fetch`, ADR-0008); `fundamentals` as a fixed query-template catalogue (starting from P4b's queries); contracts, pagination, size caps; Keycloak scope authZ + negative tests; token validation with `Ostium.Authentication.Jwt` (fail-closed audience per server); protected-resource metadata and `WWW-Authenticate` from `AetherSpark.Identity`
 - WP5a.2 `policy/agents.yaml` + policy lint; agent host skeleton (Microsoft.Extensions.AI → LiteLLM → Ollama tiny model); Wolverine run records; budgets; agent tokens via `Ostium.ServiceAccounts`; one optional audience client scope per MCP server; realm guard case: each agent client's audience scopes = its MCP servers in `policy/agents.yaml`
 - WP5a.3 Claims verifier (deterministic) + its tests; quarantined-reader schema validation
 - WP5a.5 Agent oversight (ADR-0019): `agent-audit` stream, deny → stop run, honeytokens, `just agents-off` kill switch + test
