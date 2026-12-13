@@ -1,0 +1,11 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1099219,dei:EntityCommonStockSharesOutstanding,xbrli:shares,652053867,INF,2026-02-12,2026-02-12,,2025,FY,not in the statement tables (cover page)
+1099219,dei:EntityPublicFloat,iso4217:USD,53600000000,-8,2025-06-30,2025-06-30,,2025,FY,not in the statement tables (cover page)
+1099219,us-gaap:Assets,iso4217:USD,745166000000,-6,2025-12-31,2025-12-31,,2025,FY,t82 balance sheet: Total assets / 2025 (745166 in millions)
+1099219,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,22032000000,-6,2025-12-31,2025-12-31,,2025,FY,t82 balance sheet: Cash and cash equivalents principally at estimated fair value / 2025 (22032)
+1099219,us-gaap:DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerNumberOfPositions,xbrli:pure,9850,INF,2025-12-31,2025-12-31,,2025,FY,not in the statement tables (investments note; the reference for c19-scale)
+1099219,us-gaap:DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsNumberOfPositions,xbrli:pure,5489,INF,2025-12-31,2025-12-31,,2025,FY,not in the statement tables (investments note; the reference for c19-scale)
+1099219,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,745166000000,-6,2025-12-31,2025-12-31,,2025,FY,t82 balance sheet: Total liabilities mezzanine equity and equity / 2025 (745166)
+1099219,us-gaap:NetIncomeLoss,iso4217:USD,3379000000,-6,2025-01-01,2025-12-31,,2025,FY,t83 income statement: Net income (loss) attributable to MetLife Inc. / 2025 (3379)
+1099219,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,2436000000,-6,2025-01-01,2025-12-31,,2025,FY,t234 revenue note table: Total revenues related to service contracts from customers / 2025 (2436)
+1099219,us-gaap:Revenues,iso4217:USD,77084000000,-6,2025-01-01,2025-12-31,,2025,FY,t83 income statement: Total revenues / 2025 (77084)

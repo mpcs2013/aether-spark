@@ -162,8 +162,9 @@ def test_no_case_names_read_is_refused(repo: Path, tmp_path: Path) -> None:
     assert run_args == []
 
 
-def test_root_is_refused(repo: Path, tmp_path: Path) -> None:
-    code, out, run_args = _run(repo, tmp_path, "survey", uid="0")
+@pytest.mark.parametrize("uid", ["0", "00"])
+def test_root_is_refused(repo: Path, tmp_path: Path, uid: str) -> None:
+    code, out, run_args = _run(repo, tmp_path, "survey", uid=uid)
     assert code == 2
     assert "not as root" in out
     assert run_args == []

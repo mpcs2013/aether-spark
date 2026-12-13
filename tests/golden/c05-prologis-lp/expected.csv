@@ -1,0 +1,9 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1045609,dei:EntityCommonStockSharesOutstanding,xbrli:shares,929559000,INF,2026-02-11,2026-02-11,,2025,FY,not in the statement tables (cover page)
+1045609,dei:EntityPublicFloat,iso4217:USD,97322102425,INF,2025-06-30,2025-06-30,,2025,FY,not in the statement tables (cover page)
+1045609,us-gaap:Assets,iso4217:USD,98724256000,-3,2025-12-31,2025-12-31,,2025,FY,t47 Prologis Inc. balance sheet: Total assets / 2025 (98724256 in thousands)
+1045609,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,1145647000,-3,2025-12-31,2025-12-31,,2025,FY,t47 Prologis Inc. balance sheet: Cash and cash equivalents / 2025 (1145647)
+1045609,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,98724256000,-3,2025-12-31,2025-12-31,,2025,FY,t47 Prologis Inc. balance sheet: Total liabilities and equity / 2025 (98724256)
+1045609,us-gaap:NetIncomeLoss,iso4217:USD,3328231000,-3,2025-01-01,2025-12-31,,2025,FY,t48 Prologis Inc. income statement: Net earnings attributable to controlling interests / 2025 (3328231)
+1045609,us-gaap:Revenues,iso4217:USD,8790127000,-3,2025-01-01,2025-12-31,,2025,FY,t48 Prologis Inc. income statement: Total revenues / 2025 (8790127)
+1045609,us-gaap:Revenues,iso4217:USD,2252712000,-3,2025-10-01,2025-12-31,,2025,FY,t102 Prologis Inc. quarterly results: Total revenues / three months ended December 31 2025 (2252712)

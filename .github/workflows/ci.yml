@@ -29,6 +29,7 @@ jobs:
       host_role: ${{ steps.c.outputs.host_role }}
       images: ${{ steps.c.outputs.images }}
       stack: ${{ steps.c.outputs.stack }}
+      golden: ${{ steps.c.outputs.golden }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,7 +44,7 @@ jobs:
         run: |
           set -eu
           if [ "$EVENT" != pull_request ]; then
-            printf 'code=true\npython=true\ndevcontainer=true\negress=true\nlint=true\nhost_role=true\nimages=true\nstack=true\n' >> "$GITHUB_OUTPUT"; exit 0
+            printf 'code=true\npython=true\ndevcontainer=true\negress=true\nlint=true\nhost_role=true\nimages=true\nstack=true\ngolden=true\n' >> "$GITHUB_OUTPUT"; exit 0
           fi
           files=$(git diff --name-only "$BASE...$HEAD")
           printf '%s\n' "$files"
@@ -53,7 +54,7 @@ jobs:
           all=false; any '^\.github/workflows/' && all=true
           code=$all; [ -n "$code_files" ] && code=true
           # Python on Windows: the workstation jobs and the Python workspace
-          python=$all; any '^(contracts/|src/python/|src/dotnet/AetherSpark\.AppHost/|deploy/ca/|deploy/compose/|deploy/images/|deploy/secret-store/|tests/python/|tests/egress/compose\.layer3\.yaml$|\.githooks/)|^(pyproject\.toml|uv\.lock|\.python-version|justfile)$' && python=true
+          python=$all; any '^(contracts/|src/python/|src/dotnet/AetherSpark\.AppHost/|deploy/ca/|deploy/compose/|deploy/images/|deploy/secret-store/|tests/python/|tools/|tests/egress/compose\.layer3\.yaml$|\.githooks/)|^(pyproject\.toml|uv\.lock|\.python-version|justfile)$' && python=true
           # Dev container: its definition and the toolchain pins it builds on
           devcontainer=$all; any '^\.devcontainer/|^(global\.json|\.python-version|justfile|Directory\.(Build|Packages)\.props|nuget\.config|pyproject\.toml|uv\.lock)$' && devcontainer=true
           # Egress proxies and their tests
@@ -68,7 +69,11 @@ jobs:
           # The stack end to end (step-ca, Traefik, the databases, Keycloak, the ingester, the
           # pipeline): the stack, the CA and secrets tools, the code built into its images, and their test
           stack=$all; any '^(deploy/ca/|deploy/compose/|deploy/host/|deploy/keycloak/|deploy/secret-store/|deploy/secrets\.manifest\.json$|tests/stack/|tests/egress/compose\.(test|layer3)\.yaml$|src/dotnet/AetherSpark\.(Ingester|ServiceDefaults)/|src/python/aetherspark-(common|pipeline)/)|^(\.dockerignore|global\.json|nuget\.config|Directory\.(Build|Packages)\.props)$' && stack=true
-          printf 'code=%s\npython=%s\ndevcontainer=%s\negress=%s\nlint=%s\nhost_role=%s\nimages=%s\nstack=%s\n' "$code" "$python" "$devcontainer" "$egress" "$lint" "$host_role" "$images" "$stack" | tee -a "$GITHUB_OUTPUT"
+          # The golden check (data-plane.md, 5c): the golden set and its taxonomy closure, the
+          # store's entry list and manifest, the excerpt tool, the check and its folder builder, and
+          # the pipeline it runs
+          golden=$all; any '^(tests/golden/|tests/python/golden_check\.py$|tools/golden_(check\.sh|excerpt\.py|taxonomies\.py)$|deploy/taxonomies/|src/python/aetherspark-(common|pipeline)/)|^\.dockerignore$' && golden=true
+          printf 'code=%s\npython=%s\ndevcontainer=%s\negress=%s\nlint=%s\nhost_role=%s\nimages=%s\nstack=%s\ngolden=%s\n' "$code" "$python" "$devcontainer" "$egress" "$lint" "$host_role" "$images" "$stack" "$golden" | tee -a "$GITHUB_OUTPUT"
 
   build:
     name: just ci (${{ matrix.arch }})
@@ -244,6 +249,68 @@ jobs:
       # With the egress host rules in place, as on the Spark (C6); the desktop runs it without them
       - run: bash tests/stack/layer3.sh
 
+  # The golden check (data-plane.md, 5c; test D7) on both architectures (arm64 = the Spark): every
+  # golden excerpt through the pipeline's own image, compared with its expected rows. The taxonomy
+  # folder is built fresh: the SEC-hosted files from the repository, the FASB and XBRL International
+  # files fetched from their own hosts (no contact, no credential), each checked against the
+  # closure and the store's manifest before it is written. The cache holds only fetched files and is
+  # checked the same way after it is restored; it is saved right after the fetch, so a failing check
+  # does not fetch again
+  golden:
+    name: golden-check (${{ matrix.arch }})
+    needs: changes
+    if: needs.changes.outputs.golden == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/golden-fetched
+          key: golden-taxonomies-${{ hashFiles('tests/golden/taxonomy/closure.txt', 'deploy/taxonomies/MANIFEST.sha256', 'tools/golden_taxonomies.py') }}
+
+      # Any file of a restored cache not as the closure records it is named in a warning and in
+      # the run's summary (annotations show only 10 a step); it is never used (data-plane.md, 5c1b)
+      - shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          python3 -I -B tools/golden_taxonomies.py --closure tests/golden/taxonomy/closure.txt \
+            --manifest deploy/taxonomies/MANIFEST.sha256 --committed tests/golden/taxonomy \
+            --cache "$RUNNER_TEMP/golden-fetched" --out "$RUNNER_TEMP/golden-taxonomies" \
+            | tee "$RUNNER_TEMP/golden-taxonomies.log"
+          if grep -q '^::warning' "$RUNNER_TEMP/golden-taxonomies.log"; then
+            {
+              echo "### Golden check: the taxonomy cache ($ARCH)"
+              echo
+              grep '^::warning' "$RUNNER_TEMP/golden-taxonomies.log" | sed 's/^::warning title=golden cache::/- /'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/golden-fetched
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
+      - run: docker build -f src/python/aetherspark-pipeline/Dockerfile -t aetherspark/pipeline:local .
+
+      - run: AETHERSPARK_TAXONOMY_DIR="$RUNNER_TEMP/golden-taxonomies" bash tools/golden_check.sh
+
   # Lints L1-L3 (egress.md, "Compose and config lint"); the fixture tests run in `just ci`. Root for
   # the rule load in a scratch namespace; no host rules are changed.
   egress-lint:
@@ -299,7 +366,7 @@ jobs:
   # requiring them directly would leave docs-only PRs pending forever.
   ci-result:
     if: always()
-    needs: [changes, build, devcontainer, python-windows, egress, egress-lint, stack, host-role, image-scan, gitleaks]
+    needs: [changes, build, devcontainer, python-windows, egress, egress-lint, stack, golden, host-role, image-scan, gitleaks]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

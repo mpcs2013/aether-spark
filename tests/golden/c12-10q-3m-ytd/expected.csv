@@ -1,0 +1,8 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1336917,dei:EntityCommonStockSharesOutstanding,xbrli:shares,188839506,INF,2026-10-30,2026-10-30,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassAMember,2027,Q2,not in the statement tables (cover page; Class A)
+1336917,dei:EntityCommonStockSharesOutstanding,xbrli:shares,206666000,INF,2026-10-30,2026-10-30,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassCMember,2027,Q2,not in the statement tables (cover page; Class C)
+1336917,dei:EntityCommonStockSharesOutstanding,xbrli:shares,34450000,INF,2026-10-30,2026-10-30,us-gaap:StatementClassOfStockAxis=us-gaap:ConvertibleCommonStockMember,2027,Q2,not in the statement tables (cover page; convertible common stock)
+1336917,us-gaap:Revenues,iso4217:USD,1333380000,-3,2025-07-01,2025-09-30,,2027,Q2,t9 income statement: Net revenues / three months ended September 30 2025 (1333380 in thousands)
+1336917,us-gaap:Revenues,iso4217:USD,2467448000,-3,2025-04-01,2025-09-30,,2027,Q2,t9 income statement: Net revenues / six months ended September 30 2025 (2467448)
+1336917,us-gaap:Revenues,iso4217:USD,1241743000,-3,2026-07-01,2026-09-30,,2027,Q2,t9 income statement: Net revenues / three months ended September 30 2026 (1241743)
+1336917,us-gaap:Revenues,iso4217:USD,2339670000,-3,2026-04-01,2026-09-30,,2027,Q2,t9 income statement: Net revenues / six months ended September 30 2026 (2339670)

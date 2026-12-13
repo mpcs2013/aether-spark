@@ -1,0 +1,3 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1792044,dei:EntityCommonStockSharesOutstanding,xbrli:shares,1185856452,INF,2025-04-23,2025-04-23,,2024,FY,not in the statement tables (cover page of the 10-K/A)
+1792044,dei:EntityPublicFloat,iso4217:USD,12661582065,0,2024-06-30,2024-06-30,,2024,FY,not in the statement tables (cover page of the 10-K/A)

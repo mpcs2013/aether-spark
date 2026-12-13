@@ -116,6 +116,18 @@ check-consistency:
 golden-excerpt +args:
     bash tools/golden_excerpt.sh {{ args }}
 
+# The golden set's taxonomy closure from the store, in the pipeline image; writes
+# tests/golden/taxonomy/ with the SEC-hosted files (data-plane.md, 5c)
+[unix]
+golden-closure:
+    bash tools/golden_closure.sh
+
+# The golden check: every golden excerpt through the pipeline, compared with its expected rows, in
+# the pipeline image (data-plane.md, 5c; test D7); one case, or all
+[unix]
+golden *case:
+    bash tools/golden_check.sh {{ if case == "" { "" } else { quote(case) } }}
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -217,6 +229,16 @@ check-consistency:
 [windows]
 golden-excerpt +args:
     {{ wsl }} golden-excerpt {{ args }}
+
+# The golden set's taxonomy closure, in WSL2 (data-plane.md, 5c)
+[windows]
+golden-closure:
+    {{ wsl }} golden-closure
+
+# The golden check, in WSL2 (data-plane.md, 5c; test D7)
+[windows]
+golden *case:
+    {{ wsl }} golden {{ if case == "" { "" } else { quote(case) } }}
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

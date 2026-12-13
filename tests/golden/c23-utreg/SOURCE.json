@@ -63,8 +63,8 @@
     },
     {
       "name": "dowinc201910k_htm.xml",
-      "size": 6652,
-      "sha256": "3ce4bb584c4f66070d5a8316ae4ca3cba94bcae231aa1c361e379bb9b19e64e2"
+      "size": 9629,
+      "sha256": "9a0d268dd7a44d5b683f1a2a5e36ca94cc80272aae5c816230de36d311b6e71e"
     }
   ],
   "cut": {
@@ -78,12 +78,12 @@
       "dow-20191231_lab.xml",
       "dow-20191231_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 13,
+    "dei_text_dropped": 50,
+    "facts_kept": 26,
     "facts_total": 4490,
-    "contexts_kept": 8,
+    "contexts_kept": 13,
     "contexts_total": 1218,
-    "units_kept": 3,
+    "units_kept": 5,
     "units_total": 15,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

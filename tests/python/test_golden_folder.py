@@ -38,6 +38,9 @@ XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}"
 XSD = "{http://www.w3.org/2001/XMLSchema}"
 SCHEMA_REFS = {f"{XSD}{n}" for n in ("import", "include", "redefine", "override")}
+# A case's own records beside its excerpt: its source, and its expected rows (golden_check.py)
+RECORDS = {"SOURCE.json", "expected.csv", "expected-kept-out.csv"}
+DEI = re.compile(r"http://xbrl\.sec\.gov/dei/.+")
 
 
 class _Nothing(etree.Resolver):  # type: ignore[misc] # lxml is untyped
@@ -59,7 +62,7 @@ def _parse(data: bytes) -> etree._Element:
 
 
 def _case_folders() -> list[Path]:
-    return sorted(p for p in GOLDEN.iterdir() if p.is_dir() and p.name != "selection")
+    return sorted(p for p in GOLDEN.iterdir() if p.is_dir() and CASE.fullmatch(p.name))
 
 
 def _all_files() -> list[Path]:
@@ -114,14 +117,21 @@ def _xml_problems(path: Path, local: set[str]) -> list[str]:
 def test_the_folder_holds_only_what_may_be_committed() -> None:
     cases = json.loads((GOLDEN / "cases.json").read_text(encoding="utf-8"))["cases"]
     tops = sorted(p.name for p in GOLDEN.iterdir())
-    assert [n for n in tops if n not in {"cases.json", "selection"} and not CASE.fullmatch(n)] == []
+    known = {"cases.json", "selection", "taxonomy"}
+    assert [n for n in tops if n not in known and not CASE.fullmatch(n)] == []
     for path in (GOLDEN / "selection").iterdir():
         assert path.suffix in (".sql", ".tsv"), path.name
     for folder in _case_folders():
         assert folder.name in cases, f"{folder.name}: not a case of cases.json"
         for path in folder.iterdir():
             assert path.is_file() and PLAIN.fullmatch(path.name), path
-            assert path.suffix in (".xml", ".xsd") or path.name == "SOURCE.json", path
+            assert path.suffix in (".xml", ".xsd") or path.name in RECORDS, path
+
+
+def test_no_link_anywhere_in_the_folder() -> None:
+    # A committed link would make these checks, and the golden check, read a file on the host
+    links = [str(p.relative_to(GOLDEN)) for p in GOLDEN.rglob("*") if p.is_symlink()]
+    assert links == []
 
 
 def test_every_file_is_under_1_mb_and_the_folder_under_20_mb() -> None:
@@ -155,14 +165,75 @@ def test_each_case_is_clean_xml_and_records_its_files(folder: Path) -> None:
     present = {
         p.name: (p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())
         for p in folder.iterdir()
-        if p.name != "SOURCE.json"
+        if p.name not in RECORDS
     }
     assert present == recorded
+
+
+@pytest.mark.parametrize("folder", _case_folders(), ids=lambda p: p.name)
+def test_each_instance_keeps_the_dei_facts_the_pipeline_needs(folder: Path) -> None:
+    """The pipeline refuses a filing without its fiscal year and period (facts.prepare); the first
+    golden run found eight excerpts without them (a dated dei namespace the excerpt tool missed)."""
+    source = json.loads((folder / "SOURCE.json").read_text(encoding="utf-8"))
+    kinds = {f["name"]: f["kind"] for f in source["source_files"]}
+    for name in (f["name"] for f in source["excerpt_files"] if kinds[f["name"]] == "instance"):
+        root = _parse((folder / name).read_bytes())
+        found = {
+            etree.QName(node).localname
+            for node in root
+            if isinstance(node.tag, str) and DEI.fullmatch(etree.QName(node).namespace or "")
+        }
+        assert {"DocumentFiscalYearFocus", "DocumentFiscalPeriodFocus"} <= found, name
 
 
 def test_each_case_of_cases_json_has_its_folder() -> None:
     cases = json.loads((GOLDEN / "cases.json").read_text(encoding="utf-8"))["cases"]
     assert sorted(cases) == [p.name for p in _case_folders()]
+
+
+def test_the_committed_taxonomy_files_are_exactly_the_closures_sec_files() -> None:
+    """tests/golden/taxonomy/ (5c choice 7): closure.txt and the SEC-hosted files it lists, each
+    byte for byte as listed; no FASB or XBRL International file is ever committed."""
+    folder = GOLDEN / "taxonomy"
+    if not folder.exists():
+        pytest.skip("no closure yet")
+    listed = {}
+    for line in (folder / "closure.txt").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            url, _family, size, sha = line.split("\t")
+            if urlsplit(url).hostname == "xbrl.sec.gov":
+                scheme, rest = url.split("://", 1)
+                listed[f"{scheme}/{rest}"] = (int(size), sha)
+    present = {
+        p.relative_to(folder).as_posix(): (
+            p.stat().st_size,
+            hashlib.sha256(p.read_bytes()).hexdigest(),
+        )
+        for p in folder.rglob("*")
+        if p.is_file() and p.name != "closure.txt"
+    }
+    assert present == listed
+
+
+def test_every_closure_file_is_in_the_trusted_manifest() -> None:
+    """closure.txt's hashes are the store's manifest's (deploy/taxonomies/MANIFEST.sha256, the
+    trusted baseline, 5c choice 7, control 2): a closure cannot name a file the manifest lacks."""
+    closure = GOLDEN / "taxonomy" / "closure.txt"
+    if not closure.exists():
+        pytest.skip("no closure yet")
+    manifest = {}
+    baseline = ROOT / "deploy" / "taxonomies" / "MANIFEST.sha256"
+    for line in baseline.read_text(encoding="utf-8").splitlines():
+        sha, _, relative = line.partition("  ")
+        manifest[relative] = sha
+    mismatched = []
+    for line in closure.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            url, _family, _size, sha = line.split("\t")
+            scheme, rest = url.split("://", 1)
+            if manifest.get(f"{scheme}/{rest}") != sha:
+                mismatched.append(url)
+    assert mismatched == []
 
 
 def test_the_lint_refuses_what_it_should(tmp_path: Path) -> None:

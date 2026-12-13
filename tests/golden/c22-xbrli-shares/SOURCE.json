@@ -57,8 +57,8 @@
   "excerpt_files": [
     {
       "name": "gtx-20191231.xml",
-      "size": 7108,
-      "sha256": "4ba67e2466f2bff1b7e410974bfac369a974707863aba37b4b2bfcd1e2ee9e7e"
+      "size": 7760,
+      "sha256": "9b6ed5502dbb438143221a4ea6ff6e09bf2cad43a030db9d40311c854d272757"
     },
     {
       "name": "gtx-20191231.xsd",
@@ -77,10 +77,10 @@
       "gtx-20191231_lab.xml",
       "gtx-20191231_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 27,
+    "dei_text_dropped": 27,
+    "facts_kept": 32,
     "facts_total": 1550,
-    "contexts_kept": 7,
+    "contexts_kept": 8,
     "contexts_total": 429,
     "units_kept": 3,
     "units_total": 9,

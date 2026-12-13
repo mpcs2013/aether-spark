@@ -1,0 +1,9 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1645590,dei:EntityCommonStockSharesOutstanding,xbrli:shares,1292925893,INF,2019-11-30,2019-11-30,,2019,FY,not in the statement tables (cover page)
+1645590,dei:EntityPublicFloat,iso4217:USD,21263421512,0,2019-04-30,2019-04-30,,2019,FY,not in the statement tables (cover page)
+1645590,us-gaap:Assets,iso4217:USD,55493000000,-6,2018-10-31,2018-10-31,,2019,FY,t169 balance sheet: Total assets / 2018 (55493 in millions)
+1645590,us-gaap:Assets,iso4217:USD,20469000000,-6,2018-11-01,2018-11-01,,2019,FY,t193 adoption effects: Subtotal assets / As Adjusted (20469: a subtotal tagged as Assets)
+1645590,us-gaap:Assets,iso4217:USD,51803000000,-6,2019-10-31,2019-10-31,,2019,FY,t169 balance sheet: Total assets / 2019 (51803)
+1645590,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,55493000000,-6,2018-10-31,2018-10-31,,2019,FY,t169 balance sheet: Total liabilities and stockholders' equity / 2018 (55493)
+1645590,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,8501000000,-6,2018-11-01,2018-11-01,,2019,FY,t193 adoption effects: Subtotal liabilities and stockholders' equity / As Adjusted (8501: a subtotal; differs from the assets of that date)
+1645590,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,51803000000,-6,2019-10-31,2019-10-31,,2019,FY,t169 balance sheet: Total liabilities and stockholders' equity / 2019 (51803)

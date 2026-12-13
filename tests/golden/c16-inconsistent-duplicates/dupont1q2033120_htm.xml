@@ -25,6 +25,15 @@
         <period>
             <instant>2020-03-31</instant>
         </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001666700</identifier>
+        </entity>
+        <period>
+            <instant>2020-05-01</instant>
+        </period>
     </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
         <measure>iso4217:USD</measure>
-    </unit><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u1">5221000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c2" decimals="-6" unitRef="u1">-616000000</us-gaap:NetIncomeLoss><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-6" unitRef="u1">1748000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u1">67987000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c3" decimals="-6" unitRef="u1">67987000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u1">5221000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u1">5221000000</us-gaap:Revenues><us-gaap:GainLossOnSaleOfOtherAssets contextRef="c1" decimals="-6" unitRef="u1">197000000</us-gaap:GainLossOnSaleOfOtherAssets><us-gaap:GainLossOnSaleOfOtherAssets contextRef="c1" decimals="-6" unitRef="u1">51000000</us-gaap:GainLossOnSaleOfOtherAssets><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u1">5221000000</us-gaap:Revenues></xbrl>
+    </unit><dei:DocumentFiscalPeriodFocus contextRef="c2">Q1</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalYearFocus contextRef="c2">2020</dei:DocumentFiscalYearFocus><dei:EntityCentralIndexKey contextRef="c2">0001666700</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c2">10-Q</dei:DocumentType><dei:EntityCommonStockSharesOutstanding contextRef="c4" decimals="0" unitRef="u1">733797258</dei:EntityCommonStockSharesOutstanding><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">5221000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c2" decimals="-6" unitRef="u2">-616000000</us-gaap:NetIncomeLoss><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-6" unitRef="u2">1748000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u2">67987000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c3" decimals="-6" unitRef="u2">67987000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">5221000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">5221000000</us-gaap:Revenues><us-gaap:GainLossOnSaleOfOtherAssets contextRef="c1" decimals="-6" unitRef="u2">197000000</us-gaap:GainLossOnSaleOfOtherAssets><us-gaap:GainLossOnSaleOfOtherAssets contextRef="c1" decimals="-6" unitRef="u2">51000000</us-gaap:GainLossOnSaleOfOtherAssets><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">5221000000</us-gaap:Revenues></xbrl>

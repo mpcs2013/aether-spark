@@ -1,0 +1,2 @@
+rule,cik,concept,unit,period_start,period_end,dimensions,values,more_values,checked_against
+inconsistent-duplicates,1666700,us-gaap:GainLossOnSaleOfOtherAssets,iso4217:USD,2020-01-01,2020-03-31,us-gaap:StatementBusinessSegmentsAxis=dd:ElectronicsAndImagingSegmentMember,197000000@-6|51000000@-6,0,not in the statement tables (segment note; the excerpt states 197 and 51 million for one context and unit)

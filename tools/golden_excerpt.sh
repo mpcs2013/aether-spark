@@ -32,7 +32,9 @@ usage() {
     exit 2
 }
 [ "$#" -ge 1 ] || usage
-[ "$uid" != 0 ] || { echo "golden-excerpt: run it as your own user, not as root" >&2; exit 2; }
+[[ "$uid" =~ ^[0-9]+$ && "$gid" =~ ^[0-9]+$ ]] || { echo "golden-excerpt: uid and gid must be numbers" >&2; exit 2; }
+# By value, so 00 is root too
+(( 10#$uid != 0 && 10#$gid != 0 )) || { echo "golden-excerpt: run it as your own user, not as root" >&2; exit 2; }
 [ -d "$AETHERSPARK_RAW_DIR" ] || { echo "golden-excerpt: no raw folder at $AETHERSPARK_RAW_DIR" >&2; exit 2; }
 docker image inspect "$image" >/dev/null 2>&1 || {
     echo "golden-excerpt: no image $image: build the stack's images first (just up)" >&2

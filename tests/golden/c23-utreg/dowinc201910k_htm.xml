@@ -47,8 +47,7 @@
         <entity>
             <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
             <segment>
-                <xbrldi:explicitMember dimension="us-gaap:DerivativeInstrumentRiskAxis">dow:CommodityContractHydrocarbonMember</xbrldi:explicitMember>
-                <xbrldi:explicitMember dimension="us-gaap:HedgingDesignationAxis">us-gaap:DesignatedAsHedgingInstrumentMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">dow:TheDowChemicalCompanyDomain</xbrldi:explicitMember>
             </segment>
         </entity>
         <period>
@@ -60,7 +59,7 @@
             <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
             <segment>
                 <xbrldi:explicitMember dimension="us-gaap:DerivativeInstrumentRiskAxis">dow:CommodityContractHydrocarbonMember</xbrldi:explicitMember>
-                <xbrldi:explicitMember dimension="us-gaap:HedgingDesignationAxis">us-gaap:NondesignatedMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:HedgingDesignationAxis">us-gaap:DesignatedAsHedgingInstrumentMember</xbrldi:explicitMember>
             </segment>
         </entity>
         <period>
@@ -68,6 +67,18 @@
             <endDate>2019-12-31</endDate>
         </period>
     </context><context id="c7">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:DerivativeInstrumentRiskAxis">dow:CommodityContractHydrocarbonMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:HedgingDesignationAxis">us-gaap:NondesignatedMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2019-01-01</startDate>
+            <endDate>2019-12-31</endDate>
+        </period>
+    </context><context id="c8">
         <entity>
             <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
             <segment>
@@ -79,17 +90,55 @@
             <startDate>2019-01-01</startDate>
             <endDate>2019-12-31</endDate>
         </period>
-    </context><context id="c8">
+    </context><context id="c9">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
+        </entity>
+        <period>
+            <instant>2019-06-30</instant>
+        </period>
+    </context><context id="c10">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">dow:TheDowChemicalCompanyDomain</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-06-30</instant>
+        </period>
+    </context><context id="c11">
         <entity>
             <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
         </entity>
         <period>
             <instant>2019-12-31</instant>
         </period>
+    </context><context id="c12">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
+        </entity>
+        <period>
+            <instant>2020-01-31</instant>
+        </period>
+    </context><context id="c13">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001751788</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">dow:TheDowChemicalCompanyDomain</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-01-31</instant>
+        </period>
     </context><unit id="u1">
-        <measure>utreg:bbl</measure>
+        <measure>dow:employees</measure>
     </unit><unit id="u2">
-        <measure>utreg:MWh</measure>
+        <measure>utreg:bbl</measure>
     </unit><unit id="u3">
+        <measure>utreg:MWh</measure>
+    </unit><unit id="u4">
+        <measure>shares</measure>
+    </unit><unit id="u5">
         <measure>iso4217:USD</measure>
-    </unit><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c8" decimals="-6" unitRef="u3">2367000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c8" decimals="-6" unitRef="u3">60524000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c8" decimals="-6" unitRef="u3">60524000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c8" decimals="-6" unitRef="u3">2367000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u3">42951000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u3">42951000000</us-gaap:Revenues><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c5" decimals="-5" unitRef="u1">6100000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c1" decimals="-5" unitRef="u1">39900000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c6" decimals="-5" unitRef="u1">100000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c2" decimals="-5" unitRef="u1">1200000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure contextRef="c7" decimals="1" unitRef="u2">87.5</us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure><us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure contextRef="c3" decimals="1" unitRef="u2">73.9</us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure><us-gaap:Assets contextRef="c8" decimals="-6" unitRef="u3">60524000000</us-gaap:Assets></xbrl>
+    </unit><dei:DocumentFiscalPeriodFocus contextRef="c4">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalPeriodFocus contextRef="c5">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalYearFocus contextRef="c4">2019</dei:DocumentFiscalYearFocus><dei:DocumentFiscalYearFocus contextRef="c5">2019</dei:DocumentFiscalYearFocus><dei:DocumentType contextRef="c5">10-K</dei:DocumentType><dei:EntityCentralIndexKey contextRef="c4">0001751788</dei:EntityCentralIndexKey><dei:EntityCentralIndexKey contextRef="c5">0000029915</dei:EntityCentralIndexKey><dei:EntityPublicFloat contextRef="c9" decimals="0" unitRef="u5">36300000000</dei:EntityPublicFloat><dei:EntityPublicFloat contextRef="c10" decimals="-9" unitRef="u5">0</dei:EntityPublicFloat><dei:DocumentType contextRef="c4">10-K</dei:DocumentType><dei:EntityCommonStockSharesOutstanding contextRef="c12" decimals="INF" unitRef="u4">741678966</dei:EntityCommonStockSharesOutstanding><dei:EntityCommonStockSharesOutstanding contextRef="c13" decimals="0" unitRef="u4">100</dei:EntityCommonStockSharesOutstanding><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c11" decimals="-6" unitRef="u5">2367000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c11" decimals="-6" unitRef="u5">60524000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c11" decimals="-6" unitRef="u5">60524000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c11" decimals="-6" unitRef="u5">2367000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u5">42951000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u5">42951000000</us-gaap:Revenues><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c6" decimals="-5" unitRef="u2">6100000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c1" decimals="-5" unitRef="u2">39900000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c7" decimals="-5" unitRef="u2">100000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountVolume contextRef="c2" decimals="-5" unitRef="u2">1200000</us-gaap:DerivativeNonmonetaryNotionalAmountVolume><us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure contextRef="c8" decimals="1" unitRef="u3">87.5</us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure><us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure contextRef="c3" decimals="1" unitRef="u3">73.9</us-gaap:DerivativeNonmonetaryNotionalAmountEnergyMeasure><dei:EntityNumberOfEmployees contextRef="c11" decimals="INF" unitRef="u1">36500</dei:EntityNumberOfEmployees><us-gaap:Assets contextRef="c11" decimals="-6" unitRef="u5">60524000000</us-gaap:Assets></xbrl>
