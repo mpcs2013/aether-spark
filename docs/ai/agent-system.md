@@ -76,7 +76,7 @@ Both planes use the **same five governance primitives**. Learning one teaches th
 | platform-dev | G4 | `src/dotnet/AetherSpark.AppHost/**`, `deploy/compose/**`, `deploy/keycloak/**`, Testcontainers fixtures | sonnet | Decisya (+ realm from identity-dev) |
 | devops | G4 (ci-tooling) | `.github/**`, `deploy/ansible/**`, `deploy/observability/**`, `docs/runbooks/**`, root build files | sonnet | Decisya |
 | test-engineer | G5 | `tests/**`, Traceability section in G1 file | sonnet | Decisya |
-| quant-validator | **G5v** | `tests/quant/**`, `tests/golden/**` (manifests only, no data), `docs/quant/**` | opus | **new** |
+| quant-validator | **G5v** | `tests/quant/**`, `tests/golden/**/SOURCE.json` and `tests/golden/taxonomy/closure.txt` (manifests only, no data; *changed 2026-12-13, data-plane.md 5c:* excerpts, expected rows and taxonomy files are written by the implementing agent and checked by G5v), `docs/quant/**` | opus | **new** |
 | tech-writer | — (post-merge) | `docs/**` prose, `CHANGELOG.md`, `README.md` | sonnet | Decisya |
 | infra-admin | G4 (infra) | `.local.ref/runbooks/**` (git-ignored site runbooks); public summaries stay with devops | opus | **new** (2026-10-04) |
 
