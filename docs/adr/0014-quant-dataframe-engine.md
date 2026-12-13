@@ -14,6 +14,8 @@ Polars is a very fast spreadsheet engine for code. The same code runs on the CPU
 - A step that fails parity is pinned to CPU (`engine="cpu"` with a comment linking the issue) until fixed.
 - Parity runs: first on the desktop GPU (P4a, after WSL2 GPU passthrough and RAPIDS support for Turing are verified in P2), again on the Spark at cutover (WP6.4), then nightly on the Spark. G5v (quant-validator) checks it for every `data-pipeline` change.
 
+*Note (2026-12-13, with P4a step 5c's design, [data-plane.md](../architecture/data-plane.md)):* P4a's pipeline has no Polars step: validation is SQL in ClickHouse (ADR-0002 note of 2026-12-12) and the house mapping moved to P4b (WP4b.2). The first parity run moves from P4a to the first step that uses Polars; the order (desktop GPU, then the Spark at WP6.4, then nightly) is unchanged. Gate G4 does not include it.
+
 ## Consequences
 - Good: one code path for dev and prod; GPU speed without trusting it blindly; financial numbers never depend on GPU rounding.
 - Bad: GPU engine memory comes from the unified pool (covered by the 12 GB headroom, large jobs in the batch window); some steps may stay CPU-only.
