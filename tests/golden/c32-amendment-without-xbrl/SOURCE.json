@@ -1,0 +1,35 @@
+{
+  "case": "c32-amendment-without-xbrl",
+  "why": "An amendment without an XBRL instance: done with no facts (4b2).",
+  "accession_no": "0001193125-19-222475",
+  "cik": 1048911,
+  "form": "10-K/A",
+  "known_at": "2019-08-15T20:15:57Z",
+  "filed_date": "2019-08-15",
+  "filers": [
+    1048911
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "d782708d10ka.htm",
+      "kind": "primary",
+      "size": 282004,
+      "sha256": "3e10c5fa437580d2eade137860a776e6d1d3d2e9ac1c03e79a25505b7fba036a"
+    }
+  ],
+  "excerpt_files": [],
+  "cut": {
+    "selectors": [],
+    "linkbases_removed": [],
+    "facts_kept": 0,
+    "facts_total": 0,
+    "note": "no XBRL instance: the case is the contract alone"
+  },
+  "table_exceptions": [
+    {
+      "table": "no balance sheet or income statement table found in the primary document",
+      "route": "the owner's choice: a browser download, recorded with its SHA-256"
+    }
+  ]
+}

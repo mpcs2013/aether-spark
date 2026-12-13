@@ -1,0 +1,89 @@
+{
+  "case": "c33-after-1730-et",
+  "why": "Accepted after 17:30 ET: known_at keeps the true time, the filing date is the next business day (D3).",
+  "accession_no": "0001099219-26-000062",
+  "cik": 1099219,
+  "form": "10-Q",
+  "known_at": "2026-11-06T02:14:37Z",
+  "filed_date": "2026-11-06",
+  "filers": [
+    1099219
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "met-20260930.htm",
+      "kind": "primary",
+      "size": 9142739,
+      "sha256": "0cb1b578ff852f52d825224d69944d6a8d6f41ab3cd4ded0134ca29104aad720"
+    },
+    {
+      "name": "met-20260930_htm.xml",
+      "kind": "instance",
+      "size": 12186583,
+      "sha256": "44b035c2b6e757c7898eb75defe2b0054c86d10e13ff9862be75e7b4ae4b4927"
+    },
+    {
+      "name": "met-20260930.xsd",
+      "kind": "schema",
+      "size": 122592,
+      "sha256": "9a8678bbb8b65d4cf2d4a351c0d939eb0fc3adb6736e60653322c994a082098a"
+    },
+    {
+      "name": "met-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 94772,
+      "sha256": "960c3d12802c4490cf080ac55ebe7aee98eee2102ad7dbd5ae39c959f605f69c"
+    },
+    {
+      "name": "met-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 1194231,
+      "sha256": "c3c330c9b099f97e63fac3c8eaeef963195cbd309e3161d06d438f82b36950e2"
+    },
+    {
+      "name": "met-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 1570974,
+      "sha256": "041b1537b64d128be729969091f077225fae0ec1fceb8b88c34433697e43a613"
+    },
+    {
+      "name": "met-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 1391650,
+      "sha256": "7811c20ef13ef424a7bd7d2bda3ccd32baa188dd7a47575ebcd77e089c26dbce"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "met-20260930.xsd",
+      "size": 121410,
+      "sha256": "44b86771949ad3768fb522db4f77626bb91debf80501833c3fc550a45d5049ea"
+    },
+    {
+      "name": "met-20260930_htm.xml",
+      "size": 3508,
+      "sha256": "a7ac9b05fac0da59cbe7b3938e233c18fdc55d1848e995b07ed314db947d5ed2"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (11 of 11)"
+    ],
+    "linkbases_removed": [
+      "met-20260930_pre.xml",
+      "met-20260930_def.xml",
+      "met-20260930_lab.xml",
+      "met-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 33,
+    "facts_kept": 16,
+    "facts_total": 6524,
+    "contexts_kept": 4,
+    "contexts_total": 2142,
+    "units_kept": 2,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

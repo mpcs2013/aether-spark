@@ -1,0 +1,89 @@
+{
+  "case": "c26-float-per-class",
+  "why": "A float stated per share class only, no total: membership sums the classes (4c, D14).",
+  "accession_no": "0001628280-26-053960",
+  "cik": 1754301,
+  "form": "10-K",
+  "known_at": "2026-08-06T13:12:49Z",
+  "filed_date": "2026-08-06",
+  "filers": [
+    1754301
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "fox-20260630.htm",
+      "kind": "primary",
+      "size": 2640224,
+      "sha256": "f19a06f6c7a4e829637a8aa1f4008585baabcea7c118d33a291ed708efe35fe0"
+    },
+    {
+      "name": "fox-20260630_htm.xml",
+      "kind": "instance",
+      "size": 2870728,
+      "sha256": "e475411ddf329f7926dfb8a0dbb41d67255ee7ba1ac11621b77e4a9d10a0b8f6"
+    },
+    {
+      "name": "fox-20260630.xsd",
+      "kind": "schema",
+      "size": 97403,
+      "sha256": "77bb10553922cc5195150be0dfa7b709365e974c048ccfb071d5a9127429ef90"
+    },
+    {
+      "name": "fox-20260630_cal.xml",
+      "kind": "linkbase",
+      "size": 160948,
+      "sha256": "90624e1ad99b1d8f1fc734b1abd9da88a462b624168831169ccca84fa1a59158"
+    },
+    {
+      "name": "fox-20260630_def.xml",
+      "kind": "linkbase",
+      "size": 529677,
+      "sha256": "71c675d15fb1afff7f3137b66dd73613e192f7636804b1f7bc80efeed6151768"
+    },
+    {
+      "name": "fox-20260630_lab.xml",
+      "kind": "linkbase",
+      "size": 1131307,
+      "sha256": "0d95fb9814883061416c499e79b5c6ebca7336d86ea5032f94921d671d2d985b"
+    },
+    {
+      "name": "fox-20260630_pre.xml",
+      "kind": "linkbase",
+      "size": 865193,
+      "sha256": "9fcaea5bded82708eb6ed8999589ba1522cd08a3796a4c4a6bcc9c7cf26d1303"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "fox-20260630.xsd",
+      "size": 96221,
+      "sha256": "464306e83da9f54be15579ec29b7b315bdb4614c252f739e8e403041fb680797"
+    },
+    {
+      "name": "fox-20260630_htm.xml",
+      "size": 4614,
+      "sha256": "42844be4f9848818889d60c19c6e08b3d282c64dde4a839dc2b0d520330adbb5"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (6 of 6)"
+    ],
+    "linkbases_removed": [
+      "fox-20260630_pre.xml",
+      "fox-20260630_def.xml",
+      "fox-20260630_lab.xml",
+      "fox-20260630_cal.xml"
+    ],
+    "dei_text_dropped": 35,
+    "facts_kept": 14,
+    "facts_total": 1774,
+    "contexts_kept": 6,
+    "contexts_total": 396,
+    "units_kept": 2,
+    "units_total": 15,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

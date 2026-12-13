@@ -1,0 +1,90 @@
+{
+  "case": "c19-scale-reference",
+  "why": "The earlier filing c19's flag compares with (its reference).",
+  "accession_no": "0001099219-26-000013",
+  "cik": 1099219,
+  "form": "10-K",
+  "known_at": "2026-02-19T21:34:30Z",
+  "filed_date": "2026-02-19",
+  "filers": [
+    1099219
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "met-20251231.htm",
+      "kind": "primary",
+      "size": 13958762,
+      "sha256": "767486350c8b632842195e499cfca12c45b4b5dcb89ccec50b1d153303097b70"
+    },
+    {
+      "name": "met-20251231_htm.xml",
+      "kind": "instance",
+      "size": 18195219,
+      "sha256": "c8b1f2c98270ef998a030ecfc158ae8d4d097dfbed71c658c31c98579ba27a9a"
+    },
+    {
+      "name": "met-20251231.xsd",
+      "kind": "schema",
+      "size": 229626,
+      "sha256": "19771aa218ba21a27b16f78673c8adf346cdc694147641019839eac274894459"
+    },
+    {
+      "name": "met-20251231_cal.xml",
+      "kind": "linkbase",
+      "size": 197638,
+      "sha256": "13e69018e250c06dca5648b38a41f95e11b394853476a0eb945cb6026dc8e008"
+    },
+    {
+      "name": "met-20251231_def.xml",
+      "kind": "linkbase",
+      "size": 1978389,
+      "sha256": "5035128221dc4fda2eab7b8041951b05a0982e400bc326219d7b2ca505e3426b"
+    },
+    {
+      "name": "met-20251231_lab.xml",
+      "kind": "linkbase",
+      "size": 2839616,
+      "sha256": "c9c9bc9a6da1802aab48eabc1df5489009411b87ecd80082b136101ba0c02e5e"
+    },
+    {
+      "name": "met-20251231_pre.xml",
+      "kind": "linkbase",
+      "size": 2566618,
+      "sha256": "2febe8df40eed2cb77306a26aeda5e2ae31fe301b369a8fed3d51ef7197575fe"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "met-20251231.xsd",
+      "size": 228444,
+      "sha256": "bd0d4f70426c9798dde57525be4c2cb209efefac9fbd1a021c823897cbbef9ce"
+    },
+    {
+      "name": "met-20251231_htm.xml",
+      "size": 3723,
+      "sha256": "ac1efc10c01f4c1fb04558a64560142a499bcb645b2f62dbeecc8976234dd16a"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "scale-against (2 of 2)",
+      "anchors (7 of 7)"
+    ],
+    "linkbases_removed": [
+      "met-20251231_pre.xml",
+      "met-20251231_def.xml",
+      "met-20251231_lab.xml",
+      "met-20251231_cal.xml"
+    ],
+    "dei_text_dropped": 42,
+    "facts_kept": 15,
+    "facts_total": 9863,
+    "contexts_kept": 4,
+    "contexts_total": 3109,
+    "units_kept": 3,
+    "units_total": 8,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

@@ -1,0 +1,89 @@
+{
+  "case": "c12-10q-3m-ytd",
+  "why": "A second-quarter 10-Q with a three-month and a six-month revenue ending on the same day: two contexts, both kept (D1).",
+  "accession_no": "0001336917-26-000163",
+  "cik": 1336917,
+  "form": "10-Q",
+  "known_at": "2026-11-06T14:21:15Z",
+  "filed_date": "2026-11-06",
+  "filers": [
+    1336917
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "ua-20260930.htm",
+      "kind": "primary",
+      "size": 1863702,
+      "sha256": "820fd1d0c403b58ac0b4be153db0b0c3041016c30a4b262e9f44b7a07b897e84"
+    },
+    {
+      "name": "ua-20260930_htm.xml",
+      "kind": "instance",
+      "size": 1646960,
+      "sha256": "28539f0850778e6db1f385435c13fc1dffc7816cc31b33f31bb551b056cf4227"
+    },
+    {
+      "name": "ua-20260930.xsd",
+      "kind": "schema",
+      "size": 61202,
+      "sha256": "6b4ec7159cd27fefaf91e9bc028abab851e3385d529df16eca6b172c4cd3954c"
+    },
+    {
+      "name": "ua-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 74084,
+      "sha256": "8a5c959454b36f4920c4fb14a04a8c793aad20f14ed3cd64273d38f7fd128a69"
+    },
+    {
+      "name": "ua-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 342821,
+      "sha256": "72120a7b1e3b2a149cc566eef36228f27348292015e7673693ee36650d700462"
+    },
+    {
+      "name": "ua-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 735762,
+      "sha256": "5aad9e356c0382160a9612db6424775f1b68c5656c0808d4f2e730727973f6d4"
+    },
+    {
+      "name": "ua-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 536368,
+      "sha256": "51c6e0d8e88aef64a52cc4373a04beb3a208332cc7c9b117f6b8798eb0d3b14b"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "ua-20260930.xsd",
+      "size": 60024,
+      "sha256": "62c827fa504b69466ae5574c8ffbce9a21bf2bd9208f9ead4a64794e98cdfe16"
+    },
+    {
+      "name": "ua-20260930_htm.xml",
+      "size": 4833,
+      "sha256": "c31adc47861abcf8bcfa85e335ca838830092a7de83be2fe68459e8fd8ebebac"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "concept:us-gaap:Revenues (12 of 12)"
+    ],
+    "linkbases_removed": [
+      "ua-20260930_pre.xml",
+      "ua-20260930_def.xml",
+      "ua-20260930_lab.xml",
+      "ua-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 27,
+    "facts_kept": 19,
+    "facts_total": 1240,
+    "contexts_kept": 7,
+    "contexts_total": 382,
+    "units_kept": 2,
+    "units_total": 9,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

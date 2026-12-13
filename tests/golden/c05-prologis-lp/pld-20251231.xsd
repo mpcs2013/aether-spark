@@ -1,0 +1,1157 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xsd:schema xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:country="http://xbrl.sec.gov/country/2025" xmlns:ecd-sub="http://xbrl.sec.gov/ecd-sub/2025" xmlns:ecd="http://xbrl.sec.gov/ecd/2025" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:dei="http://xbrl.sec.gov/dei/2025" xmlns:pld="http://www.prologis.com/20251231" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:cyd="http://xbrl.sec.gov/cyd/2025" xmlns:enum2="http://xbrl.org/2020/extensible-enumerations-2.0" xmlns:srt="http://fasb.org/srt/2025" xmlns:us-gaap="http://fasb.org/us-gaap/2025" xmlns:currency="http://xbrl.sec.gov/currency/2025" xmlns:xlink="http://www.w3.org/1999/xlink" targetNamespace="http://www.prologis.com/20251231" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xsd:import schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd" namespace="http://www.xbrl.org/2003/instance"/>
+  <xsd:import schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd" namespace="http://www.xbrl.org/2003/linkbase"/>
+  <xsd:import schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd" namespace="http://xbrl.org/2005/xbrldt"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd" namespace="http://xbrl.sec.gov/ecd/2025"/>
+  <xsd:import schemaLocation="https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd" namespace="http://fasb.org/us-gaap/2025"/>
+  <xsd:import schemaLocation="https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd" namespace="http://xbrl.org/2020/extensible-enumerations-2.0"/>
+  <xsd:import schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd" namespace="http://www.xbrl.org/dtr/type/2024-01-31"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/country/2025/country-2025.xsd" namespace="http://xbrl.sec.gov/country/2025"/>
+  <xsd:import schemaLocation="https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd" namespace="http://fasb.org/srt/2025"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/currency/2025/currency-2025.xsd" namespace="http://xbrl.sec.gov/currency/2025"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/ecd/2025/ecd-sub-2025.xsd" namespace="http://xbrl.sec.gov/ecd-sub/2025"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/cyd/2025/cyd-2025.xsd" namespace="http://xbrl.sec.gov/cyd/2025"/>
+  <xsd:import schemaLocation="https://xbrl.sec.gov/dei/2025/dei-2025.xsd" namespace="http://xbrl.sec.gov/dei/2025"/>
+  <xsd:import schemaLocation="https://www.xbrl.org/2023/calculation-1.1.xsd" namespace="https://xbrl.org/2023/calculation-1.1"/>
+  <xsd:annotation>
+    <xsd:appinfo>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DocumentDocumentAndEntityInformation" id="Role_DocumentDocumentAndEntityInformation">
+        <link:definition>75000 - Document - Document and Entity Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedBalanceSheets" id="Role_StatementConsolidatedBalanceSheets">
+        <link:definition>75010 - Statement - Consolidated Balance Sheets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/StatementConsolidatedBalanceSheets2" id="StatementConsolidatedBalanceSheets2">
+        <link:definition>75020 - Statement - Consolidated Balance Sheets 2</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedBalanceSheetsParenthetical" id="Role_StatementConsolidatedBalanceSheetsParenthetical">
+        <link:definition>75030 - Statement - Consolidated Balance Sheets (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfIncome" id="Role_StatementConsolidatedStatementsOfIncome">
+        <link:definition>75040 - Statement - Consolidated Statements of Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfComprehensiveIncome" id="Role_StatementConsolidatedStatementsOfComprehensiveIncome">
+        <link:definition>75050 - Statement - Consolidated Statements of Comprehensive Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfEquity" id="Role_StatementConsolidatedStatementsOfEquity">
+        <link:definition>75060 - Statement - Consolidated Statements of Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfEquityParenthetical" id="Role_StatementConsolidatedStatementsOfEquityParenthetical">
+        <link:definition>75070 - Statement - Consolidated Statements of Equity (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfCashFlows" id="Role_StatementConsolidatedStatementsOfCashFlows">
+        <link:definition>75080 - Statement - Consolidated Statements of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfCapital" id="Role_StatementConsolidatedStatementsOfCapital">
+        <link:definition>75090 - Statement - Consolidated Statements of Capital</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_StatementConsolidatedStatementsOfCapitalParenthetical" id="Role_StatementConsolidatedStatementsOfCapitalParenthetical">
+        <link:definition>75100 - Statement - Consolidated Statements of Capital (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureCybersecurityRiskManagementStrategyAndGovernance" id="DisclosureCybersecurityRiskManagementStrategyAndGovernance">
+        <link:definition>75110 - Disclosure - Cybersecurity Risk Management, Strategy, and Governance</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDescriptionOfBusiness" id="Role_DisclosureDescriptionOfBusiness">
+        <link:definition>995455 - Disclosure - Description of the Business</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSummaryOfSignificantAccountingPolicies" id="Role_DisclosureSummaryOfSignificantAccountingPolicies">
+        <link:definition>995465 - Disclosure - Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransaction" id="DisclosureDukeTransaction">
+        <link:definition>995475 - Disclosure - Duke Transaction</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstate" id="Role_DisclosureRealEstate">
+        <link:definition>995485 - Disclosure - Real Estate</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeases" id="Role_DisclosureLeases">
+        <link:definition>995495 - Disclosure - Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntities" id="Role_DisclosureUnconsolidatedEntities">
+        <link:definition>995505 - Disclosure - Unconsolidated Entities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureAssetsHeldForSaleOrContribution" id="Role_DisclosureAssetsHeldForSaleOrContribution">
+        <link:definition>995515 - Disclosure - Assets Held for Sale or Contribution</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureOtherAssetsAndOtherLiabilities" id="Role_DisclosureOtherAssetsAndOtherLiabilities">
+        <link:definition>995525 - Disclosure - Other Assets and Other Liabilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebt" id="Role_DisclosureDebt">
+        <link:definition>995535 - Disclosure - Debt</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureStockholdersEquityOfPrologisInc" id="Role_DisclosureStockholdersEquityOfPrologisInc">
+        <link:definition>995545 - Disclosure - Stockholders' Equity of Prologis, Inc.</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosurePartnersCapitalOfPrologisLP" id="Role_DisclosurePartnersCapitalOfPrologisLP">
+        <link:definition>995555 - Disclosure - Partners' Capital of Prologis, L.P.</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureNoncontrollingInterests" id="Role_DisclosureNoncontrollingInterests">
+        <link:definition>995565 - Disclosure - Noncontrolling Interests</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLongTermCompensation" id="Role_DisclosureLongTermCompensation">
+        <link:definition>995575 - Disclosure - Long-Term Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxes" id="Role_DisclosureIncomeTaxes">
+        <link:definition>995585 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureEarningsPerCommonShareOrUnit" id="Role_DisclosureEarningsPerCommonShareOrUnit">
+        <link:definition>995595 - Disclosure - Earnings Per Common Share or Unit</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurements" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurements">
+        <link:definition>995605 - Disclosure - Financial Instruments and Fair Value Measurements</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureCommitmentsAndContingencies" id="Role_DisclosureCommitmentsAndContingencies">
+        <link:definition>995615 - Disclosure - Commitments and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureReportableSegments" id="DisclosureReportableSegments">
+        <link:definition>995625 - Disclosure - Reportable Segments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSupplementalCashFlowInformation" id="Role_DisclosureSupplementalCashFlowInformation">
+        <link:definition>995635 - Disclosure - Supplemental Cash Flow Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSelectedQuarterlyFinancialDataUnaudited" id="Role_DisclosureSelectedQuarterlyFinancialDataUnaudited">
+        <link:definition>995645 - Disclosure - Selected Quarterly Financial Data (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstateAndAccumulatedDepreciation" id="Role_DisclosureRealEstateAndAccumulatedDepreciation">
+        <link:definition>995655 - Disclosure - Real Estate and Accumulated Depreciation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSummaryOfSignificantAccountingPoliciesPolicies" id="Role_DisclosureSummaryOfSignificantAccountingPoliciesPolicies">
+        <link:definition>995665 - Disclosure - Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransactionTables" id="DisclosureDukeTransactionTables">
+        <link:definition>995675 - Disclosure - Duke Transaction (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstateTables" id="Role_DisclosureRealEstateTables">
+        <link:definition>995685 - Disclosure - Real Estate (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeasesTables" id="Role_DisclosureLeasesTables">
+        <link:definition>995695 - Disclosure - Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesTables" id="Role_DisclosureUnconsolidatedEntitiesTables">
+        <link:definition>995705 - Disclosure - Unconsolidated Entities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureAssetsHeldForSaleOrContributionTables" id="Role_DisclosureAssetsHeldForSaleOrContributionTables">
+        <link:definition>995715 - Disclosure - Assets Held for Sale or Contribution (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureOtherAssetsAndOtherLiabilitiesTables" id="Role_DisclosureOtherAssetsAndOtherLiabilitiesTables">
+        <link:definition>995725 - Disclosure - Other Assets and Other Liabilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtTables" id="Role_DisclosureDebtTables">
+        <link:definition>995735 - Disclosure - Debt (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureStockholdersEquityOfPrologisIncTables" id="Role_DisclosureStockholdersEquityOfPrologisIncTables">
+        <link:definition>995745 - Disclosure - Stockholders' Equity of Prologis, Inc. (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureNoncontrollingInterestsTables" id="Role_DisclosureNoncontrollingInterestsTables">
+        <link:definition>995755 - Disclosure - Noncontrolling Interests (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLongTermCompensationTables" id="Role_DisclosureLongTermCompensationTables">
+        <link:definition>995765 - Disclosure - Long-Term Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesTables" id="Role_DisclosureIncomeTaxesTables">
+        <link:definition>995775 - Disclosure - Income Taxes (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureEarningsPerCommonShareOrUnitTables" id="Role_DisclosureEarningsPerCommonShareOrUnitTables">
+        <link:definition>995785 - Disclosure - Earnings Per Common Share or Unit (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsTables" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsTables">
+        <link:definition>995795 - Disclosure - Financial Instruments and Fair Value Measurements (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureReportableSegmentsTables" id="DisclosureReportableSegmentsTables">
+        <link:definition>995805 - Disclosure - Reportable Segments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSelectedQuarterlyFinancialDataUnauditedTables" id="Role_DisclosureSelectedQuarterlyFinancialDataUnauditedTables">
+        <link:definition>995815 - Disclosure - Selected Quarterly Financial Data (Unaudited) (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDescriptionOfBusinessAdditionalInformationDetail" id="Role_DisclosureDescriptionOfBusinessAdditionalInformationDetail">
+        <link:definition>995825 - Disclosure - Description of the Business - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSummaryOfSignificantAccountingPoliciesAdditionalInformationDetail" id="Role_DisclosureSummaryOfSignificantAccountingPoliciesAdditionalInformationDetail">
+        <link:definition>995835 - Disclosure - Summary of Significant Accounting Policies - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransactionAdditionalInformationDetail" id="DisclosureDukeTransactionAdditionalInformationDetail">
+        <link:definition>995845 - Disclosure - Duke Transaction - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransactionScheduleOfAggregateEquityConsiderationDetail" id="DisclosureDukeTransactionScheduleOfAggregateEquityConsiderationDetail">
+        <link:definition>995855 - Disclosure - Duke Transaction - Schedule of Aggregate Equity Consideration (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransactionScheduleOfPurchasePriceIncludingTransactionCostsAllocatedToAssetsAcquiredAndLiabilitiesAssumedDetail" id="DisclosureDukeTransactionScheduleOfPurchasePriceIncludingTransactionCostsAllocatedToAssetsAcquiredAndLiabilitiesAssumedDetail">
+        <link:definition>995865 - Disclosure - Duke Transaction - Schedule of Purchase Price including Transaction Costs Allocated to Assets Acquired and Liabilities Assumed (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDukeTransactionScheduleOfPurchasePriceIncludingTransactionCostsAllocatedToAssetsAcquiredAndLiabilitiesAssumedParentheticalDetail" id="DisclosureDukeTransactionScheduleOfPurchasePriceIncludingTransactionCostsAllocatedToAssetsAcquiredAndLiabilitiesAssumedParentheticalDetail">
+        <link:definition>995875 - Disclosure - Duke Transaction - Schedule of Purchase Price including Transaction Costs Allocated to Assets Acquired and Liabilities Assumed (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstateInvestmentsInRealEstatePropertiesDetail" id="Role_DisclosureRealEstateInvestmentsInRealEstatePropertiesDetail">
+        <link:definition>995885 - Disclosure - Real Estate - Investments in Real Estate Properties (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstateInvestmentsInRealEstatePropertiesParentheticalDetail" id="Role_DisclosureRealEstateInvestmentsInRealEstatePropertiesParentheticalDetail">
+        <link:definition>995895 - Disclosure - Real Estate - Investments in Real Estate Properties (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureRealEstateSummaryOfAcquisitionIncludingEnergyAssetsDetail" id="DisclosureRealEstateSummaryOfAcquisitionIncludingEnergyAssetsDetail">
+        <link:definition>995905 - Disclosure - Real Estate - Summary of Acquisition Including Energy Assets (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureRealEstateSummaryOfAcquisitionIncludingEnergyAssetsParentheticalDetail" id="DisclosureRealEstateSummaryOfAcquisitionIncludingEnergyAssetsParentheticalDetail">
+        <link:definition>995915 - Disclosure - Real Estate - Summary of Acquisition Including Energy Assets (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureRealEstateSummaryOfDispositionsOfNetInvestmentsInRealEstateDetail" id="Role_DisclosureRealEstateSummaryOfDispositionsOfNetInvestmentsInRealEstateDetail">
+        <link:definition>995925 - Disclosure - Real Estate - Summary of Dispositions of Net Investments in Real Estate (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeasesAdditionalInformationDetail" id="Role_DisclosureLeasesAdditionalInformationDetail">
+        <link:definition>995935 - Disclosure - Leases - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeasesSummaryOfMinimumLeasePaymentsOnLeasesDetail" id="Role_DisclosureLeasesSummaryOfMinimumLeasePaymentsOnLeasesDetail">
+        <link:definition>995945 - Disclosure - Leases - Summary of Minimum Lease Payments on Leases (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeasesFutureMinimumRentalPaymentsUnderNonCancelableOperatingLeasesDetail" id="Role_DisclosureLeasesFutureMinimumRentalPaymentsUnderNonCancelableOperatingLeasesDetail">
+        <link:definition>995955 - Disclosure - Leases - Future Minimum Rental Payments under Non-Cancelable Operating Leases (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLeasesFutureMinimumRentalPaymentsUnderNonCancelableOperatingLeasesDetail2" id="Role_DisclosureLeasesFutureMinimumRentalPaymentsUnderNonCancelableOperatingLeasesDetail2">
+        <link:definition>995965 - Disclosure - Leases - Future Minimum Rental Payments under Non-Cancelable Operating Leases (Detail) 2</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesSummaryOfInvestmentsInAndAdvancesToOurUnconsolidatedEntitiesDetail" id="Role_DisclosureUnconsolidatedEntitiesSummaryOfInvestmentsInAndAdvancesToOurUnconsolidatedEntitiesDetail">
+        <link:definition>995975 - Disclosure - Unconsolidated Entities - Summary of Investments in and Advances to our Unconsolidated Entities (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureUnconsolidatedEntitiesSummaryOfInvestmentsInAndAdvancesToOurUnconsolidatedEntitiesParentheticalDetail" id="DisclosureUnconsolidatedEntitiesSummaryOfInvestmentsInAndAdvancesToOurUnconsolidatedEntitiesParentheticalDetail">
+        <link:definition>995985 - Disclosure - Unconsolidated Entities - Summary of Investments in and Advances to our Unconsolidated Entities (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesInformationAboutInvestmentsInCoInvestmentVenturesByPropertyFundsDetail" id="Role_DisclosureUnconsolidatedEntitiesInformationAboutInvestmentsInCoInvestmentVenturesByPropertyFundsDetail">
+        <link:definition>995995 - Disclosure - Unconsolidated Entities - Information About Investments in Co-investment Ventures by Property Funds (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesInformationAboutInvestmentsInCoInvestmentVenturesByPropertyFundsParentheticalDetail" id="Role_DisclosureUnconsolidatedEntitiesInformationAboutInvestmentsInCoInvestmentVenturesByPropertyFundsParentheticalDetail">
+        <link:definition>996005 - Disclosure - Unconsolidated Entities - Information About Investments in Co-investment Ventures by Property Funds (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesSummaryOfStrategicCapitalRevenuesRecognizedInConsolidatedStatementsOfIncomeRelatedToCoInvestmentVenturesDetail" id="Role_DisclosureUnconsolidatedEntitiesSummaryOfStrategicCapitalRevenuesRecognizedInConsolidatedStatementsOfIncomeRelatedToCoInvestmentVenturesDetail">
+        <link:definition>996015 - Disclosure - Unconsolidated Entities - Summary of Strategic Capital Revenues Recognized in Consolidated Statements of Income Related to Co-Investment Ventures (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesSummaryOfOperatingInformationAndFinancialPositionOfUnconsolidatedCoInvestmentVenturesDetail" id="Role_DisclosureUnconsolidatedEntitiesSummaryOfOperatingInformationAndFinancialPositionOfUnconsolidatedCoInvestmentVenturesDetail">
+        <link:definition>996025 - Disclosure - Unconsolidated Entities - Summary of Operating Information and Financial Position of Unconsolidated Co-investment Ventures (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesSummaryOfOperatingInformationAndFinancialPositionOfUnconsolidatedCoInvestmentVenturesParentheticalDetail" id="Role_DisclosureUnconsolidatedEntitiesSummaryOfOperatingInformationAndFinancialPositionOfUnconsolidatedCoInvestmentVenturesParentheticalDetail">
+        <link:definition>996035 - Disclosure - Unconsolidated Entities - Summary of Operating Information and Financial Position of Unconsolidated Co-investment Ventures (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureUnconsolidatedEntitiesAdditionalInformationDetail" id="Role_DisclosureUnconsolidatedEntitiesAdditionalInformationDetail">
+        <link:definition>996045 - Disclosure - Unconsolidated Entities - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureAssetsHeldForSaleOrContributionSummaryOfAssetsHeldForSaleOrContributionDetail" id="Role_DisclosureAssetsHeldForSaleOrContributionSummaryOfAssetsHeldForSaleOrContributionDetail">
+        <link:definition>996055 - Disclosure - Assets Held for Sale or Contribution - Summary of Assets Held for Sale or Contribution (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfOtherAssetsAndLiabilitiesDetail" id="DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfOtherAssetsAndLiabilitiesDetail">
+        <link:definition>996065 - Disclosure - Other Assets and Other Liabilities - Schedule of Other Assets and Liabilities (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfOtherAssetsAndLiabilitiesParentheticalDetail" id="DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfOtherAssetsAndLiabilitiesParentheticalDetail">
+        <link:definition>996075 - Disclosure - Other Assets and Other Liabilities - Schedule of Other Assets and Liabilities (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfAmortizationExpenseAndRentalRevenuesDetail" id="Role_DisclosureOtherAssetsAndOtherLiabilitiesScheduleOfAmortizationExpenseAndRentalRevenuesDetail">
+        <link:definition>996085 - Disclosure - Other Assets and Other Liabilities - Schedule of Amortization Expense and Rental Revenues (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtDebtSummaryDetail" id="Role_DisclosureDebtDebtSummaryDetail">
+        <link:definition>996095 - Disclosure - Debt - Debt Summary (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtDebtSummaryParentheticalDetail" id="Role_DisclosureDebtDebtSummaryParentheticalDetail">
+        <link:definition>996105 - Disclosure - Debt - Debt Summary (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtAdditionalInformationDetail" id="Role_DisclosureDebtAdditionalInformationDetail">
+        <link:definition>996115 - Disclosure - Debt - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtScheduleOfCreditFacilityActivityAndCurrentAvailabilityOnDebtAndCashDetail" id="Role_DisclosureDebtScheduleOfCreditFacilityActivityAndCurrentAvailabilityOnDebtAndCashDetail">
+        <link:definition>996125 - Disclosure - Debt - Schedule of Credit Facility Activity and Current Availability on Debt and Cash (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDebtSummaryOfIssuancesOfSeniorNotesDetail" id="DisclosureDebtSummaryOfIssuancesOfSeniorNotesDetail">
+        <link:definition>996135 - Disclosure - Debt - Summary of Issuances of Senior Notes (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtSummaryOfOutstandingTermLoansDetail" id="Role_DisclosureDebtSummaryOfOutstandingTermLoansDetail">
+        <link:definition>996145 - Disclosure - Debt - Summary of Outstanding Term Loans (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureDebtSummaryOfOutstandingTermLoansParentheticalDetail" id="DisclosureDebtSummaryOfOutstandingTermLoansParentheticalDetail">
+        <link:definition>996155 - Disclosure - Debt - Summary of Outstanding Term Loans (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtLongTermDebtMaturitiesDetail" id="Role_DisclosureDebtLongTermDebtMaturitiesDetail">
+        <link:definition>996165 - Disclosure - Debt - Long-Term Debt Maturities (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtLongTermDebtMaturitiesParentheticalDetail" id="Role_DisclosureDebtLongTermDebtMaturitiesParentheticalDetail">
+        <link:definition>996175 - Disclosure - Debt - Long-Term Debt Maturities (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureDebtInterestExpenseDetail" id="Role_DisclosureDebtInterestExpenseDetail">
+        <link:definition>996185 - Disclosure - Debt - Interest Expense (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureStockholdersEquityOfPrologisIncAdditionalInformationDetail" id="Role_DisclosureStockholdersEquityOfPrologisIncAdditionalInformationDetail">
+        <link:definition>996195 - Disclosure - Stockholders' Equity of Prologis Inc. - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureStockholdersEquityOfPrologisIncSummaryOfTaxabilityOfCommonAndPreferredStockDividendsDetail" id="Role_DisclosureStockholdersEquityOfPrologisIncSummaryOfTaxabilityOfCommonAndPreferredStockDividendsDetail">
+        <link:definition>996205 - Disclosure - Stockholders' Equity of Prologis, Inc - Summary of Taxability of Common and Preferred Stock Dividends (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosurePartnersCapitalOfPrologisLPAdditionalInformationDetail" id="Role_DisclosurePartnersCapitalOfPrologisLPAdditionalInformationDetail">
+        <link:definition>996215 - Disclosure - Partners' Capital of Prologis, L.P. - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureNoncontrollingInterestsAdditionalInformationDetail" id="Role_DisclosureNoncontrollingInterestsAdditionalInformationDetail">
+        <link:definition>996225 - Disclosure - Noncontrolling Interests - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureNoncontrollingInterestsNoncontrollingInterestSummaryDetail" id="Role_DisclosureNoncontrollingInterestsNoncontrollingInterestSummaryDetail">
+        <link:definition>996235 - Disclosure - Noncontrolling Interests - Noncontrolling Interest Summary (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureNoncontrollingInterestsNoncontrollingInterestSummaryParentheticalDetail" id="Role_DisclosureNoncontrollingInterestsNoncontrollingInterestSummaryParentheticalDetail">
+        <link:definition>996245 - Disclosure - Noncontrolling Interests - Noncontrolling Interest Summary (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLongTermCompensationAdditionalInformationDetail" id="Role_DisclosureLongTermCompensationAdditionalInformationDetail">
+        <link:definition>996255 - Disclosure - Long-Term Compensation - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureLongtermCompensationAssumptionsUsedForEachPsuAndPopGrantBasedOnYearGrantedDetail" id="DisclosureLongtermCompensationAssumptionsUsedForEachPsuAndPopGrantBasedOnYearGrantedDetail">
+        <link:definition>996265 - Disclosure - Long-Term Compensation - Assumptions Used for Each PSU and POP Grant Based on Year Granted (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureLongtermCompensationPsuAwardsDetails" id="DisclosureLongtermCompensationPsuAwardsDetails">
+        <link:definition>996275 - Disclosure - Long-Term Compensation - PSU Awards (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLongTermCompensationRSUAwardsDetail" id="Role_DisclosureLongTermCompensationRSUAwardsDetail">
+        <link:definition>996285 - Disclosure - Long-Term Compensation - RSU Awards (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureLongTermCompensationLTIPUnitsAwardsDetail" id="Role_DisclosureLongTermCompensationLTIPUnitsAwardsDetail">
+        <link:definition>996295 - Disclosure - Long-Term Compensation - LTIP Units Awards (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesComponentsOfEarningsBeforeIncomeTaxesDetail" id="Role_DisclosureIncomeTaxesComponentsOfEarningsBeforeIncomeTaxesDetail">
+        <link:definition>996305 - Disclosure - Income Taxes - Components of Earnings Before Income Taxes (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesComponentsOfProvisionForIncomeTaxDetail" id="Role_DisclosureIncomeTaxesComponentsOfProvisionForIncomeTaxDetail">
+        <link:definition>996315 - Disclosure - Income Taxes - Components of Provision for Income Tax (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesAdditionalInformationDetail" id="Role_DisclosureIncomeTaxesAdditionalInformationDetail">
+        <link:definition>996325 - Disclosure - Income Taxes - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesDeferredIncomeTaxAssetsAndLiabilitiesDetail" id="Role_DisclosureIncomeTaxesDeferredIncomeTaxAssetsAndLiabilitiesDetail">
+        <link:definition>996335 - Disclosure - Income Taxes - Deferred Income Tax Assets and Liabilities (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureIncomeTaxesSummaryOfOperatingLossCarryforwardsDetail" id="Role_DisclosureIncomeTaxesSummaryOfOperatingLossCarryforwardsDetail">
+        <link:definition>996345 - Disclosure - Income Taxes - Summary of Operating Loss Carryforwards (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureEarningsPerCommonShareOrUnitComputationOfBasicAndDilutedEarningsPerShareOrUnitDetail" id="Role_DisclosureEarningsPerCommonShareOrUnitComputationOfBasicAndDilutedEarningsPerShareOrUnitDetail">
+        <link:definition>996355 - Disclosure - Earnings Per Common Share or Unit - Computation of Basic and Diluted Earnings Per Share or Unit (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureEarningsPerCommonShareOrUnitComputationOfBasicAndDilutedEarningsPerShareOrUnitParentheticalDetail" id="Role_DisclosureEarningsPerCommonShareOrUnitComputationOfBasicAndDilutedEarningsPerShareOrUnitParentheticalDetail">
+        <link:definition>996365 - Disclosure - Earnings Per Common Share or Unit - Computation of Basic and Diluted Earnings Per Share or Unit (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsScheduleOfFairValueOfDerivativeFinancialInstrumentsDetail" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsScheduleOfFairValueOfDerivativeFinancialInstrumentsDetail">
+        <link:definition>996375 - Disclosure - Financial Instruments and Fair Value Measurements - Schedule of Fair Value of Derivative Financial Instruments (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfUndesignatedForeignCurrencyForwardsActivityDetail" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfUndesignatedForeignCurrencyForwardsActivityDetail">
+        <link:definition>996385 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Undesignated Foreign Currency Forwards Activity (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfUndesignatedFinancialInstrumentsExercisedAndRealizedAndUnrealizedGainsLosses" id="DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfUndesignatedFinancialInstrumentsExercisedAndRealizedAndUnrealizedGainsLosses">
+        <link:definition>996395 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Undesignated Financial Instruments Exercised and Realized and Unrealized Gains (Losses) in Foreign Currency, Derivative and Other Gains and Other Income, Net (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsForeignCurrencyContractsActivityDetail" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsForeignCurrencyContractsActivityDetail">
+        <link:definition>996405 - Disclosure - Financial Instruments and Fair Value Measurements - Foreign Currency Contracts Activity (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfActivityInInterestRateContractsDetail" id="DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfActivityInInterestRateContractsDetail">
+        <link:definition>996415 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Activity in Interest Rate Contracts (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfDebtAndAccruedInterestDesignatedAsHedgeDetail" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfDebtAndAccruedInterestDesignatedAsHedgeDetail">
+        <link:definition>996425 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Debt and Accrued Interest, Designated as Hedge (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfRecognizedUnrealizedGainsLossesInForeignCurrencyAndDerivativeAndOtherGains" id="DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfRecognizedUnrealizedGainsLossesInForeignCurrencyAndDerivativeAndOtherGains">
+        <link:definition>996435 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Recognized Unrealized Gains (Losses) in Foreign Currency and Derivative and Other Gains and Other Income, Net on Remeasurement of Unhedged Portion of Debt and Accrued Interest (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfChangesInAocilDetail" id="DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfChangesInAocilDetail">
+        <link:definition>996445 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Changes in AOCI/L (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfChangesInAccumulatedOtherComprehensiveIncomeLossParentheticalDetail" id="DisclosureFinancialInstrumentsAndFairValueMeasurementsSummaryOfChangesInAccumulatedOtherComprehensiveIncomeLossParentheticalDetail">
+        <link:definition>996455 - Disclosure - Financial Instruments and Fair Value Measurements - Summary of Changes in Accumulated Other Comprehensive Income (Loss) (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsCarryingAmountsAndEstimatedFairValuesOfDebtDetail" id="Role_DisclosureFinancialInstrumentsAndFairValueMeasurementsCarryingAmountsAndEstimatedFairValuesOfDebtDetail">
+        <link:definition>996465 - Disclosure - Financial Instruments and Fair Value Measurements - Carrying Amounts and Estimated Fair Values of Debt (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureCommitmentsAndContingenciesAdditionalInformationDetail" id="Role_DisclosureCommitmentsAndContingenciesAdditionalInformationDetail">
+        <link:definition>996475 - Disclosure - Commitments and Contingencies - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureReportableSegmentsAdditionalInformationDetail" id="DisclosureReportableSegmentsAdditionalInformationDetail">
+        <link:definition>996485 - Disclosure - Reportable Segments - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureReportableSegmentsReportableSegmentNetOperatingIncomeAndAssetsDetail" id="DisclosureReportableSegmentsReportableSegmentNetOperatingIncomeAndAssetsDetail">
+        <link:definition>996495 - Disclosure - Reportable Segments - Reportable Segment Net Operating Income and Assets (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/DisclosureReportableSegmentsReportableSegmentNetOperatingIncomeAndAssetsParentheticalDetail" id="DisclosureReportableSegmentsReportableSegmentNetOperatingIncomeAndAssetsParentheticalDetail">
+        <link:definition>996505 - Disclosure - Reportable Segments - Reportable Segment Net Operating Income and Assets (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSupplementalCashFlowInformationAdditionalInformationDetail" id="Role_DisclosureSupplementalCashFlowInformationAdditionalInformationDetail">
+        <link:definition>996515 - Disclosure - Supplemental Cash Flow Information - Additional Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_DisclosureSelectedQuarterlyFinancialDataUnauditedSelectedQuarterlyFinancialDataDetail" id="Role_DisclosureSelectedQuarterlyFinancialDataUnauditedSelectedQuarterlyFinancialDataDetail">
+        <link:definition>996525 - Disclosure - Selected Quarterly Financial Data (Unaudited) - Selected Quarterly Financial Data (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_ScheduleRealEstateAndAccumulatedDepreciationDetail" id="Role_ScheduleRealEstateAndAccumulatedDepreciationDetail">
+        <link:definition>996535 - Schedule - Real Estate and Accumulated Depreciation (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.prologis.com/20251231/taxonomy/role/Role_ScheduleRealEstateAndAccumulatedDepreciationParentheticalDetail" id="Role_ScheduleRealEstateAndAccumulatedDepreciationParentheticalDetail">
+        <link:definition>996545 - Schedule - Real Estate and Accumulated Depreciation (Parenthetical) (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      </xsd:appinfo>
+  </xsd:annotation>
+  <xsd:element id="pld_RedemptionOfSeniorNotesMember" name="RedemptionOfSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ProceedsFromIssuanceOfDebtExcludingLineOfCredit" name="ProceedsFromIssuanceOfDebtExcludingLineOfCredit" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_LibertyTransactionsMember" name="LibertyTransactionsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PartnersCapitalAccountOutstandingUnitsExchangeableAtOption" name="PartnersCapitalAccountOutstandingUnitsExchangeableAtOption" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NumberOfPropertiesDisposedIncludingMinorAdjustmentsTableTextBlock" name="NumberOfPropertiesDisposedIncludingMinorAdjustmentsTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NetProceedsFromPaymentsOnCreditFacilitiesAndCommercialPaper" name="NetProceedsFromPaymentsOnCreditFacilitiesAndCommercialPaper" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_RenoMember" name="RenoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfRealEstatePropertiesPurchased" name="NumberOfRealEstatePropertiesPurchased" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DebtInstrumentMaturityMonthAndYear" name="DebtInstrumentMaturityMonthAndYear" type="xbrli:gYearMonthItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_OtherAssetsAndOtherLiabilitiesTextBlock" name="OtherAssetsAndOtherLiabilitiesTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DebtInstrumentFaceAmountValidlyTenderedForExchange" name="DebtInstrumentFaceAmountValidlyTenderedForExchange" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_ManagementFeeRevenueforUnconsolidatedCoinvestmentVentures" name="ManagementFeeRevenueforUnconsolidatedCoinvestmentVentures" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_DeferredGainLossOnSaleOfProperty" name="DeferredGainLossOnSaleOfProperty" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_SummaryOfRecognizedUnrealizedGainsLossesInForeignCurrencyAndDerivativeGainsLossesNetOnMeasurementOfUnhedgedPortionOfDebtAndAccruedInterestTableTextBlock" name="SummaryOfRecognizedUnrealizedGainsLossesInForeignCurrencyAndDerivativeGainsLossesNetOnMeasurementOfUnhedgedPortionOfDebtAndAccruedInterestTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DevelopmentPortfolioIncludingCostOfLandPrestabilizedMember" name="DevelopmentPortfolioIncludingCostOfLandPrestabilizedMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CreditFacilitiesAndCommercialPaperMember" name="CreditFacilitiesAndCommercialPaperMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ScheduleOfCreditFacilityActivityAndCurrentAvailabilityOnDebtAndCashTableTextBlock" name="ScheduleOfCreditFacilityActivityAndCurrentAvailabilityOnDebtAndCashTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_InvestmentsInPropertyFundsEarningsTableTextBlock" name="InvestmentsInPropertyFundsEarningsTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ParentCompanyOwnership" name="ParentCompanyOwnership" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_MaximumPercentageOfDisaggregatedFederalStateAndForeignTaxOnIncomeTaxesPaidOrRefundsReceived" name="MaximumPercentageOfDisaggregatedFederalStateAndForeignTaxOnIncomeTaxesPaidOrRefundsReceived" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ChineseRenminbiTermLoanMember" name="ChineseRenminbiTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_StrategicCapitalSegmentMember" name="StrategicCapitalSegmentMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RedemptionOfCommonLimitedPartnershipUnits" name="RedemptionOfCommonLimitedPartnershipUnits" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_OperatingLossesCarryforwardYearOfExpiryRange" name="OperatingLossesCarryforwardYearOfExpiryRange" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DescriptionOfBusinessAndBasisOfPresentationLineItems" name="DescriptionOfBusinessAndBasisOfPresentationLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfSalesAgents" name="NumberOfSalesAgents" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DeferredTaxAssetsBasisDifferenceRealEstateProperties" name="DeferredTaxAssetsBasisDifferenceRealEstateProperties" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_PropertiesCollateralForAssessmentBonds" name="PropertiesCollateralForAssessmentBonds" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_IncrementalCommonSharesAttributableToConversionOfConvertibleUnits" name="IncrementalCommonSharesAttributableToConversionOfConvertibleUnits" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_RealEstatePeriodIncreaseDecreaseUnderDevelopmentBalance" name="RealEstatePeriodIncreaseDecreaseUnderDevelopmentBalance" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_CommercialPaperMaximumBorrowingCapacity" name="CommercialPaperMaximumBorrowingCapacity" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PartnersCapitalAccountDistributionsAndOther" name="PartnersCapitalAccountDistributionsAndOther" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_ThresholdPercentageToRecognizeGainOrLossOnTransactions" name="ThresholdPercentageToRecognizeGainOrLossOnTransactions" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_InformationAboutInvestmentsInPropertyFundsTableTextBlock" name="InformationAboutInvestmentsInPropertyFundsTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_OutperformancePlanMember" name="OutperformancePlanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DallasFtWorthMember" name="DallasFtWorthMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RepurchaseOfAndRepaymentsOnDebtExcludingLineOfCredit" name="RepurchaseOfAndRepaymentsOnDebtExcludingLineOfCredit" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_TwoThousandTwentyTwoToTwoThousandTwentyFourPerformancePeriodsMember" name="TwoThousandTwentyTwoToTwoThousandTwentyFourPerformancePeriodsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentySixAndTwoThousandFiftySeniorNotesMember" name="TwoThousandTwentySixAndTwoThousandFiftySeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SanFranciscoBayAreaMember" name="SanFranciscoBayAreaMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TimothyDArndtMember" name="TimothyDArndtMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfOperatingPropertiesPurchased" name="NumberOfOperatingPropertiesPurchased" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AccumulatedShareOfDerivativesFromUnconsolidatedEntitiesMember" name="AccumulatedShareOfDerivativesFromUnconsolidatedEntitiesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PortlandMember" name="PortlandMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_StandbyLettersOfCreditTerms" name="StandbyLettersOfCreditTerms" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_RestrictedOperatingPartnershipUnitsMember" name="RestrictedOperatingPartnershipUnitsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfContractsExercised" name="NumberOfContractsExercised" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NetGainsOnDispositionsOfDevelopmentPropertiesAndLandNet" name="NetGainsOnDispositionsOfDevelopmentPropertiesAndLandNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_CincinnatiMember" name="CincinnatiMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_BalancesRetiredUponDispositionOfOperatingPropertiesAndNetEffectOfChangesInForeignExchangeRatesAndOther" name="BalancesRetiredUponDispositionOfOperatingPropertiesAndNetEffectOfChangesInForeignExchangeRatesAndOther" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_BaltimoreMember" name="BaltimoreMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RentalExpensesPolicyTextBlock" name="RentalExpensesPolicyTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_IndustrialPropertyTrustIncMember" name="IndustrialPropertyTrustIncMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_GainLossOnForeignCurrencyDerivativeAndOtherGainsAndOtherIncomeExpenseNet" name="GainLossOnForeignCurrencyDerivativeAndOtherGainsAndOtherIncomeExpenseNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_WeightedAveragePotentiallyDilutiveClassAUnitsOutstanding" name="WeightedAveragePotentiallyDilutiveClassAUnitsOutstanding" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NumberOfOperatingPropertiesContributed" name="NumberOfOperatingPropertiesContributed" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PercentageOfOwnershipInterestAcquired" name="PercentageOfOwnershipInterestAcquired" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DukeRealtyCorporationAndDukeRealtyLimitedPartnershipMember" name="DukeRealtyCorporationAndDukeRealtyLimitedPartnershipMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_StandardTenantImprovementsMember" name="StandardTenantImprovementsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AssetsHeldForSaleOrContributionPolicyTextBlock" name="AssetsHeldForSaleOrContributionPolicyTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PaymentForPropertyImprovements" name="PaymentForPropertyImprovements" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsConversionOfEarnedInPeriodWeightedAverageGrantDateFairValue" name="Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsConversionOfEarnedInPeriodWeightedAverageGrantDateFairValue" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_EuroTermLoanTrancheOneMember" name="EuroTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MayTwoThousandAndThirtyFourSeniorNotesMember" name="MayTwoThousandAndThirtyFourSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MinimumPercentageForDistributeTaxableIncome" name="MinimumPercentageForDistributeTaxableIncome" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_MaximumPercentageOfBeneficialInterestOfOutstandingShares" name="MaximumPercentageOfBeneficialInterestOfOutstandingShares" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DecemberTwentyEighteenYenSeniorTermLoanTrancheTwoMember" name="DecemberTwentyEighteenYenSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AllocationOfCapitalToCommonUnitHolders" name="AllocationOfCapitalToCommonUnitHolders" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_RealEstateAccumulatedDepreciationAssetsTransferredToHeldForSaleAndContribution" name="RealEstateAccumulatedDepreciationAssetsTransferredToHeldForSaleAndContribution" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_ExpirationDateForRemainingCommitmentsRangeEnd1" name="ExpirationDateForRemainingCommitmentsRangeEnd1" type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenue" name="NetIncreaseDecreaseToRentalRevenue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_StockIssuedDuringPeriodValueRedemptionsOfNonControllingInterests" name="StockIssuedDuringPeriodValueRedemptionsOfNonControllingInterests" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_PrologisEuropeanLogisticsPartnersHoldingMember" name="PrologisEuropeanLogisticsPartnersHoldingMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CashIncentivesAwardsGrantedAmountMaximum" name="CashIncentivesAwardsGrantedAmountMaximum" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_CentralValleyMember" name="CentralValleyMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OperatingLossCarryforwardsExpirationYear" name="OperatingLossCarryforwardsExpirationYear" type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_BorrowingCurrencyDescription" name="BorrowingCurrencyDescription" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PerformanceAndSuretyBondsMaximumTerm" name="PerformanceAndSuretyBondsMaximumTerm" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_StraightLineRentsAndAmortizationOfAboveAndBelowMarketLeases" name="StraightLineRentsAndAmortizationOfAboveAndBelowMarketLeases" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_SeattleMember" name="SeattleMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueYearTwo" name="NetIncreaseDecreaseToRentalRevenueYearTwo" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_SeriesQPreferredStockMember" name="SeriesQPreferredStockMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisSterlingFinanceLLCMember" name="PrologisSterlingFinanceLLCMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardHoldingPeriod" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardHoldingPeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AvailableLiquidity" name="AvailableLiquidity" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsEarnedInPeriod" name="Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsEarnedInPeriod" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CanadianDollarSeniorNotesMember" name="CanadianDollarSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SeptemberTwoThousandAndThirtyTwoToSeptemberTwoThousandAndThirtySevenSeniorNotesMember" name="SeptemberTwoThousandAndThirtyTwoToSeptemberTwoThousandAndThirtySevenSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DecemberTwentyEighteenYenSeniorTermLoanMember" name="DecemberTwentyEighteenYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DanLetterMember" name="DanLetterMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TypicalLengthOfTimeHedgedInCashFlowHedge" name="TypicalLengthOfTimeHedgedInCashFlowHedge" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ScheduleOfInterestExpenseTableTextBlock" name="ScheduleOfInterestExpenseTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ThirtyFifthPercentileIndexMember" name="ThirtyFifthPercentileIndexMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ShareholdersEquityTable" name="ShareholdersEquityTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RealEstateOperationsSegmentMember" name="RealEstateOperationsSegmentMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SquareFootageOfRealEstatePropertyOperatingPropertiesPurchased" name="SquareFootageOfRealEstatePropertyOperatingPropertiesPurchased" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CommonStockSharesAuthorizedIncrease" name="CommonStockSharesAuthorizedIncrease" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_LasVegasMember" name="LasVegasMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommercialPaperMaximumBorrowingCapacityUnderEURDenominatedProgram" name="CommercialPaperMaximumBorrowingCapacityUnderEURDenominatedProgram" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PaymentsToMinorityShareholdersExcludingParentCompanyDistributions" name="PaymentsToMinorityShareholdersExcludingParentCompanyDistributions" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_ChineseTermLoanMember" name="ChineseTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LibertyPropertyTrustAndLibertyPropertyLimitedPartnershipMember" name="LibertyPropertyTrustAndLibertyPropertyLimitedPartnershipMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyTwoCanadianSeniorTermLoanMember" name="TwoThousandTwentyTwoCanadianSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NonCashDividend" name="NonCashDividend" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_DecemberTwentyTwentyOneEuroSeniorTermLoanMember" name="DecemberTwentyTwentyOneEuroSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedLTIPInPeriodWeightedAverageGrantDateFairValue" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedLTIPInPeriodWeightedAverageGrantDateFairValue" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AnnualLTIEquityAwardProgramMember" name="AnnualLTIEquityAwardProgramMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SummaryOfComputationOfBasicAndDilutedEarningsPerShareLineItems" name="SummaryOfComputationOfBasicAndDilutedEarningsPerShareLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ContributedToCoInvestmentVentureFollowingCompletionPeriod" name="ContributedToCoInvestmentVentureFollowingCompletionPeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_MarchTwentyNineteenYenSeniorTermLoanMember" name="MarchTwentyNineteenYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LongTermIncentivePlanUnitsMember" name="LongTermIncentivePlanUnitsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfReitTaxableIncomeComputedWithoutRegardToDividendsPaidDeductionAndNetCapitalGains" name="PercentageOfReitTaxableIncomeComputedWithoutRegardToDividendsPaidDeductionAndNetCapitalGains" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ScheduleOfSupplementalCashFlowInformationTable" name="ScheduleOfSupplementalCashFlowInformationTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RentLevelingAsset" name="RentLevelingAsset" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_OctoberTwentySeventeenYenSeniorTermLoanMember" name="OctoberTwentySeventeenYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_IssuanceOfSeniorNotesMember" name="IssuanceOfSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TampaMember" name="TampaMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DebtInstrumentsExpectedMaturingPeriod" name="DebtInstrumentsExpectedMaturingPeriod" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ManagementContracts" name="ManagementContracts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_UnconsolidatedCoInvestmentVenturesMember" name="UnconsolidatedCoInvestmentVenturesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SouthFloridaMember" name="SouthFloridaMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DescriptionOfBusinessAndBasisOfPresentationTable" name="DescriptionOfBusinessAndBasisOfPresentationTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_YenCreditFacilityMember" name="YenCreditFacilityMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ScheduleOfAcquisitionsOfPropertiesTableTextBlock" name="ScheduleOfAcquisitionsOfPropertiesTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_JanuaryTwoThousandAndThirtyFiveSeniorNotesMember" name="JanuaryTwoThousandAndThirtyFiveSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisPromotePlanMember" name="PrologisPromotePlanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DebtInstrumentFaceAmountPercentageOfValidlyTenderedForExchange" name="DebtInstrumentFaceAmountPercentageOfValidlyTenderedForExchange" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_TwentyEighteenYenSeniorTermLoanTrancheOneMember" name="TwentyEighteenYenSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_BasisOfOperatingPropertiesDisposed" name="BasisOfOperatingPropertiesDisposed" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_UnrealizedGainsLossesOnUnhedgedPortionOfForeignCurrencyDebt" name="UnrealizedGainsLossesOnUnhedgedPortionOfForeignCurrencyDebt" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PrologisOutperformancePlanOperatingPartnershipLongTermIncentivePlanUnitsMember" name="PrologisOutperformancePlanOperatingPartnershipLongTermIncentivePlanUnitsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MaximumAggregateGrossSaleProceedsFromIssuanceOfCommonStock" name="MaximumAggregateGrossSaleProceedsFromIssuanceOfCommonStock" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_TwoThousandTwentyFourToTwoThousandTwentySixPerformancePeriodsMember" name="TwoThousandTwentyFourToTwoThousandTwentySixPerformancePeriodsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RealEstateAndAccumulatedDepreciationDateOfConstructionAcquisition" name="RealEstateAndAccumulatedDepreciationDateOfConstructionAcquisition" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_WeightedAveragePotentiallyDilutiveOtherLimitedPartnershipUnitsOutstanding" name="WeightedAveragePotentiallyDilutiveOtherLimitedPartnershipUnitsOutstanding" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CommonStockDividendsPerShareOrdinaryIncome" name="CommonStockDividendsPerShareOrdinaryIncome" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_TwentyEighteenYenSeniorTermLoanTrancheTwoMember" name="TwentyEighteenYenSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_IndianapolisMember" name="IndianapolisMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ScheduleOfSignificantAccountingPoliciesLineItems" name="ScheduleOfSignificantAccountingPoliciesLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_GlobalCreditFacility2022Member" name="GlobalCreditFacility2022Member" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_Share-BasedPaymentArrangementNonvestedAwardCostNotYetRecognizedRecognitionYear" name="Share-BasedPaymentArrangementNonvestedAwardCostNotYetRecognizedRecognitionYear" type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DecemberTwentyTwentyTwoYenSeniorTermLoanMember" name="DecemberTwentyTwentyTwoYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonUnitOwned" name="CommonUnitOwned" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DistributableIncomePercentageForTaxExemption" name="DistributableIncomePercentageForTaxExemption" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ServiceManagementCosts" name="ServiceManagementCosts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_InvestmentInEarlyAndGrowthStageCompanies" name="InvestmentInEarlyAndGrowthStageCompanies" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_GainsOnOtherDispositionsOfInvestmentsInRealEstateNet" name="GainsOnOtherDispositionsOfInvestmentsInRealEstateNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_UnconsolidatedEntitiesMember" name="UnconsolidatedEntitiesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ThreePointZeroZeroZeroPercentNotesDueTwoThousandTwentySixMember" name="ThreePointZeroZeroZeroPercentNotesDueTwoThousandTwentySixMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageAddedToEarnedAmountUnderPlan" name="PercentageAddedToEarnedAmountUnderPlan" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SquareFootageOfIndustrialRealEstate" name="SquareFootageOfIndustrialRealEstate" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_FebruaryTwoThousandAndTwentySevenSeniorNotesMember" name="FebruaryTwoThousandAndTwentySevenSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisJapanCoreLogisticsFundMember" name="PrologisJapanCoreLogisticsFundMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RegulatoryAssetsAbstract" name="RegulatoryAssetsAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsEarnedInPeriodWeightedAverageGrantDateFairValue" name="Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsEarnedInPeriodWeightedAverageGrantDateFairValue" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SquareFootageOfOperatingPropertiesContributed" name="SquareFootageOfOperatingPropertiesContributed" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_WeightedAveragePotentiallyDilutiveStockAwardsUnitsOutstanding" name="WeightedAveragePotentiallyDilutiveStockAwardsUnitsOutstanding" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_OtherVenturesMember" name="OtherVenturesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisUnitedKingdomLogisticsVentureMember" name="PrologisUnitedKingdomLogisticsVentureMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_IncrementalCommonSharesAttributableToConversionOfCommonLimitedPartnershipUnits" name="IncrementalCommonSharesAttributableToConversionOfCommonLimitedPartnershipUnits" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsAggregateGrantDateFairValue" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsAggregateGrantDateFairValue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_ConsolidatedVentureMember" name="ConsolidatedVentureMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisLimitedPartnershipMember" name="PrologisLimitedPartnershipMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_GainsOnDispositionsOfDevelopmentPropertiesAndLandNet" name="GainsOnDispositionsOfDevelopmentPropertiesAndLandNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_TwoThousandTwentyFourYenSeniorTermLoanMember" name="TwoThousandTwentyFourYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_EightyFifthPercentileIndexMember" name="EightyFifthPercentileIndexMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TermLoansAndOtherDebtMember" name="TermLoansAndOtherDebtMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CharlotteMember" name="CharlotteMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfPerformancePoolOverExcessValueUnderPlan" name="PercentageOfPerformancePoolOverExcessValueUnderPlan" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_LessorMember" name="LessorMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_JuneTwentyTwentyTwoYenSeniorTermLoanMember" name="JuneTwentyTwentyTwoYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LongtermDebtWeightedAverageInterestRateFairValue" name="LongtermDebtWeightedAverageInterestRateFairValue" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AtTheMarketOfferingMember" name="AtTheMarketOfferingMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CanadianTermLoanMember" name="CanadianTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OtherAssetsAndOtherLiabilitiesDisclosureAbstract" name="OtherAssetsAndOtherLiabilitiesDisclosureAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OperatingIncomeLossBeforeGainsLossOnRealEstateTransactionsNet" name="OperatingIncomeLossBeforeGainsLossOnRealEstateTransactionsNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_MayTwoThousandAndFortySeniorNotesMember" name="MayTwoThousandAndFortySeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_FivePointSixTwoFivePercentNotesDueTwoThousandFortyMember" name="FivePointSixTwoFivePercentNotesDueTwoThousandFortyMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DepreciableAndLandImprovementsMember" name="DepreciableAndLandImprovementsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PartnershipUnitRedemptionPricePerShare" name="PartnershipUnitRedemptionPricePerShare" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ConsolidationPercentageIfNotWhollyOwnedButControlled" name="ConsolidationPercentageIfNotWhollyOwnedButControlled" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PerformanceStockUnitsMember" name="PerformanceStockUnitsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisEuropeanLogisticsFundMember" name="PrologisEuropeanLogisticsFundMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DepreciationOnDevelopmentBuildingsDescription" name="DepreciationOnDevelopmentBuildingsDescription" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SupplementalCashFlowInformationLineItems" name="SupplementalCashFlowInformationLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_VestingPeriodForAcquiredPlan" name="VestingPeriodForAcquiredPlan" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AtlantaMember" name="AtlantaMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonCapitalMember" name="CommonCapitalMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SummaryOfOutstandingTermLoansTableTextBlock" name="SummaryOfOutstandingTermLoansTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_MarchTwentySeventeenYenSeniorTermLoanTrancheOneMember" name="MarchTwentySeventeenYenSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfPrestabilizedPropertiesSecuringMortgageDebt" name="NumberOfPrestabilizedPropertiesSecuringMortgageDebt" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AustinMember" name="AustinMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_WeightedAveragePotentiallyDilutiveCommonLimitedPartnershipUnitsOutstanding" name="WeightedAveragePotentiallyDilutiveCommonLimitedPartnershipUnitsOutstanding" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ChinaAMCPrologisLogisticsREITMember" name="ChinaAMCPrologisLogisticsREITMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SecuredMortgageDebtMember" name="SecuredMortgageDebtMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SummaryOfMinorityInterestTableTextBlock" name="SummaryOfMinorityInterestTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_LineOfCreditFacilityWeightedAverageDailyBorrowings" name="LineOfCreditFacilityWeightedAverageDailyBorrowings" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_BusinessAcquisitionStockConversionRatio" name="BusinessAcquisitionStockConversionRatio" type="xbrli:pureItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_RecognizedLossOfAmount" name="RecognizedLossOfAmount" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_TwoThousandTwentyThreeChineseSeniorTermLoanTrancheTwoMember" name="TwoThousandTwentyThreeChineseSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedNotYetConverted" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedNotYetConverted" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NewJerseyNewYorkCityMember" name="NewJerseyNewYorkCityMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PropertiesCollateralForNotes" name="PropertiesCollateralForNotes" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_TwoThousandTwentyThreeChineseSeniorTermLoanTrancheOneMember" name="TwoThousandTwentyThreeChineseSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OtherRealEstateRevenue" name="OtherRealEstateRevenue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_GainLossOnForeignCurrencyDerivativeAndOtherGainsLossesAndOtherIncomeExpenseNet" name="GainLossOnForeignCurrencyDerivativeAndOtherGainsLossesAndOtherIncomeExpenseNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_ConsolidationOfOtherVenture" name="ConsolidationOfOtherVenture" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_PaymentsToInvestmentsInAndAdvancesToUnconsolidatedEntities" name="PaymentsToInvestmentsInAndAdvancesToUnconsolidatedEntities" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_DecemberTwentyEighteenYenSeniorTermLoanTrancheOneMember" name="DecemberTwentyEighteenYenSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TermLoanMember" name="TermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NewContracts" name="NewContracts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_NashvilleMember" name="NashvilleMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_FIBRAMember" name="FIBRAMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AreaOfRealEstateProperties" name="AreaOfRealEstateProperties" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ShareholdersEquityLineItems" name="ShareholdersEquityLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyOneToTwoThousandTwentyThreeMember" name="TwoThousandTwentyOneToTwoThousandTwentyThreeMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RealEstateAndAccumulatedDepreciationNumberOfBuildings" name="RealEstateAndAccumulatedDepreciationNumberOfBuildings" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_TwoThousandTwentyThreeToTwoThousandTwentyFivePerformancePeriodsMember" name="TwoThousandTwentyThreeToTwoThousandTwentyFivePerformancePeriodsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RentalRevenue" name="RentalRevenue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_IncreaseDecreaseInOperatingReceivablesFromUnconsolidatedEntities" name="IncreaseDecreaseInOperatingReceivablesFromUnconsolidatedEntities" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_CommonStockDividendsPerShareCapitalGains" name="CommonStockDividendsPerShareCapitalGains" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_TwoThousandTwentyFourJapaneseTermLoanMember" name="TwoThousandTwentyFourJapaneseTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MsciUsReitIndexMember" name="MsciUsReitIndexMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NoncashOrPartNoncashAcquisitionLiabilityForInstallmentPayments" name="NoncashOrPartNoncashAcquisitionLiabilityForInstallmentPayments" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_AcresOfRealEstateProperty" name="AcresOfRealEstateProperty" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SavannahMember" name="SavannahMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_BritishPoundSterlingSeniorNotesMember" name="BritishPoundSterlingSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PreferredCapitalMember" name="PreferredCapitalMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DepreciationCommencementDescription" name="DepreciationCommencementDescription" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueNextTwelveMonths" name="NetIncreaseDecreaseToRentalRevenueNextTwelveMonths" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_OtherCountriesMember" name="OtherCountriesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AcquiredIndustrialPropertiesMember" name="AcquiredIndustrialPropertiesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LehighValleyMember" name="LehighValleyMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_WeightedAverageTermOfDebt" name="WeightedAverageTermOfDebt" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_FiftyFifthPercentileIndexMember" name="FiftyFifthPercentileIndexMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OtherAmericasMarketsMember" name="OtherAmericasMarketsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DividendsAndOther" name="DividendsAndOther" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_ScheduleOfFutureAmortizedExpenseAndBenefitChargeToRentalRevenueTableTextBlock" name="ScheduleOfFutureAmortizedExpenseAndBenefitChargeToRentalRevenueTableTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_TwoThousandTwentySeniorNotesMember" name="TwoThousandTwentySeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyFiveRupeeTermLoanMember" name="TwoThousandTwentyFiveRupeeTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueAfterYearFive" name="NetIncreaseDecreaseToRentalRevenueAfterYearFive" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_TimArndtMember" name="TimArndtMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OutstandingCommonLimitedPartnershipUnitsExchangeableIntoCashOrCommonShares" name="OutstandingCommonLimitedPartnershipUnitsExchangeableIntoCashOrCommonShares" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CommonStockSharesIssuedUponVestingOfAwards" name="CommonStockSharesIssuedUponVestingOfAwards" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_InitialPerformancePeriod" name="InitialPerformancePeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_UnitedStatesMarketsMember" name="UnitedStatesMarketsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PaymentPercentageOfPromoteEarned" name="PaymentPercentageOfPromoteEarned" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CentralPAMember" name="CentralPAMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MarchTwentySeventeenYenSeniorTermLoanMember" name="MarchTwentySeventeenYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RemainingEquityCommitments" name="RemainingEquityCommitments" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_RealizedGainsLossesOnMaturedExpiredOrSettledContracts" name="RealizedGainsLossesOnMaturedExpiredOrSettledContracts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_OtherAmericasMember" name="OtherAmericasMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_FutureCashFlowHedgeRelatingToForcastedDebtMinimumRange" name="FutureCashFlowHedgeRelatingToForcastedDebtMinimumRange" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_OperatingExpensesBeforeGainsOnRealEstateTransactionsNet" name="OperatingExpensesBeforeGainsOnRealEstateTransactionsNet" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_PrologisEuroFinanceLLCMember" name="PrologisEuroFinanceLLCMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedLTIPUnitsExchangeable" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedLTIPUnitsExchangeable" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AccumulatedGainLossOnNetInvestmentHedgesMember" name="AccumulatedGainLossOnNetInvestmentHedgesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_FebruaryTwoThousandAndThirtyThreeSeniorNotesMember" name="FebruaryTwoThousandAndThirtyThreeSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OtherRealEstateAcquisitionCostAcquiredDuringPeriod" name="OtherRealEstateAcquisitionCostAcquiredDuringPeriod" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_TwoThousandTwentyFiveToTwoThousandTwentySevenPerformancePeriodsMember" name="TwoThousandTwentyFiveToTwoThousandTwentySevenPerformancePeriodsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DCTIndustrialTrustIncAndDCTIndustrialOperatingPartnershipLPMember" name="DCTIndustrialTrustIncAndDCTIndustrialOperatingPartnershipLPMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LeasingCommissionAcquisitionAndOtherFees" name="LeasingCommissionAcquisitionAndOtherFees" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_USLVMember" name="USLVMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_JanuaryTwentyNineteenYenSeniorTermLoanTrancheTwoMember" name="JanuaryTwentyNineteenYenSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonUnitsMember" name="CommonUnitsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ChineseTermLoansMember" name="ChineseTermLoansMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CapitalImprovementsMember" name="CapitalImprovementsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TargetPerformanceEarnedPercentage" name="TargetPerformanceEarnedPercentage" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SelectedQuarterlyFinancialDataTable" name="SelectedQuarterlyFinancialDataTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_RelatedPartyTransactionEarnedPromoteRevenue" name="RelatedPartyTransactionEarnedPromoteRevenue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_StockRepurchaseProgramAggregatePurchasePriceOfSharesAuthorizedToBeRepurchased" name="StockRepurchaseProgramAggregatePurchasePriceOfSharesAuthorizedToBeRepurchased" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PrologisIncMember" name="PrologisIncMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SummaryOfComputationOfBasicAndDilutedEarningsPerShareTable" name="SummaryOfComputationOfBasicAndDilutedEarningsPerShareTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_JuneTwentyTwentyTwoYenSeniorTermLoanTrancheOneMember" name="JuneTwentyTwentyTwoYenSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_GlobalFacilityAnd2025GlobalFacilityMember" name="GlobalFacilityAnd2025GlobalFacilityMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NumberOfRealEstateIndustrialPropertiesPurchased" name="NumberOfRealEstateIndustrialPropertiesPurchased" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NumberOfCoInvestmentVentures" name="NumberOfCoInvestmentVentures" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DeferredTaxLiabilitiesBasisDifferenceRealEstatePropertiesEquityInvestments" name="DeferredTaxLiabilitiesBasisDifferenceRealEstatePropertiesEquityInvestments" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PrologisBrazilLogisticsVentureAndOtherJointVenturesMember" name="PrologisBrazilLogisticsVentureAndOtherJointVenturesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CountOfOperatingPropertiesSecuringConsolidatedInvesteesMortgageDebt" name="CountOfOperatingPropertiesSecuringConsolidatedInvesteesMortgageDebt" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_WeightedAveragePotentiallyDilutiveSharesAndUnitsOutstanding" name="WeightedAveragePotentiallyDilutiveSharesAndUnitsOutstanding" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PrologisChinaCoreLogisticsFundLPAndChinaREITMember" name="PrologisChinaCoreLogisticsFundLPAndChinaREITMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DenverMember" name="DenverMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCashAndOtherAssets" name="BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedCashAndOtherAssets" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_EuropeMarketsMember" name="EuropeMarketsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CurrentIncomeTaxExpenseIncludingDiscontinuedOperationsAbstract" name="CurrentIncomeTaxExpenseIncludingDiscontinuedOperationsAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_VestingPercentageOnDefinedContributionPlan" name="VestingPercentageOnDefinedContributionPlan" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NumberOfContinentsInWhichEntityOperates" name="NumberOfContinentsInWhichEntityOperates" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NonDerivativeNetInvestmentHedgeMember" name="NonDerivativeNetInvestmentHedgeMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyThreeYenSeniorTermLoanMember" name="TwoThousandTwentyThreeYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwelveLongTermIncentivePlanMember" name="TwoThousandTwelveLongTermIncentivePlanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfOutstandingDebt" name="PercentageOfOutstandingDebt" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DeferredIncomeTaxExpenseBenefitIncludingDiscontinuedOperationsAbstract" name="DeferredIncomeTaxExpenseBenefitIncludingDiscontinuedOperationsAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonStockToBeIssuedForAwardsPreviouslyGranted" name="CommonStockToBeIssuedForAwardsPreviouslyGranted" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CashIncentiveAwardForfeitedIfShareholderReturnNotBecomePositiveDuringPeriod" name="CashIncentiveAwardForfeitedIfShareholderReturnNotBecomePositiveDuringPeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_JanuaryTwentyNineteenYenSeniorTermLoanTrancheOneMember" name="JanuaryTwentyNineteenYenSeniorTermLoanTrancheOneMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LessorLesseeLeaseDescriptionTable" name="LessorLesseeLeaseDescriptionTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NoncontrollingInterestsPolicyTextBlock" name="NoncontrollingInterestsPolicyTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AgentsFeesPercentageOnGrossProceeds" name="AgentsFeesPercentageOnGrossProceeds" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DeferredTaxAssetsInterestLimitation" name="DeferredTaxAssetsInterestLimitation" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_RealEstateAcquisitionCostAcquiredDuringPeriodExcludingOtherRealEstateInvestments" name="RealEstateAcquisitionCostAcquiredDuringPeriodExcludingOtherRealEstateInvestments" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_SelectedQuarterlyFinancialDataLineItems" name="SelectedQuarterlyFinancialDataLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AbilityToIncreaseBorrowingCapacitySubjectToCurrencyFluctuationsAndObtainingAdditionalLenderCommitments" name="AbilityToIncreaseBorrowingCapacitySubjectToCurrencyFluctuationsAndObtainingAdditionalLenderCommitments" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_LimitedPartnersInPrologisLPMember" name="LimitedPartnersInPrologisLPMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisTargetedUSLogisticsFundMember" name="PrologisTargetedUSLogisticsFundMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PerformancePeriod" name="PerformancePeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ManagementFeesRevenue" name="ManagementFeesRevenue" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_MaturedExpiredOrSettledDerivativeContracts" name="MaturedExpiredOrSettledDerivativeContracts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_TwoThousandTwentyFourAndFiveSeniorNotesMember" name="TwoThousandTwentyFourAndFiveSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PropertyDevelopmentCompletedPeriod" name="PropertyDevelopmentCompletedPeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PrologisUSLogisticsVentureMember" name="PrologisUSLogisticsVentureMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SquareFootageOfRealEstatePropertyIndustrialPropertiesPurchased" name="SquareFootageOfRealEstatePropertyIndustrialPropertiesPurchased" type="dtr-types:areaItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_CommonStockDividendsPerShareEntitlementIssuedInAcquisition" name="CommonStockDividendsPerShareEntitlementIssuedInAcquisition" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NipponPrologisREITIncMember" name="NipponPrologisREITIncMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DebtInstrumentFairValueCarryingValueAbstract" name="DebtInstrumentFairValueCarryingValueAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AsiaMarketsMember" name="AsiaMarketsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OtherConsolidatedEntitiesMember" name="OtherConsolidatedEntitiesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DeferredIncomeTaxesNetOperatingLoss" name="DeferredIncomeTaxesNetOperatingLoss" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_AssetsHeldForSaleOrContribution" name="AssetsHeldForSaleOrContribution" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_MarchTwoThousandAndTwentyNineSeniorNotesMember" name="MarchTwoThousandAndTwentyNineSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SeptemberTwoThousandAndTwentyNineSeniorNotesMember" name="SeptemberTwoThousandAndTwentyNineSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ExpirationDateForRemainingCommitmentsRangeStart1" name="ExpirationDateForRemainingCommitmentsRangeStart1" type="xbrli:gYearItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_NumberOfAuthorizedSharesNotDisclosed" name="NumberOfAuthorizedSharesNotDisclosed" type="xbrli:booleanItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_VariabilityOfFutureCashFlowHedgeRelatingToForcastedDebtOverPeriod" name="VariabilityOfFutureCashFlowHedgeRelatingToForcastedDebtOverPeriod" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_UnconsolidatedCoInvestmentsVenturesMember" name="UnconsolidatedCoInvestmentsVenturesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ScheduleOfSignificantAccountingPoliciesTable" name="ScheduleOfSignificantAccountingPoliciesTable" type="xbrli:stringItemType" substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_FebruaryTwoThousandAndThirtyTwoSeniorNotesMember" name="FebruaryTwoThousandAndThirtyTwoSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsConversionOfEarnedInPeriod" name="Share-BasedCompensationArrangementByShare-BasedPaymentAwardEquityInstrumentsOtherThanOptionsConversionOfEarnedInPeriod" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_MorganStanleyCapitalInternationalMSCIUSREITMember" name="MorganStanleyCapitalInternationalMSCIUSREITMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_EquityMethodInvestmentSummarizedFinancialInformationThirdPartyDebt" name="EquityMethodInvestmentSummarizedFinancialInformationThirdPartyDebt" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PrologisChinaCoreLogisticsFundLPMember" name="PrologisChinaCoreLogisticsFundLPMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyThreeChineseSeniorTermLoanMember" name="TwoThousandTwentyThreeChineseSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CostOfOperatingPropertiesExcludingLand" name="CostOfOperatingPropertiesExcludingLand" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_RaleighDurhamMember" name="RaleighDurhamMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwentyTwentyTwoUSDollarTermLoanMember" name="TwentyTwentyTwoUSDollarTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_HoustonMember" name="HoustonMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AwardCappedTargetForPerformancePercentage" name="AwardCappedTargetForPerformancePercentage" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DevelopmentPortfolioMember" name="DevelopmentPortfolioMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PrologisChinaLogisticsVentureMember" name="PrologisChinaLogisticsVentureMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ClassACapitalMember" name="ClassACapitalMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PropertiesUnderDevelopmentMember" name="PropertiesUnderDevelopmentMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfOccupancyForStabilization" name="PercentageOfOccupancyForStabilization" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PartnersCapitalOfOperatingPartnershipNoteDisclosureTextBlock" name="PartnersCapitalOfOperatingPartnershipNoteDisclosureTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DeferredTaxLiabilitiesBasisDifferenceRealEstateProperties" name="DeferredTaxLiabilitiesBasisDifferenceRealEstateProperties" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PreferredStockSharesAuthorizedIncrease" name="PreferredStockSharesAuthorizedIncrease" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_StrategicCapitalExpensesPolicyTextBlock" name="StrategicCapitalExpensesPolicyTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_UnrealizedGainLossOnForeignCurrencyTransactionMarkToMarketDerivatives" name="UnrealizedGainLossOnForeignCurrencyTransactionMarkToMarketDerivatives" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_DukeTransactionMember" name="DukeTransactionMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PhoenixMember" name="PhoenixMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PaymentsForRepurchaseOfPreferredStock" name="PaymentsForRepurchaseOfPreferredStock" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_SanAntonioMember" name="SanAntonioMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NotesReceivableOther" name="NotesReceivableOther" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_GlobalCreditFacility2021Member" name="GlobalCreditFacility2021Member" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_BeneficialInterestOfOutstandingSharesBySinglePersonOrPersonsActingAsGroup" name="BeneficialInterestOfOutstandingSharesBySinglePersonOrPersonsActingAsGroup" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_GainLossOnForeignCurrencyAndDerivative" name="GainLossOnForeignCurrencyAndDerivative" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_GlobalCreditFacility2023Member" name="GlobalCreditFacility2023Member" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_ThirdPartyInvestorsMember" name="ThirdPartyInvestorsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyOneAndFourSeniorNotesMember" name="TwoThousandTwentyOneAndFourSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SouthernCaliforniaMember" name="SouthernCaliforniaMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LessorLesseeLeaseDescriptionLineItems" name="LessorLesseeLeaseDescriptionLineItems" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CostOfPropertiesSecuringMortgageDebt" name="CostOfPropertiesSecuringMortgageDebt" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_NumberOfRealEstatePropertiesUnderContributionsAndDispositions" name="NumberOfRealEstatePropertiesUnderContributionsAndDispositions" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PrologisYenFinanceLLCMember" name="PrologisYenFinanceLLCMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoThousandTwentyFourEuroSeniorTermLoanMember" name="TwoThousandTwentyFourEuroSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OrlandoMember" name="OrlandoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_UnaffiliatedInvestorsAndCertainCurrentAndFormerDirectorsAndOfficersMember" name="UnaffiliatedInvestorsAndCertainCurrentAndFormerDirectorsAndOfficersMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LeasesOfLesseeAndLessorDisclosureTextBlock" name="LeasesOfLesseeAndLessorDisclosureTextBlock" type="dtr-types:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_RealEstateAndAccumulatedDepreciationCostsCapitalizedSubsequentToAcquisitionAndAdjustmentsCarryingCosts" name="RealEstateAndAccumulatedDepreciationCostsCapitalizedSubsequentToAcquisitionAndAdjustmentsCarryingCosts" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_CashIncentivesAwardsGrantedAmountUnderPerformancePool" name="CashIncentivesAwardsGrantedAmountUnderPerformancePool" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_ProceedsFromIssuanceOfCommonPartnershipUnitsInExchangeForContributionsFromParent" name="ProceedsFromIssuanceOfCommonPartnershipUnitsInExchangeForContributionsFromParent" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="debit"/>
+  <xsd:element id="pld_ShareBasedCompensationArrangementByShareBasedPaymentAwardLatestRecognitionDate" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardLatestRecognitionDate" type="xbrli:stringItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_SecuredAssessmentBonds" name="SecuredAssessmentBonds" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_IndemnificationLiabilities" name="IndemnificationLiabilities" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueYearFive" name="NetIncreaseDecreaseToRentalRevenueYearFive" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNetIntangibleLiabilitiesOtherThanGoodwill" name="BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNetIntangibleLiabilitiesOtherThanGoodwill" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_RedemptionOfNoncontrollingInterestsShares" name="RedemptionOfNoncontrollingInterestsShares" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_PerformanceStockUnitPlanMember" name="PerformanceStockUnitPlanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OperatingPropertiesMember" name="OperatingPropertiesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DukesSeniorNotesMember" name="DukesSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfOwnershipRestrictions" name="PercentageOfOwnershipRestrictions" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_AssetsTransferredToHeldForSaleAndContribution" name="AssetsTransferredToHeldForSaleAndContribution" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueYearFour" name="NetIncreaseDecreaseToRentalRevenueYearFour" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_JanuaryTwoThousandAndThirtyOneToMayTwoThousandAndThirtyFiveSeniorNotesMember" name="JanuaryTwoThousandAndThirtyOneToMayTwoThousandAndThirtyFiveSeniorNotesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_AccumulatedDebtDesignatedAsNonDerivativeNetInvestmentHedgesMember" name="AccumulatedDebtDesignatedAsNonDerivativeNetInvestmentHedgesMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_PercentageOfActualPromotesReceivedUnderCompensationPool" name="PercentageOfActualPromotesReceivedUnderCompensationPool" type="dtr-types:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_GlobalCreditFacility2025Member" name="GlobalCreditFacility2025Member" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_MarchTwentySeventeenYenSeniorTermLoanTrancheTwoMember" name="MarchTwentySeventeenYenSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_NetIncreaseDecreaseToRentalRevenueYearThree" name="NetIncreaseDecreaseToRentalRevenueYearThree" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleLiabilities" name="BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleLiabilities" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_NumberOfLandParcelSecuringMortgageDebt" name="NumberOfLandParcelSecuringMortgageDebt" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ChicagoMember" name="ChicagoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_DepreciableLandImprovementsOnDevelopedBuildingsMember" name="DepreciableLandImprovementsOnDevelopedBuildingsMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_SharesAuthorizedToBeIssued" name="SharesAuthorizedToBeIssued" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false"/>
+  <xsd:element id="pld_DanielSLetterMember" name="DanielSLetterMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_TwoPointTwoFiveZeroPercentNotesDueTwoThousandTwentyNineMember" name="TwoPointTwoFiveZeroPercentNotesDueTwoThousandTwentyNineMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_LouisvilleMember" name="LouisvilleMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonUnitDistributionsPerUnitCashPaid" name="CommonUnitDistributionsPerUnitCashPaid" type="dtr-types:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_JuneTwentyTwentyTwoYenSeniorTermLoanTrancheTwoMember" name="JuneTwentyTwentyTwoYenSeniorTermLoanTrancheTwoMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_WeightedAverageOperatingLeasesLeaseTerm" name="WeightedAverageOperatingLeasesLeaseTerm" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_ColumbusMember" name="ColumbusMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_OutstandingPerformanceAndSuretyBonds" name="OutstandingPerformanceAndSuretyBonds" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true" abstract="false" xbrli:balance="credit"/>
+  <xsd:element id="pld_PropertiesDevelopedMember" name="PropertiesDevelopedMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+  <xsd:element id="pld_CommonLimitedPartnershipUnitsRedeemedForCommonShares" name="CommonLimitedPartnershipUnitsRedeemedForCommonShares" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="false"/>
+  <xsd:element id="pld_JanuaryTwentyNineteenYenSeniorTermLoanMember" name="JanuaryTwentyNineteenYenSeniorTermLoanMember" type="dtr-types:domainItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true" abstract="true"/>
+</xsd:schema>

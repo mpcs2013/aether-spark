@@ -1,0 +1,965 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:gtx="http://www.garrettmotion.com/20221231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2020-01-21" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.garrettmotion.com/20221231">
+  <xs:import namespace="http://fasb.org/srt/2021-01-31" schemaLocation="https://xbrl.fasb.org/srt/2021/elts/srt-2021-01-31.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2021-01-31" schemaLocation="https://xbrl.fasb.org/us-gaap/2021/elts/us-gaap-2021-01-31.xsd"/>
+  <xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.xbrl.org/2003/xlink-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2020-01-21" schemaLocation="https://www.xbrl.org/dtr/type/2020-01-21/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2021" schemaLocation="https://xbrl.sec.gov/country/2021/country-2021.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2021q4" schemaLocation="https://xbrl.sec.gov/dei/2021q4/dei-2021q4.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="CoverPage" roleURI="http://www.garrettmotion.com/role/CoverPage">
+        <link:definition>0000001 - Document - Cover Page</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AuditInformation" roleURI="http://www.garrettmotion.com/role/AuditInformation">
+        <link:definition>0000002 - Document - Audit Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFOPERATIONS" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDSTATEMENTSOFOPERATIONS">
+        <link:definition>0000003 - Statement - CONSOLIDATED STATEMENTS OF OPERATIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS">
+        <link:definition>0000004 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETS" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDBALANCESHEETS">
+        <link:definition>0000005 - Statement - CONSOLIDATED BALANCE SHEETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETSParenthetical" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDBALANCESHEETSParenthetical">
+        <link:definition>0000006 - Statement - CONSOLIDATED BALANCE SHEETS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>0000007 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFEQUITYDEFICIT" roleURI="http://www.garrettmotion.com/role/CONSOLIDATEDSTATEMENTSOFEQUITYDEFICIT">
+        <link:definition>0000008 - Statement - CONSOLIDATED STATEMENTS OF EQUITY (DEFICIT)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BackgroundandBasisofPresentation" roleURI="http://www.garrettmotion.com/role/BackgroundandBasisofPresentation">
+        <link:definition>0000009 - Disclosure - Background and Basis of Presentation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PlanofReorganization" roleURI="http://www.garrettmotion.com/role/PlanofReorganization">
+        <link:definition>0000010 - Disclosure - Plan of Reorganization</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPolicies" roleURI="http://www.garrettmotion.com/role/SummaryofSignificantAccountingPolicies">
+        <link:definition>0000011 - Disclosure - Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueRecognitionandContractswithCustomers" roleURI="http://www.garrettmotion.com/role/RevenueRecognitionandContractswithCustomers">
+        <link:definition>0000012 - Disclosure - Revenue Recognition and Contracts with Customers</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherExpenseNet" roleURI="http://www.garrettmotion.com/role/OtherExpenseNet">
+        <link:definition>0000013 - Disclosure - Other Expense, Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonOperatingIncomeExpense" roleURI="http://www.garrettmotion.com/role/NonOperatingIncomeExpense">
+        <link:definition>0000014 - Disclosure - Non-Operating (Income) Expense</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxes" roleURI="http://www.garrettmotion.com/role/IncomeTaxes">
+        <link:definition>0000015 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsNotesandOtherReceivablesNet" roleURI="http://www.garrettmotion.com/role/AccountsNotesandOtherReceivablesNet">
+        <link:definition>0000016 - Disclosure - Accounts, Notes and Other Receivables—Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FactoringandNotesReceivable" roleURI="http://www.garrettmotion.com/role/FactoringandNotesReceivable">
+        <link:definition>0000017 - Disclosure - Factoring and Notes Receivable</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNet" roleURI="http://www.garrettmotion.com/role/InventoriesNet">
+        <link:definition>0000018 - Disclosure - Inventories—Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherCurrentAssets" roleURI="http://www.garrettmotion.com/role/OtherCurrentAssets">
+        <link:definition>0000019 - Disclosure - Other Current Assets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherAssets" roleURI="http://www.garrettmotion.com/role/OtherAssets">
+        <link:definition>0000020 - Disclosure - Other Assets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyPlantandEquipmentNet" roleURI="http://www.garrettmotion.com/role/PropertyPlantandEquipmentNet">
+        <link:definition>0000021 - Disclosure - Property, Plant and Equipment—Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Goodwill" roleURI="http://www.garrettmotion.com/role/Goodwill">
+        <link:definition>0000022 - Disclosure - Goodwill</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccruedLiabilities" roleURI="http://www.garrettmotion.com/role/AccruedLiabilities">
+        <link:definition>0000023 - Disclosure - Accrued Liabilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtandCreditAgreements" roleURI="http://www.garrettmotion.com/role/LongtermDebtandCreditAgreements">
+        <link:definition>0000024 - Disclosure - Long-term Debt and Credit Agreements</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MandatorilyRedeemableSeriesBPreferredStock" roleURI="http://www.garrettmotion.com/role/MandatorilyRedeemableSeriesBPreferredStock">
+        <link:definition>0000025 - Disclosure - Mandatorily Redeemable Series B Preferred Stock</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Leases" roleURI="http://www.garrettmotion.com/role/Leases">
+        <link:definition>0000026 - Disclosure - Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasures" roleURI="http://www.garrettmotion.com/role/FinancialInstrumentsandFairValueMeasures">
+        <link:definition>0000027 - Disclosure - Financial Instruments and Fair Value Measures</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherLiabilities" roleURI="http://www.garrettmotion.com/role/OtherLiabilities">
+        <link:definition>0000028 - Disclosure - Other Liabilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Equity" roleURI="http://www.garrettmotion.com/role/Equity">
+        <link:definition>0000029 - Disclosure - Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccumulatedOtherComprehensiveIncomeLoss" roleURI="http://www.garrettmotion.com/role/AccumulatedOtherComprehensiveIncomeLoss">
+        <link:definition>0000030 - Disclosure - Accumulated Other Comprehensive Income (Loss)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensation" roleURI="http://www.garrettmotion.com/role/StockBasedCompensation">
+        <link:definition>0000031 - Disclosure - Stock-Based Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShare" roleURI="http://www.garrettmotion.com/role/EarningsPerShare">
+        <link:definition>0000032 - Disclosure - Earnings Per Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingencies" roleURI="http://www.garrettmotion.com/role/CommitmentsandContingencies">
+        <link:definition>0000033 - Disclosure - Commitments and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlans" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlans">
+        <link:definition>0000034 - Disclosure - Defined Benefit Pension Plans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Concentrations" roleURI="http://www.garrettmotion.com/role/Concentrations">
+        <link:definition>0000035 - Disclosure - Concentrations</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="UnauditedQuarterlyFinancialInformation" roleURI="http://www.garrettmotion.com/role/UnauditedQuarterlyFinancialInformation">
+        <link:definition>0000036 - Disclosure - Unaudited Quarterly Financial Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ScheduleIIValuationandQualifyingAccounts" roleURI="http://www.garrettmotion.com/role/ScheduleIIValuationandQualifyingAccounts">
+        <link:definition>0000037 - Disclosure - Schedule II - Valuation and Qualifying Accounts</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.garrettmotion.com/role/SummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>0000038 - Disclosure - Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PlanofReorganizationTables" roleURI="http://www.garrettmotion.com/role/PlanofReorganizationTables">
+        <link:definition>0000039 - Disclosure - Plan of Reorganization (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueRecognitionandContractswithCustomersTables" roleURI="http://www.garrettmotion.com/role/RevenueRecognitionandContractswithCustomersTables">
+        <link:definition>0000040 - Disclosure - Revenue Recognition and Contracts with Customers (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherExpenseNetTables" roleURI="http://www.garrettmotion.com/role/OtherExpenseNetTables">
+        <link:definition>0000041 - Disclosure - Other Expense, Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonOperatingIncomeExpenseTables" roleURI="http://www.garrettmotion.com/role/NonOperatingIncomeExpenseTables">
+        <link:definition>0000042 - Disclosure - Non-Operating (Income) Expense (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesTables" roleURI="http://www.garrettmotion.com/role/IncomeTaxesTables">
+        <link:definition>0000043 - Disclosure - Income Taxes (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsNotesandOtherReceivablesNetTables" roleURI="http://www.garrettmotion.com/role/AccountsNotesandOtherReceivablesNetTables">
+        <link:definition>0000044 - Disclosure - Accounts, Notes and Other Receivables—Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FactoringandNotesReceivableTables" roleURI="http://www.garrettmotion.com/role/FactoringandNotesReceivableTables">
+        <link:definition>0000045 - Disclosure - Factoring and Notes Receivable (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetTables" roleURI="http://www.garrettmotion.com/role/InventoriesNetTables">
+        <link:definition>0000046 - Disclosure - Inventories—Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherCurrentAssetsTables" roleURI="http://www.garrettmotion.com/role/OtherCurrentAssetsTables">
+        <link:definition>0000047 - Disclosure - Other Current Assets (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherAssetsTables" roleURI="http://www.garrettmotion.com/role/OtherAssetsTables">
+        <link:definition>0000048 - Disclosure - Other Assets (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyPlantandEquipmentNetTables" roleURI="http://www.garrettmotion.com/role/PropertyPlantandEquipmentNetTables">
+        <link:definition>0000049 - Disclosure - Property, Plant and Equipment—Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillTables" roleURI="http://www.garrettmotion.com/role/GoodwillTables">
+        <link:definition>0000050 - Disclosure - Goodwill (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccruedLiabilitiesTables" roleURI="http://www.garrettmotion.com/role/AccruedLiabilitiesTables">
+        <link:definition>0000051 - Disclosure - Accrued Liabilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtandCreditAgreementsTables" roleURI="http://www.garrettmotion.com/role/LongtermDebtandCreditAgreementsTables">
+        <link:definition>0000052 - Disclosure - Long-term Debt and Credit Agreements (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesTables" roleURI="http://www.garrettmotion.com/role/LeasesTables">
+        <link:definition>0000053 - Disclosure - Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasuresTables" roleURI="http://www.garrettmotion.com/role/FinancialInstrumentsandFairValueMeasuresTables">
+        <link:definition>0000054 - Disclosure - Financial Instruments and Fair Value Measures (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherLiabilitiesTables" roleURI="http://www.garrettmotion.com/role/OtherLiabilitiesTables">
+        <link:definition>0000055 - Disclosure - Other Liabilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccumulatedOtherComprehensiveIncomeLossTables" roleURI="http://www.garrettmotion.com/role/AccumulatedOtherComprehensiveIncomeLossTables">
+        <link:definition>0000056 - Disclosure - Accumulated Other Comprehensive Income (Loss) (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationTables" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationTables">
+        <link:definition>0000057 - Disclosure - Stock-Based Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareTables" roleURI="http://www.garrettmotion.com/role/EarningsPerShareTables">
+        <link:definition>0000058 - Disclosure - Earnings Per Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesTables" roleURI="http://www.garrettmotion.com/role/CommitmentsandContingenciesTables">
+        <link:definition>0000059 - Disclosure - Commitments and Contingencies (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansTables" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansTables">
+        <link:definition>0000060 - Disclosure - Defined Benefit Pension Plans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConcentrationsTables" roleURI="http://www.garrettmotion.com/role/ConcentrationsTables">
+        <link:definition>0000061 - Disclosure - Concentrations (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="UnauditedQuarterlyFinancialInformationTables" roleURI="http://www.garrettmotion.com/role/UnauditedQuarterlyFinancialInformationTables">
+        <link:definition>0000062 - Disclosure - Unaudited Quarterly Financial Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PlanofReorganizationAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/PlanofReorganizationAdditionalInformationDetails">
+        <link:definition>0000063 - Disclosure - Plan of Reorganization - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PlanofReorganizationScheduleofReorganizationItemsNetDetails" roleURI="http://www.garrettmotion.com/role/PlanofReorganizationScheduleofReorganizationItemsNetDetails">
+        <link:definition>0000064 - Disclosure - Plan of Reorganization - Schedule of Reorganization Items, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesDetails" roleURI="http://www.garrettmotion.com/role/SummaryofSignificantAccountingPoliciesDetails">
+        <link:definition>0000065 - Disclosure - Summary of Significant Accounting Policies (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueRecognitionandContractswithCustomersAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/RevenueRecognitionandContractswithCustomersAdditionalInformationDetails">
+        <link:definition>0000066 - Disclosure - Revenue Recognition and Contracts with Customers - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueRecognitionandContractswithCustomersAdditionalInformationDetails_1" roleURI="http://www.garrettmotion.com/role/RevenueRecognitionandContractswithCustomersAdditionalInformationDetails_1">
+        <link:definition>0000066 - Disclosure - Revenue Recognition and Contracts with Customers - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueRecognitionandContractswithCustomersSummaryofContractAssetsandLiabilitiesDetails" roleURI="http://www.garrettmotion.com/role/RevenueRecognitionandContractswithCustomersSummaryofContractAssetsandLiabilitiesDetails">
+        <link:definition>0000067 - Disclosure - Revenue Recognition and Contracts with Customers - Summary of Contract Assets and Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherExpenseNetDetails" roleURI="http://www.garrettmotion.com/role/OtherExpenseNetDetails">
+        <link:definition>0000068 - Disclosure - Other Expense, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonOperatingIncomeExpenseDetails" roleURI="http://www.garrettmotion.com/role/NonOperatingIncomeExpenseDetails">
+        <link:definition>0000069 - Disclosure - Non-Operating (Income) Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofIncomelossBeforeIncomeTaxesDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofIncomelossBeforeIncomeTaxesDetails">
+        <link:definition>0000070 - Disclosure - Income Taxes - Schedule of Income (loss) Before Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofTaxExpenseBenefitsDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofTaxExpenseBenefitsDetails">
+        <link:definition>0000071 - Disclosure - Income Taxes - Schedule of Tax Expense (Benefits) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofUSFederalStatutoryIncomeTaxRateReconciledtoEffectiveIncomeTaxRateDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofUSFederalStatutoryIncomeTaxRateReconciledtoEffectiveIncomeTaxRateDetails">
+        <link:definition>0000072 - Disclosure - Income Taxes - Schedule of U.S Federal Statutory Income Tax Rate Reconciled to Effective Income Tax Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesAdditionalInformationDetails">
+        <link:definition>0000073 - Disclosure - Income Taxes - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofDeferredTaxAssetsLiabilitiesDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofDeferredTaxAssetsLiabilitiesDetails">
+        <link:definition>0000074 - Disclosure - Income Taxes - Schedule of Deferred Tax Assets (Liabilities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofNetOperatingLossCarryforwardsDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofNetOperatingLossCarryforwardsDetails">
+        <link:definition>0000075 - Disclosure - Income Taxes - Schedule of Net Operating Loss Carryforwards (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofChangesinUncertainTaxPositionsDetails" roleURI="http://www.garrettmotion.com/role/IncomeTaxesScheduleofChangesinUncertainTaxPositionsDetails">
+        <link:definition>0000076 - Disclosure - Income Taxes - Schedule of Changes in Uncertain Tax Positions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsNotesandOtherReceivablesNetScheduleofAccountsNotesandOtherReceivablesNetDetails" roleURI="http://www.garrettmotion.com/role/AccountsNotesandOtherReceivablesNetScheduleofAccountsNotesandOtherReceivablesNetDetails">
+        <link:definition>0000077 - Disclosure - Accounts, Notes and Other Receivables—Net - Schedule of Accounts, Notes and Other Receivables-Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsNotesandOtherReceivablesNetAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/AccountsNotesandOtherReceivablesNetAdditionalInformationDetails">
+        <link:definition>0000078 - Disclosure - Accounts, Notes and Other Receivables—Net - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FactoringandNotesReceivableScheduleofFactoringandNotesReceivableDetails" roleURI="http://www.garrettmotion.com/role/FactoringandNotesReceivableScheduleofFactoringandNotesReceivableDetails">
+        <link:definition>0000079 - Disclosure - Factoring and Notes Receivable - Schedule of Factoring and Notes Receivable (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FactoringandNotesReceivableNarrativeDetails" roleURI="http://www.garrettmotion.com/role/FactoringandNotesReceivableNarrativeDetails">
+        <link:definition>0000080 - Disclosure - Factoring and Notes Receivable - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetDetails" roleURI="http://www.garrettmotion.com/role/InventoriesNetDetails">
+        <link:definition>0000081 - Disclosure - Inventories—Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherCurrentAssetsDetails" roleURI="http://www.garrettmotion.com/role/OtherCurrentAssetsDetails">
+        <link:definition>0000082 - Disclosure - Other Current Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherAssetsDetails" roleURI="http://www.garrettmotion.com/role/OtherAssetsDetails">
+        <link:definition>0000083 - Disclosure - Other Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyPlantandEquipmentNetScheduleofPropertyPlantandEquipmentNetDetails" roleURI="http://www.garrettmotion.com/role/PropertyPlantandEquipmentNetScheduleofPropertyPlantandEquipmentNetDetails">
+        <link:definition>0000084 - Disclosure - Property, Plant and Equipment—Net - Schedule of Property, Plant and Equipment - Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyPlantandEquipmentNetAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/PropertyPlantandEquipmentNetAdditionalInformationDetails">
+        <link:definition>0000085 - Disclosure - Property, Plant and Equipment—Net - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillDetails" roleURI="http://www.garrettmotion.com/role/GoodwillDetails">
+        <link:definition>0000086 - Disclosure - Goodwill (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccruedLiabilitiesSummaryofAccruedLiabilitiesDetails" roleURI="http://www.garrettmotion.com/role/AccruedLiabilitiesSummaryofAccruedLiabilitiesDetails">
+        <link:definition>0000087 - Disclosure - Accrued Liabilities - Summary of Accrued Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccruedLiabilitiesSummaryofExpensesRelatedtotheRepositioningAccrualsDetails" roleURI="http://www.garrettmotion.com/role/AccruedLiabilitiesSummaryofExpensesRelatedtotheRepositioningAccrualsDetails">
+        <link:definition>0000088 - Disclosure - Accrued Liabilities - Summary of Expenses Related to the Repositioning Accruals (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtandCreditAgreementsAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/LongtermDebtandCreditAgreementsAdditionalInformationDetails">
+        <link:definition>0000089 - Disclosure - Long-term Debt and Credit Agreements - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtandCreditAgreementsScheduleofPrincipalOutstandingAndCarryingAmountofLongtermDebtDetails" roleURI="http://www.garrettmotion.com/role/LongtermDebtandCreditAgreementsScheduleofPrincipalOutstandingAndCarryingAmountofLongtermDebtDetails">
+        <link:definition>0000090 - Disclosure - Long-term Debt and Credit Agreements - Schedule of Principal Outstanding And Carrying Amount of Long term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtandCreditAgreementsScheduleofPrincipalRepaymentsOfCreditFacilitiesDetails" roleURI="http://www.garrettmotion.com/role/LongtermDebtandCreditAgreementsScheduleofPrincipalRepaymentsOfCreditFacilitiesDetails">
+        <link:definition>0000091 - Disclosure - Long-term Debt and Credit Agreements - Schedule of Principal Repayments Of Credit Facilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MandatorilyRedeemableSeriesBPreferredStockDetails" roleURI="http://www.garrettmotion.com/role/MandatorilyRedeemableSeriesBPreferredStockDetails">
+        <link:definition>0000092 - Disclosure - Mandatorily Redeemable Series B Preferred Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/LeasesAdditionalInformationDetails">
+        <link:definition>0000093 - Disclosure - Leases - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesSummaryofComponentsofLeaseExpenseDetails" roleURI="http://www.garrettmotion.com/role/LeasesSummaryofComponentsofLeaseExpenseDetails">
+        <link:definition>0000094 - Disclosure - Leases - Summary of Components of Lease Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesSummaryofSupplementalCashFlowInformationRelatedtoOperatingLeasesDetails" roleURI="http://www.garrettmotion.com/role/LeasesSummaryofSupplementalCashFlowInformationRelatedtoOperatingLeasesDetails">
+        <link:definition>0000095 - Disclosure - Leases - Summary of Supplemental Cash Flow Information Related to Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesSummaryofSupplementalBalanceSheetInformationRelatedtoOperatingLeasesDetails" roleURI="http://www.garrettmotion.com/role/LeasesSummaryofSupplementalBalanceSheetInformationRelatedtoOperatingLeasesDetails">
+        <link:definition>0000096 - Disclosure - Leases - Summary of Supplemental Balance Sheet Information Related to Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails" roleURI="http://www.garrettmotion.com/role/LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails">
+        <link:definition>0000097 - Disclosure - Leases - Schedule of Maturities of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails_1" roleURI="http://www.garrettmotion.com/role/LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails_1">
+        <link:definition>0000097 - Disclosure - Leases - Schedule of Maturities of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasuresAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/FinancialInstrumentsandFairValueMeasuresAdditionalInformationDetails">
+        <link:definition>0000098 - Disclosure - Financial Instruments and Fair Value Measures - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasuresSummaryofFinancialAssetsandLiabilitiesAccountedforatFairValueonRecurringBasisDetails" roleURI="http://www.garrettmotion.com/role/FinancialInstrumentsandFairValueMeasuresSummaryofFinancialAssetsandLiabilitiesAccountedforatFairValueonRecurringBasisDetails">
+        <link:definition>0000099 - Disclosure - Financial Instruments and Fair Value Measures - Summary of Financial Assets and Liabilities Accounted for at Fair Value on Recurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasuresSummaryofFinancialAssetsandLiabilitiesNotCarriedatFairValueDetails" roleURI="http://www.garrettmotion.com/role/FinancialInstrumentsandFairValueMeasuresSummaryofFinancialAssetsandLiabilitiesNotCarriedatFairValueDetails">
+        <link:definition>0000100 - Disclosure - Financial Instruments and Fair Value Measures - Summary of Financial Assets and Liabilities Not Carried at Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherLiabilitiesDetails" roleURI="http://www.garrettmotion.com/role/OtherLiabilitiesDetails">
+        <link:definition>0000101 - Disclosure - Other Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityDetails" roleURI="http://www.garrettmotion.com/role/EquityDetails">
+        <link:definition>0000102 - Disclosure - Equity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccumulatedOtherComprehensiveIncomeLossSummaryofChangesinAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.garrettmotion.com/role/AccumulatedOtherComprehensiveIncomeLossSummaryofChangesinAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>0000103 - Disclosure - Accumulated Other Comprehensive Income (Loss) - Summary of Changes in Accumulated Other Comprehensive Income (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccumulatedOtherComprehensiveIncomeLossSummaryofChangesinAccumulatedOtherComprehensiveIncomeLossbyComponentDetails" roleURI="http://www.garrettmotion.com/role/AccumulatedOtherComprehensiveIncomeLossSummaryofChangesinAccumulatedOtherComprehensiveIncomeLossbyComponentDetails">
+        <link:definition>0000104 - Disclosure - Accumulated Other Comprehensive Income (Loss) - Summary of Changes in Accumulated Other Comprehensive Income (Loss) by Component (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccumulatedOtherComprehensiveIncomeLossReclassificationOutofAccumulatedOtherComprehensiveIncomeDetails" roleURI="http://www.garrettmotion.com/role/AccumulatedOtherComprehensiveIncomeLossReclassificationOutofAccumulatedOtherComprehensiveIncomeDetails">
+        <link:definition>0000105 - Disclosure - Accumulated Other Comprehensive Income (Loss) - Reclassification Out of Accumulated Other Comprehensive Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationAdditionalInformationDetails">
+        <link:definition>0000106 - Disclosure - Stock-Based Compensation - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationSummaryofContinuityAwardActivityDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationSummaryofContinuityAwardActivityDetails">
+        <link:definition>0000107 - Disclosure - Stock-Based Compensation - Summary of Continuity Award Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationSummaryofRestrictedStockActivityRelatedtoStockIncentivePlanandLongTermIncentivePlanDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationSummaryofRestrictedStockActivityRelatedtoStockIncentivePlanandLongTermIncentivePlanDetails">
+        <link:definition>0000108 - Disclosure - Stock-Based Compensation - Summary of Restricted Stock Activity Related to Stock Incentive Plan and Long-Term Incentive Plan (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationScheduleofValuationAssumptionsforPSUsGrantedDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationScheduleofValuationAssumptionsforPSUsGrantedDetails">
+        <link:definition>0000109 - Disclosure - Stock-Based Compensation - Schedule of Valuation Assumptions for PSUs Granted (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationSummaryofPerformanceStockUnitsRelatedtoStockIncentivePlanandLongTermIncentivePlanDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationSummaryofPerformanceStockUnitsRelatedtoStockIncentivePlanandLongTermIncentivePlanDetails">
+        <link:definition>0000110 - Disclosure - Stock-Based Compensation - Summary of Performance Stock Units Related to Stock Incentive Plan and Long-Term Incentive Plan (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationSummaryofImpacttoConsolidatedandCombinedStatementofOperationsfromCompanysIncentiveAwardsDetails" roleURI="http://www.garrettmotion.com/role/StockBasedCompensationSummaryofImpacttoConsolidatedandCombinedStatementofOperationsfromCompanysIncentiveAwardsDetails">
+        <link:definition>0000111 - Disclosure - Stock-Based Compensation - Summary of Impact to Consolidated and Combined Statement of Operations from Company's Incentive Awards (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareScheduleofBasicandDilutedEarningsPerShareDetails" roleURI="http://www.garrettmotion.com/role/EarningsPerShareScheduleofBasicandDilutedEarningsPerShareDetails">
+        <link:definition>0000112 - Disclosure - Earnings Per Share - Schedule of Basic and Diluted Earnings Per Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/EarningsPerShareAdditionalInformationDetails">
+        <link:definition>0000113 - Disclosure - Earnings Per Share - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/CommitmentsandContingenciesAdditionalInformationDetails">
+        <link:definition>0000114 - Disclosure - Commitments and Contingencies - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesSummaryInformationConcerningourRecordedObligationsforProductWarrantiesandProductPerformanceGuaranteesDetails" roleURI="http://www.garrettmotion.com/role/CommitmentsandContingenciesSummaryInformationConcerningourRecordedObligationsforProductWarrantiesandProductPerformanceGuaranteesDetails">
+        <link:definition>0000115 - Disclosure - Commitments and Contingencies - Summary Information Concerning our Recorded Obligations for Product Warranties and Product Performance Guarantees (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofBalanceSheetImpactIncludingBenefitObligationsAssetsandFundedStatusAssociatedwithSignificantPensionPlansDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofBalanceSheetImpactIncludingBenefitObligationsAssetsandFundedStatusAssociatedwithSignificantPensionPlansDetails">
+        <link:definition>0000116 - Disclosure - Defined Benefit Pension Plans - Summary of Balance Sheet Impact, Including Benefit Obligations, Assets and Funded Status Associated with Significant Pension Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofAccumulatedOtherComprehensiveIncomeLossAssociatedwithPensionandOtherPostretirementBenefitPlansDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofAccumulatedOtherComprehensiveIncomeLossAssociatedwithPensionandOtherPostretirementBenefitPlansDetails">
+        <link:definition>0000117 - Disclosure - Defined Benefit Pension Plans - Summary of Accumulated Other Comprehensive (Income) Loss Associated with Pension and Other Postretirement Benefit Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofNetPeriodicBenefitIncomeCostandOtherAmountsRecognizedinOtherComprehensiveIncomeLossDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofNetPeriodicBenefitIncomeCostandOtherAmountsRecognizedinOtherComprehensiveIncomeLossDetails">
+        <link:definition>0000118 - Disclosure - Defined Benefit Pension Plans - Summary of Net Periodic Benefit (Income) Cost and Other Amounts Recognized in Other Comprehensive (Income) Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansOtherChangesinPlanAssetsandBenefitsObligationsRecognizedinOtherComprehensiveIncomeLossDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansOtherChangesinPlanAssetsandBenefitsObligationsRecognizedinOtherComprehensiveIncomeLossDetails">
+        <link:definition>0000119 - Disclosure - Defined Benefit Pension Plans - Other Changes in Plan Assets and Benefits Obligations Recognized in Other Comprehensive (Income) Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofMajorActuarialAssumptionsUsedinDeterminingBenefitObligationsandNetPeriodicBenefitIncomeCostDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofMajorActuarialAssumptionsUsedinDeterminingBenefitObligationsandNetPeriodicBenefitIncomeCostDetails">
+        <link:definition>0000120 - Disclosure - Defined Benefit Pension Plans - Summary of Major Actuarial Assumptions Used in Determining Benefit Obligations and Net Periodic Benefit (Income) Cost (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofAmountsRelatetoSignificantPensionPlanswithAccumulatedBenefitObligationsExceedingFairValueofplanAssetsDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofAmountsRelatetoSignificantPensionPlanswithAccumulatedBenefitObligationsExceedingFairValueofplanAssetsDetails">
+        <link:definition>0000121 - Disclosure - Defined Benefit Pension Plans - Summary of Amounts Relate to Significant Pension Plans with Accumulated Benefit Obligations Exceeding Fair Value of plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansAdditionalInformationDetails">
+        <link:definition>0000122 - Disclosure - Defined Benefit Pension Plans - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofFairValuesofBothUSandNonUSPensionPlansAssetsbyAssetCategoryDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofFairValuesofBothUSandNonUSPensionPlansAssetsbyAssetCategoryDetails">
+        <link:definition>0000123 - Disclosure - Defined Benefit Pension Plans - Summary of Fair Values of Both U.S. and Non-U.S. Pension Plans Assets by Asset Category (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DefinedBenefitPensionPlansSummaryofBenefitPaymentsDetails" roleURI="http://www.garrettmotion.com/role/DefinedBenefitPensionPlansSummaryofBenefitPaymentsDetails">
+        <link:definition>0000124 - Disclosure - Defined Benefit Pension Plans - Summary of Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConcentrationsSummaryofNetSalesbyRegionandChannelDetails" roleURI="http://www.garrettmotion.com/role/ConcentrationsSummaryofNetSalesbyRegionandChannelDetails">
+        <link:definition>0000125 - Disclosure - Concentrations - Summary of Net Sales by Region and Channel (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConcentrationsSummaryofNetSalestoLargestCustomerandCorrespondingPercentageofTotalNetSalesDetails" roleURI="http://www.garrettmotion.com/role/ConcentrationsSummaryofNetSalestoLargestCustomerandCorrespondingPercentageofTotalNetSalesDetails">
+        <link:definition>0000126 - Disclosure - Concentrations - Summary of Net Sales to Largest Customer and Corresponding Percentage of Total Net Sales (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConcentrationsSummaryofLongLivedAssetsbyRegionDetails" roleURI="http://www.garrettmotion.com/role/ConcentrationsSummaryofLongLivedAssetsbyRegionDetails">
+        <link:definition>0000127 - Disclosure - Concentrations - Summary of Long Lived Assets by Region (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConcentrationsAdditionalInformationDetails" roleURI="http://www.garrettmotion.com/role/ConcentrationsAdditionalInformationDetails">
+        <link:definition>0000128 - Disclosure - Concentrations - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="UnauditedQuarterlyFinancialInformationDetails" roleURI="http://www.garrettmotion.com/role/UnauditedQuarterlyFinancialInformationDetails">
+        <link:definition>0000129 - Disclosure - Unaudited Quarterly Financial Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ScheduleIIValuationandQualifyingAccountsDetails" roleURI="http://www.garrettmotion.com/role/ScheduleIIValuationandQualifyingAccountsDetails">
+        <link:definition>0000130 - Disclosure - Schedule II - Valuation and Qualifying Accounts (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="gtx_IndemnificationRelatedPostSpinOff" abstract="false" name="IndemnificationRelatedPostSpinOff" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_DeferredTaxAssetsIntangiblesAndFixedAssets" abstract="false" name="DeferredTaxAssetsIntangiblesAndFixedAssets" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_EffectiveIncomeTaxRateReconciliationWithholdingAndOtherTaxesOnForeignEarningsPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationWithholdingAndOtherTaxesOnForeignEarningsPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanMultiAssetCreditIncomeMember" abstract="true" name="DefinedBenefitPlanMultiAssetCreditIncomeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_EuroTermLoanFacilityMember" abstract="true" name="EuroTermLoanFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_AccountsNotesAndOtherReceivablesNet" abstract="false" name="AccountsNotesAndOtherReceivablesNet" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AdvancedDiscountsToCustomersNonCurrent" abstract="false" name="AdvancedDiscountsToCustomersNonCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_WeightedPerformanceMeasuresForPSUsGrantedAdjustedEBITDAMarginPercentage" abstract="false" name="WeightedPerformanceMeasuresForPSUsGrantedAdjustedEBITDAMarginPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gtx_PaymentsForRepurchaseOfRedeemablePreferredStockInterest" abstract="false" name="PaymentsForRepurchaseOfRedeemablePreferredStockInterest" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAbsoluteShareholderReturnWithStockPriceHurdles" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAbsoluteShareholderReturnWithStockPriceHurdles" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanBenefitObligationActuarialGainLossDueToIncreaseInDiscountRates" abstract="false" name="DefinedBenefitPlanBenefitObligationActuarialGainLossDueToIncreaseInDiscountRates" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_MandatorilyRedeemablePreferredStockNonCurrent" abstract="false" name="MandatorilyRedeemablePreferredStockNonCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_LesseeOperatingLeaseRemainingLeaseTermOfContract" abstract="false" name="LesseeOperatingLeaseRemainingLeaseTermOfContract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_PercentageOfExcessCashFlowProceedsForYearTwo" abstract="false" name="PercentageOfExcessCashFlowProceedsForYearTwo" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_WeightedPerformanceMeasuresForPSUsGrantedAdjustedEBITDAPercentage" abstract="false" name="WeightedPerformanceMeasuresForPSUsGrantedAdjustedEBITDAPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gtx_CustomerAMember" abstract="true" name="CustomerAMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_SeniorSecuredCreditFacilitiesMember" abstract="true" name="SeniorSecuredCreditFacilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RepaymentOfAccruedPrePetitionHedgeObligations" abstract="false" name="RepaymentOfAccruedPrePetitionHedgeObligations" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_StockIncentivePlanMember" abstract="true" name="StockIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationNetOfTax" abstract="false" name="OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationNetOfTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_GovernmentGrants" abstract="false" name="GovernmentGrants" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_TermAFacilityMember" abstract="true" name="TermAFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_PercentageOfAutomaticConversionFairMarketValueOfCommonStock" abstract="false" name="PercentageOfAutomaticConversionFairMarketValueOfCommonStock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeLossDefinedBenefitPlanPriorServiceCreditRecognized" abstract="false" name="OtherComprehensiveIncomeLossDefinedBenefitPlanPriorServiceCreditRecognized" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OfficersAndCertainKeyEmployeesMember" abstract="true" name="OfficersAndCertainKeyEmployeesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_AftermarketMember" abstract="true" name="AftermarketMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanBenefitObligationActuarialGainLossDueToIncreaseInProjectedBenefits" abstract="false" name="DefinedBenefitPlanBenefitObligationActuarialGainLossDueToIncreaseInProjectedBenefits" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_GovernmentIncentivesPolicyTextBlock" abstract="false" name="GovernmentIncentivesPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_FactoringAndNotesReceivableTextBlock" abstract="false" name="FactoringAndNotesReceivableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_AccountsNotesAndOtherReceivablesGross" abstract="false" name="AccountsNotesAndOtherReceivablesGross" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_StockCashOutElectionDuringPeriodValue" abstract="false" name="StockCashOutElectionDuringPeriodValue" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_CommonStockConvertibleConversionPrice" abstract="false" name="CommonStockConvertibleConversionPrice" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="gtx_RevenueRecognitionAndContractsWithCustomersLineItems" abstract="true" name="RevenueRecognitionAndContractsWithCustomersLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_LongTermIncentivePlanMember" abstract="true" name="LongTermIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_TradingDayAutomaticConversionToSharesOfCommonStockPeriod" abstract="false" name="TradingDayAutomaticConversionToSharesOfCommonStockPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_ScheduleOfFactoringAndNotesReceivableTableTextBlock" abstract="false" name="ScheduleOfFactoringAndNotesReceivableTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_AccretionOfDebtDiscountNetOfInterestPayments" abstract="false" name="AccretionOfDebtDiscountNetOfInterestPayments" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_USDollarTermLoanFacilityMember" abstract="true" name="USDollarTermLoanFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_ProceedsFromIssuanceOfSeniorSecuredDebtAndTermLoanNetOfDeferredFinancingCosts" abstract="false" name="ProceedsFromIssuanceOfSeniorSecuredDebtAndTermLoanNetOfDeferredFinancingCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OtherInternationalMember" abstract="true" name="OtherInternationalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanBenefitObligationIncreaseDecreaseThroughTransfers" abstract="false" name="DefinedBenefitPlanBenefitObligationIncreaseDecreaseThroughTransfers" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_CenterbridgeOaktreeAndHoneywellMember" abstract="true" name="CenterbridgeOaktreeAndHoneywellMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DirectMaterialPurchasesMember" abstract="true" name="DirectMaterialPurchasesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_AlternateBaseRateMember" abstract="true" name="AlternateBaseRateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_MandatorilyRedeemablePreferredStockCurrent" abstract="false" name="MandatorilyRedeemablePreferredStockCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_CustomerBMember" abstract="true" name="CustomerBMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_IncreaseDecreaseInAccountsNotesAndOtherReceivables" abstract="false" name="IncreaseDecreaseInAccountsNotesAndOtherReceivables" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AccruedCustomerPricingReserveCurrent" abstract="false" name="AccruedCustomerPricingReserveCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_StockCashOutElectionDuringPeriodShares" abstract="false" name="StockCashOutElectionDuringPeriodShares" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_AdvancedDiscountsFromSuppliersAccruedCurrent" abstract="false" name="AdvancedDiscountsFromSuppliersAccruedCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_StockIncentivePlanAndLongTermIncentivePlanMember" abstract="true" name="StockIncentivePlanAndLongTermIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RevenueRemainingPerformanceObligationTimingOfSatisfactionPeriod" abstract="false" name="RevenueRemainingPerformanceObligationTimingOfSatisfactionPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_IncomeTaxExaminationPenaltiesAndInterestTaxExpenseBenefit" abstract="false" name="IncomeTaxExaminationPenaltiesAndInterestTaxExpenseBenefit" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ScheduleOfShareBasedPaymentAwardPerformanceStockUnitsValuationAssumptionsTableTextBlock" abstract="false" name="ScheduleOfShareBasedPaymentAwardPerformanceStockUnitsValuationAssumptionsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndCancelledInPeriodWeightedAverageGrantDateFairValue" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndCancelledInPeriodWeightedAverageGrantDateFairValue" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="gtx_AccruedPrePetitionInterest" abstract="false" name="AccruedPrePetitionInterest" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_TermLoanFacilityMember" abstract="true" name="TermLoanFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationTax" abstract="false" name="OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_DebtorReorganizationItemsBidTerminationAndExpenseReimbursement" abstract="false" name="DebtorReorganizationItemsBidTerminationAndExpenseReimbursement" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ReceivableFromTransferAgentCurrent" abstract="false" name="ReceivableFromTransferAgentCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAdjustedEBITDA" abstract="false" name="SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAdjustedEBITDA" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_ConsolidatedEBITDA" abstract="false" name="ConsolidatedEBITDA" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ProfessionalFeesAndExpensesMember" abstract="true" name="ProfessionalFeesAndExpensesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DebtorsMember" abstract="true" name="DebtorsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DividendsEBITDAThresholdForDeclaration" abstract="false" name="DividendsEBITDAThresholdForDeclaration" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_StandardProductWarrantyAccrualIncreaseDecreaseForAmountsReclassifiedToLiabilitiesSubjectToCompromise" abstract="false" name="StandardProductWarrantyAccrualIncreaseDecreaseForAmountsReclassifiedToLiabilitiesSubjectToCompromise" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AccruedFreightCostCurrent" abstract="false" name="AccruedFreightCostCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_SummaryOfSupplementalCashFlowInformationRelatedToOperatingLeasesTableTextBlock" abstract="false" name="SummaryOfSupplementalCashFlowInformationRelatedToOperatingLeasesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeDefinedBenefitPlanForeignCurrencyTranslation" abstract="false" name="OtherComprehensiveIncomeDefinedBenefitPlanForeignCurrencyTranslation" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AccountsReceivableSoldNotYetCollected" abstract="false" name="AccountsReceivableSoldNotYetCollected" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AdvancedDiscountsToCustomersCurrent" abstract="false" name="AdvancedDiscountsToCustomersCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_DebtInstrumentPeriodicPaymentInterestApplicablePeriodExceedsThreeMonths" abstract="false" name="DebtInstrumentPeriodicPaymentInterestApplicablePeriodExceedsThreeMonths" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_CreditAgreementUSDTrancheMember" abstract="true" name="CreditAgreementUSDTrancheMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_PSAAndTransactionAmendedPlanMember" abstract="true" name="PSAAndTransactionAmendedPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_ConsolidatedTotalLeverageRatio" abstract="false" name="ConsolidatedTotalLeverageRatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:decimalItemType"/>
+  <xs:element id="gtx_PercentageOfTargetLevelToGrantPerformanceStockUnits" abstract="false" name="PercentageOfTargetLevelToGrantPerformanceStockUnits" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeDefinedBenefitPlanActuarialLossesRecognized" abstract="false" name="OtherComprehensiveIncomeDefinedBenefitPlanActuarialLossesRecognized" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_RecentlyIssuedAccountingPronouncementsPolicyPolicyTextBlock" abstract="false" name="RecentlyIssuedAccountingPronouncementsPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_ServiceCostMember" abstract="true" name="ServiceCostMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_PercentageOfExcessCashFlowProceedsForYearThree" abstract="false" name="PercentageOfExcessCashFlowProceedsForYearThree" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanAssetsAtFairValueMember" abstract="true" name="DefinedBenefitPlanAssetsAtFairValueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RightToOffsetFederalTax" abstract="false" name="RightToOffsetFederalTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsSettledInPeriod" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsSettledInPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_BenefitObligationMember" abstract="true" name="BenefitObligationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_IncomeTaxesTable" abstract="true" name="IncomeTaxesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_ScheduleOfReorganizationItemsTableTextBlock" abstract="false" name="ScheduleOfReorganizationItemsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_RelatedPartyTransactionsPolicyPolicyTextBlock" abstract="false" name="RelatedPartyTransactionsPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_CommonStockConvertibleInitialConversionPrice" abstract="false" name="CommonStockConvertibleInitialConversionPrice" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="gtx_RevenueContractWithCustomerCashAdvancesAndUnbilledReceivablesSettlementPeriod" abstract="false" name="RevenueContractWithCustomerCashAdvancesAndUnbilledReceivablesSettlementPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationBeforeTax" abstract="false" name="OtherComprehensiveIncomeLossNetInvestmentHedgeGainLossAfterReclassificationBeforeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_TwoThousandTwentyOneLongTermIncentivePlanMember" abstract="true" name="TwoThousandTwentyOneLongTermIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_CreditAgreementEURTrancheMember" abstract="true" name="CreditAgreementEURTrancheMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_CenterbridgeOaktreeAndAdditionalInvestorsMember" abstract="true" name="CenterbridgeOaktreeAndAdditionalInvestorsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_TermBFacilityMember" abstract="true" name="TermBFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RepaymentsOfOutstandingPrincipalBalanceAndAccruedInterestOfLineOfCredit" abstract="false" name="RepaymentsOfOutstandingPrincipalBalanceAndAccruedInterestOfLineOfCredit" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_NetIncomeLossAvailableForDistribution" abstract="false" name="NetIncomeLossAvailableForDistribution" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_CashPerformanceStockUnitsMember" abstract="true" name="CashPerformanceStockUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_ForeignCurrencyTransactionGainLossExcludingHedgesBeforeTax" abstract="false" name="ForeignCurrencyTransactionGainLossExcludingHedgesBeforeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanForTotalShareHolderReturnMeasureMember" abstract="true" name="TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanForTotalShareHolderReturnMeasureMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_IncrementalCommonSharesAttributableToUnvestedRestrictedStockUnitsAndOtherContingentlyIssuableShares" abstract="false" name="IncrementalCommonSharesAttributableToUnvestedRestrictedStockUnitsAndOtherContingentlyIssuableShares" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_RepaymentsOfOutstandingPrincipalBalanceAccruedPrePetitionAndDefaultInterestOfLineOfCredit" abstract="false" name="RepaymentsOfOutstandingPrincipalBalanceAccruedPrePetitionAndDefaultInterestOfLineOfCredit" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AmortizationOfDeferredIssuanceCosts" abstract="false" name="AmortizationOfDeferredIssuanceCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_DebtorReorganizationItemsExpensesRelatedToSeniorNotes" abstract="false" name="DebtorReorganizationItemsExpensesRelatedToSeniorNotes" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AccruedPostPetitionInterest" abstract="false" name="AccruedPostPetitionInterest" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_DebtorInPossessionTermLoanFacilityMember" abstract="true" name="DebtorInPossessionTermLoanFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RevenuePerformanceObligationSatisfiedOverTimePercentage" abstract="false" name="RevenuePerformanceObligationSatisfiedOverTimePercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_PlanOfReorganizationTable" abstract="true" name="PlanOfReorganizationTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_CreditAgreementMember" abstract="true" name="CreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndCancelledInPeriod" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndCancelledInPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_PensionBenefitsNetActuarialGainLossesRecognitionMinimumPercentageOfGreaterOfFairValueOfPlanAssetsOrProjectedBenefitObligation" abstract="false" name="PensionBenefitsNetActuarialGainLossesRecognitionMinimumPercentageOfGreaterOfFairValueOfPlanAssetsOrProjectedBenefitObligation" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_ProceedsFromRepaymentsOfDebtorInPossessionFinancing" abstract="false" name="ProceedsFromRepaymentsOfDebtorInPossessionFinancing" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_IncomeTaxesLineItems" abstract="true" name="IncomeTaxesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_HoneywellInternationalIncMember" abstract="true" name="HoneywellInternationalIncMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_InterestCostMember" abstract="true" name="InterestCostMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DebtorReorganizationItemsEmployeeStockCashOut" abstract="false" name="DebtorReorganizationItemsEmployeeStockCashOut" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OtherMember" abstract="true" name="OtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_PaymentsForCashOutElection" abstract="false" name="PaymentsForCashOutElection" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OutstandingSharesPeriodToRedeemAllShares" abstract="false" name="OutstandingSharesPeriodToRedeemAllShares" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_AccumulatedGainLossChangesInFairValueOfNetInvestmentHedgesMember" abstract="true" name="AccumulatedGainLossChangesInFairValueOfNetInvestmentHedgesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanForAdjustedEBITDAAndAdjustedEBITDAMarginMeasuresMember" abstract="true" name="TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanForAdjustedEBITDAAndAdjustedEBITDAMarginMeasuresMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_IndemnificationRelatedLitigation" abstract="false" name="IndemnificationRelatedLitigation" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ReorganizationItemsNetMember" abstract="true" name="ReorganizationItemsNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_ReorganizationItemsNet" abstract="false" name="ReorganizationItemsNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_SummaryOfSupplementalBalanceSheetInformationRelatedToOperatingLeasesTableTextBlock" abstract="false" name="SummaryOfSupplementalBalanceSheetInformationRelatedToOperatingLeasesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gtx_OperatingLeaseRightOfUseAssetAbstract" abstract="true" name="OperatingLeaseRightOfUseAssetAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardReceivedAtVestingDatePerUnit" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardReceivedAtVestingDatePerUnit" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanPlanAssetsIncreaseDecreaseThroughTransfers" abstract="false" name="DefinedBenefitPlanPlanAssetsIncreaseDecreaseThroughTransfers" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAdjustedEBITDAMargin" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentageDependsOnPerformanceMeasuresAreRelatedToAdjustedEBITDAMargin" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_RevenueRemainingPerformanceObligationMinimumExpectedTermPeriodToDiscloseValue" abstract="false" name="RevenueRemainingPerformanceObligationMinimumExpectedTermPeriodToDiscloseValue" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanPlanAssetsIncreaseDecreaseForOtherChange" abstract="false" name="DefinedBenefitPlanPlanAssetsIncreaseDecreaseForOtherChange" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_EffectiveIncomeTaxRateReconciliationChangeInEnactedTaxRateDueToInternalRestructuringPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationChangeInEnactedTaxRateDueToInternalRestructuringPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gtx_SignificantAccountingPoliciesLineItems" abstract="true" name="SignificantAccountingPoliciesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanMember" abstract="true" name="TwoThousandTwentyOnePerformanceStockUnitsLongTermIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RecordedToEquityMember" abstract="true" name="RecordedToEquityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RevenueRecognitionAndContractsWithCustomersTable" abstract="true" name="RevenueRecognitionAndContractsWithCustomersTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_ContinuityAwardsMember" abstract="true" name="ContinuityAwardsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_RelatedPartyLeaseContracts" abstract="false" name="RelatedPartyLeaseContracts" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_IncrementalCommonSharesAttributableToParticipatingSecurities" abstract="false" name="IncrementalCommonSharesAttributableToParticipatingSecurities" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gtx_OriginalEquipmentManufacturersMember" abstract="true" name="OriginalEquipmentManufacturersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_PlanOfReorganizationLineItems" abstract="true" name="PlanOfReorganizationLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_DeferredTaxLiabilitiesUndistributedForeignEarningsWithholdingTaxes" abstract="false" name="DeferredTaxLiabilitiesUndistributedForeignEarningsWithholdingTaxes" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_AdvancedDiscountsFromSuppliersNoncurrent" abstract="false" name="AdvancedDiscountsFromSuppliersNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_IncreaseDecreaseInObligationsPayableToFormerParent" abstract="false" name="IncreaseDecreaseInObligationsPayableToFormerParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OthersCustomerMember" abstract="true" name="OthersCustomerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gtx_DefinedBenefitPlanBenefitObligationUnrecognizedLossRecognizedAsPensionSettlementExpense" abstract="false" name="DefinedBenefitPlanBenefitObligationUnrecognizedLossRecognizedAsPensionSettlementExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_BankNotesReceivableSoldNotYetCollected" abstract="false" name="BankNotesReceivableSoldNotYetCollected" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_SignificantAccountingPoliciesTable" abstract="true" name="SignificantAccountingPoliciesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_RepaymentsOfSeniorSecuredDebtAndTermLoan" abstract="false" name="RepaymentsOfSeniorSecuredDebtAndTermLoan" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_UnamortizedStockCompensationExpense" abstract="false" name="UnamortizedStockCompensationExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_FactoringAndNotesReceivablesDiscountFees" abstract="false" name="FactoringAndNotesReceivablesDiscountFees" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ReorganizationItemsPaidNet" abstract="false" name="ReorganizationItemsPaidNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" abstract="true" name="OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gtx_DeferredTaxAssetsNetOperatingLossesAndOtherTaxAttributeCarryforwards" abstract="false" name="DeferredTaxAssetsNetOperatingLossesAndOtherTaxAttributeCarryforwards" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_CustomerReimbursableEngineeringCurrent" abstract="false" name="CustomerReimbursableEngineeringCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_EquityIncomeOfAffiliatedCompanies" abstract="false" name="EquityIncomeOfAffiliatedCompanies" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gtx_ShareBasedCompensationExpectedToBePaid" abstract="false" name="ShareBasedCompensationExpectedToBePaid" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+</xs:schema>

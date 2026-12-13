@@ -1,0 +1,45 @@
+# The golden set's selection of 2026-12-13 (data-plane.md, 5c choice 8): clickhouse.sql and
+# postgres.sql, run read-only by the owner on the desktop's stores; identifiers only. Each number
+# was checked against the local store before use: 29 distinct, 28 with facts in ClickHouse, and
+# c32 (an amendment without XBRL) with none, as its case requires. c19 and c33 name one filing.
+# The five raw-file cases (c18, c22-c25) come from the excerpt tool's survey.
+store	clickhouse	3846 filings with facts, latest acceptance 2026-12-08 21:04:42 UTC
+store	postgres	3881 filings, latest acceptance 2026-12-08 21:04:42 UTC
+c01-dow-joint	0001751788-26-000018
+c02-corteva-joint-10q	0001755672-26-000035
+c03-alphabet-2015	0001652044-16-000012
+c04-revlon-not-filer	0000887921-21-000003
+c05-prologis-lp	0001193125-26-051453
+c06-msft-june-q1	0001193125-26-436133
+c07-apple-5253	0000320193-26-000026
+c08-january-year-end	0001571996-26-000008
+c09-early-january	0000200406-23-000016
+c10-honeywell-repeat	0000773840-22-000018
+c11-10k-states-q4	0000909832-19-000019
+c12-10q-3m-ytd	0001336917-26-000163
+c13-restating-10ka	0001628280-25-038568
+c13-restating-original	0001628280-25-007817
+c14-part3-10ka	0001065088-25-000068
+c15-float-crosses	0000895126-21-000090
+c16-inconsistent-duplicates	0001666700-20-000017
+c17-too-precise	0001375365-26-000027
+c19-scale	0001099219-26-000062
+c19-scale-reference	0001099219-26-000013
+c20-negative-revenue	0001685040-24-000007
+c21-balance-identity	0001645590-19-000044
+c26-float-per-class	0001628280-26-053960
+c27-two-floats	0001558370-21-000737
+c28-float-zero-spinoff	0001932393-23-000025
+c29-linkbases-in-schema	0001193125-26-323660
+c30-10ka-two-linkbases	0001140361-25-016679
+c31-largest-instance	0001104659-20-023889
+c32-amendment-without-xbrl	0001193125-19-222475
+c33-after-1730-et	0001099219-26-000062
+c34-after-dst-change	0001628280-26-069523
+# tools/golden_excerpt.sh survey, run by the owner the same day (newest filing per case first);
+# each number checked against the local store: all five have facts
+c18-consistent-pair	0001996810-26-000015
+c22-xbrli-shares	0001564590-20-007405
+c23-utreg	0001751788-20-000007
+c24-dei-quarterly	0001735707-23-000018
+c25-nil	0001996810-26-000163

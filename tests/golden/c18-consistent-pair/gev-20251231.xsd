@@ -1,0 +1,993 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:gev="http://www.gevernova.com/20251231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.gevernova.com/20251231">
+  <xs:import namespace="http://fasb.org/srt/2025" schemaLocation="https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2025" schemaLocation="https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2025" schemaLocation="https://xbrl.sec.gov/country/2025/country-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/cyd-af-sub/2025" schemaLocation="https://xbrl.sec.gov/cyd/2025/cyd-af-sub-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2025" schemaLocation="https://xbrl.sec.gov/dei/2025/dei-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2025" schemaLocation="https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="CoverPage" roleURI="http://www.gevernova.com/role/CoverPage">
+        <link:definition>0000001 - Document - Cover Page</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AUDITINFORMATION" roleURI="http://www.gevernova.com/role/AUDITINFORMATION">
+        <link:definition>0000002 - Document - AUDIT INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFINCOMELOSS" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFINCOMELOSS">
+        <link:definition>9952151 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFFINANCIALPOSITION" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFFINANCIALPOSITION">
+        <link:definition>9952152 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF FINANCIAL POSITION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFFINANCIALPOSITIONParenthetical" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFFINANCIALPOSITIONParenthetical">
+        <link:definition>9952153 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF FINANCIAL POSITION (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFCASHFLOWS" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFCASHFLOWS">
+        <link:definition>9952154 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFCASHFLOWSAlternativeCalculationOnly" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFCASHFLOWSAlternativeCalculationOnly">
+        <link:definition>9952155 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF CASH FLOWS (Alternative Calculation Only)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFCOMPREHENSIVEINCOMELOSS" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFCOMPREHENSIVEINCOMELOSS">
+        <link:definition>9952156 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFCHANGESINEQUITY" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFCHANGESINEQUITY">
+        <link:definition>9952157 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF CHANGES IN EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDANDCOMBINEDSTATEMENTOFCHANGESINEQUITYParenthetical" roleURI="http://www.gevernova.com/role/CONSOLIDATEDANDCOMBINEDSTATEMENTOFCHANGESINEQUITYParenthetical">
+        <link:definition>9952158 - Statement - CONSOLIDATED AND COMBINED STATEMENT OF CHANGES IN EQUITY (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ORGANIZATIONANDBASISOFPRESENTATION" roleURI="http://www.gevernova.com/role/ORGANIZATIONANDBASISOFPRESENTATION">
+        <link:definition>9952159 - Disclosure - ORGANIZATION AND BASIS OF PRESENTATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES" roleURI="http://www.gevernova.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES">
+        <link:definition>9952160 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ASSETSANDLIABILITIESHELDFORSALE" roleURI="http://www.gevernova.com/role/ASSETSANDLIABILITIESHELDFORSALE">
+        <link:definition>9952161 - Disclosure - ASSETS AND LIABILITIES HELD FOR SALE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLES" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLES">
+        <link:definition>9952162 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTS" roleURI="http://www.gevernova.com/role/INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTS">
+        <link:definition>9952163 - Disclosure - INVENTORIES, INCLUDING DEFERRED INVENTORY COSTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENT" roleURI="http://www.gevernova.com/role/PROPERTYPLANTANDEQUIPMENT">
+        <link:definition>9952164 - Disclosure - PROPERTY, PLANT, AND EQUIPMENT</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES" roleURI="http://www.gevernova.com/role/LEASES">
+        <link:definition>9952165 - Disclosure - LEASES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETS" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETS">
+        <link:definition>9952166 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOME" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOME">
+        <link:definition>9952167 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERASSETS" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERASSETS">
+        <link:definition>9952168 - Disclosure - CURRENT AND ALL OTHER ASSETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYMETHODINVESTMENTS" roleURI="http://www.gevernova.com/role/EQUITYMETHODINVESTMENTS">
+        <link:definition>9952169 - Disclosure - EQUITY METHOD INVESTMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLES" roleURI="http://www.gevernova.com/role/ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLES">
+        <link:definition>9952170 - Disclosure - ACCOUNTS PAYABLE AND EQUIPMENT PROJECT PAYABLES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANS" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANS">
+        <link:definition>9952171 - Disclosure - POSTRETIREMENT BENEFIT PLANS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERLIABILITIES" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERLIABILITIES">
+        <link:definition>9952172 - Disclosure - CURRENT AND ALL OTHER LIABILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXES" roleURI="http://www.gevernova.com/role/INCOMETAXES">
+        <link:definition>9952173 - Disclosure - INCOME TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCK" roleURI="http://www.gevernova.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCK">
+        <link:definition>9952174 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (AOCI) AND COMMON STOCK</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATION" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATION">
+        <link:definition>9952175 - Disclosure - SHARE-BASED COMPENSATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREINFORMATION" roleURI="http://www.gevernova.com/role/EARNINGSPERSHAREINFORMATION">
+        <link:definition>9952176 - Disclosure - EARNINGS PER SHARE INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSENET" roleURI="http://www.gevernova.com/role/OTHERINCOMEEXPENSENET">
+        <link:definition>9952177 - Disclosure - OTHER INCOME (EXPENSE) - NET</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTS" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTS">
+        <link:definition>9952178 - Disclosure - FINANCIAL INSTRUMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="VARIABLEINTERESTENTITIESVIEs" roleURI="http://www.gevernova.com/role/VARIABLEINTERESTENTITIESVIEs">
+        <link:definition>9952179 - Disclosure - VARIABLE INTEREST ENTITIES (VIEs)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIES" roleURI="http://www.gevernova.com/role/COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIES">
+        <link:definition>9952180 - Disclosure - COMMITMENTS, GUARANTEES, PRODUCT WARRANTIES, AND OTHER LOSS CONTINGENCIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESANDSEPARATIONCOSTS" roleURI="http://www.gevernova.com/role/RESTRUCTURINGCHARGESANDSEPARATIONCOSTS">
+        <link:definition>9952181 - Disclosure - RESTRUCTURING CHARGES AND SEPARATION COSTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATION" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATION">
+        <link:definition>9952182 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies" roleURI="http://www.gevernova.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies">
+        <link:definition>9955511 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ASSETSANDLIABILITIESHELDFORSALETables" roleURI="http://www.gevernova.com/role/ASSETSANDLIABILITIESHELDFORSALETables">
+        <link:definition>9955512 - Disclosure - ASSETS AND LIABILITIES HELD FOR SALE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLESTables" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLESTables">
+        <link:definition>9955513 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTSTables" roleURI="http://www.gevernova.com/role/INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTSTables">
+        <link:definition>9955514 - Disclosure - INVENTORIES, INCLUDING DEFERRED INVENTORY COSTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTTables" roleURI="http://www.gevernova.com/role/PROPERTYPLANTANDEQUIPMENTTables">
+        <link:definition>9955515 - Disclosure - PROPERTY, PLANT, AND EQUIPMENT (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESTables" roleURI="http://www.gevernova.com/role/LEASESTables">
+        <link:definition>9955516 - Disclosure - LEASES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSTables" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETSTables">
+        <link:definition>9955517 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMETables" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMETables">
+        <link:definition>9955518 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERASSETSTables" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERASSETSTables">
+        <link:definition>9955519 - Disclosure - CURRENT AND ALL OTHER ASSETS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYMETHODINVESTMENTSTables" roleURI="http://www.gevernova.com/role/EQUITYMETHODINVESTMENTSTables">
+        <link:definition>9955520 - Disclosure - EQUITY METHOD INVESTMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESTables" roleURI="http://www.gevernova.com/role/ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESTables">
+        <link:definition>9955521 - Disclosure - ACCOUNTS PAYABLE AND EQUIPMENT PROJECT PAYABLES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSTables" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSTables">
+        <link:definition>9955522 - Disclosure - POSTRETIREMENT BENEFIT PLANS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERLIABILITIESTables" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERLIABILITIESTables">
+        <link:definition>9955523 - Disclosure - CURRENT AND ALL OTHER LIABILITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESTables" roleURI="http://www.gevernova.com/role/INCOMETAXESTables">
+        <link:definition>9955524 - Disclosure - INCOME TAXES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKTables" roleURI="http://www.gevernova.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKTables">
+        <link:definition>9955525 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (AOCI) AND COMMON STOCK (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONTables" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONTables">
+        <link:definition>9955526 - Disclosure - SHARE-BASED COMPENSATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREINFORMATIONTables" roleURI="http://www.gevernova.com/role/EARNINGSPERSHAREINFORMATIONTables">
+        <link:definition>9955527 - Disclosure - EARNINGS PER SHARE INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSENETTables" roleURI="http://www.gevernova.com/role/OTHERINCOMEEXPENSENETTables">
+        <link:definition>9955528 - Disclosure - OTHER INCOME (EXPENSE) - NET (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSTables" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTSTables">
+        <link:definition>9955529 - Disclosure - FINANCIAL INSTRUMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESTables" roleURI="http://www.gevernova.com/role/COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESTables">
+        <link:definition>9955530 - Disclosure - COMMITMENTS, GUARANTEES, PRODUCT WARRANTIES, AND OTHER LOSS CONTINGENCIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESANDSEPARATIONCOSTSTables" roleURI="http://www.gevernova.com/role/RESTRUCTURINGCHARGESANDSEPARATIONCOSTSTables">
+        <link:definition>9955531 - Disclosure - RESTRUCTURING CHARGES AND SEPARATION COSTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONTables" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONTables">
+        <link:definition>9955532 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ORGANIZATIONANDBASISOFPRESENTATIONDetails" roleURI="http://www.gevernova.com/role/ORGANIZATIONANDBASISOFPRESENTATIONDetails">
+        <link:definition>9955533 - Disclosure - ORGANIZATION AND BASIS OF PRESENTATION (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESDetails" roleURI="http://www.gevernova.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESDetails">
+        <link:definition>9955534 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ASSETSANDLIABILITIESHELDFORSALEDetails" roleURI="http://www.gevernova.com/role/ASSETSANDLIABILITIESHELDFORSALEDetails">
+        <link:definition>9955535 - Disclosure - ASSETS AND LIABILITIES HELD FOR SALE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLESScheduleofCurrentReceivablesDetails" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLESScheduleofCurrentReceivablesDetails">
+        <link:definition>9955536 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES - Schedule of Current Receivables (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLESScheduleofAllowanceforCreditLossesDetails" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLESScheduleofAllowanceforCreditLossesDetails">
+        <link:definition>9955537 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES - Schedule of Allowance for Credit Losses (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLESNarrativeDetails" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLESNarrativeDetails">
+        <link:definition>9955538 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDLONGTERMRECEIVABLESScheduleofLongTermReceivablesDetails" roleURI="http://www.gevernova.com/role/CURRENTANDLONGTERMRECEIVABLESScheduleofLongTermReceivablesDetails">
+        <link:definition>9955539 - Disclosure - CURRENT AND LONG-TERM RECEIVABLES - Schedule of Long-Term Receivables (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTSDetails" roleURI="http://www.gevernova.com/role/INVENTORIESINCLUDINGDEFERREDINVENTORYCOSTSDetails">
+        <link:definition>9955540 - Disclosure - INVENTORIES, INCLUDING DEFERRED INVENTORY COSTS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTScheduleofPropertyPlantandEquipmentandDepreciableLivesDetails" roleURI="http://www.gevernova.com/role/PROPERTYPLANTANDEQUIPMENTScheduleofPropertyPlantandEquipmentandDepreciableLivesDetails">
+        <link:definition>9955541 - Disclosure - PROPERTY, PLANT, AND EQUIPMENT - Schedule of Property, Plant and Equipment and Depreciable Lives (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTNarrativeDetails" roleURI="http://www.gevernova.com/role/PROPERTYPLANTANDEQUIPMENTNarrativeDetails">
+        <link:definition>9955542 - Disclosure - PROPERTY, PLANT, AND EQUIPMENT - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofOperatingLeaseObligationsDetails" roleURI="http://www.gevernova.com/role/LEASESScheduleofOperatingLeaseObligationsDetails">
+        <link:definition>9955543 - Disclosure - LEASES - Schedule of Operating Lease Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofLeaseCostDetails" roleURI="http://www.gevernova.com/role/LEASESScheduleofLeaseCostDetails">
+        <link:definition>9955544 - Disclosure - LEASES - Schedule of Lease Cost (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofMaturityofLeaseLiabilitiesDetails" roleURI="http://www.gevernova.com/role/LEASESScheduleofMaturityofLeaseLiabilitiesDetails">
+        <link:definition>9955545 - Disclosure - LEASES - Schedule of Maturity of Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofMaturityofLeaseLiabilitiesDetails_1" roleURI="http://www.gevernova.com/role/LEASESScheduleofMaturityofLeaseLiabilitiesDetails_1">
+        <link:definition>9955545 - Disclosure - LEASES - Schedule of Maturity of Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofDisclosureofOperatingLeasesDetails" roleURI="http://www.gevernova.com/role/LEASESScheduleofDisclosureofOperatingLeasesDetails">
+        <link:definition>9955546 - Disclosure - LEASES - Schedule of Disclosure of Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESNarrativeDetails" roleURI="http://www.gevernova.com/role/LEASESNarrativeDetails">
+        <link:definition>9955547 - Disclosure - LEASES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleOfFinanceLeaseObligationsDetails" roleURI="http://www.gevernova.com/role/LEASESScheduleOfFinanceLeaseObligationsDetails">
+        <link:definition>9955548 - Disclosure - LEASES - Schedule Of Finance Lease Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSScheduleofGoodwillDetails" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETSScheduleofGoodwillDetails">
+        <link:definition>9955549 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Schedule of Goodwill (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSScheduleofIntangibleAssetsSubjecttoAmortizationDetails" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETSScheduleofIntangibleAssetsSubjecttoAmortizationDetails">
+        <link:definition>9955550 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Schedule of Intangible Assets Subject to Amortization (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSNarrativeDetails" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETSNarrativeDetails">
+        <link:definition>9955551 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSScheduleofEstimated5YearConsolidationAmortizationDetails" roleURI="http://www.gevernova.com/role/GOODWILLANDOTHERINTANGIBLEASSETSScheduleofEstimated5YearConsolidationAmortizationDetails">
+        <link:definition>9955552 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Schedule of Estimated 5 Year Consolidation Amortization (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMENarrativeDetails" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMENarrativeDetails">
+        <link:definition>9955553 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME- Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMEScheduleofContractAssetsDetails" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMEScheduleofContractAssetsDetails">
+        <link:definition>9955554 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME - Schedule of Contract Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMEScheduleofContractLiabilitiesandDeferredIncomeDetails" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMEScheduleofContractLiabilitiesandDeferredIncomeDetails">
+        <link:definition>9955555 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME - Schedule of Contract Liabilities and Deferred Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMERemainingPerformanceObligationDetails" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMERemainingPerformanceObligationDetails">
+        <link:definition>9955556 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME - Remaining Performance Obligation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMERemainingPerformanceObligationDetails_1" roleURI="http://www.gevernova.com/role/CONTRACTANDOTHERDEFERREDASSETSCONTRACTLIABILITIESANDDEFERREDINCOMERemainingPerformanceObligationDetails_1">
+        <link:definition>9955556 - Disclosure - CONTRACT AND OTHER DEFERRED ASSETS &amp; CONTRACT LIABILITIES AND DEFERRED INCOME - Remaining Performance Obligation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERASSETSDetails" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERASSETSDetails">
+        <link:definition>9955557 - Disclosure - CURRENT AND ALL OTHER ASSETS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYMETHODINVESTMENTSScheduleofEquityMethodInvestmentsDetails" roleURI="http://www.gevernova.com/role/EQUITYMETHODINVESTMENTSScheduleofEquityMethodInvestmentsDetails">
+        <link:definition>9955558 - Disclosure - EQUITY METHOD INVESTMENTS - Schedule of Equity Method Investments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYMETHODINVESTMENTSScheduleofAssociatedCompaniesSummarizedFinancialInformationDetails" roleURI="http://www.gevernova.com/role/EQUITYMETHODINVESTMENTSScheduleofAssociatedCompaniesSummarizedFinancialInformationDetails">
+        <link:definition>9955559 - Disclosure - EQUITY METHOD INVESTMENTS - Schedule of Associated Companies Summarized Financial Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESScheduleofAccountsPayableandEquipmentProjectPayablesDetails" roleURI="http://www.gevernova.com/role/ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESScheduleofAccountsPayableandEquipmentProjectPayablesDetails">
+        <link:definition>9955560 - Disclosure - ACCOUNTS PAYABLE AND EQUIPMENT PROJECT PAYABLES - Schedule of Accounts Payable and Equipment Project Payables (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESNarrativeDetails" roleURI="http://www.gevernova.com/role/ACCOUNTSPAYABLEANDEQUIPMENTPROJECTPAYABLESNarrativeDetails">
+        <link:definition>9955561 - Disclosure - ACCOUNTS PAYABLE AND EQUIPMENT PROJECT PAYABLES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSPensionBenefitsandRetireeHealthandLifeBenefitsandDefinedContributionPlanNarrativeDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSPensionBenefitsandRetireeHealthandLifeBenefitsandDefinedContributionPlanNarrativeDetails">
+        <link:definition>9955562 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Pension Benefits and Retiree Health and Life Benefits and Defined Contribution Plan - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofDescriptionPostretirementBenefitPlansDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofDescriptionPostretirementBenefitPlansDetails">
+        <link:definition>9955563 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Description Postretirement Benefit Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSFundingNarrativeDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSFundingNarrativeDetails">
+        <link:definition>9955564 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Funding - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofPlanObligationsinExcessofPlanAssetsDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofPlanObligationsinExcessofPlanAssetsDetails">
+        <link:definition>9955565 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Plan Obligations in Excess of Plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSComponentsofExpenseIncomeDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSComponentsofExpenseIncomeDetails">
+        <link:definition>9955566 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Components of Expense (Income) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofPlanFundedStatusandAmountsRecordedinAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofPlanFundedStatusandAmountsRecordedinAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9955567 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Plan Funded Status and Amounts Recorded in Accumulated Other Comprehensive Income (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSAssumptionsUsedinCalculationsDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSAssumptionsUsedinCalculationsDetails">
+        <link:definition>9955568 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Assumptions Used in Calculations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofCompositionofPlanAssetsDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofCompositionofPlanAssetsDetails">
+        <link:definition>9955569 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Composition of Plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSCompositionofPlanAssetsPensionPlansNarrativeDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSCompositionofPlanAssetsPensionPlansNarrativeDetails">
+        <link:definition>9955570 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Composition of Plan Assets, Pension Plans - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofAssetAllocationofPensionPlansDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofAssetAllocationofPensionPlansDetails">
+        <link:definition>9955571 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Asset Allocation of Pension Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofExpectedFutureBenefitPaymentsofBenefitPlansDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofExpectedFutureBenefitPaymentsofBenefitPlansDetails">
+        <link:definition>9955572 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Expected Future Benefit Payments of Benefit Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTRETIREMENTBENEFITPLANSScheduleofCostofPostretirementBenefitPlansandChangesinOtherComprehensiveIncomeDetails" roleURI="http://www.gevernova.com/role/POSTRETIREMENTBENEFITPLANSScheduleofCostofPostretirementBenefitPlansandChangesinOtherComprehensiveIncomeDetails">
+        <link:definition>9955573 - Disclosure - POSTRETIREMENT BENEFIT PLANS - Schedule of Cost of Postretirement Benefit Plans and Changes in Other Comprehensive Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CURRENTANDALLOTHERLIABILITIESDetails" roleURI="http://www.gevernova.com/role/CURRENTANDALLOTHERLIABILITIESDetails">
+        <link:definition>9955574 - Disclosure - CURRENT AND ALL OTHER LIABILITIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESScheduleofIncomeLossBeforeIncomeTaxesDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESScheduleofIncomeLossBeforeIncomeTaxesDetails">
+        <link:definition>9955575 - Disclosure - INCOME TAXES - Schedule of Income (Loss) Before Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESScheduleofProvisionBenefitforIncomeTaxesDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESScheduleofProvisionBenefitforIncomeTaxesDetails">
+        <link:definition>9955576 - Disclosure - INCOME TAXES - Schedule of Provision (Benefit) for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESEffectiveTaxRateReconciliation2025Details" roleURI="http://www.gevernova.com/role/INCOMETAXESEffectiveTaxRateReconciliation2025Details">
+        <link:definition>9955577 - Disclosure - INCOME TAXES - Effective Tax Rate Reconciliation - 2025 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESEffectiveTaxRateReconciliation2025Details_1" roleURI="http://www.gevernova.com/role/INCOMETAXESEffectiveTaxRateReconciliation2025Details_1">
+        <link:definition>9955577 - Disclosure - INCOME TAXES - Effective Tax Rate Reconciliation - 2025 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESEffectiveTaxRateReconciliation2024and2023Details" roleURI="http://www.gevernova.com/role/INCOMETAXESEffectiveTaxRateReconciliation2024and2023Details">
+        <link:definition>9955578 - Disclosure - INCOME TAXES - Effective Tax Rate Reconciliation - 2024 and 2023 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESScheduleofDeferredIncomeTaxesDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESScheduleofDeferredIncomeTaxesDetails">
+        <link:definition>9955579 - Disclosure - INCOME TAXES - Schedule of Deferred Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESNarrativeDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESNarrativeDetails">
+        <link:definition>9955580 - Disclosure - INCOME TAXES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESScheduleofIncomeTaxesPaidDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESScheduleofIncomeTaxesPaidDetails">
+        <link:definition>9955581 - Disclosure - INCOME TAXES - Schedule of Income Taxes Paid (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESScheduleofUnrecognizedTaxBenefitsReconciliationDetails" roleURI="http://www.gevernova.com/role/INCOMETAXESScheduleofUnrecognizedTaxBenefitsReconciliationDetails">
+        <link:definition>9955582 - Disclosure - INCOME TAXES - Schedule of Unrecognized Tax Benefits Reconciliation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKScheduleofAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.gevernova.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKScheduleofAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9955583 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (AOCI) AND COMMON STOCK - Schedule of Accumulated Other Comprehensive Income (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKNarrativeDetails" roleURI="http://www.gevernova.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSAOCIANDCOMMONSTOCKNarrativeDetails">
+        <link:definition>9955584 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (AOCI) AND COMMON STOCK - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONNarrativeDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONNarrativeDetails">
+        <link:definition>9955585 - Disclosure - SHARE-BASED COMPENSATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONWeightedAverageGrantDateFairValueDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONWeightedAverageGrantDateFairValueDetails">
+        <link:definition>9955586 - Disclosure - SHARE-BASED COMPENSATION - Weighted Average Grant Date Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONScheduleofStockOptionsValuationAssumptionsDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONScheduleofStockOptionsValuationAssumptionsDetails">
+        <link:definition>9955587 - Disclosure - SHARE-BASED COMPENSATION - Schedule of Stock Options Valuation Assumptions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONShareBasedCompensationActivityDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONShareBasedCompensationActivityDetails">
+        <link:definition>9955588 - Disclosure - SHARE-BASED COMPENSATION - Share-Based Compensation Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONScheduleofShareBasedCompensationExpenseDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONScheduleofShareBasedCompensationExpenseDetails">
+        <link:definition>9955589 - Disclosure - SHARE-BASED COMPENSATION - Schedule of Share-Based Compensation Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SHAREBASEDCOMPENSATIONScheduleofOtherShareBasedCompensationDataDetails" roleURI="http://www.gevernova.com/role/SHAREBASEDCOMPENSATIONScheduleofOtherShareBasedCompensationDataDetails">
+        <link:definition>9955590 - Disclosure - SHARE-BASED COMPENSATION - Schedule of Other Share-Based Compensation Data (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREINFORMATIONNarrativeDetails" roleURI="http://www.gevernova.com/role/EARNINGSPERSHAREINFORMATIONNarrativeDetails">
+        <link:definition>9955591 - Disclosure - EARNINGS PER SHARE INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREINFORMATIONScheduleofEarningsperShareDetails" roleURI="http://www.gevernova.com/role/EARNINGSPERSHAREINFORMATIONScheduleofEarningsperShareDetails">
+        <link:definition>9955592 - Disclosure - EARNINGS PER SHARE INFORMATION - Schedule of Earnings per Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSENETDetails" roleURI="http://www.gevernova.com/role/OTHERINCOMEEXPENSENETDetails">
+        <link:definition>9955593 - Disclosure - OTHER INCOME (EXPENSE) - NET (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSNarrativeDetails" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTSNarrativeDetails">
+        <link:definition>9955594 - Disclosure - FINANCIAL INSTRUMENTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSScheduleofFairValueofDerivativesDetails" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTSScheduleofFairValueofDerivativesDetails">
+        <link:definition>9955595 - Disclosure - FINANCIAL INSTRUMENTS - Schedule of Fair Value of Derivatives (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSEffectsofDerivativesonAOCIDetails" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTSEffectsofDerivativesonAOCIDetails">
+        <link:definition>9955596 - Disclosure - FINANCIAL INSTRUMENTS - Effects of Derivatives on AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSEffectsofDerivativesonEarningsDetails" roleURI="http://www.gevernova.com/role/FINANCIALINSTRUMENTSEffectsofDerivativesonEarningsDetails">
+        <link:definition>9955597 - Disclosure - FINANCIAL INSTRUMENTS - Effects of Derivatives on Earnings (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="VARIABLEINTERESTENTITIESVIEsDetails" roleURI="http://www.gevernova.com/role/VARIABLEINTERESTENTITIESVIEsDetails">
+        <link:definition>9955598 - Disclosure - VARIABLE INTEREST ENTITIES (VIEs) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESNarrativeDetails" roleURI="http://www.gevernova.com/role/COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESNarrativeDetails">
+        <link:definition>9955599 - Disclosure - COMMITMENTS, GUARANTEES, PRODUCT WARRANTIES, AND OTHER LOSS CONTINGENCIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESScheduleofProductWarrantiesDetails" roleURI="http://www.gevernova.com/role/COMMITMENTSGUARANTEESPRODUCTWARRANTIESANDOTHERLOSSCONTINGENCIESScheduleofProductWarrantiesDetails">
+        <link:definition>9955600 - Disclosure - COMMITMENTS, GUARANTEES, PRODUCT WARRANTIES, AND OTHER LOSS CONTINGENCIES - Schedule of Product Warranties (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESANDSEPARATIONCOSTSNarrativeDetails" roleURI="http://www.gevernova.com/role/RESTRUCTURINGCHARGESANDSEPARATIONCOSTSNarrativeDetails">
+        <link:definition>9955601 - Disclosure - RESTRUCTURING CHARGES AND SEPARATION COSTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESANDSEPARATIONCOSTSScheduleofRestructuringandOtherChargesDetails" roleURI="http://www.gevernova.com/role/RESTRUCTURINGCHARGESANDSEPARATIONCOSTSScheduleofRestructuringandOtherChargesDetails">
+        <link:definition>9955602 - Disclosure - RESTRUCTURING CHARGES AND SEPARATION COSTS - Schedule of Restructuring and Other Charges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESANDSEPARATIONCOSTSChangesinRestructuringLiabilityDetails" roleURI="http://www.gevernova.com/role/RESTRUCTURINGCHARGESANDSEPARATIONCOSTSChangesinRestructuringLiabilityDetails">
+        <link:definition>9955603 - Disclosure - RESTRUCTURING CHARGES AND SEPARATION COSTS - Changes in Restructuring Liability (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONNarrativeDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONNarrativeDetails">
+        <link:definition>9955604 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONSegmentRevenuebyBusinessUnitDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONSegmentRevenuebyBusinessUnitDetails">
+        <link:definition>9955605 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Segment Revenue by Business Unit (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONSegmentEBITDADetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONSegmentEBITDADetails">
+        <link:definition>9955606 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Segment EBITDA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONReconciliationofSegmentEBITDAtoNetIncomeLossDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONReconciliationofSegmentEBITDAtoNetIncomeLossDetails">
+        <link:definition>9955607 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Reconciliation of Segment EBITDA to Net Income (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONReconciliationofSegmentEBITDAtoNetIncomeLossFootnoteDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONReconciliationofSegmentEBITDAtoNetIncomeLossFootnoteDetails">
+        <link:definition>9955608 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Reconciliation of Segment EBITDA to Net Income (Loss) - Footnote (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONAssetsBySegmentDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONAssetsBySegmentDetails">
+        <link:definition>9955609 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Assets By Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONRevenuesbyGeographicRegionDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONRevenuesbyGeographicRegionDetails">
+        <link:definition>9955610 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Revenues by Geographic Region (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTANDGEOGRAPHICALINFORMATIONLongLivedAssetsbyGeographicAreasDetails" roleURI="http://www.gevernova.com/role/SEGMENTANDGEOGRAPHICALINFORMATIONLongLivedAssetsbyGeographicAreasDetails">
+        <link:definition>9955611 - Disclosure - SEGMENT AND GEOGRAPHICAL INFORMATION - Long-Lived Assets by Geographic Areas (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="gev_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gev_InterestAndOtherFinancialCharges" abstract="false" name="InterestAndOtherFinancialCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_BenefitCostIncomeNonoperating" abstract="false" name="BenefitCostIncomeNonoperating" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization" abstract="false" name="PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractAndOtherDeferredAssetsNoncurrent" abstract="false" name="ContractAndOtherDeferredAssetsNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_GainLossOnPurchaseAndDispositionOfBusinessInterestsIncludingBusinessHeldForSale" abstract="false" name="GainLossOnPurchaseAndDispositionOfBusinessInterestsIncludingBusinessHeldForSale" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ProceedsFromPaymentsToParent" abstract="false" name="ProceedsFromPaymentsToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_RetainedEarningsExcludingNetParentInvestmentMember" abstract="true" name="RetainedEarningsExcludingNetParentInvestmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_NetParentInvestmentMember" abstract="true" name="NetParentInvestmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_StockholdersEquityTransfersFromParent" abstract="false" name="StockholdersEquityTransfersFromParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_GeneralElectricCompanyMember" abstract="true" name="GeneralElectricCompanyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_SubsidiaryOwnershipPercentageParentOwnershipInterestDisposedOf" abstract="false" name="SubsidiaryOwnershipPercentageParentOwnershipInterestDisposedOf" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gev_NoncontrollingInterestDecreaseFromRedemptionsOrPurchaseOfInterestsTax" abstract="false" name="NoncontrollingInterestDecreaseFromRedemptionsOrPurchaseOfInterestsTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_VariableInterestEntitiesAbstract" abstract="true" name="VariableInterestEntitiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gev_PayablesTradePolicyPolicyTextBlock" abstract="false" name="PayablesTradePolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gev_AccountsPayableAndEquipmentProjectPayablesPolicyPolicyTextBlock" abstract="false" name="AccountsPayableAndEquipmentProjectPayablesPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gev_AssetsAndLiabilitiesLesseeTableTextBlock" abstract="false" name="AssetsAndLiabilitiesLesseeTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gev_DescriptionOfPostretirementBenefitPlansTableTextBlock" abstract="false" name="DescriptionOfPostretirementBenefitPlansTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gev_ScheduleOfCostsAndAssumptionsOfBenefitPlansTableTextBlock" abstract="false" name="ScheduleOfCostsAndAssumptionsOfBenefitPlansTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="gev_TransitionServicesAgreementMember" abstract="true" name="TransitionServicesAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_TaxMattersAgreementMember" abstract="true" name="TaxMattersAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ProceedsFromPaymentsToParentRestricted" abstract="false" name="ProceedsFromPaymentsToParentRestricted" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_RelatedPartyTransactionRestrictionsPeriodFollowingDistributionDate" abstract="false" name="RelatedPartyTransactionRestrictionsPeriodFollowingDistributionDate" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gev_NumberOfCategoriesOfPostretirementBenefitPlans" abstract="false" name="NumberOfCategoriesOfPostretirementBenefitPlans" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="gev_ProficyManufacturingSoftwareBusinessAndLindenVFTLLCBusinessMember" abstract="true" name="ProficyManufacturingSoftwareBusinessAndLindenVFTLLCBusinessMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_SupplierAdvancesAndOtherReceivablesCurrent" abstract="false" name="SupplierAdvancesAndOtherReceivablesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_AccountsReceivableAllowanceForCreditLossForeignExchangeAndOther" abstract="false" name="AccountsReceivableAllowanceForCreditLossForeignExchangeAndOther" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_GasPowerSystemsMember" abstract="true" name="GasPowerSystemsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_AccountsReceivablesCurrentSale" abstract="false" name="AccountsReceivablesCurrentSale" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_SupplierAdvancesNoncurrent" abstract="false" name="SupplierAdvancesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ReceivablesNetNoncurrent" abstract="false" name="ReceivablesNetNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_BuildingsStructuresAndRelatedEquipmentMember" abstract="true" name="BuildingsStructuresAndRelatedEquipmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_EquipmentLeasedToOthersMember" abstract="true" name="EquipmentLeasedToOthersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_LeaseholdCostsAndManufacturingPlantUnderConstructionMember" abstract="true" name="LeaseholdCostsAndManufacturingPlantUnderConstructionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PropertyPlantAndEquipmentOriginalCost" abstract="false" name="PropertyPlantAndEquipmentOriginalCost" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_PowerSegmentMember" abstract="true" name="PowerSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_HydroPowerMember" abstract="true" name="HydroPowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_WindSegmentMember" abstract="true" name="WindSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ElectrificationSegmentMember" abstract="true" name="ElectrificationSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ProficyManufacturingSoftwareBusinessMember" abstract="true" name="ProficyManufacturingSoftwareBusinessMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_TrademarksAndOtherMember" abstract="true" name="TrademarksAndOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_IncreaseDecreaseInContractWithCustomerAssetAndOtherDeferredAssets" abstract="false" name="IncreaseDecreaseInContractWithCustomerAssetAndOtherDeferredAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_IncreaseDecreaseInContractWithCustomerLiabilitiesAndDeferredIncome" abstract="false" name="IncreaseDecreaseInContractWithCustomerLiabilitiesAndDeferredIncome" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractWithCustomerAssetCumulativeCatchUpAdjustmentToRevenueChangeInEstimatedProfitability" abstract="false" name="ContractWithCustomerAssetCumulativeCatchUpAdjustmentToRevenueChangeInEstimatedProfitability" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractWithCustomerAssetRevenuesRecognized" abstract="false" name="ContractWithCustomerAssetRevenuesRecognized" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractAndOtherDeferredAssets" abstract="false" name="ContractAndOtherDeferredAssets" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractWithCustomerLiabilityServiceAgreementsCurrent" abstract="false" name="ContractWithCustomerLiabilityServiceAgreementsCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ContractWithCustomerLiabilityDeferredRevenueCurrent" abstract="false" name="ContractWithCustomerLiabilityDeferredRevenueCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodAxis" abstract="true" name="PerformanceObligationSatisfactionPeriodAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodDomain" abstract="true" name="PerformanceObligationSatisfactionPeriodDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodOneMember" abstract="true" name="PerformanceObligationSatisfactionPeriodOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodTwoMember" abstract="true" name="PerformanceObligationSatisfactionPeriodTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodThreeMember" abstract="true" name="PerformanceObligationSatisfactionPeriodThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PerformanceObligationSatisfactionPeriodFourMember" abstract="true" name="PerformanceObligationSatisfactionPeriodFourMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ChinaXDElectricMember" abstract="true" name="ChinaXDElectricMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PrepaidExpenseAndDeferredCostsCurrent" abstract="false" name="PrepaidExpenseAndDeferredCostsCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_PrepaidExpenseAndDeferredCostsNoncurrent" abstract="false" name="PrepaidExpenseAndDeferredCostsNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_AeroAllianceMember" abstract="true" name="AeroAllianceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_HitachiGENuclearEnergyMember" abstract="true" name="HitachiGENuclearEnergyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ProlecGEMember" abstract="true" name="ProlecGEMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_RenewableEnergyTaxEquityInvestmentsMember" abstract="true" name="RenewableEnergyTaxEquityInvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_BakerHughesMember" abstract="true" name="BakerHughesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_EquityMethodInvestmentOwnershipInterestDisposedOf" abstract="false" name="EquityMethodInvestmentOwnershipInterestDisposedOf" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gev_SeparationCostsBenefits" abstract="false" name="SeparationCostsBenefits" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EquipmentProjectPayablesCurrent" abstract="false" name="EquipmentProjectPayablesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanPlanAssetsObligationsThresholdforReporting" abstract="false" name="DefinedBenefitPlanPlanAssetsObligationsThresholdforReporting" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanNumberOfBeneficiaries" abstract="false" name="DefinedBenefitPlanNumberOfBeneficiaries" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanNumberOfVestedFormerEmployees" abstract="false" name="DefinedBenefitPlanNumberOfVestedFormerEmployees" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanNumberOfActiveEmployees" abstract="false" name="DefinedBenefitPlanNumberOfActiveEmployees" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="gev_GESupplementaryPensionPlanMember" abstract="true" name="GESupplementaryPensionPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanBenefitObligationIncreaseDecreaseForSettlementAndCurtailment" abstract="false" name="DefinedBenefitPlanBenefitObligationIncreaseDecreaseForSettlementAndCurtailment" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_DefinedBenefitPlanOtherInvestmentsMember" abstract="true" name="DefinedBenefitPlanOtherInvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_OtherComprehensiveIncomeLossDefinedBenefitPlanTransfersAndOtherReclassificationAdjustmentFromAOCIBeforeTax" abstract="false" name="OtherComprehensiveIncomeLossDefinedBenefitPlanTransfersAndOtherReclassificationAdjustmentFromAOCIBeforeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_OtherComprehensiveIncomeLossDefinedBenefitPlanSettlementAndCurtailmentGainLossReclassificationAdjustmentFromAOCIBeforeTax" abstract="false" name="OtherComprehensiveIncomeLossDefinedBenefitPlanSettlementAndCurtailmentGainLossReclassificationAdjustmentFromAOCIBeforeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EquipmentProjectsAndOtherCommercialLiabilitiesCurrent" abstract="false" name="EquipmentProjectsAndOtherCommercialLiabilitiesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EquipmentProjectsAndOtherCommercialLiabilitiesNoncurrent" abstract="false" name="EquipmentProjectsAndOtherCommercialLiabilitiesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EnvironmentalRelatedAndLitigationLiabilitiesNoncurrent" abstract="false" name="EnvironmentalRelatedAndLitigationLiabilitiesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_FinanceLeaseLiabilityNoncurrentAndOtherLongTermDebt" abstract="false" name="FinanceLeaseLiabilityNoncurrentAndOtherLongTermDebt" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationForeignFlowThroughIncomeNetOfCreditsAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationForeignFlowThroughIncomeNetOfCreditsAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationSubpartFIncomeNetOfCreditAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationSubpartFIncomeNetOfCreditAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationForeignCurrencyAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationForeignCurrencyAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationNondeductibleExpenseBusinessIncentivesAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpenseBusinessIncentivesAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationNondeductibleExpenseForeignPaymentsAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpenseForeignPaymentsAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationAffiliateFinancingAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationAffiliateFinancingAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationWithholdingTaxesAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationWithholdingTaxesAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationAffiliateOperationalTransactionsAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationAffiliateOperationalTransactionsAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationForeignFlowThroughIncomeNetOfCreditsPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationForeignFlowThroughIncomeNetOfCreditsPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationSubpartFIncomeNetOfCreditPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationSubpartFIncomeNetOfCreditPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationForeignCurrencyPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationForeignCurrencyPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationNondeductibleExpenseBusinessIncentivesPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpenseBusinessIncentivesPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationNondeductibleExpenseForeignPaymentsPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpenseForeignPaymentsPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationAffiliateFinancingPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationAffiliateFinancingPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationWithholdingTaxesPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationWithholdingTaxesPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_EffectiveIncomeTaxRateReconciliationAffiliateOperationalTransactionsPercentage" abstract="false" name="EffectiveIncomeTaxRateReconciliationAffiliateOperationalTransactionsPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="gev_DeferredTaxAssetsSpinOffMember" abstract="true" name="DeferredTaxAssetsSpinOffMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_DeferredTaxAssetsContractLiabilitiesContractAssetsAndDeferredIncome" abstract="false" name="DeferredTaxAssetsContractLiabilitiesContractAssetsAndDeferredIncome" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_DeferredIncomeTaxLiabilitiesNetMember" abstract="true" name="DeferredIncomeTaxLiabilitiesNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_IncomeTaxExpenseBenefitDeferredTaxAssetRecognized" abstract="false" name="IncomeTaxExpenseBenefitDeferredTaxAssetRecognized" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_UnrecognizedTaxBenefitsIncludingInterestAndPenalties" abstract="false" name="UnrecognizedTaxBenefitsIncludingInterestAndPenalties" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_NumberOfGlobalTaxingJurisdictions" abstract="false" name="NumberOfGlobalTaxingJurisdictions" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="gev_SteamBusinessNuclearActivitiesDisposalMember" abstract="true" name="SteamBusinessNuclearActivitiesDisposalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_OtherComprehensiveIncomeLossBeforeReclassificationsTransferOrAllocationOfBenefitPlans" abstract="false" name="OtherComprehensiveIncomeLossBeforeReclassificationsTransferOrAllocationOfBenefitPlans" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_OtherComprehensiveIncomeLossBeforeReclassificationsTransferOrAllocationOfBenefitPlansTax" abstract="false" name="OtherComprehensiveIncomeLossBeforeReclassificationsTransferOrAllocationOfBenefitPlansTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_OtherComprehensiveIncomeLossBeforeReclassificationsSpinOffRelatedAdjustments" abstract="false" name="OtherComprehensiveIncomeLossBeforeReclassificationsSpinOffRelatedAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_TreasuryStockValueExcludingCommissionFeesAndExciseTaxes" abstract="false" name="TreasuryStockValueExcludingCommissionFeesAndExciseTaxes" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_WeightedAverageContractualTermAbstract" abstract="true" name="WeightedAverageContractualTermAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gev_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingNumber" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingNumber" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="gev_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingWeightedAverageGrantDateFairValue" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingWeightedAverageGrantDateFairValue" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="gev_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingWeightedAverageRemainingContractualTerm" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingWeightedAverageRemainingContractualTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gev_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingAggregateIntrinsicValue" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToVestOutstandingAggregateIntrinsicValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ShareBasedCompensationArrangementByShareBasedPaymentAwardExercisedAndVestedInPeriodIntrinsicValue" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardExercisedAndVestedInPeriodIntrinsicValue" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_FinancialServicesBusinessMember" abstract="true" name="FinancialServicesBusinessMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_GainLossOnPurchaseAndDispositionOfBusinessInterests" abstract="false" name="GainLossOnPurchaseAndDispositionOfBusinessInterests" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_LicensingIncomeNonoperating" abstract="false" name="LicensingIncomeNonoperating" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_OtherItemsIncomeExpenseNet" abstract="false" name="OtherItemsIncomeExpenseNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_LoansAndOtherReceivablesFairValueDisclosure" abstract="false" name="LoansAndOtherReceivablesFairValueDisclosure" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_GuaranteesCreditSupportAgreementMember" abstract="true" name="GuaranteesCreditSupportAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_IndemnificationAgreementRestrictedToLegalMattersMember" abstract="true" name="IndemnificationAgreementRestrictedToLegalMattersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_UnsecuredRevolvingCreditFacilityMember" abstract="true" name="UnsecuredRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_TradeFinanceFacilityMember" abstract="true" name="TradeFinanceFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_AccruedEnvironmentalLossContingenciesAndWorkerExposureClaimsNoncurrent" abstract="false" name="AccruedEnvironmentalLossContingenciesAndWorkerExposureClaimsNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_EnvironmentalRemediationExpenseStatementOfIncomeOrComprehensiveIncomeExtensibleEnumerationNotDisclosedFlag" abstract="false" name="EnvironmentalRemediationExpenseStatementOfIncomeOrComprehensiveIncomeExtensibleEnumerationNotDisclosedFlag" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gev_StandardProductWarrantyAccrualOtherIncreaseDecrease" abstract="false" name="StandardProductWarrantyAccrualOtherIncreaseDecrease" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_A2025RestructuringPlanMember" abstract="true" name="A2025RestructuringPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_WindAndPowerBusinessRestructuringProgramMember" abstract="true" name="WindAndPowerBusinessRestructuringProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_RestructuringAndRelatedCostExpectedCostIncurredPeriod" abstract="false" name="RestructuringAndRelatedCostExpectedCostIncurredPeriod" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="gev_RestructuringAndRelatedCostExpectedSavings" abstract="false" name="RestructuringAndRelatedCostExpectedSavings" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_AcquisitionAndDispositionCostsAndOtherMember" abstract="true" name="AcquisitionAndDispositionCostsAndOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_NonCashAssetImpairmentAcceleratedDepreciationAndOtherChargesMember" abstract="true" name="NonCashAssetImpairmentAcceleratedDepreciationAndOtherChargesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_RestructuringIncurredCostStatementOfIncomeOrComprehensiveIncomeExtensibleEnumerationNotDisclosedFlag" abstract="false" name="RestructuringIncurredCostStatementOfIncomeOrComprehensiveIncomeExtensibleEnumerationNotDisclosedFlag" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="gev_OperatingSegmentsExcludingIntersegmentEliminationMember" abstract="true" name="OperatingSegmentsExcludingIntersegmentEliminationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_GasPowerMember" abstract="true" name="GasPowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_NuclearPowerMember" abstract="true" name="NuclearPowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_SteamPowerMember" abstract="true" name="SteamPowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_OnshoreWindMember" abstract="true" name="OnshoreWindMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_OffshoreWindMember" abstract="true" name="OffshoreWindMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_LMWindPowerMember" abstract="true" name="LMWindPowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_GridSolutionsMember" abstract="true" name="GridSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_PowerConversionAndStorageMember" abstract="true" name="PowerConversionAndStorageMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_ElectrificationSoftwareMember" abstract="true" name="ElectrificationSoftwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_CorporateAndEliminationsMember" abstract="true" name="CorporateAndEliminationsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_SellingGeneralAndAdministrativeExpenseAdjusted" abstract="false" name="SellingGeneralAndAdministrativeExpenseAdjusted" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_ResearchAndDevelopmentExpenseAdjusted" abstract="false" name="ResearchAndDevelopmentExpenseAdjusted" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_IncomeLossFromContinuingOperationsBeforeIncomeTaxesInterestAndDebtExpenseAndOtherCharges" abstract="false" name="IncomeLossFromContinuingOperationsBeforeIncomeTaxesInterestAndDebtExpenseAndOtherCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_BenefitIncomeNonoperating" abstract="false" name="BenefitIncomeNonoperating" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_DepreciationDepletionAndAmortizationIncludingImpairments" abstract="false" name="DepreciationDepletionAndAmortizationIncludingImpairments" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="gev_AmericasExcludingU.S.Member" abstract="true" name="AmericasExcludingU.S.Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="gev_MiddleEastAndAfricaMember" abstract="true" name="MiddleEastAndAfricaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+</xs:schema>

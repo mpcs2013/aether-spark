@@ -1,0 +1,895 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:fox="http://www.foxcorporation.com/20260630" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.foxcorporation.com/20260630">
+  <xs:import namespace="http://fasb.org/srt/2026" schemaLocation="https://xbrl.fasb.org/srt/2026/elts/srt-2026.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2026" schemaLocation="https://xbrl.fasb.org/us-gaap/2026/elts/us-gaap-2026.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2026" schemaLocation="https://xbrl.sec.gov/country/2026/country-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/cyd-af-sub/2026" schemaLocation="https://xbrl.sec.gov/cyd/2026/cyd-af-sub-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2026" schemaLocation="https://xbrl.sec.gov/dei/2026/dei-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2026" schemaLocation="https://xbrl.sec.gov/ecd/2026/ecd-2026.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="Cover" roleURI="http://www.foxcorporation.com/role/Cover">
+        <link:definition>0000001 - Document - Cover</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AuditInformation" roleURI="http://www.foxcorporation.com/role/AuditInformation">
+        <link:definition>0000002 - Document - Audit Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFOPERATIONS" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDSTATEMENTSOFOPERATIONS">
+        <link:definition>9952151 - Statement - CONSOLIDATED STATEMENTS OF OPERATIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME">
+        <link:definition>9952152 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMEParenthetical" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMEParenthetical">
+        <link:definition>9952153 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETS" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDBALANCESHEETS">
+        <link:definition>9952154 - Statement - CONSOLIDATED BALANCE SHEETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETSParenthetical" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDBALANCESHEETSParenthetical">
+        <link:definition>9952155 - Statement - CONSOLIDATED BALANCE SHEETS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>9952156 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFEQUITY" roleURI="http://www.foxcorporation.com/role/CONSOLIDATEDSTATEMENTSOFEQUITY">
+        <link:definition>9952157 - Statement - CONSOLIDATED STATEMENTS OF EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DescriptionofBusinessandBasisofPresentation" roleURI="http://www.foxcorporation.com/role/DescriptionofBusinessandBasisofPresentation">
+        <link:definition>9952158 - Disclosure - Description of Business and Basis of Presentation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPolicies" roleURI="http://www.foxcorporation.com/role/SummaryofSignificantAccountingPolicies">
+        <link:definition>9952159 - Disclosure - Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionsDisposalsandOtherTransactions" roleURI="http://www.foxcorporation.com/role/AcquisitionsDisposalsandOtherTransactions">
+        <link:definition>9952160 - Disclosure - Acquisitions, Disposals and Other Transactions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringImpairmentandOtherCorporateMatters" roleURI="http://www.foxcorporation.com/role/RestructuringImpairmentandOtherCorporateMatters">
+        <link:definition>9952161 - Disclosure - Restructuring, Impairment and Other Corporate Matters</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNet" roleURI="http://www.foxcorporation.com/role/InventoriesNet">
+        <link:definition>9952162 - Disclosure - Inventories, Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValue" roleURI="http://www.foxcorporation.com/role/FairValue">
+        <link:definition>9952163 - Disclosure - Fair Value</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyandEquipmentNet" roleURI="http://www.foxcorporation.com/role/PropertyandEquipmentNet">
+        <link:definition>9952164 - Disclosure - Property and Equipment, Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNet" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNet">
+        <link:definition>9952165 - Disclosure - Goodwill and Intangible Assets, Net</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Borrowings" roleURI="http://www.foxcorporation.com/role/Borrowings">
+        <link:definition>9952166 - Disclosure - Borrowings</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Leases" roleURI="http://www.foxcorporation.com/role/Leases">
+        <link:definition>9952167 - Disclosure - Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquity" roleURI="http://www.foxcorporation.com/role/StockholdersEquity">
+        <link:definition>9952168 - Disclosure - Stockholders' Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensation" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensation">
+        <link:definition>9952169 - Disclosure - Equity-Based Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactions" roleURI="http://www.foxcorporation.com/role/RelatedPartyTransactions">
+        <link:definition>9952170 - Disclosure - Related Party Transactions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingencies" roleURI="http://www.foxcorporation.com/role/CommitmentsandContingencies">
+        <link:definition>9952171 - Disclosure - Commitments and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefits" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefits">
+        <link:definition>9952172 - Disclosure - Pension and Other Postretirement Benefits</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxes" roleURI="http://www.foxcorporation.com/role/IncomeTaxes">
+        <link:definition>9952173 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformation" roleURI="http://www.foxcorporation.com/role/SegmentInformation">
+        <link:definition>9952174 - Disclosure - Segment Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShare" roleURI="http://www.foxcorporation.com/role/EarningsPerShare">
+        <link:definition>9952175 - Disclosure - Earnings Per Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ValuationandQualifyingAccounts" roleURI="http://www.foxcorporation.com/role/ValuationandQualifyingAccounts">
+        <link:definition>9952176 - Disclosure - Valuation and Qualifying Accounts</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformation" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformation">
+        <link:definition>9952177 - Disclosure - Additional Financial Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEvents" roleURI="http://www.foxcorporation.com/role/SubsequentEvents">
+        <link:definition>9952178 - Disclosure - Subsequent Events</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.foxcorporation.com/role/SummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>9955511 - Disclosure - Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesTables" roleURI="http://www.foxcorporation.com/role/SummaryofSignificantAccountingPoliciesTables">
+        <link:definition>9955512 - Disclosure - Summary of Significant Accounting Policies (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringImpairmentandOtherCorporateMattersTables" roleURI="http://www.foxcorporation.com/role/RestructuringImpairmentandOtherCorporateMattersTables">
+        <link:definition>9955513 - Disclosure - Restructuring, Impairment and Other Corporate Matters (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetTables" roleURI="http://www.foxcorporation.com/role/InventoriesNetTables">
+        <link:definition>9955514 - Disclosure - Inventories, Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueTables" roleURI="http://www.foxcorporation.com/role/FairValueTables">
+        <link:definition>9955515 - Disclosure - Fair Value (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyandEquipmentNetTables" roleURI="http://www.foxcorporation.com/role/PropertyandEquipmentNetTables">
+        <link:definition>9955516 - Disclosure - Property and Equipment, Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNetTables" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNetTables">
+        <link:definition>9955517 - Disclosure - Goodwill and Intangible Assets, Net (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsTables" roleURI="http://www.foxcorporation.com/role/BorrowingsTables">
+        <link:definition>9955518 - Disclosure - Borrowings (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesTables" roleURI="http://www.foxcorporation.com/role/LeasesTables">
+        <link:definition>9955519 - Disclosure - Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTables" roleURI="http://www.foxcorporation.com/role/StockholdersEquityTables">
+        <link:definition>9955520 - Disclosure - Stockholders' Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationTables" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationTables">
+        <link:definition>9955521 - Disclosure - Equity-Based Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesTables" roleURI="http://www.foxcorporation.com/role/CommitmentsandContingenciesTables">
+        <link:definition>9955522 - Disclosure - Commitments and Contingencies (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsTables" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsTables">
+        <link:definition>9955523 - Disclosure - Pension and Other Postretirement Benefits (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesTables" roleURI="http://www.foxcorporation.com/role/IncomeTaxesTables">
+        <link:definition>9955524 - Disclosure - Income Taxes (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationTables" roleURI="http://www.foxcorporation.com/role/SegmentInformationTables">
+        <link:definition>9955525 - Disclosure - Segment Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareTables" roleURI="http://www.foxcorporation.com/role/EarningsPerShareTables">
+        <link:definition>9955526 - Disclosure - Earnings Per Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ValuationandQualifyingAccountsTables" roleURI="http://www.foxcorporation.com/role/ValuationandQualifyingAccountsTables">
+        <link:definition>9955527 - Disclosure - Valuation and Qualifying Accounts (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationTables" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationTables">
+        <link:definition>9955528 - Disclosure - Additional Financial Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesScheduleofReceivablesNetDetails" roleURI="http://www.foxcorporation.com/role/SummaryofSignificantAccountingPoliciesScheduleofReceivablesNetDetails">
+        <link:definition>9955529 - Disclosure - Summary of Significant Accounting Policies - Schedule of Receivables, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesNarrativeDetails" roleURI="http://www.foxcorporation.com/role/SummaryofSignificantAccountingPoliciesNarrativeDetails">
+        <link:definition>9955530 - Disclosure - Summary of Significant Accounting Policies - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionsDisposalsandOtherTransactionsDetails" roleURI="http://www.foxcorporation.com/role/AcquisitionsDisposalsandOtherTransactionsDetails">
+        <link:definition>9955531 - Disclosure - Acquisitions, Disposals and Other Transactions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringImpairmentandOtherCorporateMattersScheduleofComponentsofRestructuringImpairmentandOtherCorporateMattersDetails" roleURI="http://www.foxcorporation.com/role/RestructuringImpairmentandOtherCorporateMattersScheduleofComponentsofRestructuringImpairmentandOtherCorporateMattersDetails">
+        <link:definition>9955532 - Disclosure - Restructuring, Impairment and Other Corporate Matters - Schedule of Components of Restructuring Impairment and Other Corporate Matters (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringImpairmentandOtherCorporateMattersScheduleofChangesinRestructuringProgramLiabilitiesDetails" roleURI="http://www.foxcorporation.com/role/RestructuringImpairmentandOtherCorporateMattersScheduleofChangesinRestructuringProgramLiabilitiesDetails">
+        <link:definition>9955533 - Disclosure - Restructuring, Impairment and Other Corporate Matters - Schedule of Changes in Restructuring Program Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetScheduleofInventoriesNetDetails" roleURI="http://www.foxcorporation.com/role/InventoriesNetScheduleofInventoriesNetDetails">
+        <link:definition>9955534 - Disclosure - Inventories, Net - Schedule of Inventories, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetScheduleofInventoriesNetDetails_1" roleURI="http://www.foxcorporation.com/role/InventoriesNetScheduleofInventoriesNetDetails_1">
+        <link:definition>9955534 - Disclosure - Inventories, Net - Schedule of Inventories, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetScheduleofAmortizationDetails" roleURI="http://www.foxcorporation.com/role/InventoriesNetScheduleofAmortizationDetails">
+        <link:definition>9955535 - Disclosure - Inventories, Net - Schedule of Amortization (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetScheduleofEstimatedAmortizationExpenseDetails" roleURI="http://www.foxcorporation.com/role/InventoriesNetScheduleofEstimatedAmortizationExpenseDetails">
+        <link:definition>9955536 - Disclosure - Inventories, Net - Schedule of Estimated Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetNarrativeDetails" roleURI="http://www.foxcorporation.com/role/InventoriesNetNarrativeDetails">
+        <link:definition>9955537 - Disclosure - Inventories, Net - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesNetNarrativeDetails_1" roleURI="http://www.foxcorporation.com/role/InventoriesNetNarrativeDetails_1">
+        <link:definition>9955537 - Disclosure - Inventories, Net - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueScheduleofFinancialAssetsandLiabilitiesCarriedatFairValueonaRecurringBasisDetails" roleURI="http://www.foxcorporation.com/role/FairValueScheduleofFinancialAssetsandLiabilitiesCarriedatFairValueonaRecurringBasisDetails">
+        <link:definition>9955538 - Disclosure - Fair Value - Schedule of Financial Assets and Liabilities Carried at Fair Value on a Recurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueNarrativeDetails" roleURI="http://www.foxcorporation.com/role/FairValueNarrativeDetails">
+        <link:definition>9955539 - Disclosure - Fair Value - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueScheduleofBorrowingsDetails" roleURI="http://www.foxcorporation.com/role/FairValueScheduleofBorrowingsDetails">
+        <link:definition>9955540 - Disclosure - Fair Value - Schedule of Borrowings (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyandEquipmentNetScheduleofPropertyandEquipmentNetDetails" roleURI="http://www.foxcorporation.com/role/PropertyandEquipmentNetScheduleofPropertyandEquipmentNetDetails">
+        <link:definition>9955541 - Disclosure - Property and Equipment, Net - Schedule of Property and Equipment, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PropertyandEquipmentNetNarrativeDetails" roleURI="http://www.foxcorporation.com/role/PropertyandEquipmentNetNarrativeDetails">
+        <link:definition>9955542 - Disclosure - Property and Equipment, Net - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNetScheduleofCarryingValueofGoodwillbySegmentDetails" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNetScheduleofCarryingValueofGoodwillbySegmentDetails">
+        <link:definition>9955543 - Disclosure - Goodwill and Intangible Assets, Net - Schedule of Carrying Value of Goodwill, by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNetNarrativeDetails" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNetNarrativeDetails">
+        <link:definition>9955544 - Disclosure - Goodwill and Intangible Assets, Net - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNetScheduleofChangesinCarryingValuesofIntangibleAssetsandRelatedAccumulatedAmortizationDetails" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNetScheduleofChangesinCarryingValuesofIntangibleAssetsandRelatedAccumulatedAmortizationDetails">
+        <link:definition>9955545 - Disclosure - Goodwill and Intangible Assets, Net - Schedule of Changes in Carrying Values of Intangible Assets and Related Accumulated Amortization (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillandIntangibleAssetsNetScheduleofFiniteLivedIntangibleAssetsEstimatedAmortizationExpenseDetails" roleURI="http://www.foxcorporation.com/role/GoodwillandIntangibleAssetsNetScheduleofFiniteLivedIntangibleAssetsEstimatedAmortizationExpenseDetails">
+        <link:definition>9955546 - Disclosure - Goodwill and Intangible Assets, Net - Schedule of Finite-Lived Intangible Assets, Estimated Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsNarrativeDetails" roleURI="http://www.foxcorporation.com/role/BorrowingsNarrativeDetails">
+        <link:definition>9955547 - Disclosure - Borrowings - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsScheduleofSeniorNotesDetails" roleURI="http://www.foxcorporation.com/role/BorrowingsScheduleofSeniorNotesDetails">
+        <link:definition>9955548 - Disclosure - Borrowings - Schedule of Senior Notes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofOperatingLeaseComponentsofBalanceSheetandOtherSupplementalInformationDetails" roleURI="http://www.foxcorporation.com/role/LeasesScheduleofOperatingLeaseComponentsofBalanceSheetandOtherSupplementalInformationDetails">
+        <link:definition>9955549 - Disclosure - Leases - Schedule of Operating Lease Components of Balance Sheet and Other Supplemental Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofLeaseCostsandSupplementalCashFlowsInformationDetails" roleURI="http://www.foxcorporation.com/role/LeasesScheduleofLeaseCostsandSupplementalCashFlowsInformationDetails">
+        <link:definition>9955550 - Disclosure - Leases - Schedule of Lease Costs and Supplemental Cash Flows Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofOperatingLeaseLiabilitiesDetails" roleURI="http://www.foxcorporation.com/role/LeasesScheduleofOperatingLeaseLiabilitiesDetails">
+        <link:definition>9955551 - Disclosure - Leases - Schedule of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofOperatingLeaseLiabilitiesDetails_1" roleURI="http://www.foxcorporation.com/role/LeasesScheduleofOperatingLeaseLiabilitiesDetails_1">
+        <link:definition>9955551 - Disclosure - Leases - Schedule of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesNarrativeDetails" roleURI="http://www.foxcorporation.com/role/LeasesNarrativeDetails">
+        <link:definition>9955552 - Disclosure - Leases - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityNarrativeDetails" roleURI="http://www.foxcorporation.com/role/StockholdersEquityNarrativeDetails">
+        <link:definition>9955553 - Disclosure - Stockholders' Equity - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofRepurchasesofCommonStockDetails" roleURI="http://www.foxcorporation.com/role/StockholdersEquityScheduleofRepurchasesofCommonStockDetails">
+        <link:definition>9955554 - Disclosure - Stockholders' Equity - Schedule of Repurchases of Common Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofDividendsDeclaredandPaidDetails" roleURI="http://www.foxcorporation.com/role/StockholdersEquityScheduleofDividendsDeclaredandPaidDetails">
+        <link:definition>9955555 - Disclosure - Stockholders' Equity - Schedule of Dividends Declared and Paid (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofOtherComprehensiveLossIncomeDetails" roleURI="http://www.foxcorporation.com/role/StockholdersEquityScheduleofOtherComprehensiveLossIncomeDetails">
+        <link:definition>9955556 - Disclosure - Stockholders' Equity - Schedule of Other Comprehensive (Loss) Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofOtherComprehensiveLossIncomeDetails_1" roleURI="http://www.foxcorporation.com/role/StockholdersEquityScheduleofOtherComprehensiveLossIncomeDetails_1">
+        <link:definition>9955556 - Disclosure - Stockholders' Equity - Schedule of Other Comprehensive (Loss) Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofComponentsofAccumulatedOtherComprehensiveLossIncomeNetofTaxDetails" roleURI="http://www.foxcorporation.com/role/StockholdersEquityScheduleofComponentsofAccumulatedOtherComprehensiveLossIncomeNetofTaxDetails">
+        <link:definition>9955557 - Disclosure - Stockholders' Equity - Schedule of Components of Accumulated Other Comprehensive (Loss) Income, Net of Tax (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationNarrativeDetails" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationNarrativeDetails">
+        <link:definition>9955558 - Disclosure - Equity-Based Compensation - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationScheduleofRestrictedStockUnitsandTargetPerformanceStockUnitsGrantedtobeSettledinStockDetails" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationScheduleofRestrictedStockUnitsandTargetPerformanceStockUnitsGrantedtobeSettledinStockDetails">
+        <link:definition>9955559 - Disclosure - Equity-Based Compensation - Schedule of Restricted Stock Units and Target Performance Stock Units Granted to be Settled in Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationScheduleofStockOptionsandPSOsGrantedunderSAPDetails" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationScheduleofStockOptionsandPSOsGrantedunderSAPDetails">
+        <link:definition>9955560 - Disclosure - Equity-Based Compensation - Schedule of Stock Options and PSOs Granted under SAP (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationScheduleofWeightedAverageAssumptionsUsedforEstimatedFairValueofPSOandStockOptionGrantsDetails" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationScheduleofWeightedAverageAssumptionsUsedforEstimatedFairValueofPSOandStockOptionGrantsDetails">
+        <link:definition>9955561 - Disclosure - Equity-Based Compensation - Schedule of Weighted Average Assumptions Used for Estimated Fair Value of PSO and Stock Option Grants (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityBasedCompensationScheduleofEquityBasedCompensationDetails" roleURI="http://www.foxcorporation.com/role/EquityBasedCompensationScheduleofEquityBasedCompensationDetails">
+        <link:definition>9955562 - Disclosure - Equity-Based Compensation - Schedule of Equity-Based Compensation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsDetails" roleURI="http://www.foxcorporation.com/role/RelatedPartyTransactionsDetails">
+        <link:definition>9955563 - Disclosure - Related Party Transactions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesScheduleofCommitmentsDetails" roleURI="http://www.foxcorporation.com/role/CommitmentsandContingenciesScheduleofCommitmentsDetails">
+        <link:definition>9955564 - Disclosure - Commitments and Contingencies - Schedule of Commitments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesNarrativeDetails" roleURI="http://www.foxcorporation.com/role/CommitmentsandContingenciesNarrativeDetails">
+        <link:definition>9955565 - Disclosure - Commitments and Contingencies - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofProjectedBenefitObligationChangesinFairValueofPlanAssetsandFundedStatusDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofProjectedBenefitObligationChangesinFairValueofPlanAssetsandFundedStatusDetails">
+        <link:definition>9955566 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Projected Benefit Obligation, Changes in Fair Value of Plan Assets and Funded Status (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofAmountsRecognizedinBalanceSheetsDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofAmountsRecognizedinBalanceSheetsDetails">
+        <link:definition>9955567 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Amounts Recognized in Balance Sheets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofAmountsRecognizedinAccumulatedOtherComprehensiveLossDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofAmountsRecognizedinAccumulatedOtherComprehensiveLossDetails">
+        <link:definition>9955568 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Amounts Recognized in Accumulated Other Comprehensive Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsNarrativeDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsNarrativeDetails">
+        <link:definition>9955569 - Disclosure - Pension and Other Postretirement Benefits - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofFundedandUnfundedPensionPlansDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofFundedandUnfundedPensionPlansDetails">
+        <link:definition>9955570 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Funded and Unfunded Pension Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofComponentsofPeriodicBenefitCostsDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofComponentsofPeriodicBenefitCostsDetails">
+        <link:definition>9955571 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Components of Periodic Benefit Costs (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofAssumptionsUsedDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofAssumptionsUsedDetails">
+        <link:definition>9955572 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Assumptions Used (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofHealthCareCostTrendRatesDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofHealthCareCostTrendRatesDetails">
+        <link:definition>9955573 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Health Care Cost Trend Rates (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofExpectedEstimatedBenefitPaymentsDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofExpectedEstimatedBenefitPaymentsDetails">
+        <link:definition>9955574 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Expected Estimated Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofPlanAssetsandGrantorTrustAssetsByLevelDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofPlanAssetsandGrantorTrustAssetsByLevelDetails">
+        <link:definition>9955575 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Plan Assets and Grantor Trust Assets By Level (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionandOtherPostretirementBenefitsScheduleofWeightedAverageAssetAllocationsbyAssetCategoryDetails" roleURI="http://www.foxcorporation.com/role/PensionandOtherPostretirementBenefitsScheduleofWeightedAverageAssetAllocationsbyAssetCategoryDetails">
+        <link:definition>9955576 - Disclosure - Pension and Other Postretirement Benefits - Schedule of Weighted Average Asset Allocations by Asset Category (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofIncomeBeforeTaxExpensebyUSandForeignJurisdictionsDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesScheduleofIncomeBeforeTaxExpensebyUSandForeignJurisdictionsDetails">
+        <link:definition>9955577 - Disclosure - Income Taxes - Schedule of Income Before Tax Expense by U.S. and Foreign Jurisdictions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofComponentsofProvisionforIncomeTaxesDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesScheduleofComponentsofProvisionforIncomeTaxesDetails">
+        <link:definition>9955578 - Disclosure - Income Taxes - Schedule of Components of Provision for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofEffectiveIncomeTaxRateReconciliationDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesScheduleofEffectiveIncomeTaxRateReconciliationDetails">
+        <link:definition>9955579 - Disclosure - Income Taxes - Schedule of Effective Income Tax Rate Reconciliation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofDeferredTaxAssetsLiabilitiesDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesScheduleofDeferredTaxAssetsLiabilitiesDetails">
+        <link:definition>9955580 - Disclosure - Income Taxes - Schedule of Deferred Tax Assets (Liabilities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesNarrativeDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesNarrativeDetails">
+        <link:definition>9955581 - Disclosure - Income Taxes - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesScheduleofUncertainTaxPositionsDetails" roleURI="http://www.foxcorporation.com/role/IncomeTaxesScheduleofUncertainTaxPositionsDetails">
+        <link:definition>9955582 - Disclosure - Income Taxes - Schedule of Uncertain Tax Positions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationNarrativeDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationNarrativeDetails">
+        <link:definition>9955583 - Disclosure - Segment Information - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofRevenuesandSegmentEBITDAfromSegmentstoConsolidatedDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationScheduleofRevenuesandSegmentEBITDAfromSegmentstoConsolidatedDetails">
+        <link:definition>9955584 - Disclosure - Segment Information - Schedule of Revenues and Segment EBITDA from Segments to Consolidated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationReconciliationofRevenuestoSegmentEBITDADetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationReconciliationofRevenuestoSegmentEBITDADetails">
+        <link:definition>9955585 - Disclosure - Segment Information - Reconciliation of Revenues to Segment EBITDA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofRevenuesbySegmentbyComponenttoConsolidatedDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationScheduleofRevenuesbySegmentbyComponenttoConsolidatedDetails">
+        <link:definition>9955586 - Disclosure - Segment Information - Schedule of Revenues by Segment by Component to Consolidated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofReconciliationofDepreciationandAmortizationfromSegmentstoConsolidatedDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationScheduleofReconciliationofDepreciationandAmortizationfromSegmentstoConsolidatedDetails">
+        <link:definition>9955587 - Disclosure - Segment Information - Schedule of Reconciliation of Depreciation and Amortization from Segments to Consolidated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofReconciliationofAssetsfromSegmentstoConsolidatedDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationScheduleofReconciliationofAssetsfromSegmentstoConsolidatedDetails">
+        <link:definition>9955588 - Disclosure - Segment Information - Schedule of Reconciliation of Assets from Segments to Consolidated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofReconciliationofGoodwillandIntangibleAssetsNetfromSegmentstoConsolidatedDetails" roleURI="http://www.foxcorporation.com/role/SegmentInformationScheduleofReconciliationofGoodwillandIntangibleAssetsNetfromSegmentstoConsolidatedDetails">
+        <link:definition>9955589 - Disclosure - Segment Information - Schedule of Reconciliation of Goodwill and Intangible Assets, Net from Segments to Consolidated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareDetails" roleURI="http://www.foxcorporation.com/role/EarningsPerShareDetails">
+        <link:definition>9955590 - Disclosure - Earnings Per Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ValuationandQualifyingAccountsDetails" roleURI="http://www.foxcorporation.com/role/ValuationandQualifyingAccountsDetails">
+        <link:definition>9955591 - Disclosure - Valuation and Qualifying Accounts (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofInterestExpenseNetDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofInterestExpenseNetDetails">
+        <link:definition>9955592 - Disclosure - Additional Financial Information - Schedule of Interest Expense, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofComponentsofOtherNetDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofComponentsofOtherNetDetails">
+        <link:definition>9955593 - Disclosure - Additional Financial Information - Schedule of Components of Other, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofComponentsofOtherNoncurrentAssetsDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofComponentsofOtherNoncurrentAssetsDetails">
+        <link:definition>9955594 - Disclosure - Additional Financial Information - Schedule of Components of Other Non-current Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofComponentsofAccountsPayableAccruedExpensesandOtherCurrentLiabilitiesDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofComponentsofAccountsPayableAccruedExpensesandOtherCurrentLiabilitiesDetails">
+        <link:definition>9955595 - Disclosure - Additional Financial Information - Schedule of Components of Accounts Payable, Accrued Expenses and Other Current Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofComponentsofOtherLiabilitiesDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofComponentsofOtherLiabilitiesDetails">
+        <link:definition>9955596 - Disclosure - Additional Financial Information - Schedule of Components of Other Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofChangesinRedeemableNoncontrollingInterestsDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofChangesinRedeemableNoncontrollingInterestsDetails">
+        <link:definition>9955597 - Disclosure - Additional Financial Information - Schedule of Changes in Redeemable Noncontrolling Interests (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationNarrativeDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationNarrativeDetails">
+        <link:definition>9955598 - Disclosure - Additional Financial Information - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationNarrativeDetails_1" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationNarrativeDetails_1">
+        <link:definition>9955598 - Disclosure - Additional Financial Information - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AdditionalFinancialInformationScheduleofSupplementalInformationDetails" roleURI="http://www.foxcorporation.com/role/AdditionalFinancialInformationScheduleofSupplementalInformationDetails">
+        <link:definition>9955599 - Disclosure - Additional Financial Information - Schedule of Supplemental Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEventsDetails" roleURI="http://www.foxcorporation.com/role/SubsequentEventsDetails">
+        <link:definition>9955600 - Disclosure - Subsequent Events (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="fox_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_OtherComprehensiveIncomeLossDefinedBenefitPlanForeignCurrencyTransactionAndTranslationAndAfterReclassificationAdjustmentAfterTax" abstract="false" name="OtherComprehensiveIncomeLossDefinedBenefitPlanForeignCurrencyTransactionAndTranslationAndAfterReclassificationAdjustmentAfterTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_InventoriesNetOfProgrammingPayable" abstract="false" name="InventoriesNetOfProgrammingPayable" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_RedeemableNoncontrollingInterestPolicyPolicyTextBlock" abstract="false" name="RedeemableNoncontrollingInterestPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfInventoriesNetTableTextBlock" abstract="false" name="ScheduleOfInventoriesNetTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfInventoriesAggregateAmortizationExpenseTableTextBlock" abstract="false" name="ScheduleOfInventoriesAggregateAmortizationExpenseTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfAssetsAndLiabilitiesLesseeTableTextBlock" abstract="false" name="ScheduleOfAssetsAndLiabilitiesLesseeTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfAccumulatedAndProjectedBenefitObligationsAndFairValueOfPlanAssetsForFundedAndUnfundedPensionPlansTableTextBlock" abstract="false" name="ScheduleOfAccumulatedAndProjectedBenefitObligationsAndFairValueOfPlanAssetsForFundedAndUnfundedPensionPlansTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfAllocationOfPlanAssetsAndGrantorTrustAssetsTableTextBlock" abstract="false" name="ScheduleOfAllocationOfPlanAssetsAndGrantorTrustAssetsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ScheduleOfWeightedAverageAssetAllocationsByAssetCategoryTableTextBlock" abstract="false" name="ScheduleOfWeightedAverageAssetAllocationsByAssetCategoryTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_ReconciliationOfRevenueAndSegmentEBITDAFromSegmentsToConsolidatedTableTextBlock" abstract="false" name="ReconciliationOfRevenueAndSegmentEBITDAFromSegmentsToConsolidatedTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="fox_SummaryOfSignificantAccountingPoliciesTable" abstract="true" name="SummaryOfSignificantAccountingPoliciesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="fox_FCCLicensesMember" abstract="true" name="FCCLicensesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_SummaryOfSignificantAccountingPoliciesLineItems" abstract="true" name="SummaryOfSignificantAccountingPoliciesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_IndefiniteLivedIntangibleAssetsPercentageOfFairValueInExcessOfCarryingAmount" abstract="false" name="IndefiniteLivedIntangibleAssetsPercentageOfFairValueInExcessOfCarryingAmount" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_IndefiniteLivedIntangibleAssetsMeasurementInputIncreaseDecreaseForSensitivityAnalysisPercent" abstract="false" name="IndefiniteLivedIntangibleAssetsMeasurementInputIncreaseDecreaseForSensitivityAnalysisPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_IndefiniteLivedIntangibleAssetsMeasurementInputIncreaseDecreaseForSensitivityAnalysisAmountOfFairValueLessThanCarryingAmount" abstract="false" name="IndefiniteLivedIntangibleAssetsMeasurementInputIncreaseDecreaseForSensitivityAnalysisAmountOfFairValueLessThanCarryingAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_RokuTVStreamingPlatformMember" abstract="true" name="RokuTVStreamingPlatformMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FullyCommittedBridgeFinancingMember" abstract="true" name="FullyCommittedBridgeFinancingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_SeniorUnsecuredBridgeFacilityMember" abstract="true" name="SeniorUnsecuredBridgeFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_TermLoanAgreementMember" abstract="true" name="TermLoanAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_UnitedStatesFootballLeagueMember" abstract="true" name="UnitedStatesFootballLeagueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_BusinessCombinationConsiderationTransferredCashPayablePerAcquireeShare" abstract="false" name="BusinessCombinationConsiderationTransferredCashPayablePerAcquireeShare" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="fox_BusinessCombinationConsiderationTransferredEquityInterestsIssuableEntitySharesIssuablePerAcquireeShare" abstract="false" name="BusinessCombinationConsiderationTransferredEquityInterestsIssuableEntitySharesIssuablePerAcquireeShare" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="fox_BusinessCombinationTerminationFeePayableUponChangeInBoardRecommendation" abstract="false" name="BusinessCombinationTerminationFeePayableUponChangeInBoardRecommendation" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_BusinessCombinationTerminationFeePayableUponFailureToObtainApproval" abstract="false" name="BusinessCombinationTerminationFeePayableUponFailureToObtainApproval" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_BusinessCombinationThirdPartyCostReimbursementPayableUponFailureToObtainApproval" abstract="false" name="BusinessCombinationThirdPartyCostReimbursementPayableUponFailureToObtainApproval" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_OtherCorporateMattersAbstract" abstract="true" name="OtherCorporateMattersAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_OperatingOtherIncomeExpense" abstract="false" name="OperatingOtherIncomeExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_RestructuringChargesAndOtherNet" abstract="false" name="RestructuringChargesAndOtherNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_RestructuringChargesNetOfLeaseTerminationCosts" abstract="false" name="RestructuringChargesNetOfLeaseTerminationCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_EntertainmentProgrammingRightsReleasedMember" abstract="true" name="EntertainmentProgrammingRightsReleasedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_EntertainmentProgrammingRightsInProcessOrOtherMember" abstract="true" name="EntertainmentProgrammingRightsInProcessOrOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesCapitalizedCost" abstract="false" name="EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesCapitalizedCost" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_InventoryCurrentAndNoncurrentNet" abstract="false" name="InventoryCurrentAndNoncurrentNet" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_OwnedProgrammingAbstract" abstract="true" name="OwnedProgrammingAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesAmortizationAndFilmMonetizedOnItsOwnAmortization" abstract="false" name="EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesAmortizationAndFilmMonetizedOnItsOwnAmortization" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearOne" abstract="false" name="EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearOne" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearTwo" abstract="false" name="EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearTwo" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearThree" abstract="false" name="EntertainmentLicenseAgreementForProgramMaterialIncludingSportsRightsAdvancesExpectedAmortizationAndFilmMonetizedOnItsOwnExpectedAmortizationYearThree" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_SportsProgrammingRightsAndEntertainmentProgrammingRightsMember" abstract="true" name="SportsProgrammingRightsAndEntertainmentProgrammingRightsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_TelevisionSegmentMember" abstract="true" name="TelevisionSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FanDuelMember" abstract="true" name="FanDuelMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_PercentageOfOwnershipInterestThatCanBeAcquiredInFuture" abstract="false" name="PercentageOfOwnershipInterestThatCanBeAcquiredInFuture" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_OptionTermToAcquireAnEquityInterest" abstract="false" name="OptionTermToAcquireAnEquityInterest" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="fox_CallOptionExercisePriceAnnualEscalator" abstract="false" name="CallOptionExercisePriceAnnualEscalator" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_LandBuildingAndMachineryMember" abstract="true" name="LandBuildingAndMachineryMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_BuildingsAndLeaseholdsImprovementsMember" abstract="true" name="BuildingsAndLeaseholdsImprovementsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_MachineryEquipmentAndSoftwareMember" abstract="true" name="MachineryEquipmentAndSoftwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_CorporateAndReconcilingItemsMember" abstract="true" name="CorporateAndReconcilingItemsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_CableNetworkProgrammingSegmentMember" abstract="true" name="CableNetworkProgrammingSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_ScheduleOfIntangibleAssetsTable" abstract="true" name="ScheduleOfIntangibleAssetsTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="fox_IntangibleAssetsLineItems" abstract="true" name="IntangibleAssetsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_IndefiniteLivedIntangibleAssetsImpairmentAndOther" abstract="false" name="IndefiniteLivedIntangibleAssetsImpairmentAndOther" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_AmortizationOfIntangibleAssetsIncludingAmortizationAndCurrencyTranslationAdjustment" abstract="false" name="AmortizationOfIntangibleAssetsIncludingAmortizationAndCurrencyTranslationAdjustment" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_TotalIntangibleAssetsNetRollForward" abstract="true" name="TotalIntangibleAssetsNetRollForward" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_IntangibleAssetsAcquired" abstract="false" name="IntangibleAssetsAcquired" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_TotalIntangibleAssetsNetAmortizationAndImpairmentIncludingCurrencyTranslationAdjustmentTotal" abstract="false" name="TotalIntangibleAssetsNetAmortizationAndImpairmentIncludingCurrencyTranslationAdjustmentTotal" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_SubLimitOnUnsecuredRevolvingCreditFacility" abstract="false" name="SubLimitOnUnsecuredRevolvingCreditFacility" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_LineOfCreditFacilityAccordionFeatureIncreaseLimit" abstract="false" name="LineOfCreditFacilityAccordionFeatureIncreaseLimit" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_MaturityExtensionNumberOfOneYearPeriods" abstract="false" name="MaturityExtensionNumberOfOneYearPeriods" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_DebtInstrumentRenewalPeriodTerm" abstract="false" name="DebtInstrumentRenewalPeriodTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="fox_DebtInstrumentMaturityPeriodFollowingClosingOfBusinessCombination" abstract="false" name="DebtInstrumentMaturityPeriodFollowingClosingOfBusinessCombination" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="fox_FourPointSevenZeroNinePercentDueTwoThousandTwentyNineMember" abstract="true" name="FourPointSevenZeroNinePercentDueTwoThousandTwentyNineMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_ThreePointFiveZeroPercentageDueTwoThousandThirtyMember" abstract="true" name="ThreePointFiveZeroPercentageDueTwoThousandThirtyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_SixPointFiveZeroPercentageDueTwoThousandThirtyThreeMember" abstract="true" name="SixPointFiveZeroPercentageDueTwoThousandThirtyThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FivePointFourSevenSixPercentDueTwoThousandThirtyNineMember" abstract="true" name="FivePointFourSevenSixPercentDueTwoThousandThirtyNineMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FivePointFiveSevenSixPercentDueTwoThousandFortyNineMember" abstract="true" name="FivePointFiveSevenSixPercentDueTwoThousandFortyNineMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_OtherSupplementalInformationLesseeAbstract" abstract="true" name="OtherSupplementalInformationLesseeAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_StockholdersEquityTable" abstract="true" name="StockholdersEquityTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="fox_CommonClassAAndBMember" abstract="true" name="CommonClassAAndBMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_SeriesCommonStockMember" abstract="true" name="SeriesCommonStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_AcceleratedShareRepurchaseMember" abstract="true" name="AcceleratedShareRepurchaseMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_A2025StockholdersAgreementMember" abstract="true" name="A2025StockholdersAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_MurdochIndividualsMember" abstract="true" name="MurdochIndividualsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_StockholdersEquityLineItems" abstract="true" name="StockholdersEquityLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_CommonStockNumberOfClasses" abstract="false" name="CommonStockNumberOfClasses" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_VotingRightsNumberOfVotes" abstract="false" name="VotingRightsNumberOfVotes" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_NumberOfHoldersOfShares" abstract="false" name="NumberOfHoldersOfShares" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_StockRepurchaseProgramAdditionalAuthorizedAmount" abstract="false" name="StockRepurchaseProgramAdditionalAuthorizedAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_AcceleratedShareRepurchasesInitialDeliveryOfSharesAsPercentageOfPaymentsMade" abstract="false" name="AcceleratedShareRepurchasesInitialDeliveryOfSharesAsPercentageOfPaymentsMade" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_StockRepurchaseProgramNumberOfTransactionsAccountedFor" abstract="false" name="StockRepurchaseProgramNumberOfTransactionsAccountedFor" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_OutstandingVotingPowerPercentage" abstract="false" name="OutstandingVotingPowerPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_PerformanceStockUnitsPSUsMember" abstract="true" name="PerformanceStockUnitsPSUsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_PerformanceBasedStockOptionsMember" abstract="true" name="PerformanceBasedStockOptionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_PayoutRangeOnStockBasedCompensationAwards" abstract="false" name="PayoutRangeOnStockBasedCompensationAwards" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="fox_RSUAndPSUMember" abstract="true" name="RSUAndPSUMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_AccountsPayableAndAccruedLiabilitiesCurrentAndOtherLiabilitiesNoncurrent" abstract="false" name="AccountsPayableAndAccruedLiabilitiesCurrentAndOtherLiabilitiesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_ContractualObligationFiscalYearMaturityTable" abstract="true" name="ContractualObligationFiscalYearMaturityTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="fox_LicensedProgrammingMember" abstract="true" name="LicensedProgrammingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_ContractualObligationFiscalYearMaturityLineItems" abstract="true" name="ContractualObligationFiscalYearMaturityLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_SmartmaticMember" abstract="true" name="SmartmaticMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_TubiLawsuitMember" abstract="true" name="TubiLawsuitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FuboLawsuitMember" abstract="true" name="FuboLawsuitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_DefendantsMember" abstract="true" name="DefendantsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_LossContingencyNumberOfIndividualsAppealed" abstract="false" name="LossContingencyNumberOfIndividualsAppealed" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_ReturnSeekingAssetsMember" abstract="true" name="ReturnSeekingAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_LiabilityHedgingAssetsMember" abstract="true" name="LiabilityHedgingAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_DirectPlansMember" abstract="true" name="DirectPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_DefinedBenefitPlanNetPeriodicBenefitCostBeforeSettlementLoss" abstract="false" name="DefinedBenefitPlanNetPeriodicBenefitCostBeforeSettlementLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_ServiceCostMember" abstract="true" name="ServiceCostMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_InterestCostMember" abstract="true" name="InterestCostMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_DefinedBenefitPlanFixedIncomeFundUsMember" abstract="true" name="DefinedBenefitPlanFixedIncomeFundUsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_DefinedBenefitPlanPartnershipInterestMember" abstract="true" name="DefinedBenefitPlanPartnershipInterestMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_GrantorTrustOtherMember" abstract="true" name="GrantorTrustOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_FixedIncomeSecuritiesIncludingCashMember" abstract="true" name="FixedIncomeSecuritiesIncludingCashMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_OtherMember" abstract="true" name="OtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_IncomeTaxDisclosureTable" abstract="true" name="IncomeTaxDisclosureTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="fox_SeparationAndDistributionAgreementMember" abstract="true" name="SeparationAndDistributionAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_IncomeTaxDisclosureLineItems" abstract="true" name="IncomeTaxDisclosureLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="fox_DeferredTaxAssetsBasisDifference" abstract="false" name="DeferredTaxAssetsBasisDifference" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_DeferredTaxAssetsOperatingLeaseLiability" abstract="false" name="DeferredTaxAssetsOperatingLeaseLiability" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_DeferredTaxAssetSportsRightsContracts" abstract="false" name="DeferredTaxAssetSportsRightsContracts" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_DeferredTaxLiabilitiesAccruedLiabilities" abstract="false" name="DeferredTaxLiabilitiesAccruedLiabilities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_DeferredTaxAssetsLiabilitiesNetBeforeValuationAllowance" abstract="false" name="DeferredTaxAssetsLiabilitiesNetBeforeValuationAllowance" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_EstimatedTaxLiabilityIncludedInTransactionTaxPaid" abstract="false" name="EstimatedTaxLiabilityIncludedInTransactionTaxPaid" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_FoxNetworkMember" abstract="true" name="FoxNetworkMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_MyNetworkTelevisionMember" abstract="true" name="MyNetworkTelevisionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_NumberOfTelevisionStations" abstract="false" name="NumberOfTelevisionStations" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_NumberOfDuopolies" abstract="false" name="NumberOfDuopolies" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="fox_SegmentEBITDA" abstract="false" name="SegmentEBITDA" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_AmortizationOfCableDistributionInvestments" abstract="false" name="AmortizationOfCableDistributionInvestments" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_DistributionMember" abstract="true" name="DistributionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_ContentAndOtherMember" abstract="true" name="ContentAndOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="fox_NonoperatingOtherIncomeExpense" abstract="false" name="NonoperatingOtherIncomeExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_TemporaryEquityAcquisitions" abstract="false" name="TemporaryEquityAcquisitions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_TemporaryEquityRedemptionOfNoncontrollingInterests" abstract="false" name="TemporaryEquityRedemptionOfNoncontrollingInterests" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="fox_TemporaryEquityAccretionAndRedemptionValueAdjustments" abstract="false" name="TemporaryEquityAccretionAndRedemptionValueAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+</xs:schema>

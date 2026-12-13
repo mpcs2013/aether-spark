@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:country="http://xbrl.sec.gov/country/2024" xmlns:cyd="http://xbrl.sec.gov/cyd/2024" xmlns:dei="http://xbrl.sec.gov/dei/2024" xmlns:ecd="http://xbrl.sec.gov/ecd/2024" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:klg="http://www.wkkellogg.com/20241228" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2024" xmlns:us-gaap="http://fasb.org/us-gaap/2024" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="en-US"><link:schemaRef xlink:href="klg-20241228.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <startDate>2023-12-31</startDate>
+            <endDate>2024-12-28</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <instant>2024-06-28</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <instant>2025-02-14</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <startDate>2023-01-01</startDate>
+            <endDate>2023-12-30</endDate>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <instant>2024-12-28</instant>
+        </period>
+    </context><context id="c6">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001959348</identifier>
+        </entity>
+        <period>
+            <instant>2023-12-30</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><unit id="u3">
+        <divide>
+            <unitNumerator>
+                <measure>iso4217:USD</measure>
+            </unitNumerator>
+            <unitDenominator>
+                <measure>shares</measure>
+            </unitDenominator>
+        </divide>
+    </unit><dei:AmendmentFlag contextRef="c1">false</dei:AmendmentFlag><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalYearFocus contextRef="c1">2024</dei:DocumentFiscalYearFocus><dei:EntityCentralIndexKey contextRef="c1">0001959348</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c1">10-K</dei:DocumentType><dei:EntityPublicFloat contextRef="c2" decimals="-8" unitRef="u2">1400000000</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c3" decimals="INF" unitRef="u1">86196959</dei:EntityCommonStockSharesOutstanding><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">2708000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:CostOfGoodsAndServicesSold contextRef="c1" decimals="-6" unitRef="u2">1915000000</us-gaap:CostOfGoodsAndServicesSold><us-gaap:CostOfGoodsAndServicesSold contextRef="c4" decimals="-6" unitRef="u2">2009000000</us-gaap:CostOfGoodsAndServicesSold><us-gaap:OperatingIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">109000000</us-gaap:OperatingIncomeLoss><us-gaap:OperatingIncomeLoss contextRef="c4" decimals="-6" unitRef="u2">92000000</us-gaap:OperatingIncomeLoss><us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest contextRef="c1" decimals="-6" unitRef="u2">85000000</us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest><us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest contextRef="c4" decimals="-6" unitRef="u2">145000000</us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest><us-gaap:IncomeTaxExpenseBenefit contextRef="c1" decimals="-6" unitRef="u2">13000000</us-gaap:IncomeTaxExpenseBenefit><us-gaap:IncomeTaxExpenseBenefit contextRef="c4" decimals="-6" unitRef="u2">35000000</us-gaap:IncomeTaxExpenseBenefit><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">72000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c4" decimals="-6" unitRef="u2">110000000</us-gaap:NetIncomeLoss><us-gaap:EarningsPerShareBasic contextRef="c1" decimals="2" unitRef="u3">0.83</us-gaap:EarningsPerShareBasic><us-gaap:EarningsPerShareBasic contextRef="c4" decimals="2" unitRef="u3">1.28</us-gaap:EarningsPerShareBasic><us-gaap:EarningsPerShareDiluted contextRef="c1" decimals="2" unitRef="u3">0.82</us-gaap:EarningsPerShareDiluted><us-gaap:EarningsPerShareDiluted contextRef="c4" decimals="2" unitRef="u3">1.28</us-gaap:EarningsPerShareDiluted><us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest contextRef="c1" decimals="-6" unitRef="u2">85000000</us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest><us-gaap:IncomeTaxExpenseBenefit contextRef="c1" decimals="-6" unitRef="u2">13000000</us-gaap:IncomeTaxExpenseBenefit><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">72000000</us-gaap:NetIncomeLoss><us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest contextRef="c4" decimals="-6" unitRef="u2">145000000</us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest><us-gaap:IncomeTaxExpenseBenefit contextRef="c4" decimals="-6" unitRef="u2">35000000</us-gaap:IncomeTaxExpenseBenefit><us-gaap:NetIncomeLoss contextRef="c4" decimals="-6" unitRef="u2">110000000</us-gaap:NetIncomeLoss><klg:ComprehensiveIncomeLossBeforeTaxAttributableToParent contextRef="c1" decimals="-6" unitRef="u2">71000000</klg:ComprehensiveIncomeLossBeforeTaxAttributableToParent><klg:ComprehensiveIncomeLossTaxAttributableToParent contextRef="c1" decimals="-6" unitRef="u2">13000000</klg:ComprehensiveIncomeLossTaxAttributableToParent><us-gaap:ComprehensiveIncomeNetOfTax contextRef="c1" decimals="-6" unitRef="u2">58000000</us-gaap:ComprehensiveIncomeNetOfTax><klg:ComprehensiveIncomeLossBeforeTaxAttributableToParent contextRef="c4" decimals="-6" unitRef="u2">149000000</klg:ComprehensiveIncomeLossBeforeTaxAttributableToParent><klg:ComprehensiveIncomeLossTaxAttributableToParent contextRef="c4" decimals="-6" unitRef="u2">36000000</klg:ComprehensiveIncomeLossTaxAttributableToParent><us-gaap:ComprehensiveIncomeNetOfTax contextRef="c4" decimals="-6" unitRef="u2">113000000</us-gaap:ComprehensiveIncomeNetOfTax><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c5" decimals="-6" unitRef="u2">40000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:InventoryNet contextRef="c5" decimals="-6" unitRef="u2">353000000</us-gaap:InventoryNet><us-gaap:InventoryNet contextRef="c6" decimals="-6" unitRef="u2">345000000</us-gaap:InventoryNet><us-gaap:AssetsCurrent contextRef="c5" decimals="-6" unitRef="u2">619000000</us-gaap:AssetsCurrent><us-gaap:AssetsCurrent contextRef="c6" decimals="-6" unitRef="u2">706000000</us-gaap:AssetsCurrent><us-gaap:Assets contextRef="c5" decimals="-6" unitRef="u2">1962000000</us-gaap:Assets><us-gaap:Assets contextRef="c6" decimals="-6" unitRef="u2">1889000000</us-gaap:Assets><us-gaap:AccountsPayableCurrent contextRef="c5" decimals="-6" unitRef="u2">513000000</us-gaap:AccountsPayableCurrent><us-gaap:OtherLiabilitiesCurrent contextRef="c5" decimals="-6" unitRef="u2">94000000</us-gaap:OtherLiabilitiesCurrent><us-gaap:OtherLiabilitiesCurrent contextRef="c6" decimals="-6" unitRef="u2">105000000</us-gaap:OtherLiabilitiesCurrent><us-gaap:LiabilitiesCurrent contextRef="c5" decimals="-6" unitRef="u2">841000000</us-gaap:LiabilitiesCurrent><us-gaap:LiabilitiesCurrent contextRef="c6" decimals="-6" unitRef="u2">836000000</us-gaap:LiabilitiesCurrent><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c5" decimals="-6" unitRef="u2">1962000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">72000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">72000000</us-gaap:NetIncomeLoss><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">2708000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax></xbrl>

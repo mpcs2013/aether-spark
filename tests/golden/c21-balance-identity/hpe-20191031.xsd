@@ -1,0 +1,1052 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xsd:schema xmlns:hpe="http://www.hpe.com/20191031" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.hpe.com/20191031">
+  <xsd:import namespace="http://fasb.org/srt-types/2019-01-31" schemaLocation="http://xbrl.fasb.org/srt/2019/elts/srt-types-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/srt/2019-01-31" schemaLocation="http://xbrl.fasb.org/srt/2019/elts/srt-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-gaap/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-gaap-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-roles/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-roles-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-types/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-types-2019-01-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/arcrole/fact-explanatoryFact" schemaLocation="http://www.xbrl.org/lrr/arcrole/factExplanatory-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/role/negated" schemaLocation="http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/role/net" schemaLocation="http://www.xbrl.org/lrr/role/net-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/dtr/type/non-numeric" schemaLocation="http://www.xbrl.org/dtr/type/nonNumeric-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/dtr/type/numeric" schemaLocation="http://www.xbrl.org/dtr/type/numeric-2009-12-16.xsd"/>
+  <xsd:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/country/2017-01-31" schemaLocation="https://xbrl.sec.gov/country/2017/country-2017-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/currency/2019-01-31" schemaLocation="https://xbrl.sec.gov/currency/2019/currency-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/dei/2019-01-31" schemaLocation="https://xbrl.sec.gov/dei/2019/dei-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/exch/2019-01-31" schemaLocation="https://xbrl.sec.gov/exch/2019/exch-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/invest/2013-01-31" schemaLocation="http://xbrl.sec.gov/invest/2013/invest-2013-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/naics/2017-01-31" schemaLocation="http://xbrl.sec.gov/naics/2017/naics-2017-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/sic/2011-01-31" schemaLocation="http://xbrl.sec.gov/sic/2011/sic-2011-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/stpr/2018-01-31" schemaLocation="https://xbrl.sec.gov/stpr/2018/stpr-2018-01-31.xsd"/>
+  <xsd:annotation>
+    <xsd:appinfo>
+      <link:roleType id="Acquisitions" roleURI="http://www.hpe.com/role/Acquisitions">
+        <link:definition>2111100 - Disclosure - Acquisitions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionsDetails" roleURI="http://www.hpe.com/role/AcquisitionsDetails">
+        <link:definition>2411402 - Disclosure - Acquisitions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionsDetails2" roleURI="http://www.hpe.com/role/AcquisitionsDetails2">
+        <link:definition>2411403 - Disclosure - Acquisitions (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionsTables" roleURI="http://www.hpe.com/role/AcquisitionsTables">
+        <link:definition>2311301 - Disclosure - Acquisitions (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetDetails" roleURI="http://www.hpe.com/role/BalanceSheetDetails">
+        <link:definition>2109100 - Disclosure - Balance Sheet Details</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetDetailsDetails" roleURI="http://www.hpe.com/role/BalanceSheetDetailsDetails">
+        <link:definition>2409402 - Disclosure - Balance Sheet Details (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetDetailsDetails2" roleURI="http://www.hpe.com/role/BalanceSheetDetailsDetails2">
+        <link:definition>2409403 - Disclosure - Balance Sheet Details (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetDetailsDetails3" roleURI="http://www.hpe.com/role/BalanceSheetDetailsDetails3">
+        <link:definition>2409404 - Disclosure - Balance Sheet Details (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetDetailsTable" roleURI="http://www.hpe.com/role/BalanceSheetDetailsTable">
+        <link:definition>2309301 - Disclosure - Balance Sheet Details (Table)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Borrowings" roleURI="http://www.hpe.com/role/Borrowings">
+        <link:definition>2115100 - Disclosure - Borrowings</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsDetails" roleURI="http://www.hpe.com/role/BorrowingsDetails">
+        <link:definition>2415402 - Disclosure - Borrowings (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsDetails2" roleURI="http://www.hpe.com/role/BorrowingsDetails2">
+        <link:definition>2415403 - Disclosure - Borrowings (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsDetails3" roleURI="http://www.hpe.com/role/BorrowingsDetails3">
+        <link:definition>2415404 - Disclosure - Borrowings (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BorrowingsTables" roleURI="http://www.hpe.com/role/BorrowingsTables">
+        <link:definition>2315301 - Disclosure - Borrowings (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Commitments" roleURI="http://www.hpe.com/role/Commitments">
+        <link:definition>2121100 - Disclosure - Commitments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsDetails" roleURI="http://www.hpe.com/role/CommitmentsDetails">
+        <link:definition>2421402 - Disclosure - Commitments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsDetails2" roleURI="http://www.hpe.com/role/CommitmentsDetails2">
+        <link:definition>2421403 - Disclosure - Commitments (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsTables" roleURI="http://www.hpe.com/role/CommitmentsTables">
+        <link:definition>2321301 - Disclosure - Commitments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheets" roleURI="http://www.hpe.com/role/ConsolidatedBalanceSheets">
+        <link:definition>1003000 - Statement - Consolidated Balance Sheets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsParenthetical" roleURI="http://www.hpe.com/role/ConsolidatedBalanceSheetsParenthetical">
+        <link:definition>1003501 - Statement - Consolidated Balance Sheets (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfCashFlows" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfCashFlows">
+        <link:definition>1004000 - Statement - Consolidated Statements of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfCashFlowsParenthetical" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfCashFlowsParenthetical">
+        <link:definition>1004501 - Statement - Consolidated Statements of Cash Flows (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfComprehensiveIncome" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfComprehensiveIncome">
+        <link:definition>1002000 - Statement - Consolidated Statements of Comprehensive Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfEarnings" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfEarnings">
+        <link:definition>1001000 - Statement - Consolidated Statements of Earnings</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfStockholdersEquityParenthetical" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfStockholdersEquityParenthetical">
+        <link:definition>1005001 - Statement - Consolidated Statements of Stockholders' Equity (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfStockholdersEquityStatement" roleURI="http://www.hpe.com/role/ConsolidatedStatementsOfStockholdersEquityStatement">
+        <link:definition>1005000 - Statement - Consolidated Statements of Stockholders' Equity Statement</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CoverPage" roleURI="http://www.hpe.com/role/CoverPage">
+        <link:definition>0001000 - Document - Cover Page</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DiscontinuedOperations" roleURI="http://www.hpe.com/role/DiscontinuedOperations">
+        <link:definition>2102100 - Disclosure - Discontinued Operations</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DiscontinuedOperationsDetails" roleURI="http://www.hpe.com/role/DiscontinuedOperationsDetails">
+        <link:definition>2402402 - Disclosure - Discontinued Operations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DiscontinuedOperationsDetails2" roleURI="http://www.hpe.com/role/DiscontinuedOperationsDetails2">
+        <link:definition>2402403 - Disclosure - Discontinued Operations (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DiscontinuedOperationsTables" roleURI="http://www.hpe.com/role/DiscontinuedOperationsTables">
+        <link:definition>2302301 - Disclosure - Discontinued Operations (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityMethodInvestments" roleURI="http://www.hpe.com/role/EquityMethodInvestments">
+        <link:definition>2122100 - Disclosure - Equity Method Investments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityMethodInvestmentsDetails" roleURI="http://www.hpe.com/role/EquityMethodInvestmentsDetails">
+        <link:definition>2422402 - Disclosure - Equity Method Investments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityMethodInvestmentsDetailsCalc2" roleURI="http://www.hpe.com/role/EquityMethodInvestmentsDetailsCalc2">
+        <link:definition>2422402 - Disclosure - Equity Method Investments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityMethodInvestmentsTables" roleURI="http://www.hpe.com/role/EquityMethodInvestmentsTables">
+        <link:definition>2322301 - Disclosure - Equity Method Investments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValue" roleURI="http://www.hpe.com/role/FairValue">
+        <link:definition>2113100 - Disclosure - Fair Value</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueDetails" roleURI="http://www.hpe.com/role/FairValueDetails">
+        <link:definition>2413402 - Disclosure - Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueTables" roleURI="http://www.hpe.com/role/FairValueTables">
+        <link:definition>2313301 - Disclosure - Fair Value (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstruments" roleURI="http://www.hpe.com/role/FinancialInstruments">
+        <link:definition>2114100 - Disclosure - Financial Instruments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetail5" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetail5">
+        <link:definition>2414406 - Disclosure - Financial Instruments (Detail 5)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetails" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetails">
+        <link:definition>2414402 - Disclosure - Financial Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetails2" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetails2">
+        <link:definition>2414403 - Disclosure - Financial Instruments (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetails3" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetails3">
+        <link:definition>2414404 - Disclosure - Financial Instruments (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetails4" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetails4">
+        <link:definition>2414405 - Disclosure - Financial Instruments (Details 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetailsCalc2" roleURI="http://www.hpe.com/role/FinancialInstrumentsDetailsCalc2">
+        <link:definition>2414402 - Disclosure - Financial Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsTables" roleURI="http://www.hpe.com/role/FinancialInstrumentsTables">
+        <link:definition>2314301 - Disclosure - Financial Instruments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeases" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeases">
+        <link:definition>2110100 - Disclosure - Financing Receivables and Operating Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetails" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetails">
+        <link:definition>2410402 - Disclosure - Financing Receivables and Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetails2" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetails2">
+        <link:definition>2410403 - Disclosure - Financing Receivables and Operating Leases (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetails3" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetails3">
+        <link:definition>2410404 - Disclosure - Financing Receivables and Operating Leases (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetails3Calc2" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetails3Calc2">
+        <link:definition>2410404 - Disclosure - Financing Receivables and Operating Leases (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetailsCalc2" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetailsCalc2">
+        <link:definition>2410402 - Disclosure - Financing Receivables and Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesDetailsCalc3" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesDetailsCalc3">
+        <link:definition>2410402 - Disclosure - Financing Receivables and Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancingReceivablesAndOperatingLeasesTables" roleURI="http://www.hpe.com/role/FinancingReceivablesAndOperatingLeasesTables">
+        <link:definition>2310301 - Disclosure - Financing Receivables and Operating Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndIntangibleAssets" roleURI="http://www.hpe.com/role/GoodwillAndIntangibleAssets">
+        <link:definition>2112100 - Disclosure - Goodwill and Intangible Assets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndIntangibleAssetsDetails" roleURI="http://www.hpe.com/role/GoodwillAndIntangibleAssetsDetails">
+        <link:definition>2412402 - Disclosure - Goodwill and Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndIntangibleAssetsDetails2" roleURI="http://www.hpe.com/role/GoodwillAndIntangibleAssetsDetails2">
+        <link:definition>2412403 - Disclosure - Goodwill and Intangible Assets (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndIntangibleAssetsDetails3" roleURI="http://www.hpe.com/role/GoodwillAndIntangibleAssetsDetails3">
+        <link:definition>2412404 - Disclosure - Goodwill and Intangible Assets (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndIntangibleAssetsTables" roleURI="http://www.hpe.com/role/GoodwillAndIntangibleAssetsTables">
+        <link:definition>2312301 - Disclosure - Goodwill and Intangible Assets (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GuaranteesIndemnificationsAndWarranties" roleURI="http://www.hpe.com/role/GuaranteesIndemnificationsAndWarranties">
+        <link:definition>2120100 - Disclosure - Guarantees, Indemnifications and Warranties</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GuaranteesIndemnificationsAndWarrantiesDetails" roleURI="http://www.hpe.com/role/GuaranteesIndemnificationsAndWarrantiesDetails">
+        <link:definition>2420402 - Disclosure - Guarantees, Indemnifications and Warranties (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GuaranteesIndemnificationsAndWarrantiesDetails2" roleURI="http://www.hpe.com/role/GuaranteesIndemnificationsAndWarrantiesDetails2">
+        <link:definition>2420403 - Disclosure - Guarantees, Indemnifications and Warranties (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GuaranteesIndemnificationsAndWarrantiesDetails3" roleURI="http://www.hpe.com/role/GuaranteesIndemnificationsAndWarrantiesDetails3">
+        <link:definition>2420404 - Disclosure - Guarantees, Indemnifications and Warranties (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GuaranteesIndemnificationsAndWarrantiesTables" roleURI="http://www.hpe.com/role/GuaranteesIndemnificationsAndWarrantiesTables">
+        <link:definition>2320301 - Disclosure - Guarantees, Indemnifications and Warranties (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="HpeNext" roleURI="http://www.hpe.com/role/HpeNext">
+        <link:definition>2105100 - Disclosure - HPE Next</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="HpeNextDetails" roleURI="http://www.hpe.com/role/HpeNextDetails">
+        <link:definition>2405402 - Disclosure - HPE Next (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="HpeNextDetails1" roleURI="http://www.hpe.com/role/HpeNextDetails1">
+        <link:definition>2405403 - Disclosure - HPE Next (Details 1)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="HpeNextDetails2" roleURI="http://www.hpe.com/role/HpeNextDetails2">
+        <link:definition>2405404 - Disclosure - HPE Next (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="HpeNextTables" roleURI="http://www.hpe.com/role/HpeNextTables">
+        <link:definition>2305301 - Disclosure - HPE Next (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LitigationAndContingencies" roleURI="http://www.hpe.com/role/LitigationAndContingencies">
+        <link:definition>2119100 - Disclosure - Litigation and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LitigationAndContingenciesDetails" roleURI="http://www.hpe.com/role/LitigationAndContingenciesDetails">
+        <link:definition>2419401 - Disclosure - Litigation and Contingencies (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetEarningsPerShare" roleURI="http://www.hpe.com/role/NetEarningsPerShare">
+        <link:definition>2118100 - Disclosure - Net Earnings Per Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetEarningsPerShareDetails" roleURI="http://www.hpe.com/role/NetEarningsPerShareDetails">
+        <link:definition>2418402 - Disclosure - Net Earnings Per Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetEarningsPerShareTables" roleURI="http://www.hpe.com/role/NetEarningsPerShareTables">
+        <link:definition>2318301 - Disclosure - Net Earnings Per Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPolicies" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPolicies">
+        <link:definition>2101100 - Disclosure - Overview and Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesDetails" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesDetails">
+        <link:definition>2401403 - Disclosure - Overview and Summary of Significant Accounting Policies (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesDetails2" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesDetails2">
+        <link:definition>2401404 - Disclosure - Overview and Summary of Significant Accounting Policies (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesDetails3" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesDetails3">
+        <link:definition>2401405 - Disclosure - Overview and Summary of Significant Accounting Policies (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesDetails4" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesDetails4">
+        <link:definition>2401406 - Disclosure - Overview and Summary of Significant Accounting Policies (Details 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesDetails5" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesDetails5">
+        <link:definition>2401407 - Disclosure - Overview and Summary of Significant Accounting Policies (Details 5)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesPolicies" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesPolicies">
+        <link:definition>2201201 - Disclosure - Overview and Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OverviewAndSummaryOfSignificantAccountingPoliciesTables" roleURI="http://www.hpe.com/role/OverviewAndSummaryOfSignificantAccountingPoliciesTables">
+        <link:definition>2301302 - Disclosure - Overview and Summary of Significant Accounting Policies (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="QuarterlySummary" roleURI="http://www.hpe.com/role/QuarterlySummary">
+        <link:definition>2123100 - Disclosure - Quarterly Summary</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="QuarterlySummaryDetails" roleURI="http://www.hpe.com/role/QuarterlySummaryDetails">
+        <link:definition>2423402 - Disclosure - Quarterly Summary (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="QuarterlySummaryTables" roleURI="http://www.hpe.com/role/QuarterlySummaryTables">
+        <link:definition>2323301 - Disclosure - Quarterly Summary (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Restructuring" roleURI="http://www.hpe.com/role/Restructuring">
+        <link:definition>2104100 - Disclosure - Restructuring</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringDetails" roleURI="http://www.hpe.com/role/RestructuringDetails">
+        <link:definition>2404402 - Disclosure - Restructuring (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringTables" roleURI="http://www.hpe.com/role/RestructuringTables">
+        <link:definition>2304301 - Disclosure - Restructuring (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlans" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlans">
+        <link:definition>2106100 - Disclosure - Retirement and Post-Retirement Benefit Plans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails">
+        <link:definition>2406402 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails2" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails2">
+        <link:definition>2406403 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails3" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails3">
+        <link:definition>2406404 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails3Calc2" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails3Calc2">
+        <link:definition>2406404 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails4" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails4">
+        <link:definition>2406405 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails4Calc2" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails4Calc2">
+        <link:definition>2406405 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails5" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails5">
+        <link:definition>2406406 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 5)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansDetails6" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansDetails6">
+        <link:definition>2406407 - Disclosure - Retirement and Post-Retirement Benefit Plans (Details 6)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RetirementAndPostRetirementBenefitPlansTables" roleURI="http://www.hpe.com/role/RetirementAndPostRetirementBenefitPlansTables">
+        <link:definition>2306301 - Disclosure - Retirement and Post-Retirement Benefit Plans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformation" roleURI="http://www.hpe.com/role/SegmentInformation">
+        <link:definition>2103100 - Disclosure - Segment Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationDetail" roleURI="http://www.hpe.com/role/SegmentInformationDetail">
+        <link:definition>2403402 - Disclosure - Segment Information (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationDetail2" roleURI="http://www.hpe.com/role/SegmentInformationDetail2">
+        <link:definition>2403403 - Disclosure - Segment Information (Detail 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationDetail3" roleURI="http://www.hpe.com/role/SegmentInformationDetail3">
+        <link:definition>2403404 - Disclosure - Segment Information (Detail 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationDetail4" roleURI="http://www.hpe.com/role/SegmentInformationDetail4">
+        <link:definition>2403405 - Disclosure - Segment Information (Detail 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationDetail5" roleURI="http://www.hpe.com/role/SegmentInformationDetail5">
+        <link:definition>2403406 - Disclosure - Segment Information (Detail 5)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationTables" roleURI="http://www.hpe.com/role/SegmentInformationTables">
+        <link:definition>2303301 - Disclosure - Segment Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensation" roleURI="http://www.hpe.com/role/StockBasedCompensation">
+        <link:definition>2107100 - Disclosure - Stock-Based Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationDetails" roleURI="http://www.hpe.com/role/StockBasedCompensationDetails">
+        <link:definition>2407402 - Disclosure - Stock-Based Compensation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationDetails2" roleURI="http://www.hpe.com/role/StockBasedCompensationDetails2">
+        <link:definition>2407403 - Disclosure - Stock-Based Compensation (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationDetails3" roleURI="http://www.hpe.com/role/StockBasedCompensationDetails3">
+        <link:definition>2407404 - Disclosure - Stock-Based Compensation (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationTables" roleURI="http://www.hpe.com/role/StockBasedCompensationTables">
+        <link:definition>2307301 - Disclosure - Stock-Based Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquity" roleURI="http://www.hpe.com/role/StockholdersEquity">
+        <link:definition>2117100 - Disclosure - Stockholders' Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityDetails" roleURI="http://www.hpe.com/role/StockholdersEquityDetails">
+        <link:definition>2417402 - Disclosure - Stockholders' Equity  (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityDetails2" roleURI="http://www.hpe.com/role/StockholdersEquityDetails2">
+        <link:definition>2417403 - Disclosure - Stockholders' Equity  (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTables" roleURI="http://www.hpe.com/role/StockholdersEquityTables">
+        <link:definition>2317301 - Disclosure - Stockholders' Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarnings" roleURI="http://www.hpe.com/role/TaxesOnEarnings">
+        <link:definition>2108100 - Disclosure - Taxes on Earnings</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails">
+        <link:definition>2408402 - Disclosure - Taxes on Earnings (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails2" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails2">
+        <link:definition>2408403 - Disclosure - Taxes on Earnings (Details 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails3" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails3">
+        <link:definition>2408404 - Disclosure - Taxes on Earnings (Details 3)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails4" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails4">
+        <link:definition>2408405 - Disclosure - Taxes on Earnings (Details 4)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails5" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails5">
+        <link:definition>2408406 - Disclosure - Taxes on Earnings (Details 5)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails6" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails6">
+        <link:definition>2408407 - Disclosure - Taxes on Earnings (Details 6)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsDetails7" roleURI="http://www.hpe.com/role/TaxesOnEarningsDetails7">
+        <link:definition>2408408 - Disclosure - Taxes on Earnings (Details 7)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="TaxesOnEarningsTables" roleURI="http://www.hpe.com/role/TaxesOnEarningsTables">
+        <link:definition>2308301 - Disclosure - Taxes on Earnings (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xsd:appinfo>
+  </xsd:annotation>
+  <xsd:element abstract="true" id="hpe_A2.450NotesDueOctober52017Member" name="A2.450NotesDueOctober52017Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_AcceleratedShareRepurchaseAgreementMember" name="AcceleratedShareRepurchaseAgreementMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_AccumulatedDefinedBenefitPlansAdjustmentActuarialGainLossAndNetPriorServiceCostBenefitPortionAttributabletoParentMember" name="AccumulatedDefinedBenefitPlansAdjustmentActuarialGainLossAndNetPriorServiceCostBenefitPortionAttributabletoParentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_AccumulatedDefinedBenefitPlansAdjustmentCurtailmentsSettlementsAndOtherPortionAttributabletoParentMember" name="AccumulatedDefinedBenefitPlansAdjustmentCurtailmentsSettlementsAndOtherPortionAttributabletoParentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AcquiredFiniteLivedAndIndefiniteLivedIntangibleAssetsGross" name="AcquiredFiniteLivedAndIndefiniteLivedIntangibleAssetsGross" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_AcquiredIntangibleAssetsLineItems" name="AcquiredIntangibleAssetsLineItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_AcquisitionDispositionandOtherRelatedChargesMember" name="AcquisitionDispositionandOtherRelatedChargesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Acquisitionsin2017Member" name="Acquisitionsin2017Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Acquisitionsin2019Member" name="Acquisitionsin2019Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AdditionalDepositAgainstPartsRelatedShowCauseNotice" name="AdditionalDepositAgainstPartsRelatedShowCauseNotice" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AdditionalDepositAgainstProductOrder" name="AdditionalDepositAgainstProductOrder" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AdditionalDepositAgainstProductsRelatedShowCauseNotice" name="AdditionalDepositAgainstProductsRelatedShowCauseNotice" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AllowanceForDoubtfulAccountsReceivableAdditionOfBadDebtProvision" name="AllowanceForDoubtfulAccountsReceivableAdditionOfBadDebtProvision" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AllowanceForDoubtfulAccountsReceivableDeductionsNetOfRecoveries" name="AllowanceForDoubtfulAccountsReceivableDeductionsNetOfRecoveries" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AllowanceForDoubtfulAccountsTableTextBlock" name="AllowanceForDoubtfulAccountsTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_AlternativesAtNAVMember" name="AlternativesAtNAVMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AmountDepositedUnderProductsShowCauseNotice" name="AmountDepositedUnderProductsShowCauseNotice" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_AsiaPacificandJapanMember" name="AsiaPacificandJapanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_AvailableForSaleSecuritiesDebtMaturitiesAfterFiveYearsAmortizedCost" name="AvailableForSaleSecuritiesDebtMaturitiesAfterFiveYearsAmortizedCost" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_AvailableForSaleSecuritiesDebtMaturitiesAfterFiveYearsFairValue" name="AvailableForSaleSecuritiesDebtMaturitiesAfterFiveYearsFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_BangaloreCommissionerOfCustomsMember" name="BangaloreCommissionerOfCustomsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_BasisForExpectedLongTermRateOfReturnOnPlanAssetsPolicyTextBlock" name="BasisForExpectedLongTermRateOfReturnOnPlanAssetsPolicyTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_CMSReportingUnitMember" name="CMSReportingUnitMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_CapitalLeaseObligationsAndOtherBorrowings" name="CapitalLeaseObligationsAndOtherBorrowings" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_CapitalizedSoftwareForInternalUseMember" name="CapitalizedSoftwareForInternalUseMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_CashEquivalentsAndAvailableForSaleSecurities" name="CashEquivalentsAndAvailableForSaleSecurities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_CashEquivalentsandAvailableForSaleSecuritiesFairValue" name="CashEquivalentsandAvailableForSaleSecuritiesFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_CashReceipts" name="CashReceipts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ComputeMember" name="ComputeMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ConcentrationRiskReceivablesNumber" name="ConcentrationRiskReceivablesNumber" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_CorporateInvestmentsMember" name="CorporateInvestmentsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_CostsofProductsandServicesMember" name="CostsofProductsandServicesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_CounterpartyCollateralForBorrowedSecurities" name="CounterpartyCollateralForBorrowedSecurities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_CrayInc.Member" name="CrayInc.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_CustomerContractsCustomerListsAndDistributionAgreementsMember" name="CustomerContractsCustomerListsAndDistributionAgreementsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DebtInstrumentDiscountRateAtIssuance" name="DebtInstrumentDiscountRateAtIssuance" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_DebtInstrumentExtensionTerm" name="DebtInstrumentExtensionTerm" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DebtInstrumentNumberofExtensionTerms" name="DebtInstrumentNumberofExtensionTerms" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DebtInstrumentNumberofTranches" name="DebtInstrumentNumberofTranches" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DebtInstrumentRedemptionPrice" name="DebtInstrumentRedemptionPrice" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DeferredTaxAssetsIntercompanyRoyaltyPrepayments" name="DeferredTaxAssetsIntercompanyRoyaltyPrepayments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_DeferredTaxAssetsIntercompanyTransactionsExcludingInventory" name="DeferredTaxAssetsIntercompanyTransactionsExcludingInventory" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_DeferredTaxAssetsTaxCreditCarryforwardsResearchValuationAllowance" name="DeferredTaxAssetsTaxCreditCarryforwardsResearchValuationAllowance" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_DeferredTaxAssetsTaxCreditCarryforwardsStateAndForeign" name="DeferredTaxAssetsTaxCreditCarryforwardsStateAndForeign" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_DefinedBenefitPlanAmortizationAndDeferralsAbstract" name="DefinedBenefitPlanAmortizationAndDeferralsAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" name="DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateServiceCost" name="DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateServiceCost" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanBenefitObligationIncreaseDecreaseFromBusinessCombinationsAndDivestitures" name="DefinedBenefitPlanBenefitObligationIncreaseDecreaseFromBusinessCombinationsAndDivestitures" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanNetPeriodicBenefitCostBeforeSettlementsAndCurtailments" name="DefinedBenefitPlanNetPeriodicBenefitCostBeforeSettlementsAndCurtailments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanNetPeriodicBenefitCostContinuingOperations" name="DefinedBenefitPlanNetPeriodicBenefitCostContinuingOperations" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanNetPeriodicBenefitCostDiscontinuedOperations" name="DefinedBenefitPlanNetPeriodicBenefitCostDiscontinuedOperations" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanPlanAssetsIncreaseDecreaseFromBusinessCombinationsAndDivestitures" name="DefinedBenefitPlanPlanAssetsIncreaseDecreaseFromBusinessCombinationsAndDivestitures" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanTransferOfAssetsFromParentInConnectionToSeparation" name="DefinedBenefitPlanTransferOfAssetsFromParentInConnectionToSeparation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_DefinedBenefitPlanTransferOfNetBenefitObligationFromParentInConnectionWithSeparation" name="DefinedBenefitPlanTransferOfNetBenefitObligationFromParentInConnectionWithSeparation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DefinedBenefitPlanTransfersInOutFromParentSharedPlanBenefitObligation" name="DefinedBenefitPlanTransfersInOutFromParentSharedPlanBenefitObligation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_DerivativeFairValueOfDerivativeAssetGrossAmountsNotOffsetAbstract" name="DerivativeFairValueOfDerivativeAssetGrossAmountsNotOffsetAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_DerivativeFairValueOfDerivativeLiabilitiesGrossAmountsNotOffsetAbstract" name="DerivativeFairValueOfDerivativeLiabilitiesGrossAmountsNotOffsetAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_DevelopedTechnologyRightsPatentedAndUnpatentedTechnologyMember" name="DevelopedTechnologyRightsPatentedAndUnpatentedTechnologyMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DiscontinuedOperationsIndemnificationThresholdAmount" name="DiscontinuedOperationsIndemnificationThresholdAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_DomesticandStateandLocalJurisdictionsMember" name="DomesticandStateandLocalJurisdictionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_DutiesPenaltiesAffirmedUnderShowCauseNotices" name="DutiesPenaltiesAffirmedUnderShowCauseNotices" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_ECTMember" name="ECTMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EffectiveIncomeTaxRateReconciliation2017TaxCutandJobsActTransitionTaxAdjustmentAmount" name="EffectiveIncomeTaxRateReconciliation2017TaxCutandJobsActTransitionTaxAdjustmentAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EffectiveIncomeTaxRateReconciliation2017TaxCutsandJobsActChangeinDeferredTaxAssetsValuationAllowanceAmount" name="EffectiveIncomeTaxRateReconciliation2017TaxCutsandJobsActChangeinDeferredTaxAssetsValuationAllowanceAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EffectiveIncomeTaxRateReconciliationTransformationCostsAcquisitionofBusinessDispositionofBusinessRestructuringChargesSeparationCostsandOtherRelatedChargesAmount" name="EffectiveIncomeTaxRateReconciliationTransformationCostsAcquisitionofBusinessDispositionofBusinessRestructuringChargesSeparationCostsandOtherRelatedChargesAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EffectiveIncomeTaxReconciliationAmountTaxCutsandJobsActof2017DeferredTaxAssetsValuationAllowance" name="EffectiveIncomeTaxReconciliationAmountTaxCutsandJobsActof2017DeferredTaxAssetsValuationAllowance" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_EffectiveIncomeTaxReconciliationTaxCutsandJobsActof2017DistributionsonEarningsWithholdingTaxCharges" name="EffectiveIncomeTaxReconciliationTaxCutsandJobsActof2017DistributionsonEarningsWithholdingTaxCharges" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EmergingMarketsAtNAVMember" name="EmergingMarketsAtNAVMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EmployeeSeveranceAndEnhancedEarlyRetirementProgramMember" name="EmployeeSeveranceAndEnhancedEarlyRetirementProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EquitiesAtNAVMember" name="EquitiesAtNAVMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EquityMethodInvestmentAmortizationOfDifferenceInBasis" name="EquityMethodInvestmentAmortizationOfDifferenceInBasis" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityDeferredTaxLiabilities" name="EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityDeferredTaxLiabilities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityGoodwill" name="EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityGoodwill" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityIntangibles" name="EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityIntangibles" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityOther" name="EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityOther" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityResearchandDevelopment" name="EquityMethodInvestmentDifferenceBetweenCarryingAmountandUnderlyingEquityResearchandDevelopment" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_EquitySecuritiesInPrivatelyHeldCompaniesMember" name="EquitySecuritiesInPrivatelyHeldCompaniesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EquitySecuritiesNonU.S.atNetAssetValueMember" name="EquitySecuritiesNonU.S.atNetAssetValueMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EquitySecuritiesNonUSMember" name="EquitySecuritiesNonUSMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EquitySecuritiesPublicCompaniesMember" name="EquitySecuritiesPublicCompaniesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EquitySecuritiesUSMember" name="EquitySecuritiesUSMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_EquivalentSharesDistributedSpinoff" name="EquivalentSharesDistributedSpinoff" nillable="true" substitutionGroup="xbrli:item" type="xbrli:pureItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EuroCommercialPaperCertificateofDepositProgrammeMember" name="EuroCommercialPaperCertificateofDepositProgrammeMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EuroCommercialPaperProgramMember" name="EuroCommercialPaperProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EverettSpinCoInc.andSeattleSpinCoInc.Member" name="EverettSpinCoInc.andSeattleSpinCoInc.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_EverettSpinCoMember" name="EverettSpinCoMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FinancialServicesMember" name="FinancialServicesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FinancingReceivableLineItems" name="FinancingReceivableLineItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_FinancingReceivableTermRangeMaximum" name="FinancingReceivableTermRangeMaximum" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_FinancingReceivableTermRangeMinimum" name="FinancingReceivableTermRangeMinimum" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_FiniteLivedIntangibleAssetsFullyAmortized" name="FiniteLivedIntangibleAssetsFullyAmortized" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_FinitelivedIntangibleAssetsViaEquityInterestsWeightedAverageUsefulLife" name="FinitelivedIntangibleAssetsViaEquityInterestsWeightedAverageUsefulLife" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Fiscal2012RestructuringPlanMember" name="Fiscal2012RestructuringPlanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Fiscal2015RestructuringPlanMember" name="Fiscal2015RestructuringPlanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Fixed2.85NotesDueOctober2018Member" name="Fixed2.85NotesDueOctober2018Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FixedIncomeAtNAVMember" name="FixedIncomeAtNAVMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FloatingRateNotesDueMarch2021Member" name="FloatingRateNotesDueMarch2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FloatingRateNotesDueOctober2018Member" name="FloatingRateNotesDueOctober2018Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_FloatingRateNotesDueOctober52017Member" name="FloatingRateNotesDueOctober52017Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Forsythetal.vsHPInc.andHewlettPackardEnterpriseMember" name="Forsythetal.vsHPInc.andHewlettPackardEnterpriseMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_FxAndOther" name="FxAndOther" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_GainLossFromCatastrophe" name="GainLossFromCatastrophe" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_GoodwillDivestitureAndForeignCurrencyAdjustments" name="GoodwillDivestitureAndForeignCurrencyAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_GoodwillTranslationPurchaseAccountingAndOrganizationalRealignmentAdjustments" name="GoodwillTranslationPurchaseAccountingAndOrganizationalRealignmentAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_H.P.EDefinedContributionPlanMember" name="H.P.EDefinedContributionPlanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_H3CMember" name="H3CMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HPEArubaProductMember" name="HPEArubaProductMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HPEArubaServicesMember" name="HPEArubaServicesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HPENextMember" name="HPENextMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HPEPointnextMember" name="HPEPointnextMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HPInc.Member" name="HPInc.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HewlettPackardEnterpriseCompanyMember" name="HewlettPackardEnterpriseCompanyMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HewlettPackardEnterpriseMember" name="HewlettPackardEnterpriseMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HewlettPackardInternationalBankPLCMember" name="HewlettPackardInternationalBankPLCMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HybridITMember" name="HybridITMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HybridITProductMember" name="HybridITProductMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HybridsAtNAVMember" name="HybridsAtNAVMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_HybridsInvestmentMember" name="HybridsInvestmentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_InProcessTechnologyAssetsPlacedInService" name="InProcessTechnologyAssetsPlacedInService" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_IncomeLossFromEquityMethodInvestmentsComponentsAllocatedIncomeLoss" name="IncomeLossFromEquityMethodInvestmentsComponentsAllocatedIncomeLoss" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeLossFromEquityMethodInvestmentsComponentsEliminationOfIntraEntitySales" name="IncomeLossFromEquityMethodInvestmentsComponentsEliminationOfIntraEntitySales" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxBenefitsChargesPreSeparationTaxMatters" name="IncomeTaxBenefitsChargesPreSeparationTaxMatters" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxExaminationLikelihoodOfConclusionFederalForeignAndStateTaxIssuesPeriod" name="IncomeTaxExaminationLikelihoodOfConclusionFederalForeignAndStateTaxIssuesPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxExaminationLikelihoodOfNoResolutionPeriod" name="IncomeTaxExaminationLikelihoodOfNoResolutionPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxExpenseBenefitIncludingPenaltiesandInterestExpense" name="IncomeTaxExpenseBenefitIncludingPenaltiesandInterestExpense" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxExpenseBenefitsUniqueToTheYear" name="IncomeTaxExpenseBenefitsUniqueToTheYear" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxReconciliationReducedRatesForIncomeFromManufacturingAndServices" name="IncomeTaxReconciliationReducedRatesForIncomeFromManufacturingAndServices" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IncomeTaxReconciliationReducedRatesForIncomeFromManufacturingAndServicesPerShare" name="IncomeTaxReconciliationReducedRatesForIncomeFromManufacturingAndServicesPerShare" nillable="true" substitutionGroup="xbrli:item" type="num:perShareItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_IndemnificationPreSeparationStateTaxLiabilities" name="IndemnificationPreSeparationStateTaxLiabilities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_IndiaDirectorateOfRevenueIntelligenceProceedingsMember" name="IndiaDirectorateOfRevenueIntelligenceProceedingsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_InfrastructureAndOtherRestructuringItemsMember" name="InfrastructureAndOtherRestructuringItemsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_InsuranceGroupAnnuityContractsMember" name="InsuranceGroupAnnuityContractsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_IntelligentEdgeMember" name="IntelligentEdgeMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_InterestandOtherNetMember" name="InterestandOtherNetMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_InvestmentPolicyPolicyTextBlock" name="InvestmentPolicyPolicyTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LeaseTermForWhichLeaseRelatedForwardContractsAndIntercompanyLeaseLoanForwardContractsCanBeExtended" name="LeaseTermForWhichLeaseRelatedForwardContractsAndIntercompanyLeaseLoanForwardContractsCanBeExtended" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LeasesDeferredIncome" name="LeasesDeferredIncome" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LeasesUnguaranteedResidualValuesOfLeasedProperty" name="LeasesUnguaranteedResidualValuesOfLeasedProperty" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LeasesinFinancialStatementsofLessorDisclosure1TableTextBlock" name="LeasesinFinancialStatementsofLessorDisclosure1TableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LengthOfSanctionsForInjunctiveRelief" name="LengthOfSanctionsForInjunctiveRelief" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LesseeOperatingLeaseSubleaseRentalIncome" name="LesseeOperatingLeaseSubleaseRentalIncome" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LineOfCreditFacilityAdditionalAuthorizationForSubsidiariesInExcessOfMaximumBorrowingCapacity" name="LineOfCreditFacilityAdditionalAuthorizationForSubsidiariesInExcessOfMaximumBorrowingCapacity" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LineofCreditFacilityMaximumBoardApprovedAmount" name="LineofCreditFacilityMaximumBoardApprovedAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LitigationSettlementAmountAwardedtoOtherPartyandPreJudgementInterestExpense" name="LitigationSettlementAmountAwardedtoOtherPartyandPreJudgementInterestExpense" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LitigationSettlementDailyInterestAccrual" name="LitigationSettlementDailyInterestAccrual" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LongTermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalTotal" name="LongTermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalTotal" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalAfterYearFive" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalAfterYearFive" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInNextTwelveMonths" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInNextTwelveMonths" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearFive" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearFive" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearFour" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearFour" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearThree" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearThree" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearTwo" name="LongtermDebtAndLeaseObligationsMaturitiesRepaymentsOfPrincipalInYearTwo" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_LossContingencyADEAComplaintAgeofTerminatedEmployee" name="LossContingencyADEAComplaintAgeofTerminatedEmployee" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LossContingencyDepositToPreventInterruptionOfBusiness" name="LossContingencyDepositToPreventInterruptionOfBusiness" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_LossContingencyNumberofAdditionalPlaintiffs" name="LossContingencyNumberofAdditionalPlaintiffs" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_ManufacturerReceivablesNetCurrent" name="ManufacturerReceivablesNetCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_NetIncomeLossMember" name="NetIncomeLossMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NetInvestmentInUnbilledSalesTypeAndDirectFinancingLeases" name="NetInvestmentInUnbilledSalesTypeAndDirectFinancingLeases" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_NewFixedRateNotesDueOct2021Member" name="NewFixedRateNotesDueOct2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NewFloatingRateNotesDueOct2021Member" name="NewFloatingRateNotesDueOct2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NewNotesDueOct2021Member" name="NewNotesDueOct2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NewRegisteredNotesDue2019Member" name="NewRegisteredNotesDue2019Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NimbleStorageInc.Member" name="NimbleStorageInc.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NonServiceNetPeriodicBenefitCreditMember" name="NonServiceNetPeriodicBenefitCreditMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NonaccrualStatusPeriodForAccounts" name="NonaccrualStatusPeriodForAccounts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NoncashorPartNoncashDivestitureNetAssetsTransferred" name="NoncashorPartNoncashDivestitureNetAssetsTransferred" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NorthandSouthAmericaExcludingUnitedStatesMember" name="NorthandSouthAmericaExcludingUnitedStatesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_NotesPayableToBanksLinesOfCreditAndOtherNotesPayablesMember" name="NotesPayableToBanksLinesOfCreditAndOtherNotesPayablesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NotesReceivableNetCurrent" name="NotesReceivableNetCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_NotesReceivableNetNoncurrent" name="NotesReceivableNetNoncurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_NumberOfContractsRelatedToAllegedImproprieties" name="NumberOfContractsRelatedToAllegedImproprieties" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NumberOfSharesOutstandingBasic" name="NumberOfSharesOutstandingBasic" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NumberOfSubsidiaryEmployeesRelatedToAllegedUnderpaidCustomsDutiesProceedings" name="NumberOfSubsidiaryEmployeesRelatedToAllegedUnderpaidCustomsDutiesProceedings" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_NumberofCommercialPaperProgramsMaintained" name="NumberofCommercialPaperProgramsMaintained" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_NumberofFormerSubsidiaryEmployeesRelatedtoAllegedUnderpaidCustomsDutiesProceedings" name="NumberofFormerSubsidiaryEmployeesRelatedtoAllegedUnderpaidCustomsDutiesProceedings" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ObligationtoReturnCashReceivedFromRepurchaseAgreementsMember" name="ObligationtoReturnCashReceivedFromRepurchaseAgreementsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OneTimeRetentionStockAwardsMember" name="OneTimeRetentionStockAwardsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OracleFutureLostProfitsMember" name="OracleFutureLostProfitsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OracleMember" name="OracleMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OraclePastLostProfitsMember" name="OraclePastLostProfitsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OtherAssetsCurrentAbstract" name="OtherAssetsCurrentAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_OtherComprehensiveIncomeLossActuarialAndPriorServiceCostsNetPeriodicBenefitCostBeforeTax" name="OtherComprehensiveIncomeLossActuarialAndPriorServiceCostsNetPeriodicBenefitCostBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_OtherCountriesWithIncomeTaxJurisdictionNumber" name="OtherCountriesWithIncomeTaxJurisdictionNumber" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_OtherLongTermDebtAndCapitalLeaseObligationsMember" name="OtherLongTermDebtAndCapitalLeaseObligationsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_OtherPlanAssetsMember" name="OtherPlanAssetsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_OutstandingSharesOfCompanyDistributedToStockholdersOfFormerParentPercentage" name="OutstandingSharesOfCompanyDistributedToStockholdersOfFormerParentPercentage" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ParentcompanyinvestmentPolicyTextBlock" name="ParentcompanyinvestmentPolicyTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_PaymentsforCollateralPosted" name="PaymentsforCollateralPosted" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_PeriodWithinWhichFundsHeldOrPostedAsCollateralAreTransferred" name="PeriodWithinWhichFundsHeldOrPostedAsCollateralAreTransferred" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ProceedsPaymentsFromSeparation" name="ProceedsPaymentsFromSeparation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ProceedsfromCollateralReturned" name="ProceedsfromCollateralReturned" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_RealEstateConsolidationMember" name="RealEstateConsolidationMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ReceivablesSoldButNotCollectedFromThirdParty" name="ReceivablesSoldButNotCollectedFromThirdParty" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_RegisteredInvestmentCompaniesMember" name="RegisteredInvestmentCompaniesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_RenewedJudgementMember" name="RenewedJudgementMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_RestrictedStockAwardsMember" name="RestrictedStockAwardsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_RestructuringPlanAllMember" name="RestructuringPlanAllMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_RestructuringReserveSettledWithoutCashAndAccrualAdjustment" name="RestructuringReserveSettledWithoutCashAndAccrualAdjustment" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_RestructuringandTransformationCostsMember" name="RestructuringandTransformationCostsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_RevenuePerformanceObligationTermofContract" name="RevenuePerformanceObligationTermofContract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SGIMember" name="SGIMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ScheduleOfAcquiredFiniteAndIndefiniteLivedIntangibleAssetsByMajorClassTable" name="ScheduleOfAcquiredFiniteAndIndefiniteLivedIntangibleAssetsByMajorClassTable" nillable="true" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfAssumptionsUsedToCalculateBenefitObligationTableTextBlock" name="ScheduleOfAssumptionsUsedToCalculateBenefitObligationTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsLineItems" name="ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsLineItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsReconciliationTableTextBlock" name="ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsReconciliationTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsTable" name="ScheduleOfCashEquivalentsAndAvailableForSaleInvestmentsTable" nillable="true" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfClassificationOfDeferredTaxAssetsAndLiabilitiesTableTextBlock" name="ScheduleOfClassificationOfDeferredTaxAssetsAndLiabilitiesTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ScheduleOfDebtInstrumentsTable" name="ScheduleOfDebtInstrumentsTable" nillable="true" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfFairValueOfPlanAssetsByMeasurementLevelsTableTextBlock" name="ScheduleOfFairValueOfPlanAssetsByMeasurementLevelsTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfInterestExpenseTableTextBlock" name="ScheduleOfInterestExpenseTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfOffsettingAssetsAndLiabilitiesTableTextBlock" name="ScheduleOfOffsettingAssetsAndLiabilitiesTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfReceivablesSoldButNotCollectedFromThirdPartyTableTextBlock" name="ScheduleOfReceivablesSoldButNotCollectedFromThirdPartyTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleOfTradeReceivablesSoldAndCashReceivedTableTextBlock" name="ScheduleOfTradeReceivablesSoldAndCashReceivedTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleofAcquiredFiniteandIndefiniteLivedIntangibleAssetsbyMajorClassTableTextBlock" name="ScheduleofAcquiredFiniteandIndefiniteLivedIntangibleAssetsbyMajorClassTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleofLeasePaymentsReceivableunderOperatingLeaseTableTextBlock" name="ScheduleofLeasePaymentsReceivableunderOperatingLeaseTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleofSegmentandBusinessUnitReportingInformationRevenuebySegmentandBusinessUnit2TableTextBlock" name="ScheduleofSegmentandBusinessUnitReportingInformationRevenuebySegmentandBusinessUnit2TableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ScheduleofShortTermDebtandCurrentPortionofLongTermDebtTableTextBlock" name="ScheduleofShortTermDebtandCurrentPortionofLongTermDebtTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeattleSpinCoInc.Member" name="SeattleSpinCoInc.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SegmentReportingInformationCorporateAndUnallocatedCostsGainsAndEliminations" name="SegmentReportingInformationCorporateAndUnallocatedCostsGainsAndEliminations" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeniorNotes2017IssuedAtDiscountToParDueOct2019Member" name="SeniorNotes2017IssuedAtDiscountToParDueOct2019Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeniorNotes2018IssuedAtDiscountToParDueOct2021Member" name="SeniorNotes2018IssuedAtDiscountToParDueOct2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeniorNotes2018IssuedAtParDueOct2021Member" name="SeniorNotes2018IssuedAtParDueOct2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeniorNotes2019IssuedAtDiscountToParDueApr2023Member" name="SeniorNotes2019IssuedAtDiscountToParDueApr2023Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeniorNotes2019IssuedAtParDueMar2021Member" name="SeniorNotes2019IssuedAtParDueMar2021Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2018Member" name="Seniornotes2015issuedatdiscounttopardueoctober2018Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2020Member" name="Seniornotes2015issuedatdiscounttopardueoctober2020Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2022Member" name="Seniornotes2015issuedatdiscounttopardueoctober2022Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2025Member" name="Seniornotes2015issuedatdiscounttopardueoctober2025Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2035Member" name="Seniornotes2015issuedatdiscounttopardueoctober2035Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_Seniornotes2015issuedatdiscounttopardueoctober2045Member" name="Seniornotes2015issuedatdiscounttopardueoctober2045Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SeparationCosts" name="SeparationCosts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SeparationCostsMember" name="SeparationCostsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SeparationRelatedAdjustments" name="SeparationRelatedAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ShareBasedCompensationArrangementByShareBasedPaymentAwardAggregateIntrinsicValueAbstract" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAggregateIntrinsicValueAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardCurrentOfferingPeriod" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardCurrentOfferingPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardOfferingPeriod" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardOfferingPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ShareRepurchaseProgramMember" name="ShareRepurchaseProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsAssumedinPeriod" name="SharebasedCompensationArrangementbySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsAssumedinPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsAssumedinPeriodWeightedAverageGrantDateFairValue" name="SharebasedCompensationArrangementbySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsAssumedinPeriodWeightedAverageGrantDateFairValue" nillable="true" substitutionGroup="xbrli:item" type="num:perShareItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsAssumed" name="SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsAssumed" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsAssumedinPeriodWeightedAverageExercisePrice" name="SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsAssumedinPeriodWeightedAverageExercisePrice" nillable="true" substitutionGroup="xbrli:item" type="num:perShareItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsConversionFeature" name="SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsConversionFeature" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsSpinoffIncreaseinPeriod" name="SharebasedCompensationArrangementbySharebasedPaymentAwardOptionsSpinoffIncreaseinPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementsbySharebasedPaymentAwardOptionsConversionFeatureWeightedAverageExercisePrice" name="SharebasedCompensationArrangementsbySharebasedPaymentAwardOptionsConversionFeatureWeightedAverageExercisePrice" nillable="true" substitutionGroup="xbrli:item" type="num:perShareItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SharebasedCompensationArrangementsbySharebasedPaymentAwardOptionsSpinoffGrantsinPeriodWeightedAverageExercisePrice" name="SharebasedCompensationArrangementsbySharebasedPaymentAwardOptionsSpinoffGrantsinPeriodWeightedAverageExercisePrice" nillable="true" substitutionGroup="xbrli:item" type="num:perShareItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_SimpliVityMember" name="SimpliVityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_SpecificReserveWriteOffPeriodForAccounts" name="SpecificReserveWriteOffPeriodForAccounts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:durationItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_StockIssuedDuringPeriodValueIssuanceOfCommonStockAtSeparation" name="StockIssuedDuringPeriodValueIssuanceOfCommonStockAtSeparation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_StockRepurchaseProgramAbstract" name="StockRepurchaseProgramAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_StockRepurchasedDuringPeriodUnsettledShares" name="StockRepurchasedDuringPeriodUnsettledShares" nillable="true" substitutionGroup="xbrli:item" type="xbrli:sharesItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_StockholdersEquityAttributabletoNoncontrollingInterestContinuingOperations" name="StockholdersEquityAttributabletoNoncontrollingInterestContinuingOperations" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_StorageMember" name="StorageMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TaxCreditCarryforwardStateAndForeignValuationAllowance" name="TaxCreditCarryforwardStateAndForeignValuationAllowance" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TaxCreditCarryforwardValuationAllowanceForeign" name="TaxCreditCarryforwardValuationAllowanceForeign" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TaxCutsandJobsActof2017IncomeTaxExpenseBenefitAdjustmentAmount" name="TaxCutsandJobsActof2017IncomeTaxExpenseBenefitAdjustmentAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TaxIndemnificationAdjustments" name="TaxIndemnificationAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_TaxIndemnificationMember" name="TaxIndemnificationMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TaxMatterAgreementAmountsReceivable" name="TaxMatterAgreementAmountsReceivable" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TaxMatterAgreementCashReceivedDuringPeriod" name="TaxMatterAgreementCashReceivedDuringPeriod" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TaxReceivableandPrepaidTaxExpenseCurrent" name="TaxReceivableandPrepaidTaxExpenseCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TaxesPayableOtherThanIncomeCurrent" name="TaxesPayableOtherThanIncomeCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TaxesonEarnings" name="TaxesonEarnings" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="hpe_TermLoanFacilityMember" name="TermLoanFacilityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ThePlanMember" name="ThePlanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_ThreeLargestOutsourcedManufacturerMember" name="ThreeLargestOutsourcedManufacturerMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TradeReceivablesSold" name="TradeReceivablesSold" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_TradeReceivablesSoldAndCashReceivedRollForward" name="TradeReceivablesSoldAndCashReceivedRollForward" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TransferOfAccumulatedOtherComprehensiveIncomeLossFromParentInConnectionWithTheSeparation" name="TransferOfAccumulatedOtherComprehensiveIncomeLossFromParentInConnectionWithTheSeparation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_TransformationCosts" name="TransformationCosts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_TransformationCostsMember" name="TransformationCostsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_TransformationPolicyPolicyTextBlock" name="TransformationPolicyPolicyTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_TwoPointTwoFiveZeroPercentSeniorNotesDueApril2023Member" name="TwoPointTwoFiveZeroPercentSeniorNotesDueApril2023Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_USStatesandPoliticalSubdivisionsDebtSecuritiesatNetAssetValueMember" name="USStatesandPoliticalSubdivisionsDebtSecuritiesatNetAssetValueMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_UnitedStatesCommercialPaperProgramMember" name="UnitedStatesCommercialPaperProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_UnrecognizedTaxBenefitsDecreaseResultingfromSettlementsRelatedtoPositionswithFormerParent" name="UnrecognizedTaxBenefitsDecreaseResultingfromSettlementsRelatedtoPositionswithFormerParent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_UnrecognizedTaxBenefitsPeriodDecreaseAbstract" name="UnrecognizedTaxBenefitsPeriodDecreaseAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_UnrecognizedTaxBenefitsPeriodIncreaseAbstract" name="UnrecognizedTaxBenefitsPeriodIncreaseAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="hpe_UnsecuredRevolvingCreditFacilityMember" name="UnsecuredRevolvingCreditFacilityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ValuationAllowanceDeferredTaxAssetOffsettingCurrentLossesAmount" name="ValuationAllowanceDeferredTaxAssetOffsettingCurrentLossesAmount" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_ValuationAllowancesAndReservesCurrencyTranslationAndOther" name="ValuationAllowancesAndReservesCurrencyTranslationAndOther" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedAssetsFinanceReceivablesCurrent" name="VariableInterestEntityConsolidatedAssetsFinanceReceivablesCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedAssetsFinanceReceivablesNoncurrent" name="VariableInterestEntityConsolidatedAssetsFinanceReceivablesNoncurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedAssetsOtherAssetsCurrent" name="VariableInterestEntityConsolidatedAssetsOtherAssetsCurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedAssetsPropertyPlantandEquipment" name="VariableInterestEntityConsolidatedAssetsPropertyPlantandEquipment" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedLiabilitiesLongtermDebtNet" name="VariableInterestEntityConsolidatedLiabilitiesLongtermDebtNet" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="hpe_VariableInterestEntityConsolidatedLiabilitiesNotesPayableandShorttermDebtNet" name="VariableInterestEntityConsolidatedLiabilitiesNotesPayableandShorttermDebtNet" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+</xsd:schema>

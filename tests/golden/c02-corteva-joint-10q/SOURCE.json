@@ -1,0 +1,91 @@
+{
+  "case": "c02-corteva-joint-10q",
+  "why": "A joint 10-Q of Corteva and EIDP (4c), a quarter rather than a year.",
+  "accession_no": "0001755672-26-000035",
+  "cik": 30554,
+  "form": "10-Q",
+  "known_at": "2026-11-12T22:12:38Z",
+  "filed_date": "2026-11-12",
+  "filers": [
+    1755672,
+    30554
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "ctva-20260930.htm",
+      "kind": "primary",
+      "size": 3355991,
+      "sha256": "ed821b609da3a77028684fa41df62a1bca370adb299ea8c994fe66433f14695a"
+    },
+    {
+      "name": "ctva-20260930_htm.xml",
+      "kind": "instance",
+      "size": 3203506,
+      "sha256": "209dc891a1d5563be441ad2d49071c27900e8c1cc07804c123e1c98f3d8ee32f"
+    },
+    {
+      "name": "ctva-20260930.xsd",
+      "kind": "schema",
+      "size": 94125,
+      "sha256": "a4ae7c6cdd9466573134732cede7c0b502f010883c61ae4f70ea9f2a8f1f148f"
+    },
+    {
+      "name": "ctva-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 70822,
+      "sha256": "bc2dc231f053a3f1767973a70137f15501a89639a468715a98c5e92fc5d3f32d"
+    },
+    {
+      "name": "ctva-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 716361,
+      "sha256": "f0c41f0b80c009bd4ecac9aa931948de95b2ea6a644649339ecc617fe7fd90e0"
+    },
+    {
+      "name": "ctva-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 857243,
+      "sha256": "c7a48da889ebe1654881ca600d6e348bcaeaec794e0841a7a863e68ce216fe3a"
+    },
+    {
+      "name": "ctva-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 769038,
+      "sha256": "996c0fc891694e7376369bad47933faaa38cfba306b64416732fb8ae3727ae3f"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "ctva-20260930.xsd",
+      "size": 92939,
+      "sha256": "1ca0ac6f8232c79a2cdadab877ebd1c3c573267f29a0fb72c10c955c1c7f2151"
+    },
+    {
+      "name": "ctva-20260930_htm.xml",
+      "size": 10775,
+      "sha256": "a98bfcf6957ae757be0bbad42f72476d48711b90d115dd1485b456965214fb65"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (12 of 12)",
+      "axis:dei:LegalEntityAxis (40 of 644)"
+    ],
+    "linkbases_removed": [
+      "ctva-20260930_pre.xml",
+      "ctva-20260930_def.xml",
+      "ctva-20260930_lab.xml",
+      "ctva-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 64,
+    "facts_kept": 58,
+    "facts_total": 2598,
+    "contexts_kept": 11,
+    "contexts_total": 750,
+    "units_kept": 3,
+    "units_total": 7,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

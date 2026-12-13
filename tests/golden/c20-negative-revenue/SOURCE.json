@@ -1,0 +1,89 @@
+{
+  "case": "c20-negative-revenue",
+  "why": "A negative revenue without dimensions: loaded and flagged (5b negative-value).",
+  "accession_no": "0001685040-24-000007",
+  "cik": 1685040,
+  "form": "10-K",
+  "known_at": "2024-02-22T22:01:52Z",
+  "filed_date": "2024-02-22",
+  "filers": [
+    1685040
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "bhf-20231231.htm",
+      "kind": "primary",
+      "size": 7215870,
+      "sha256": "e641b1c23be9d6bb0cb269a2cd5e6435eb04d866fe54a12a1941e7556ca9ddd7"
+    },
+    {
+      "name": "bhf-20231231_htm.xml",
+      "kind": "instance",
+      "size": 8359869,
+      "sha256": "71f8e3594f87967478f6ad26d67019372b26b2924514c13ca67cbdcc448c6331"
+    },
+    {
+      "name": "bhf-20231231.xsd",
+      "kind": "schema",
+      "size": 128083,
+      "sha256": "1316d769ce3a7faa565d45df97181687082890ba0559500a87b205dc91313e84"
+    },
+    {
+      "name": "bhf-20231231_cal.xml",
+      "kind": "linkbase",
+      "size": 115401,
+      "sha256": "92bbe762742aadc605349088ddee574db712de565c23c1bf7252b372ff1e7691"
+    },
+    {
+      "name": "bhf-20231231_def.xml",
+      "kind": "linkbase",
+      "size": 996472,
+      "sha256": "3951c678307cb741dc2d8a7ae9d577d251df16e1cdda634d71420c5f214d5df0"
+    },
+    {
+      "name": "bhf-20231231_lab.xml",
+      "kind": "linkbase",
+      "size": 1767164,
+      "sha256": "c3847b0348f91295690e92b0f88bdade8de16fb333f03932f397e000ea7c94a9"
+    },
+    {
+      "name": "bhf-20231231_pre.xml",
+      "kind": "linkbase",
+      "size": 1411960,
+      "sha256": "35919fca5382cc9a21a9e49a174d32213bbe0ee300afb56b796df0d740061667"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "bhf-20231231.xsd",
+      "size": 126901,
+      "sha256": "fc29b9b2eb3b2ad2a40f0c45039eeb915db47203e859da25e8920b2767eae08d"
+    },
+    {
+      "name": "bhf-20231231_htm.xml",
+      "size": 6316,
+      "sha256": "ada783d2f359c836da5db5fafb72ca69385cd94440042a81478a6e265b8fade5"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "concept:us-gaap:Revenues (16 of 16)"
+    ],
+    "linkbases_removed": [
+      "bhf-20231231_pre.xml",
+      "bhf-20231231_def.xml",
+      "bhf-20231231_lab.xml",
+      "bhf-20231231_cal.xml"
+    ],
+    "dei_text_dropped": 46,
+    "facts_kept": 24,
+    "facts_total": 5075,
+    "contexts_kept": 13,
+    "contexts_total": 1173,
+    "units_kept": 2,
+    "units_total": 5,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

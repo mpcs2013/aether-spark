@@ -1,0 +1,186 @@
+{
+  "about": "The golden set's cases (docs/architecture/data-plane.md, 5c): each case's filing, why it is hard, and what its excerpt keeps. Selectors: anchors (a few statement lines without dimensions at the filing's period end), concept (all facts of one concept; nodims for those without dimensions), axis (facts with one dimension axis), nil, too-precise, consistent-duplicates, inconsistent-duplicates, unit-prefix, differs-from and scale-against (both against the filing named in compare). Every dei fact is always kept. cap limits a selector's facts (40 by default); optional lets it find nothing. accession_no null: not picked yet.",
+  "cases": {
+    "c01-dow-joint": {
+      "accession_no": "0001751788-26-000018", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A joint 10-K of Dow Inc. and The Dow Chemical Company: each registrant's facts under its own CIK, the co-registrant's member dropped (4c).",
+      "keep": [{"kind": "anchors"}, {"kind": "axis", "name": "dei:LegalEntityAxis"}]
+    },
+    "c02-corteva-joint-10q": {
+      "accession_no": "0001755672-26-000035", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A joint 10-Q of Corteva and EIDP (4c), a quarter rather than a year.",
+      "keep": [{"kind": "anchors"}, {"kind": "axis", "name": "dei:LegalEntityAxis"}]
+    },
+    "c03-alphabet-2015": {
+      "accession_no": "0001652044-16-000012", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Alphabet's 10-K for 2015 with Google Inc. as co-registrant: Alphabet's float 0, Google Inc.'s in its own context (4c, D14).",
+      "keep": [{"kind": "anchors"}, {"kind": "axis", "name": "dei:LegalEntityAxis"}]
+    },
+    "c04-revlon-not-filer": {
+      "accession_no": "0000887921-21-000003", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Revlon names Revlon Consumer Products, which the SEC's header does not list: its member stays a dimension of the parent's facts (the owner's choice of 2026-12-06).",
+      "keep": [{"kind": "anchors"}, {"kind": "axis", "name": "dei:LegalEntityAxis"}]
+    },
+    "c05-prologis-lp": {
+      "accession_no": "0001193125-26-051453", "selection": "postgres.sql 2026-12-13",
+      "why": "Prologis files with its LP, whose member only states the LP's CIK: every numeric fact stays the parent's (4c2a).",
+      "keep": [{"kind": "anchors"}, {"kind": "axis", "name": "dei:LegalEntityAxis", "optional": true}]
+    },
+    "c06-msft-june-q1": {
+      "accession_no": "0001193125-26-436133", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Microsoft's first quarter: a June year-end, so the first quarter ends in September of the year before the fiscal year it states (offset -1).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c07-apple-5253": {
+      "accession_no": "0000320193-26-000026", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Apple's 10-K: a 52/53-week year ending on the last Saturday of September.",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c08-january-year-end": {
+      "accession_no": "0001571996-26-000008", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A 10-K whose year ends in late January, named by the calendar year before (offset +1).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c09-early-january": {
+      "accession_no": "0000200406-23-000016", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A 10-K whose 52/53-week year ends in the first days of January: it counts as December for its offset (5b).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c10-honeywell-repeat": {
+      "accession_no": "0000773840-22-000018", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Honeywell's 10-K for 2021 states fiscal year 2020, as its 10-K for 2020 does (4c2b choice A; 5b repeated-period).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c11-10k-states-q4": {
+      "accession_no": "0000909832-19-000019", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A 10-K whose fiscal period says Q4, not FY (5b form-period).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c12-10q-3m-ytd": {
+      "accession_no": "0001336917-26-000163", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A second-quarter 10-Q with a three-month and a six-month revenue ending on the same day: two contexts, both kept (D1).",
+      "keep": [{"kind": "concept", "name": "us-gaap:Revenues", "nodims": true}]
+    },
+    "c13-restating-10ka": {
+      "accession_no": "0001628280-25-038568", "selection": "clickhouse.sql 2026-12-13", "compare": "0001628280-25-007817",
+      "why": "A 10-K/A restating values of its 10-K: second rows for the same contexts, the first kept (D1, point in time).",
+      "keep": [{"kind": "differs-from"}, {"kind": "anchors", "optional": true}]
+    },
+    "c13-restating-original": {
+      "accession_no": "0001628280-25-007817", "selection": "clickhouse.sql 2026-12-13", "compare": "0001628280-25-038568",
+      "why": "The 10-K the 10-K/A of c13 restates: the values as first known (D1).",
+      "keep": [{"kind": "differs-from"}, {"kind": "anchors", "optional": true}]
+    },
+    "c14-part3-10ka": {
+      "accession_no": "0001065088-25-000068", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A Part III 10-K/A without figures: its dei facts only.",
+      "keep": []
+    },
+    "c15-float-crosses": {
+      "accession_no": "0000895126-21-000090", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A 10-K/A stating a float on the other side of USD 700 M from its 10-K's (D14).",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c16-inconsistent-duplicates": {
+      "accession_no": "0001666700-20-000017", "selection": "postgres.sql 2026-12-13",
+      "why": "Duplicates whose values disagree beyond their rounding: kept out as an inconsistent-duplicates record (5a).",
+      "keep": [{"kind": "inconsistent-duplicates", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c17-too-precise": {
+      "accession_no": "0001375365-26-000027", "selection": "postgres.sql 2026-12-13",
+      "why": "A value with more decimal places than Decimal(38, 6) holds: kept out as too-precise (5a).",
+      "keep": [{"kind": "too-precise", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c18-consistent-pair": {
+      "accession_no": "0001996810-26-000015", "selection": "survey 2026-12-13",
+      "why": "The same fact at two roundings that agree: loaded once, the more precise value (5a, XBRL's duplicate rule).",
+      "keep": [{"kind": "consistent-duplicates", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c19-scale": {
+      "accession_no": "0001099219-26-000062", "selection": "clickhouse.sql 2026-12-13", "compare": "0001099219-26-000013",
+      "why": "A value 1,000 or 1,000,000 times another filing's for the same context: loaded and flagged (5b scale).",
+      "keep": [{"kind": "scale-against", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c19-scale-reference": {
+      "accession_no": "0001099219-26-000013", "selection": "clickhouse.sql 2026-12-13", "compare": "0001099219-26-000062",
+      "why": "The earlier filing c19's flag compares with (its reference).",
+      "keep": [{"kind": "scale-against", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c20-negative-revenue": {
+      "accession_no": "0001685040-24-000007", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A negative revenue without dimensions: loaded and flagged (5b negative-value).",
+      "keep": [{"kind": "concept", "name": "us-gaap:Revenues", "nodims": true}]
+    },
+    "c21-balance-identity": {
+      "accession_no": "0001645590-19-000044", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Assets differ from Liabilities and Equity beyond their rounding: loaded and flagged (5b balance-identity).",
+      "keep": [{"kind": "concept", "name": "us-gaap:Assets", "nodims": true},
+               {"kind": "concept", "name": "us-gaap:LiabilitiesAndStockholdersEquity", "nodims": true}]
+    },
+    "c22-xbrli-shares": {
+      "accession_no": "0001564590-20-007405", "selection": "survey 2026-12-13",
+      "why": "Shares written xbrli:shares, the spelling of filings before 2020-02: one canonical name (5a).",
+      "keep": [{"kind": "unit-prefix", "name": "xbrli", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c23-utreg": {
+      "accession_no": "0001751788-20-000007", "selection": "survey 2026-12-13",
+      "why": "The unit registry under the prefix utreg instead of utr: one canonical name (5a).",
+      "keep": [{"kind": "unit-prefix", "name": "utreg", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c24-dei-quarterly": {
+      "accession_no": "0001735707-23-000018", "selection": "survey 2026-12-13",
+      "why": "A quarterly dei namespace (dei/....q4): the canonical dei prefix all the same (5a).",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c25-nil": {
+      "accession_no": "0001996810-26-000163", "selection": "survey 2026-12-13",
+      "why": "Numeric facts stated as nil.",
+      "keep": [{"kind": "nil", "cap": 20}, {"kind": "anchors", "optional": true}]
+    },
+    "c26-float-per-class": {
+      "accession_no": "0001628280-26-053960", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A float stated per share class only, no total: membership sums the classes (4c, D14).",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c27-two-floats": {
+      "accession_no": "0001558370-21-000737", "selection": "clickhouse.sql 2026-12-13",
+      "why": "Two floats at different dates in one 10-K: the earliest counts (4c, D14).",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c28-float-zero-spinoff": {
+      "accession_no": "0001932393-23-000025", "selection": "clickhouse.sql 2026-12-13",
+      "why": "A float of 0 in the first 10-K after a spin-off: not a member (4c choice 6).",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c29-linkbases-in-schema": {
+      "accession_no": "0001193125-26-323660", "selection": "postgres.sql 2026-12-13", "keep_linkbases": true,
+      "why": "A Microsoft 10-K with its linkbases inside its schema, no separate linkbase file (kept, trimmed to a few whole links).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c30-10ka-two-linkbases": {
+      "accession_no": "0001140361-25-016679", "selection": "postgres.sql 2026-12-13", "keep_linkbases": true,
+      "why": "A 10-K/A with a schema and only two linkbases, kept with the excerpt.",
+      "keep": [{"kind": "anchors", "optional": true}]
+    },
+    "c31-largest-instance": {
+      "accession_no": "0001104659-20-023889", "selection": "postgres.sql 2026-12-13",
+      "why": "The largest stored instance: many contexts and dimensions (its size stays with the hostile-file tests, D6).",
+      "keep": [{"kind": "anchors"}, {"kind": "concept", "name": "us-gaap:Assets", "cap": 40}]
+    },
+    "c32-amendment-without-xbrl": {
+      "accession_no": "0001193125-19-222475", "selection": "postgres.sql 2026-12-13",
+      "why": "An amendment without an XBRL instance: done with no facts (4b2).",
+      "keep": []
+    },
+    "c33-after-1730-et": {
+      "accession_no": "0001099219-26-000062", "selection": "postgres.sql 2026-12-13",
+      "why": "Accepted after 17:30 ET: known_at keeps the true time, the filing date is the next business day (D3).",
+      "keep": [{"kind": "anchors"}]
+    },
+    "c34-after-dst-change": {
+      "accession_no": "0001628280-26-069523", "selection": "postgres.sql 2026-12-13",
+      "why": "Accepted within three days after a daylight-saving change in New York: the header's Eastern time converted with the right offset (D3).",
+      "keep": [{"kind": "anchors"}]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "case": "c11-10k-states-q4",
+  "why": "A 10-K whose fiscal period says Q4, not FY (5b form-period).",
+  "accession_no": "0000909832-19-000019",
+  "cik": 909832,
+  "form": "10-K",
+  "known_at": "2019-10-10T22:06:12Z",
+  "filed_date": "2019-10-11",
+  "filers": [
+    909832
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "cost10k9119.htm",
+      "kind": "primary",
+      "size": 1845335,
+      "sha256": "c3f19b9b0fc1356c37cfa29f8f090070c3f6725ce941869cd1532594f5118e95"
+    },
+    {
+      "name": "cost-20190901.xml",
+      "kind": "instance",
+      "size": 1925274,
+      "sha256": "d6ab0a8ccface68952cea09f7e00754968be71b4765526ddfe39ff32d3c125e5"
+    },
+    {
+      "name": "cost-20190901.xsd",
+      "kind": "schema",
+      "size": 42400,
+      "sha256": "26c3a2e90b4ee56584f163d43fbec3715f1512e1aa86683c4f22bc33aff30814"
+    },
+    {
+      "name": "cost-20190901_cal.xml",
+      "kind": "linkbase",
+      "size": 104622,
+      "sha256": "1e445bf6a766f9c76e70ad0dffa4fa4470e050f24bbe458270eff304f4add0de"
+    },
+    {
+      "name": "cost-20190901_def.xml",
+      "kind": "linkbase",
+      "size": 219348,
+      "sha256": "a63a3d09d87e1255940f3b6001200bbc1b140f84b44e7efc21d4e1479b8ee483"
+    },
+    {
+      "name": "cost-20190901_lab.xml",
+      "kind": "linkbase",
+      "size": 736849,
+      "sha256": "842ba41484bf3f256628ac6f06337f0fd634df95affd1481fa969b4e88d98e7f"
+    },
+    {
+      "name": "cost-20190901_pre.xml",
+      "kind": "linkbase",
+      "size": 434880,
+      "sha256": "5a8a47cc9ce3e71ca9e77568e645daf04f0dd9813fc662948cc6e7bd53bc39b5"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "cost-20190901.xml",
+      "size": 12050,
+      "sha256": "fa24b545a9e32945cd6120fc2b2770c376135d5e9a21c39e6e5ba5244fc3bd00"
+    },
+    {
+      "name": "cost-20190901.xsd",
+      "size": 41424,
+      "sha256": "ea18852d34fa7b0065ffa4595945df36397484bd51d287b59f154407761a00a5"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (8 of 8)"
+    ],
+    "linkbases_removed": [
+      "cost-20190901_cal.xml",
+      "cost-20190901_def.xml",
+      "cost-20190901_lab.xml",
+      "cost-20190901_pre.xml"
+    ],
+    "dei_text_dropped": 0,
+    "facts_kept": 8,
+    "facts_total": 1031,
+    "contexts_kept": 3,
+    "contexts_total": 223,
+    "units_kept": 1,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

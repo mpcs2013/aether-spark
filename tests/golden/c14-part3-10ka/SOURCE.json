@@ -1,0 +1,85 @@
+{
+  "case": "c14-part3-10ka",
+  "why": "A Part III 10-K/A without figures: its dei facts only.",
+  "accession_no": "0001065088-25-000068",
+  "cik": 1065088,
+  "form": "10-K/A",
+  "known_at": "2025-05-30T20:12:15Z",
+  "filed_date": "2025-05-30",
+  "filers": [
+    1065088
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "ebay-20241231.htm",
+      "kind": "primary",
+      "size": 66962,
+      "sha256": "2b791e752a07c90400e87a4924cdeabe7d3d2d53153533f1c7263b5bd54d4fd1"
+    },
+    {
+      "name": "ebay-20241231_htm.xml",
+      "kind": "instance",
+      "size": 7973,
+      "sha256": "560ef26817745dd3945ea936bca6a4a75983398c45b149bb3e617a7a52a90562"
+    },
+    {
+      "name": "ebay-20241231.xsd",
+      "kind": "schema",
+      "size": 3040,
+      "sha256": "90118224e8805c1aecaa9be8712d2674415c307ec2d5b04c39ee9e0536ede2d3"
+    },
+    {
+      "name": "ebay-20241231_def.xml",
+      "kind": "linkbase",
+      "size": 5431,
+      "sha256": "07be66f1190246d65ffa4b963a76d29124888e2a77aead61e099cbee8bf64ee1"
+    },
+    {
+      "name": "ebay-20241231_lab.xml",
+      "kind": "linkbase",
+      "size": 41033,
+      "sha256": "a387a79c1df898c31de3ddd4a9f11b7030d1d3dab42e7d8f969cbe0667f6fed2"
+    },
+    {
+      "name": "ebay-20241231_pre.xml",
+      "kind": "linkbase",
+      "size": 25444,
+      "sha256": "10fab8be33f6d877d6fcdcf5876397c179de7ed74ad62a44a9c670f4d8df0cca"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "ebay-20241231.xsd",
+      "size": 2109,
+      "sha256": "83131db61e692404cd02b6398405ce2773582a7df98adf7df260e226ef88db3b"
+    },
+    {
+      "name": "ebay-20241231_htm.xml",
+      "size": 1820,
+      "sha256": "24677b1b5018fe11861d46a1cc05d48c56120ae73a4c7fd1c2443700abe5b729"
+    }
+  ],
+  "cut": {
+    "selectors": [],
+    "linkbases_removed": [
+      "ebay-20241231_pre.xml",
+      "ebay-20241231_def.xml",
+      "ebay-20241231_lab.xml"
+    ],
+    "dei_text_dropped": 35,
+    "facts_kept": 6,
+    "facts_total": 41,
+    "contexts_kept": 3,
+    "contexts_total": 4,
+    "units_kept": 2,
+    "units_total": 2,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": [
+    {
+      "table": "no balance sheet or income statement table found in the primary document",
+      "route": "the owner's choice: a browser download, recorded with its SHA-256"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "case": "c03-alphabet-2015",
+  "why": "Alphabet's 10-K for 2015 with Google Inc. as co-registrant: Alphabet's float 0, Google Inc.'s in its own context (4c, D14).",
+  "accession_no": "0001652044-16-000012",
+  "cik": 1652044,
+  "form": "10-K",
+  "known_at": "2016-02-11T21:38:35Z",
+  "filed_date": "2016-02-11",
+  "filers": [
+    1652044,
+    1288776
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "goog10-k2015.htm",
+      "kind": "primary",
+      "size": 3838933,
+      "sha256": "2cd432481b0d4140502348915d629b50b5d291fe724127e2fa2af99ec4007188"
+    },
+    {
+      "name": "goog-20151231.xml",
+      "kind": "instance",
+      "size": 5078990,
+      "sha256": "d4444b4196d721b4bfc547aa41227a50aab43454169757b95a2c60bc833a07c0"
+    },
+    {
+      "name": "goog-20151231.xsd",
+      "kind": "schema",
+      "size": 87027,
+      "sha256": "b235f0126a2634a0ee996fa783951410362dd5005718643387f8b91fcf1018e3"
+    },
+    {
+      "name": "goog-20151231_cal.xml",
+      "kind": "linkbase",
+      "size": 222371,
+      "sha256": "e2767c0bda50f2fa87337637e3971233fdd1a0307acf4fa1640b59c6c6fcc2dd"
+    },
+    {
+      "name": "goog-20151231_def.xml",
+      "kind": "linkbase",
+      "size": 652971,
+      "sha256": "9c5198c89b9bc71c1941760aa2fa762a915c805b002d6878f57b7d1ac7214fe9"
+    },
+    {
+      "name": "goog-20151231_lab.xml",
+      "kind": "linkbase",
+      "size": 1339036,
+      "sha256": "f9b6a48643a9b7e4b64042219e055d0e7614519b8f7646e03d8f151a45b4ea76"
+    },
+    {
+      "name": "goog-20151231_pre.xml",
+      "kind": "linkbase",
+      "size": 851821,
+      "sha256": "587dc24e4eefa6df57756bbbd2ef5145b0bc1b7c4d0ddb55e83cfebc1a0780f4"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "goog-20151231.xml",
+      "size": 16475,
+      "sha256": "2ac0feaeb2af7520ac0955ac9a9ede70a9c18d8f20422d76369231c64a339940"
+    },
+    {
+      "name": "goog-20151231.xsd",
+      "size": 85958,
+      "sha256": "52f535003435a184b828e438c3762e1a9bc2382a6a9dbe0c8968dd2d1b2179ed"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (5 of 5)",
+      "axis:dei:LegalEntityAxis (40 of 448)"
+    ],
+    "linkbases_removed": [
+      "goog-20151231_cal.xml",
+      "goog-20151231_def.xml",
+      "goog-20151231_lab.xml",
+      "goog-20151231_pre.xml"
+    ],
+    "dei_text_dropped": 0,
+    "facts_kept": 45,
+    "facts_total": 2469,
+    "contexts_kept": 17,
+    "contexts_total": 492,
+    "units_kept": 2,
+    "units_total": 11,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

@@ -1,0 +1,836 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:ctva="http://www.corteva.com/20260930" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.corteva.com/20260930">
+  <xs:import namespace="http://fasb.org/srt/2026" schemaLocation="https://xbrl.fasb.org/srt/2026/elts/srt-2026.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2026" schemaLocation="https://xbrl.fasb.org/us-gaap/2026/elts/us-gaap-2026.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2026" schemaLocation="https://xbrl.sec.gov/country/2026/country-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2026" schemaLocation="https://xbrl.sec.gov/dei/2026/dei-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/stpr/2026" schemaLocation="https://xbrl.sec.gov/stpr/2026/stpr-2026.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="DEIDocument" roleURI="http://www.corteva.com/role/DEIDocument">
+        <link:definition>0000001 - Document - DEI Document</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofOperations" roleURI="http://www.corteva.com/role/ConsolidatedStatementsofOperations">
+        <link:definition>9952151 - Statement - Consolidated Statements of Operations</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofComprehensiveLossIncome" roleURI="http://www.corteva.com/role/ConsolidatedStatementsofComprehensiveLossIncome">
+        <link:definition>9952152 - Statement - Consolidated Statements of Comprehensive (Loss) Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheets" roleURI="http://www.corteva.com/role/ConsolidatedBalanceSheets">
+        <link:definition>9952153 - Statement - Consolidated Balance Sheets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsShareDetailsParentheticals" roleURI="http://www.corteva.com/role/ConsolidatedBalanceSheetsShareDetailsParentheticals">
+        <link:definition>9952154 - Statement - Consolidated Balance Sheets - Share Details (Parentheticals)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofCashFlows" roleURI="http://www.corteva.com/role/ConsolidatedStatementsofCashFlows">
+        <link:definition>9952155 - Statement - Consolidated Statements of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StatementofStockholdersEquityStatement" roleURI="http://www.corteva.com/role/StatementofStockholdersEquityStatement">
+        <link:definition>9952156 - Statement - Statement of Stockholders Equity Statement</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StatementofStockholdersEquityDividendsDeclaredParentheticals" roleURI="http://www.corteva.com/role/StatementofStockholdersEquityDividendsDeclaredParentheticals">
+        <link:definition>9952157 - Statement - Statement of Stockholders' Equity - Dividends Declared (Parentheticals)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesNotes" roleURI="http://www.corteva.com/role/SummaryofSignificantAccountingPoliciesNotes">
+        <link:definition>9952158 - Disclosure - Summary of Significant Accounting Policies (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RecentAccountingGuidance" roleURI="http://www.corteva.com/role/RecentAccountingGuidance">
+        <link:definition>9952159 - Disclosure - Recent Accounting Guidance</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessCombinationsandAssetAcquisitions" roleURI="http://www.corteva.com/role/BusinessCombinationsandAssetAcquisitions">
+        <link:definition>9952160 - Disclosure - Business Combinations and Asset Acquisitions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Revenue" roleURI="http://www.corteva.com/role/Revenue">
+        <link:definition>9952161 - Disclosure - Revenue</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringandAssetRelatedCharges" roleURI="http://www.corteva.com/role/RestructuringandAssetRelatedCharges">
+        <link:definition>9952162 - Disclosure - Restructuring and Asset Related Charges</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformation" roleURI="http://www.corteva.com/role/SupplementaryInformation">
+        <link:definition>9952163 - Disclosure - Supplementary Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxes" roleURI="http://www.corteva.com/role/IncomeTaxes">
+        <link:definition>9952164 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareNotes" roleURI="http://www.corteva.com/role/EarningsPerShareNotes">
+        <link:definition>9952165 - Disclosure - Earnings Per Share (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsandNotesReceivableNotes" roleURI="http://www.corteva.com/role/AccountsandNotesReceivableNotes">
+        <link:definition>9952166 - Disclosure - Accounts and Notes Receivable (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Inventories" roleURI="http://www.corteva.com/role/Inventories">
+        <link:definition>9952167 - Disclosure - Inventories</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherIntangibleAssets" roleURI="http://www.corteva.com/role/OtherIntangibleAssets">
+        <link:definition>9952168 - Disclosure - Other Intangible Assets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtandAvailableCreditFacilities" roleURI="http://www.corteva.com/role/ShortTermBorrowingsLongTermDebtandAvailableCreditFacilities">
+        <link:definition>9952169 - Disclosure - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilities" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilities">
+        <link:definition>9952170 - Disclosure - Commitments and Contingent Liabilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquity" roleURI="http://www.corteva.com/role/StockholdersEquity">
+        <link:definition>9952171 - Disclosure - Stockholders' Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansandOtherPostEmploymentBenefitPlans" roleURI="http://www.corteva.com/role/PensionPlansandOtherPostEmploymentBenefitPlans">
+        <link:definition>9952172 - Disclosure - Pension Plans and Other Post Employment Benefit Plans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstruments" roleURI="http://www.corteva.com/role/FinancialInstruments">
+        <link:definition>9952173 - Disclosure - Financial Instruments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurements" roleURI="http://www.corteva.com/role/FairValueMeasurements">
+        <link:definition>9952174 - Disclosure - Fair Value Measurements</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingNotes" roleURI="http://www.corteva.com/role/SegmentReportingNotes">
+        <link:definition>9952175 - Disclosure - Segment Reporting (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEventsNotes" roleURI="http://www.corteva.com/role/SubsequentEventsNotes">
+        <link:definition>9952176 - Disclosure - Subsequent Events (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDBasisofPresentationNotes" roleURI="http://www.corteva.com/role/EIDBasisofPresentationNotes">
+        <link:definition>9952177 - Disclosure - EID - Basis of Presentation (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDPRelatedPartyTransactionsNotes" roleURI="http://www.corteva.com/role/EIDPRelatedPartyTransactionsNotes">
+        <link:definition>9952178 - Disclosure - EIDP - Related Party Transactions (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.corteva.com/role/SummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>9955511 - Disclosure - Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RecentAccountingGuidanceRecentAccountingGuidancePolicies" roleURI="http://www.corteva.com/role/RecentAccountingGuidanceRecentAccountingGuidancePolicies">
+        <link:definition>9955512 - Disclosure - Recent Accounting Guidance Recent Accounting Guidance (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueTables" roleURI="http://www.corteva.com/role/RevenueTables">
+        <link:definition>9955513 - Disclosure - Revenue (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringandAssetRelatedChargesTables" roleURI="http://www.corteva.com/role/RestructuringandAssetRelatedChargesTables">
+        <link:definition>9955514 - Disclosure - Restructuring and Asset Related Charges (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationTables" roleURI="http://www.corteva.com/role/SupplementaryInformationTables">
+        <link:definition>9955515 - Disclosure - Supplementary Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareTables" roleURI="http://www.corteva.com/role/EarningsPerShareTables">
+        <link:definition>9955516 - Disclosure - Earnings Per Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsandNotesReceivableTables" roleURI="http://www.corteva.com/role/AccountsandNotesReceivableTables">
+        <link:definition>9955517 - Disclosure - Accounts and Notes Receivable (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesTables" roleURI="http://www.corteva.com/role/InventoriesTables">
+        <link:definition>9955518 - Disclosure - Inventories (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherIntangibleAssetsTables" roleURI="http://www.corteva.com/role/OtherIntangibleAssetsTables">
+        <link:definition>9955519 - Disclosure - Other Intangible Assets (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesTables" roleURI="http://www.corteva.com/role/ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesTables">
+        <link:definition>9955520 - Disclosure - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesTables" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesTables">
+        <link:definition>9955521 - Disclosure - Commitments and Contingent Liabilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTables" roleURI="http://www.corteva.com/role/StockholdersEquityTables">
+        <link:definition>9955522 - Disclosure - Stockholders' Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansandOtherPostEmploymentBenefitPlansTables" roleURI="http://www.corteva.com/role/PensionPlansandOtherPostEmploymentBenefitPlansTables">
+        <link:definition>9955523 - Disclosure - Pension Plans and Other Post Employment Benefit Plans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsTables" roleURI="http://www.corteva.com/role/FinancialInstrumentsTables">
+        <link:definition>9955524 - Disclosure - Financial Instruments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurementsTables" roleURI="http://www.corteva.com/role/FairValueMeasurementsTables">
+        <link:definition>9955525 - Disclosure - Fair Value Measurements (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingTables" roleURI="http://www.corteva.com/role/SegmentReportingTables">
+        <link:definition>9955526 - Disclosure - Segment Reporting (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessCombinationsandAssetAcquisitionsDetailsPurchasePriceAllocation" roleURI="http://www.corteva.com/role/BusinessCombinationsandAssetAcquisitionsDetailsPurchasePriceAllocation">
+        <link:definition>9955527 - Disclosure - Business Combinations and Asset Acquisitions (Details)- Purchase Price Allocation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueNarrativeDetails" roleURI="http://www.corteva.com/role/RevenueNarrativeDetails">
+        <link:definition>9955528 - Disclosure - Revenue Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueContractBalancesDetails" roleURI="http://www.corteva.com/role/RevenueContractBalancesDetails">
+        <link:definition>9955529 - Disclosure - Revenue Contract Balances (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueDisaggregationofRevenueProductsDetails" roleURI="http://www.corteva.com/role/RevenueDisaggregationofRevenueProductsDetails">
+        <link:definition>9955530 - Disclosure - Revenue Disaggregation of Revenue - Products (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueDisaggregationofRevenueGeographyDetails" roleURI="http://www.corteva.com/role/RevenueDisaggregationofRevenueGeographyDetails">
+        <link:definition>9955531 - Disclosure - Revenue Disaggregation of Revenue - Geography (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringandAssetRelatedChargesChargessinceInceptionDetails" roleURI="http://www.corteva.com/role/RestructuringandAssetRelatedChargesChargessinceInceptionDetails">
+        <link:definition>9955532 - Disclosure - Restructuring and Asset Related Charges - Charges since Inception (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringandAssetRelatedChargesIncurredChargesDetails" roleURI="http://www.corteva.com/role/RestructuringandAssetRelatedChargesIncurredChargesDetails">
+        <link:definition>9955533 - Disclosure - Restructuring and Asset Related Charges - Incurred Charges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringandAssetRelatedChargesReconciliationDetails" roleURI="http://www.corteva.com/role/RestructuringandAssetRelatedChargesReconciliationDetails">
+        <link:definition>9955534 - Disclosure - Restructuring and Asset Related Charges - Reconciliation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationOtherIncomeExpenseNetDetails" roleURI="http://www.corteva.com/role/SupplementaryInformationOtherIncomeExpenseNetDetails">
+        <link:definition>9955535 - Disclosure - Supplementary Information Other Income (Expense) - Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationForeignCurrencyExchangeGainLossDetails" roleURI="http://www.corteva.com/role/SupplementaryInformationForeignCurrencyExchangeGainLossDetails">
+        <link:definition>9955536 - Disclosure - Supplementary Information Foreign Currency Exchange Gain (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationReconciliationofCashCashEquivalentsandRestrictedCashDetails" roleURI="http://www.corteva.com/role/SupplementaryInformationReconciliationofCashCashEquivalentsandRestrictedCashDetails">
+        <link:definition>9955537 - Disclosure - Supplementary Information Reconciliation of Cash, Cash Equivalents and Restricted Cash (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationSupplementaryInformationNarrativeDetails" roleURI="http://www.corteva.com/role/SupplementaryInformationSupplementaryInformationNarrativeDetails">
+        <link:definition>9955538 - Disclosure - Supplementary Information Supplementary Information (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesIncomeTaxNarrativeDetails" roleURI="http://www.corteva.com/role/IncomeTaxesIncomeTaxNarrativeDetails">
+        <link:definition>9955539 - Disclosure - Income Taxes Income Tax Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareNetIncomeforEarningsPerShareCalculationsBasicandDilutedDetails" roleURI="http://www.corteva.com/role/EarningsPerShareNetIncomeforEarningsPerShareCalculationsBasicandDilutedDetails">
+        <link:definition>9955540 - Disclosure - Earnings Per Share Net Income for Earnings Per Share Calculations - Basic and Diluted (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareEarningsPerShareCalculationsBasicDetails" roleURI="http://www.corteva.com/role/EarningsPerShareEarningsPerShareCalculationsBasicDetails">
+        <link:definition>9955541 - Disclosure - Earnings Per Share Earnings Per Share Calculations - Basic (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareEarningsPerShareCalculationsDilutedDetails" roleURI="http://www.corteva.com/role/EarningsPerShareEarningsPerShareCalculationsDilutedDetails">
+        <link:definition>9955542 - Disclosure - Earnings Per Share Earnings Per Share Calculations - Diluted (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareShareCountInformationDetails" roleURI="http://www.corteva.com/role/EarningsPerShareShareCountInformationDetails">
+        <link:definition>9955543 - Disclosure - Earnings Per Share Share Count Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsandNotesReceivableDetails" roleURI="http://www.corteva.com/role/AccountsandNotesReceivableDetails">
+        <link:definition>9955544 - Disclosure - Accounts and Notes Receivable (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AccountsandNotesReceivableAllowanceRollforwardDetails" roleURI="http://www.corteva.com/role/AccountsandNotesReceivableAllowanceRollforwardDetails">
+        <link:definition>9955545 - Disclosure - Accounts and Notes Receivable Allowance Rollforward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesLoansNotesReceivableandOthersDetails" roleURI="http://www.corteva.com/role/ReceivablesLoansNotesReceivableandOthersDetails">
+        <link:definition>9955546 - Disclosure - Receivables, Loans, Notes Receivable, and Others (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesScheduleofInventoryDetails" roleURI="http://www.corteva.com/role/InventoriesScheduleofInventoryDetails">
+        <link:definition>9955547 - Disclosure - Inventories Schedule of Inventory (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherIntangibleAssetsOtherIntangibleAssetsDetails" roleURI="http://www.corteva.com/role/OtherIntangibleAssetsOtherIntangibleAssetsDetails">
+        <link:definition>9955548 - Disclosure - Other Intangible Assets Other Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherIntangibleAssetsFutureAmortizationExpenseDetails" roleURI="http://www.corteva.com/role/OtherIntangibleAssetsFutureAmortizationExpenseDetails">
+        <link:definition>9955549 - Disclosure - Other Intangible Assets Future Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesShortTermBorrowingsDetails" roleURI="http://www.corteva.com/role/ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesShortTermBorrowingsDetails">
+        <link:definition>9955550 - Disclosure - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities Short-Term Borrowings (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesLongTermDebtDetails" roleURI="http://www.corteva.com/role/ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesLongTermDebtDetails">
+        <link:definition>9955551 - Disclosure - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities Long-Term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesAvailableCommittedCreditFacilitiesDetails" roleURI="http://www.corteva.com/role/ShortTermBorrowingsLongTermDebtandAvailableCreditFacilitiesAvailableCommittedCreditFacilitiesDetails">
+        <link:definition>9955552 - Disclosure - Short-Term Borrowings, Long-Term Debt and Available Credit Facilities Available Committed Credit Facilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesSupplierFinanceDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesSupplierFinanceDetails">
+        <link:definition>9955553 - Disclosure - Commitments and Contingent Liabilities - Supplier Finance (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesGuaranteeNarrativeDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesGuaranteeNarrativeDetails">
+        <link:definition>9955554 - Disclosure - Commitments and Contingent Liabilities Guarantee Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesChemoursDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesChemoursDetails">
+        <link:definition>9955555 - Disclosure - Commitments and Contingent Liabilities Chemours (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesChemoursDetails_1" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesChemoursDetails_1">
+        <link:definition>9955555 - Disclosure - Commitments and Contingent Liabilities Chemours (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesCortevaSeparationDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesCortevaSeparationDetails">
+        <link:definition>9955556 - Disclosure - Commitments and Contingent Liabilities Corteva Separation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesCortevaSeparationDetails_1" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesCortevaSeparationDetails_1">
+        <link:definition>9955556 - Disclosure - Commitments and Contingent Liabilities Corteva Separation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesDiscontinuedOperationsDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesDiscontinuedOperationsDetails">
+        <link:definition>9955557 - Disclosure - Commitments and Contingent Liabilities- Discontinued Operations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesBayerLeachSettlementPFOADetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesBayerLeachSettlementPFOADetails">
+        <link:definition>9955558 - Disclosure - Commitments and Contingent Liabilities Bayer/ Leach Settlement/ PFOA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesOtherPFOAMattersFayettevilleDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesOtherPFOAMattersFayettevilleDetails">
+        <link:definition>9955559 - Disclosure - Commitments and Contingent Liabilities Other PFOA Matters / Fayetteville (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingentLiabilitiesEnvironmentalDetails" roleURI="http://www.corteva.com/role/CommitmentsandContingentLiabilitiesEnvironmentalDetails">
+        <link:definition>9955560 - Disclosure - Commitments and Contingent Liabilities Environmental (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityCommonStockDetails" roleURI="http://www.corteva.com/role/StockholdersEquityCommonStockDetails">
+        <link:definition>9955561 - Disclosure - Stockholders' Equity Common Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityPreferredStockDetails" roleURI="http://www.corteva.com/role/StockholdersEquityPreferredStockDetails">
+        <link:definition>9955562 - Disclosure - Stockholders' Equity Preferred Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityOtherComprehensiveIncomeLossDetails" roleURI="http://www.corteva.com/role/StockholdersEquityOtherComprehensiveIncomeLossDetails">
+        <link:definition>9955563 - Disclosure - Stockholders' Equity Other Comprehensive Income (Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTaxBenefitExpenseonNetActivityDetails" roleURI="http://www.corteva.com/role/StockholdersEquityTaxBenefitExpenseonNetActivityDetails">
+        <link:definition>9955564 - Disclosure - Stockholders' Equity Tax Benefit (Expense) on Net Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityReclassificationsoutofAOCIDetails" roleURI="http://www.corteva.com/role/StockholdersEquityReclassificationsoutofAOCIDetails">
+        <link:definition>9955565 - Disclosure - Stockholders' Equity Reclassifications out of AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansandOtherPostEmploymentBenefitPlansComponentsofnetperiodicbenefitcostcreditDetails" roleURI="http://www.corteva.com/role/PensionPlansandOtherPostEmploymentBenefitPlansComponentsofnetperiodicbenefitcostcreditDetails">
+        <link:definition>9955566 - Disclosure - Pension Plans and Other Post Employment Benefit Plans Components of net periodic benefit cost (credit) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlanDiscretionaryContributionDetails" roleURI="http://www.corteva.com/role/PensionPlanDiscretionaryContributionDetails">
+        <link:definition>9955567 - Disclosure - Pension Plan Discretionary Contribution (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DebtSecuritiesHeldtoMaturityDetails" roleURI="http://www.corteva.com/role/DebtSecuritiesHeldtoMaturityDetails">
+        <link:definition>9955568 - Disclosure - Debt Securities - Held-to-Maturity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsNotionalAmountsDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsNotionalAmountsDetails">
+        <link:definition>9955569 - Disclosure - Financial Instruments Notional Amounts (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsCashFlowHedgesIncludedinAOCIDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsCashFlowHedgesIncludedinAOCIDetails">
+        <link:definition>9955570 - Disclosure - Financial Instruments Cash Flow Hedges Included in AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsFairValueofDerivativesDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsFairValueofDerivativesDetails">
+        <link:definition>9955571 - Disclosure - Financial Instruments Fair Value of Derivatives (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsEffectofDerivativeInstrumentsinOCIDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsEffectofDerivativeInstrumentsinOCIDetails">
+        <link:definition>9955572 - Disclosure - Financial Instruments Effect of Derivative Instruments in OCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsEffectofDerivativeInstrumentsinIncomeDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsEffectofDerivativeInstrumentsinIncomeDetails">
+        <link:definition>9955573 - Disclosure - Financial Instruments Effect of Derivative Instruments in Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsEffectofDerivativeInstrumentsinIncomeDetails_1" roleURI="http://www.corteva.com/role/FinancialInstrumentsEffectofDerivativeInstrumentsinIncomeDetails_1">
+        <link:definition>9955573 - Disclosure - Financial Instruments Effect of Derivative Instruments in Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDebtSecuritiesAvailableforSaleDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsDebtSecuritiesAvailableforSaleDetails">
+        <link:definition>9955574 - Disclosure - Financial Instruments Debt Securities - Available-for-Sale (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDetails" roleURI="http://www.corteva.com/role/FinancialInstrumentsDetails">
+        <link:definition>9955575 - Disclosure - Financial Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurementsDetails" roleURI="http://www.corteva.com/role/FairValueMeasurementsDetails">
+        <link:definition>9955576 - Disclosure - Fair Value Measurements (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingDetails" roleURI="http://www.corteva.com/role/SegmentReportingDetails">
+        <link:definition>9955577 - Disclosure - Segment Reporting (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingReconciliationofProfitabilityDetails" roleURI="http://www.corteva.com/role/SegmentReportingReconciliationofProfitabilityDetails">
+        <link:definition>9955578 - Disclosure - Segment Reporting Reconciliation of Profitability (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingDetails_1" roleURI="http://www.corteva.com/role/SegmentReportingDetails_1">
+        <link:definition>9955579 - Disclosure - Segment Reporting (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentReportingSignificantItemsDetails" roleURI="http://www.corteva.com/role/SegmentReportingSignificantItemsDetails">
+        <link:definition>9955580 - Disclosure - Segment Reporting Significant Items (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEventsDetails" roleURI="http://www.corteva.com/role/SubsequentEventsDetails">
+        <link:definition>9955581 - Disclosure - Subsequent Events (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDPBasisofPresentationNarrativeDetails" roleURI="http://www.corteva.com/role/EIDPBasisofPresentationNarrativeDetails">
+        <link:definition>9955582 - Disclosure - EIDP - Basis of Presentation Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDPRelatedPartyTransactionsDividendsDetails" roleURI="http://www.corteva.com/role/EIDPRelatedPartyTransactionsDividendsDetails">
+        <link:definition>9955583 - Disclosure - EIDP - Related Party Transactions - Dividends (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDPRelatedPartyTransactionsIndemnificationsDetails" roleURI="http://www.corteva.com/role/EIDPRelatedPartyTransactionsIndemnificationsDetails">
+        <link:definition>9955584 - Disclosure - EIDP - Related Party Transactions - Indemnifications (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EIDPRelatedPartyTransactionsIndemnificationsDetails_1" roleURI="http://www.corteva.com/role/EIDPRelatedPartyTransactionsIndemnificationsDetails_1">
+        <link:definition>9955584 - Disclosure - EIDP - Related Party Transactions - Indemnifications (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="ctva_DocumentandEntityInformationAbstract" abstract="true" name="DocumentandEntityInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_EIDPMember" abstract="true" name="EIDPMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A3.50SeriesPreferredStockMember" abstract="true" name="A3.50SeriesPreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A4.50SeriesPreferredStockMember" abstract="true" name="A4.50SeriesPreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_BusinessSeparationCosts" abstract="false" name="BusinessSeparationCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_CortevaMember" abstract="true" name="CortevaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_CompanyAxis" abstract="true" name="CompanyAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_CompanyDomain" abstract="true" name="CompanyDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DueFromParentMember" abstract="true" name="DueFromParentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DueFromCortevaContraEquity" abstract="false" name="DueFromCortevaContraEquity" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_DividendToParent" abstract="false" name="DividendToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AccountsandNotesReceivableAbstract" abstract="true" name="AccountsandNotesReceivableAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_EIDPBasisOfPresentationAbstract" abstract="true" name="EIDPBasisOfPresentationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_EIDPRelatedPartyTransactionsAbstract" abstract="true" name="EIDPRelatedPartyTransactionsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_CropProtectionOperationsStrategyRestructuringProgramMember" abstract="true" name="CropProtectionOperationsStrategyRestructuringProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RestructuringandAssetRelatedActivitiesAbstract" abstract="true" name="RestructuringandAssetRelatedActivitiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_ForeignCurrencyExchangeGainLossTableTextBlock" abstract="false" name="ForeignCurrencyExchangeGainLossTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="ctva_ScheduleofEnvironmentalLossContingenciesTableTextBlock" abstract="false" name="ScheduleofEnvironmentalLossContingenciesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="ctva_ScheduleofNoncontrollingInterestsRepresentedbyPreferredStockTableTextBlock" abstract="false" name="ScheduleofNoncontrollingInterestsRepresentedbyPreferredStockTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="ctva_TimeDepositsAndMoneyMarketFundsMember" abstract="true" name="TimeDepositsAndMoneyMarketFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_SignificantPreTaxChargesBenefitsWhichAreExcludedFromSegmentOperatingEBITDATableTextBlock" abstract="false" name="SignificantPreTaxChargesBenefitsWhichAreExcludedFromSegmentOperatingEBITDATableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="ctva_SeedMember" abstract="true" name="SeedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_CropProtectionMember" abstract="true" name="CropProtectionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_CornMember" abstract="true" name="CornMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_SoybeanMember" abstract="true" name="SoybeanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtheroilseedsMember" abstract="true" name="OtheroilseedsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_HerbicidesMember" abstract="true" name="HerbicidesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_InsecticidesMember" abstract="true" name="InsecticidesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_FungicidesMember" abstract="true" name="FungicidesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_BiologicalsMember" abstract="true" name="BiologicalsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtherMember" abstract="true" name="OtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A2026RestructuringActionsMember" abstract="true" name="A2026RestructuringActionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AssetRelatedChargesMember" abstract="true" name="AssetRelatedChargesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DecommissioningAndDemolitionMember" abstract="true" name="DecommissioningAndDemolitionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AnticipatedCashPayments" abstract="false" name="AnticipatedCashPayments" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_ChargesToIncomeFromContinuingOperations" abstract="false" name="ChargesToIncomeFromContinuingOperations" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AssetWriteOffsAndAdjustments" abstract="false" name="AssetWriteOffsAndAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_MiscellaneousIncomeAndExpensesNet" abstract="false" name="MiscellaneousIncomeAndExpensesNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_ForeignCurrencyExchangeGainLossTable" abstract="true" name="ForeignCurrencyExchangeGainLossTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_ForeignCurrencyTransactionTypeAxis" abstract="true" name="ForeignCurrencyTransactionTypeAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_ForeignCurrencyTransactionTypeDomain" abstract="true" name="ForeignCurrencyTransactionTypeDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_HedgingProgramMember" abstract="true" name="HedgingProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ForeignCurrencyExchangeGainLossLineItems" abstract="true" name="ForeignCurrencyExchangeGainLossLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_ForeignCurrencyTransactionGainLossTax" abstract="false" name="ForeignCurrencyTransactionGainLossTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_TrustAgreementMember" abstract="true" name="TrustAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AdditionalContributionToTrustIncludedInRestrictedCash" abstract="false" name="AdditionalContributionToTrustIncludedInRestrictedCash" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AccountsPayableTable" abstract="true" name="AccountsPayableTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_TypeOfAccountsPayableTradeCurrentAxis" abstract="true" name="TypeOfAccountsPayableTradeCurrentAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_TypeOfAccountsPayableTradeCurrentDomain" abstract="true" name="TypeOfAccountsPayableTradeCurrentDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_SeedGrowerCompensationMember" abstract="true" name="SeedGrowerCompensationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_TypeOfAccountsPayableOtherAxis" abstract="true" name="TypeOfAccountsPayableOtherAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_TypeOfAccountsPayableOtherDomain" abstract="true" name="TypeOfAccountsPayableOtherDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AccruedDiscountsAndRebatesMember" abstract="true" name="AccruedDiscountsAndRebatesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DefinedBenefitPlansandOtherPostretirementBenefitPlansAxis" abstract="true" name="DefinedBenefitPlansandOtherPostretirementBenefitPlansAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_DefinedBenefitPlansAndOtherPostretirementBenefitPlansDomain" abstract="true" name="DefinedBenefitPlansAndOtherPostretirementBenefitPlansDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_PRPQualifiedPlanMember" abstract="true" name="PRPQualifiedPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtherReceivableTotalCurrentAssetsPercentage" abstract="false" name="OtherReceivableTotalCurrentAssetsPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_FactoringAgreementMember" abstract="true" name="FactoringAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_TradeReceivablesSold" abstract="false" name="TradeReceivablesSold" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_GermplasmMember" abstract="true" name="GermplasmMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A364DayRevolvingCreditFacilityMember" abstract="true" name="A364DayRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_BilateralFacilityMember" abstract="true" name="BilateralFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtherloansvariouscurrenciesMember" abstract="true" name="OtherloansvariouscurrenciesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ForeignCurrencyLoansMember" abstract="true" name="ForeignCurrencyLoansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ExchangeOfferMember" abstract="true" name="ExchangeOfferMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2026Member" abstract="true" name="NotesMaturing2026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2030Member" abstract="true" name="NotesMaturing2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2031Member" abstract="true" name="NotesMaturing2031Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2032Member" abstract="true" name="NotesMaturing2032Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2033Member" abstract="true" name="NotesMaturing2033Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2036Member" abstract="true" name="NotesMaturing2036Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotesMaturing2025Member" abstract="true" name="NotesMaturing2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_VylorMember" abstract="true" name="VylorMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RevolvingCreditFacilitiesDue2031Member" abstract="true" name="RevolvingCreditFacilitiesDue2031Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RevolvingCreditFacilitiesDue2027Member" abstract="true" name="RevolvingCreditFacilitiesDue2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A364DayRevolvingCreditFacilitiesDue2027Member" abstract="true" name="A364DayRevolvingCreditFacilitiesDue2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RevolvingCreditFacilitiesDueMay2027Member" abstract="true" name="RevolvingCreditFacilitiesDueMay2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RevolvingCreditFacilitiesDueMay2025Member" abstract="true" name="RevolvingCreditFacilitiesDueMay2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_RevolvingCreditFacilitiesDue2029Member" abstract="true" name="RevolvingCreditFacilitiesDue2029Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_Vylor364DayRevolvingCreditFacilityMember" abstract="true" name="Vylor364DayRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_VylorFiveYearRevolvingCreditFacilityDue2031Member" abstract="true" name="VylorFiveYearRevolvingCreditFacilityDue2031Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_FiveYearRevolvingCreditFacilityMember" abstract="true" name="FiveYearRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ThreeYearRevolvingCreditFacilityMember" abstract="true" name="ThreeYearRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AgreementswithlenderstoprovidefinancingforselectcustomersMember" abstract="true" name="AgreementswithlenderstoprovidefinancingforselectcustomersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ChemoursMember" abstract="true" name="ChemoursMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DuPontDeNemoursAndCortevaMember" abstract="true" name="DuPontDeNemoursAndCortevaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DuPontdeNemoursMember" abstract="true" name="DuPontdeNemoursMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_PFASMember" abstract="true" name="PFASMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_CortevaAndDuPontMember" abstract="true" name="CortevaAndDuPontMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ChemoursDupontAndCortevaMember" abstract="true" name="ChemoursDupontAndCortevaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NoLaterThanSeptember30OfEachSubsequentYearThroughAndIncluding2028Member" abstract="true" name="NoLaterThanSeptember30OfEachSubsequentYearThroughAndIncluding2028Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_IndemnificationAssets" abstract="false" name="IndemnificationAssets" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_Strayliabilitysharingpercentage" abstract="false" name="Strayliabilitysharingpercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_CostSharingArrangementTerm" abstract="false" name="CostSharingArrangementTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="ctva_QualifiedSpendAndEscrowAccountContributionThreshold" abstract="false" name="QualifiedSpendAndEscrowAccountContributionThreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_CortevaAndDuPontStrayLiabilitySharingPercentageForPFAS" abstract="false" name="CortevaAndDuPontStrayLiabilitySharingPercentageForPFAS" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_CortevaAndDupontStrayLiabilityThresholdForPFAS" abstract="false" name="CortevaAndDupontStrayLiabilityThresholdForPFAS" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_Amountcreditedtoeachcompanysthreshold" abstract="false" name="Amountcreditedtoeachcompanysthreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AnnualEscrowDeposit" abstract="false" name="AnnualEscrowDeposit" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AnnualEscrowDepositRemainderOfPeriod" abstract="false" name="AnnualEscrowDepositRemainderOfPeriod" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_TotalEscrowDepositAmount" abstract="false" name="TotalEscrowDepositAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_EscrowAccountBalance" abstract="false" name="EscrowAccountBalance" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_EscrowAccountDepositPercentage" abstract="false" name="EscrowAccountDepositPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_MOUTermsForWithdrawals" abstract="false" name="MOUTermsForWithdrawals" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_CortevaAndDuPontStrayLiabilityThresholdForPFAS" abstract="false" name="CortevaAndDuPontStrayLiabilityThresholdForPFAS" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_ThresholdToWaiveMOUEscrowAccountFundingObligation" abstract="false" name="ThresholdToWaiveMOUEscrowAccountFundingObligation" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_ChemoursDupontAndCortevaStrayLiabilityThresholdForPFAS" abstract="false" name="ChemoursDupontAndCortevaStrayLiabilityThresholdForPFAS" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementAmountAwardedToOtherPartyDiscountRate" abstract="false" name="LitigationSettlementAmountAwardedToOtherPartyDiscountRate" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_PendingLawsuitsNumber" abstract="false" name="PendingLawsuitsNumber" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_DuPontDeNemoursAndDowMember" abstract="true" name="DuPontDeNemoursAndDowMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_Deminimisthreshold" abstract="false" name="Deminimisthreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_IndemnifiedLiabilities" abstract="false" name="IndemnifiedLiabilities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_PFOAMattersDrinkingWaterActionsMember" abstract="true" name="PFOAMattersDrinkingWaterActionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_AqueousFilmFormingFoamsMember" abstract="true" name="AqueousFilmFormingFoamsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_BayerLitigationMember" abstract="true" name="BayerLitigationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NationwideWaterDistrictSettlementMember" abstract="true" name="NationwideWaterDistrictSettlementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_LitigationResolution" abstract="false" name="LitigationResolution" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_BindingSettlementAgreementClassSize" abstract="false" name="BindingSettlementAgreementClassSize" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_LossContingencyNumberOfWaterDistrictsReceivingWaterTreatment" abstract="false" name="LossContingencyNumberOfWaterDistrictsReceivingWaterTreatment" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_LitigationSettlementLiabilityForMedicalMonitoringProgramThreshold" abstract="false" name="LitigationSettlementLiabilityForMedicalMonitoringProgramThreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementMedicalMonitoringProgramEscrowAccountDisbursementsToDate" abstract="false" name="LitigationSettlementMedicalMonitoringProgramEscrowAccountDisbursementsToDate" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_NumberOfWaterDistrictOptOuts" abstract="false" name="NumberOfWaterDistrictOptOuts" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_WaterDistrictsRemainingInSettlementClass" abstract="false" name="WaterDistrictsRemainingInSettlementClass" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_NewJerseyStatewideSettlementMember" abstract="true" name="NewJerseyStatewideSettlementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NewJerseyNewYorkMember" abstract="true" name="NewJerseyNewYorkMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NaturalResourcesDamagesMember" abstract="true" name="NaturalResourcesDamagesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_FayettevilleWorksFacilityNorthCarolinaMember" abstract="true" name="FayettevilleWorksFacilityNorthCarolinaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_HistoricalDuPontOperatingSites" abstract="false" name="HistoricalDuPontOperatingSites" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_LitigationSettlementAmountAwardedToOtherPartyPeriod" abstract="false" name="LitigationSettlementAmountAwardedToOtherPartyPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="ctva_LitigationSettlementAmountAwardedToOtherPartyPresentValue" abstract="false" name="LitigationSettlementAmountAwardedToOtherPartyPresentValue" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementAmountAllocatedToStatewideNRD" abstract="false" name="LitigationSettlementAmountAllocatedToStatewideNRD" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementPercentageOfAllocatedStatewideNRDForAllegedStatewideAFFFContamination" abstract="false" name="LitigationSettlementPercentageOfAllocatedStatewideNRDForAllegedStatewideAFFFContamination" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_DiscontinuedOperationIncomeLossFromDiscontinuedOperationAfterIncomeTax" abstract="false" name="DiscontinuedOperationIncomeLossFromDiscontinuedOperationAfterIncomeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_NewJerseyStatewideSettlementReserveFund" abstract="false" name="NewJerseyStatewideSettlementReserveFund" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_PurchaseOfChemoursFutureInterestInInsuranceProceeds" abstract="false" name="PurchaseOfChemoursFutureInterestInInsuranceProceeds" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementPurchaseOfChemoursFutureInterestInInsuranceProceedsFeeThresholdI" abstract="false" name="LitigationSettlementPurchaseOfChemoursFutureInterestInInsuranceProceedsFeeThresholdI" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlementPurchaseOfChemoursFutureInterestInInsuranceProceedsFeeThresholdII" abstract="false" name="LitigationSettlementPurchaseOfChemoursFutureInterestInInsuranceProceedsFeeThresholdII" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_PurchaseOfChemoursFutureInterestInInsuranceProceedsFeeInterestRate" abstract="false" name="PurchaseOfChemoursFutureInterestInInsuranceProceedsFeeInterestRate" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_PeriodForSupplementalPayment" abstract="false" name="PeriodForSupplementalPayment" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="ctva_CollectiveThresholdForPaymentsToFundTheNRSTTrust" abstract="false" name="CollectiveThresholdForPaymentsToFundTheNRSTTrust" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_SupplementalPaymentThreshold" abstract="false" name="SupplementalPaymentThreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LossContingencyNumberofPropertyOwners" abstract="false" name="LossContingencyNumberofPropertyOwners" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="ctva_RecoveryOfInsuranceProceeds" abstract="false" name="RecoveryOfInsuranceProceeds" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_EnvironmentalRemediationStrayLiabilitiesAxis" abstract="true" name="EnvironmentalRemediationStrayLiabilitiesAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_EnvironmentalRemediationStrayLiabilitiesDomain" abstract="true" name="EnvironmentalRemediationStrayLiabilitiesDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ChemoursrelatedobligationsubjecttoindemnificationMember" abstract="true" name="ChemoursrelatedobligationsubjecttoindemnificationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtherdiscontinuedordivestedbusinessobligationsMember" abstract="true" name="OtherdiscontinuedordivestedbusinessobligationsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_EnvironmentalremediationliabilitiesprimarilyrelatedtoDuPontsubjecttoindemnityfromDuPontMember" abstract="true" name="EnvironmentalremediationliabilitiesprimarilyrelatedtoDuPontsubjecttoindemnityfromDuPontMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_NotsubjecttoindemnificationMember" abstract="true" name="NotsubjecttoindemnificationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_IndemnificationLiabilitiesRelatedToTheMOUDomain" abstract="true" name="IndemnificationLiabilitiesRelatedToTheMOUDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_SuperfundSitesMember" abstract="true" name="SuperfundSitesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_IndemnificationAsset" abstract="false" name="IndemnificationAsset" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AccrualforEnvironmentalLossContingenciesPotentialExposureinExcessofAccrual" abstract="false" name="AccrualforEnvironmentalLossContingenciesPotentialExposureinExcessofAccrual" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_Strayliabilitythreshold" abstract="false" name="Strayliabilitythreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_A2024StockRepurchaseProgramMember" abstract="true" name="A2024StockRepurchaseProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_A2022StockRepurchaseProgramMember" abstract="true" name="A2022StockRepurchaseProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_ShareRepurchaseFromPensionPlanMember" abstract="true" name="ShareRepurchaseFromPensionPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OwnershipOfOutstandingCommonSharesInEIDP" abstract="false" name="OwnershipOfOutstandingCommonSharesInEIDP" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="ctva_OtherComprehensiveIncomeLossTable" abstract="true" name="OtherComprehensiveIncomeLossTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_OtherComprehensiveIncomeLossLineItems" abstract="true" name="OtherComprehensiveIncomeLossLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_DefinedContributionPlanApprovedEmployerDiscretionaryContributionAmount" abstract="false" name="DefinedContributionPlanApprovedEmployerDiscretionaryContributionAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LocationStatementOfFinancialPositionAxis" abstract="true" name="LocationStatementOfFinancialPositionAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_LocationStatementOfFinancialPositionBalanceDomain" abstract="true" name="LocationStatementOfFinancialPositionBalanceDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_MarketableSecuritiesMember" abstract="true" name="MarketableSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OtherAssetsNoncurrentMember" abstract="true" name="OtherAssetsNoncurrentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_DebtSecuritiesAvailableForSaleMaturityPeriodAxis" abstract="true" name="DebtSecuritiesAvailableForSaleMaturityPeriodAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="ctva_DebtSecuritiesAvailableForSaleMaturityPeriodDomain" abstract="true" name="DebtSecuritiesAvailableForSaleMaturityPeriodDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_LessThanOneYearMember" abstract="true" name="LessThanOneYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_OneYearThroughFiveYearsMember" abstract="true" name="OneYearThroughFiveYearsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="ctva_SegmentOperatingEBITDA" abstract="false" name="SegmentOperatingEBITDA" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_DepreciationAndAmortizationExpense" abstract="false" name="DepreciationAndAmortizationExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_SegmentReportingReconcilingItemCorporateExpenses" abstract="false" name="SegmentReportingReconcilingItemCorporateExpenses" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_GainLossOnSaleOfAssets" abstract="false" name="GainLossOnSaleOfAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_LitigationSettlement" abstract="false" name="LitigationSettlement" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_AltEnFacilityRemediationCharges" abstract="false" name="AltEnFacilityRemediationCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_SignificantItems" abstract="false" name="SignificantItems" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_OpeningBalanceSheetSettlement" abstract="false" name="OpeningBalanceSheetSettlement" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="ctva_BasisOfPresentationTableTable" abstract="true" name="BasisOfPresentationTableTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+</xs:schema>

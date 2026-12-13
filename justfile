@@ -110,6 +110,12 @@ reload list:
 check-consistency:
     bash deploy/compose/stack/check-consistency.sh
 
+# The golden set's excerpt tool in the hardened pipeline image (data-plane.md, 5c): `survey`, or
+# `excerpt <contracts file> [case ...]`; it parses untrusted filings, never outside that image
+[unix]
+golden-excerpt +args:
+    bash tools/golden_excerpt.sh {{ args }}
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -205,6 +211,12 @@ reload list:
 [windows]
 check-consistency:
     {{ wsl }} check-consistency
+
+# The golden set's excerpt tool, in WSL2 (data-plane.md, 5c; a contracts file path relative to the
+# repository, with forward slashes)
+[windows]
+golden-excerpt +args:
+    {{ wsl }} golden-excerpt {{ args }}
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

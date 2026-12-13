@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:country="http://xbrl.sec.gov/country/2026" xmlns:ctva="http://www.corteva.com/20260930" xmlns:dei="http://xbrl.sec.gov/dei/2026" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2026" xmlns:stpr="http://xbrl.sec.gov/stpr/2026" xmlns:us-gaap="http://fasb.org/us-gaap/2026" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="en-US"><link:schemaRef xlink:href="ctva-20260930.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+        </entity>
+        <period>
+            <startDate>2026-01-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2026-11-05</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2026-09-30</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+        </entity>
+        <period>
+            <startDate>2026-07-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:CreditFacilityAxis">ctva:NotesMaturing2031Member</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:LongtermDebtTypeAxis">us-gaap:SeniorNotesMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:VylorMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2026-09-30</instant>
+        </period>
+    </context><context id="c6">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2026-01-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c7">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:DocumentInformationDocumentAxis">dei:OtherAddressMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2026-01-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c8">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">ctva:A3.50SeriesPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2026-01-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c9">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementClassOfStockAxis">ctva:A4.50SeriesPreferredStockMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">ctva:EIDPMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2026-01-01</startDate>
+            <endDate>2026-09-30</endDate>
+        </period>
+    </context><context id="c10">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+        </entity>
+        <period>
+            <instant>2026-11-05</instant>
+        </period>
+    </context><context id="c11">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001755672</identifier>
+        </entity>
+        <period>
+            <instant>2026-09-30</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><unit id="u3">
+        <divide>
+            <unitNumerator>
+                <measure>iso4217:USD</measure>
+            </unitNumerator>
+            <unitDenominator>
+                <measure>shares</measure>
+            </unitDenominator>
+        </divide>
+    </unit><dei:DocumentPeriodEndDate contextRef="c6">2026-09-30</dei:DocumentPeriodEndDate><dei:DocumentType contextRef="c1">10-Q</dei:DocumentType><dei:DocumentType contextRef="c6">10-Q</dei:DocumentType><dei:AmendmentFlag contextRef="c6">false</dei:AmendmentFlag><dei:DocumentPeriodEndDate contextRef="c6">2026-09-30</dei:DocumentPeriodEndDate><dei:EntityCentralIndexKey contextRef="c1">0001755672</dei:EntityCentralIndexKey><dei:EntityCentralIndexKey contextRef="c6">0000030554</dei:EntityCentralIndexKey><dei:CurrentFiscalYearEndDate contextRef="c6">--12-31</dei:CurrentFiscalYearEndDate><dei:DocumentFiscalYearFocus contextRef="c1">2026</dei:DocumentFiscalYearFocus><dei:DocumentFiscalYearFocus contextRef="c6">2026</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c1">Q3</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalPeriodFocus contextRef="c6">Q3</dei:DocumentFiscalPeriodFocus><dei:EntityFilerCategory contextRef="c6">Non-accelerated Filer</dei:EntityFilerCategory><dei:EntityEmergingGrowthCompany contextRef="c6">false</dei:EntityEmergingGrowthCompany><dei:EntitySmallBusiness contextRef="c6">false</dei:EntitySmallBusiness><dei:DocumentTransitionReport contextRef="c6">false</dei:DocumentTransitionReport><dei:DocumentQuarterlyReport contextRef="c6">true</dei:DocumentQuarterlyReport><dei:DocumentType contextRef="c1">10-Q</dei:DocumentType><dei:EntityFileNumber contextRef="c6">1-815</dei:EntityFileNumber><dei:EntityRegistrantName contextRef="c6">EIDP, Inc.</dei:EntityRegistrantName><dei:EntityIncorporationStateCountryCode contextRef="c6">DE</dei:EntityIncorporationStateCountryCode><dei:EntityTaxIdentificationNumber contextRef="c6">51-0014090</dei:EntityTaxIdentificationNumber><dei:EntityAddressAddressLine1 contextRef="c6">9330 Zionsville Road,</dei:EntityAddressAddressLine1><dei:EntityAddressCityOrTown contextRef="c6">Indianapolis,</dei:EntityAddressCityOrTown><dei:EntityAddressStateOrProvince contextRef="c6">IN</dei:EntityAddressStateOrProvince><dei:EntityAddressPostalZipCode contextRef="c6">46268</dei:EntityAddressPostalZipCode><dei:CityAreaCode contextRef="c6">(833)</dei:CityAreaCode><dei:LocalPhoneNumber contextRef="c6">267-8382</dei:LocalPhoneNumber><dei:EntityAddressAddressLine1 contextRef="c7">1000 N. West Street, Suite 900,</dei:EntityAddressAddressLine1><dei:EntityAddressCityOrTown contextRef="c7">Wilmington,</dei:EntityAddressCityOrTown><dei:EntityAddressStateOrProvince contextRef="c7">DE</dei:EntityAddressStateOrProvince><dei:EntityAddressPostalZipCode contextRef="c7">19801</dei:EntityAddressPostalZipCode><dei:Security12bTitle contextRef="c8">$3.50 Series Preferred Stock</dei:Security12bTitle><dei:TradingSymbol contextRef="c8">CTAPrA</dei:TradingSymbol><dei:SecurityExchangeName contextRef="c8">NYSE</dei:SecurityExchangeName><dei:Security12bTitle contextRef="c9">$4.50 Series Preferred Stock</dei:Security12bTitle><dei:TradingSymbol contextRef="c9">CTAPrB</dei:TradingSymbol><dei:SecurityExchangeName contextRef="c9">NYSE</dei:SecurityExchangeName><dei:EntityCurrentReportingStatus contextRef="c6">Yes</dei:EntityCurrentReportingStatus><dei:EntityInteractiveDataCurrent contextRef="c6">Yes</dei:EntityInteractiveDataCurrent><dei:EntityFilerCategory contextRef="c6">Non-accelerated Filer</dei:EntityFilerCategory><dei:EntityShellCompany contextRef="c6">false</dei:EntityShellCompany><dei:EntityCommonStockSharesOutstanding contextRef="c10" decimals="0" unitRef="u1">667323000</dei:EntityCommonStockSharesOutstanding><dei:EntityCommonStockSharesOutstanding contextRef="c2" decimals="0" unitRef="u1">200</dei:EntityCommonStockSharesOutstanding><us-gaap:CommonStockParOrStatedValuePerShare contextRef="c3" decimals="2" unitRef="u3">0.30</us-gaap:CommonStockParOrStatedValuePerShare><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u2">2458000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c1" decimals="-6" unitRef="u2">13742000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c4" decimals="-6" unitRef="u2">-570000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">1311000000</us-gaap:NetIncomeLoss><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c11" decimals="-6" unitRef="u2">3932000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c11" decimals="-6" unitRef="u2">43031000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c11" decimals="-6" unitRef="u2">43031000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u2">2458000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c1" decimals="-6" unitRef="u2">13742000000</us-gaap:Revenues><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c11" decimals="-6" unitRef="u2">3932000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:DebtInstrumentCarryingAmount contextRef="c5" decimals="-6" unitRef="u2">550000000</us-gaap:DebtInstrumentCarryingAmount><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u2">2458000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c1" decimals="-6" unitRef="u2">13742000000</us-gaap:Revenues></xbrl>
