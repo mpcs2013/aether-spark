@@ -1,0 +1,91 @@
+{
+  "case": "c01-dow-joint",
+  "why": "A joint 10-K of Dow Inc. and The Dow Chemical Company: each registrant's facts under its own CIK, the co-registrant's member dropped (4c).",
+  "accession_no": "0001751788-26-000018",
+  "cik": 29915,
+  "form": "10-K",
+  "known_at": "2026-02-03T12:53:43Z",
+  "filed_date": "2026-02-03",
+  "filers": [
+    1751788,
+    29915
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "dow-20251231.htm",
+      "kind": "primary",
+      "size": 5279647,
+      "sha256": "ef87480c3a30b5c4df760ebffafd79102557152da364ab61a147d80f75bdfc0f"
+    },
+    {
+      "name": "dow-20251231_htm.xml",
+      "kind": "instance",
+      "size": 6113326,
+      "sha256": "a3d965684f293d1864a2f4a20ce8b7873008e172b6d4555a025cd3ce7f702c68"
+    },
+    {
+      "name": "dow-20251231.xsd",
+      "kind": "schema",
+      "size": 163972,
+      "sha256": "c4c1599423eeae38af812e619fcce3a1b076ba4e1bd4c779742cda768737f2ee"
+    },
+    {
+      "name": "dow-20251231_cal.xml",
+      "kind": "linkbase",
+      "size": 139366,
+      "sha256": "75aefec71e9b61530eed5352be99657a542bfa37d85e45ffd5274da24d1cde0f"
+    },
+    {
+      "name": "dow-20251231_def.xml",
+      "kind": "linkbase",
+      "size": 1336108,
+      "sha256": "476f7ec2ee945773089c1f098dde50cd0e1459a34f10139d7d082f1d700fc249"
+    },
+    {
+      "name": "dow-20251231_lab.xml",
+      "kind": "linkbase",
+      "size": 1873304,
+      "sha256": "bf14a65794d647f47825caf250dc5289b9b06f6ab4cfd2d432a9f599b8a32bea"
+    },
+    {
+      "name": "dow-20251231_pre.xml",
+      "kind": "linkbase",
+      "size": 1653710,
+      "sha256": "9558734ef7d6fa421eb54f700eae02eac4e001866b3a0540bc575da90b22f7d8"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "dow-20251231.xsd",
+      "size": 162790,
+      "sha256": "c013f3e756bfef2ae02adc572d78661ce70c4bf965ed65cbba1928dd5244ccfc"
+    },
+    {
+      "name": "dow-20251231_htm.xml",
+      "size": 10058,
+      "sha256": "b647ad309ef1091e9289cebbd4a03456831bbde4003ffebb7f3ce1c55684d406"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (7 of 7)",
+      "axis:dei:LegalEntityAxis (40 of 445)"
+    ],
+    "linkbases_removed": [
+      "dow-20251231_pre.xml",
+      "dow-20251231_def.xml",
+      "dow-20251231_lab.xml",
+      "dow-20251231_cal.xml"
+    ],
+    "dei_text_dropped": 71,
+    "facts_kept": 56,
+    "facts_total": 3994,
+    "contexts_kept": 10,
+    "contexts_total": 1174,
+    "units_kept": 3,
+    "units_total": 13,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

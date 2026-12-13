@@ -1,0 +1,790 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xsd:schema xmlns:dd="http://dow.com/20200331" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://dow.com/20200331">
+  <xsd:import namespace="http://fasb.org/srt-types/2019-01-31" schemaLocation="http://xbrl.fasb.org/srt/2019/elts/srt-types-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/srt/2019-01-31" schemaLocation="http://xbrl.fasb.org/srt/2019/elts/srt-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-gaap/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-gaap-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-roles/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-roles-2019-01-31.xsd"/>
+  <xsd:import namespace="http://fasb.org/us-types/2019-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2019/elts/us-types-2019-01-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/arcrole/fact-explanatoryFact" schemaLocation="http://www.xbrl.org/lrr/arcrole/factExplanatory-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/role/negated" schemaLocation="http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/2009/role/net" schemaLocation="http://www.xbrl.org/lrr/role/net-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/dtr/type/non-numeric" schemaLocation="http://www.xbrl.org/dtr/type/nonNumeric-2009-12-16.xsd"/>
+  <xsd:import namespace="http://www.xbrl.org/dtr/type/numeric" schemaLocation="http://www.xbrl.org/dtr/type/numeric-2009-12-16.xsd"/>
+  <xsd:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/country/2017-01-31" schemaLocation="https://xbrl.sec.gov/country/2017/country-2017-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/currency/2019-01-31" schemaLocation="https://xbrl.sec.gov/currency/2019/currency-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/dei/2019-01-31" schemaLocation="https://xbrl.sec.gov/dei/2019/dei-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/exch/2019-01-31" schemaLocation="https://xbrl.sec.gov/exch/2019/exch-2019-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/naics/2017-01-31" schemaLocation="http://xbrl.sec.gov/naics/2017/naics-2017-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/sic/2011-01-31" schemaLocation="http://xbrl.sec.gov/sic/2011/sic-2011-01-31.xsd"/>
+  <xsd:import namespace="http://xbrl.sec.gov/stpr/2018-01-31" schemaLocation="https://xbrl.sec.gov/stpr/2018/stpr-2018-01-31.xsd"/>
+  <xsd:annotation>
+    <xsd:appinfo>
+      <link:roleType id="CommitmentsAndContingentLiabilities" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilities">
+        <link:definition>2190100 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsAndContingentLiabilitiesEnvironmentalMattersDetails" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilitiesEnvironmentalMattersDetails">
+        <link:definition>2490404 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES - Environmental Matters (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsAndContingentLiabilitiesNarrativeDetails" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilitiesNarrativeDetails">
+        <link:definition>2490402 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsAndContingentLiabilitiesPfoaNaturalResourcesDetails" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilitiesPfoaNaturalResourcesDetails">
+        <link:definition>2490403 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES - PFOA &amp; Natural Resources (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsAndContingentLiabilitiesSummaryOfGuaranteesDetails" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilitiesSummaryOfGuaranteesDetails">
+        <link:definition>2490405 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES - Summary of Guarantees (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsAndContingentLiabilitiesTables" roleURI="http://dow.com/role/CommitmentsAndContingentLiabilitiesTables">
+        <link:definition>2390301 - Disclosure - COMMITMENTS AND CONTINGENT LIABILITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheets" roleURI="http://dow.com/role/ConsolidatedBalanceSheets">
+        <link:definition>1003000 - Statement - Consolidated Balance Sheets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsParentheticals" roleURI="http://dow.com/role/ConsolidatedBalanceSheetsParentheticals">
+        <link:definition>1003501 - Statement - Consolidated Balance Sheets (Parentheticals)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfCashFlows" roleURI="http://dow.com/role/ConsolidatedStatementsOfCashFlows">
+        <link:definition>1004000 - Statement - Consolidated Statements of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfComprehensiveIncome" roleURI="http://dow.com/role/ConsolidatedStatementsOfComprehensiveIncome">
+        <link:definition>1002000 - Statement - Consolidated Statements of Comprehensive Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfEquity" roleURI="http://dow.com/role/ConsolidatedStatementsOfEquity">
+        <link:definition>1005000 - Statement - Consolidated Statements of Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfEquityParentheticals" roleURI="http://dow.com/role/ConsolidatedStatementsOfEquityParentheticals">
+        <link:definition>1005501 - Statement - Consolidated Statements of Equity (Parentheticals)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfIncome" roleURI="http://dow.com/role/ConsolidatedStatementsOfIncome">
+        <link:definition>1001000 - Statement - Consolidated Statements of Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresAgricultureDivisionComponentsOfCashFlowsOtherDetails" roleURI="http://dow.com/role/DivestituresAgricultureDivisionComponentsOfCashFlowsOtherDetails">
+        <link:definition>2406405 - Disclosure - DIVESTITURES Agriculture Division Components of Cash Flows &amp; Other (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresAgricultureDivisionComponentsOfIncomeDetails" roleURI="http://dow.com/role/DivestituresAgricultureDivisionComponentsOfIncomeDetails">
+        <link:definition>2406404 - Disclosure - DIVESTITURES Agriculture Division Components of Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresIndemnificationsDetails" roleURI="http://dow.com/role/DivestituresIndemnificationsDetails">
+        <link:definition>2406406 - Disclosure - DIVESTITURES Indemnifications (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresMaterialSciencesComponentsOfIncomeDetails" roleURI="http://dow.com/role/DivestituresMaterialSciencesComponentsOfIncomeDetails">
+        <link:definition>2406402 - Disclosure - DIVESTITURES Material Sciences Components of Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresMaterialsScienceComponentsOfCashFlowsOtherDetails" roleURI="http://dow.com/role/DivestituresMaterialsScienceComponentsOfCashFlowsOtherDetails">
+        <link:definition>2406403 - Disclosure - DIVESTITURES Materials Science Components of Cash Flows &amp; Other (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresNotes" roleURI="http://dow.com/role/DivestituresNotes">
+        <link:definition>2106100 - Disclosure - DIVESTITURES (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresOtherDivestituresDetails" roleURI="http://dow.com/role/DivestituresOtherDivestituresDetails">
+        <link:definition>2406407 - Disclosure - DIVESTITURES Other Divestitures (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DivestituresTables" roleURI="http://dow.com/role/DivestituresTables">
+        <link:definition>2306301 - Disclosure - DIVESTITURES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DocumentAndEntityInformation" roleURI="http://dow.com/role/DocumentAndEntityInformation">
+        <link:definition>0001000 - Document - Document and Entity Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculations" roleURI="http://dow.com/role/EarningsPerShareCalculations">
+        <link:definition>2112100 - Disclosure - EARNINGS PER SHARE CALCULATIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculationsSummaryOfCountInformationDetails" roleURI="http://dow.com/role/EarningsPerShareCalculationsSummaryOfCountInformationDetails">
+        <link:definition>2412405 - Disclosure - EARNINGS PER SHARE CALCULATIONS - Summary of Count Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculationsSummaryOfEpsCalculationsBasicDetails" roleURI="http://dow.com/role/EarningsPerShareCalculationsSummaryOfEpsCalculationsBasicDetails">
+        <link:definition>2412403 - Disclosure - EARNINGS PER SHARE CALCULATIONS - Summary of EPS Calculations, Basic (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculationsSummaryOfEpsCalculationsDilutedDetails" roleURI="http://dow.com/role/EarningsPerShareCalculationsSummaryOfEpsCalculationsDilutedDetails">
+        <link:definition>2412404 - Disclosure - EARNINGS PER SHARE CALCULATIONS - Summary of EPS Calculations, Diluted (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculationsSummaryOfNetIncomeForEpsCalculationsBasicDetails" roleURI="http://dow.com/role/EarningsPerShareCalculationsSummaryOfNetIncomeForEpsCalculationsBasicDetails">
+        <link:definition>2412402 - Disclosure - EARNINGS PER SHARE CALCULATIONS - Summary of Net Income for EPS Calculations, Basic (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerShareCalculationsTables" roleURI="http://dow.com/role/EarningsPerShareCalculationsTables">
+        <link:definition>2312301 - Disclosure - EARNINGS PER SHARE CALCULATIONS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurements" roleURI="http://dow.com/role/FairValueMeasurements">
+        <link:definition>2197100 - Disclosure - FAIR VALUE MEASUREMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurementsFairValueMeasurementsFairValueMeasurementsOnNonrecurringBasisDetails" roleURI="http://dow.com/role/FairValueMeasurementsFairValueMeasurementsFairValueMeasurementsOnNonrecurringBasisDetails">
+        <link:definition>2497403 - Disclosure - FAIR VALUE MEASUREMENTS FAIR VALUE MEASUREMENTS - Fair Value Measurements on a Nonrecurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurementsSummaryOfRecurringMeasuredFairValuesDetails" roleURI="http://dow.com/role/FairValueMeasurementsSummaryOfRecurringMeasuredFairValuesDetails">
+        <link:definition>2497402 - Disclosure - FAIR VALUE MEASUREMENTS - Summary of Recurring Measured Fair Values (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueMeasurementsTables" roleURI="http://dow.com/role/FairValueMeasurementsTables">
+        <link:definition>2397301 - Disclosure - FAIR VALUE MEASUREMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstruments" roleURI="http://dow.com/role/FinancialInstruments">
+        <link:definition>2196100 - Disclosure - FINANCIAL INSTRUMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsDerivativesDetails" roleURI="http://dow.com/role/FinancialInstrumentsDerivativesDetails">
+        <link:definition>2496403 - Disclosure - FINANCIAL INSTRUMENTS (Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsEffectOfDerivativeInstrumentDetails" roleURI="http://dow.com/role/FinancialInstrumentsEffectOfDerivativeInstrumentDetails">
+        <link:definition>2496404 - Disclosure - FINANCIAL INSTRUMENTS Effect of Derivative Instrument (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsNotionalAmountsDetails" roleURI="http://dow.com/role/FinancialInstrumentsNotionalAmountsDetails">
+        <link:definition>2496405 - Disclosure - FINANCIAL INSTRUMENTS Notional Amounts (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsSummaryOfFairValueOfFinancialInstrumentsDetails" roleURI="http://dow.com/role/FinancialInstrumentsSummaryOfFairValueOfFinancialInstrumentsDetails">
+        <link:definition>2496402 - Disclosure - FINANCIAL INSTRUMENTS (Summary of Fair Value of Financial Instruments) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsTables" roleURI="http://dow.com/role/FinancialInstrumentsTables">
+        <link:definition>2396301 - Disclosure - FINANCIAL INSTRUMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssets" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssets">
+        <link:definition>2118100 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsAmortizationDetails" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsAmortizationDetails">
+        <link:definition>2418405 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Amortization (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsGoodwillAndOtherIntangibleAssetsNarrativeDetails" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsGoodwillAndOtherIntangibleAssetsNarrativeDetails">
+        <link:definition>2418402 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS GOODWILL AND OTHER INTANGIBLE ASSETS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsGoodwillAndOtherIntangibleAssetsSummaryOfIntangiblesBySegmentDetails" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsGoodwillAndOtherIntangibleAssetsSummaryOfIntangiblesBySegmentDetails">
+        <link:definition>2418406 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS GOODWILL AND OTHER INTANGIBLE ASSETS - Summary of Intangibles by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsSummaryOfGoodwillDetails" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsSummaryOfGoodwillDetails">
+        <link:definition>2418403 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Summary of Goodwill (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsSummaryOfOtherIntangibleAssetsDetails" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsSummaryOfOtherIntangibleAssetsDetails">
+        <link:definition>2418404 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Summary of Other Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsSummaryOfOtherIntangibleAssetsDetailsCalc2" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsSummaryOfOtherIntangibleAssetsDetailsCalc2">
+        <link:definition>2418404 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Summary of Other Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GoodwillAndOtherIntangibleAssetsTables" roleURI="http://dow.com/role/GoodwillAndOtherIntangibleAssetsTables">
+        <link:definition>2318301 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxes" roleURI="http://dow.com/role/IncomeTaxes">
+        <link:definition>2111100 - Disclosure - INCOME TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesEffectiveIncomeTaxRateDetails" roleURI="http://dow.com/role/IncomeTaxesEffectiveIncomeTaxRateDetails">
+        <link:definition>2411401 - Disclosure - INCOME TAXES Effective Income Tax Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Inventories" roleURI="http://dow.com/role/Inventories">
+        <link:definition>2113100 - Disclosure - INVENTORIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesInventoriesTables" roleURI="http://dow.com/role/InventoriesInventoriesTables">
+        <link:definition>2313301 - Disclosure - INVENTORIES Inventories (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InventoriesSummaryOfInventoryDetails" roleURI="http://dow.com/role/InventoriesSummaryOfInventoryDetails">
+        <link:definition>2413402 - Disclosure - INVENTORIES (Summary of Inventory) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesDetails" roleURI="http://dow.com/role/LeasesDetails">
+        <link:definition>2491402 - Disclosure - LEASES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesNotes" roleURI="http://dow.com/role/LeasesNotes">
+        <link:definition>2191100 - Disclosure - LEASES (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleOfLeasesDetails" roleURI="http://dow.com/role/LeasesScheduleOfLeasesDetails">
+        <link:definition>2491403 - Disclosure - LEASES Schedule of Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleOfLeasesTables" roleURI="http://dow.com/role/LeasesScheduleOfLeasesTables">
+        <link:definition>2391301 - Disclosure - LEASES Schedule of Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonconsolidatedAffiliatesNonconsolidatedAffiliatesAdditionalInformationDetails" roleURI="http://dow.com/role/NonconsolidatedAffiliatesNonconsolidatedAffiliatesAdditionalInformationDetails">
+        <link:definition>2415402 - Disclosure - NONCONSOLIDATED AFFILIATES NONCONSOLIDATED AFFILIATES - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonconsolidatedAffiliatesNonconsolidatedAffiliatesPrincipalNonconsolidatedAffiliatesDetails" roleURI="http://dow.com/role/NonconsolidatedAffiliatesNonconsolidatedAffiliatesPrincipalNonconsolidatedAffiliatesDetails">
+        <link:definition>2415403 - Disclosure - NONCONSOLIDATED AFFILIATES NONCONSOLIDATED AFFILIATES - Principal Nonconsolidated Affiliates (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonconsolidatedAffiliatesNotes" roleURI="http://dow.com/role/NonconsolidatedAffiliatesNotes">
+        <link:definition>2115100 - Disclosure - NONCONSOLIDATED AFFILIATES (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonconsolidatedAffiliatesTables" roleURI="http://dow.com/role/NonconsolidatedAffiliatesTables">
+        <link:definition>2315301 - Disclosure - NONCONSOLIDATED AFFILIATES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NoncontrollingInterests" roleURI="http://dow.com/role/NoncontrollingInterests">
+        <link:definition>2193100 - Disclosure - NONCONTROLLING INTERESTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NoncontrollingInterestsSummaryOfNoncontrollingInterestsDetails" roleURI="http://dow.com/role/NoncontrollingInterestsSummaryOfNoncontrollingInterestsDetails">
+        <link:definition>2493402 - Disclosure - NONCONTROLLING INTERESTS - Summary of Noncontrolling Interests (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NoncontrollingInterestsTables" roleURI="http://dow.com/role/NoncontrollingInterestsTables">
+        <link:definition>2393301 - Disclosure - NONCONTROLLING INTERESTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansAndOtherPostretirementBenefits" roleURI="http://dow.com/role/PensionPlansAndOtherPostretirementBenefits">
+        <link:definition>2194100 - Disclosure - PENSION PLANS AND OTHER POSTRETIREMENT BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansAndOtherPostretirementBenefitsSummaryOfNetPeriodicBenefitCostsDetails" roleURI="http://dow.com/role/PensionPlansAndOtherPostretirementBenefitsSummaryOfNetPeriodicBenefitCostsDetails">
+        <link:definition>2494402 - Disclosure - PENSION PLANS AND OTHER POSTRETIREMENT BENEFITS (Summary of Net Periodic Benefit Costs) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PensionPlansAndOtherPostretirementBenefitsTables" roleURI="http://dow.com/role/PensionPlansAndOtherPostretirementBenefitsTables">
+        <link:definition>2394301 - Disclosure - PENSION PLANS AND OTHER POSTRETIREMENT BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RecentAccountingGuidanceCeclDetails" roleURI="http://dow.com/role/RecentAccountingGuidanceCeclDetails">
+        <link:definition>2405402 - Disclosure - RECENT ACCOUNTING GUIDANCE CECL (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RecentAccountingGuidanceNotes" roleURI="http://dow.com/role/RecentAccountingGuidanceNotes">
+        <link:definition>2105100 - Disclosure - RECENT ACCOUNTING GUIDANCE (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RecentAccountingGuidancePolicies" roleURI="http://dow.com/role/RecentAccountingGuidancePolicies">
+        <link:definition>2205201 - Disclosure - RECENT ACCOUNTING GUIDANCE (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNet2019RestructuringProgramDetails" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNet2019RestructuringProgramDetails">
+        <link:definition>2409404 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET 2019 Restructuring Program (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNet2020RestructuringProgramDetails" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNet2020RestructuringProgramDetails">
+        <link:definition>2409403 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET 2020 Restructuring Program (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNetDetails" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNetDetails">
+        <link:definition>2409402 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNetDowdupontCostSynergyProgramDetails" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNetDowdupontCostSynergyProgramDetails">
+        <link:definition>2409405 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET DowDuPont Cost Synergy Program (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNetNotes" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNetNotes">
+        <link:definition>2109100 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET (Notes)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RestructuringAndAssetRelatedChargesNetTables" roleURI="http://dow.com/role/RestructuringAndAssetRelatedChargesNetTables">
+        <link:definition>2309301 - Disclosure - RESTRUCTURING AND ASSET RELATED CHARGES - NET (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Revenue" roleURI="http://dow.com/role/Revenue">
+        <link:definition>2108100 - Disclosure - REVENUE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueDetails" roleURI="http://dow.com/role/RevenueDetails">
+        <link:definition>2408402 - Disclosure - REVENUE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RevenueTables" roleURI="http://dow.com/role/RevenueTables">
+        <link:definition>2308301 - Disclosure - REVENUE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentsAndGeographicRegions" roleURI="http://dow.com/role/SegmentsAndGeographicRegions">
+        <link:definition>2199100 - Disclosure - SEGMENTS AND GEOGRAPHIC REGIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentsAndGeographicRegionsSummaryOfCertainItemsBySegmentDetails" roleURI="http://dow.com/role/SegmentsAndGeographicRegionsSummaryOfCertainItemsBySegmentDetails">
+        <link:definition>2499404 - Disclosure - SEGMENTS AND GEOGRAPHIC REGIONS - Summary of Certain Items by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentsAndGeographicRegionsSummaryOfOperatingSegmentInformationDetails" roleURI="http://dow.com/role/SegmentsAndGeographicRegionsSummaryOfOperatingSegmentInformationDetails">
+        <link:definition>2499402 - Disclosure - SEGMENTS AND GEOGRAPHIC REGIONS - Summary of Operating Segment Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentsAndGeographicRegionsSummaryOfReconciliationOfOperatingEbitdaDetails" roleURI="http://dow.com/role/SegmentsAndGeographicRegionsSummaryOfReconciliationOfOperatingEbitdaDetails">
+        <link:definition>2499403 - Disclosure - SEGMENTS AND GEOGRAPHIC REGIONS - Summary of Reconciliation of Operating EBITDA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentsAndGeographicRegionsTables" roleURI="http://dow.com/role/SegmentsAndGeographicRegionsTables">
+        <link:definition>2399301 - Disclosure - SEGMENTS AND GEOGRAPHIC REGIONS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilities" roleURI="http://dow.com/role/ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilities">
+        <link:definition>2119100 - Disclosure - SHORT TERM BORROWINGS, LONG-TERM DEBT AND AVAILABLE CREDIT FACILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilitiesNarrativeDetails" roleURI="http://dow.com/role/ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilitiesNarrativeDetails">
+        <link:definition>2419401 - Disclosure - SHORT TERM BORROWINGS, LONG-TERM DEBT AND AVAILABLE CREDIT FACILITIES Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilitiesNutritionBiosciencesFinancingDetails" roleURI="http://dow.com/role/ShortTermBorrowingsLongTermDebtAndAvailableCreditFacilitiesNutritionBiosciencesFinancingDetails">
+        <link:definition>2419402 - Disclosure - SHORT TERM BORROWINGS, LONG-TERM DEBT AND AVAILABLE CREDIT FACILITIES Nutrition &amp; Biosciences Financing (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensation" roleURI="http://dow.com/role/StockBasedCompensation">
+        <link:definition>2195100 - Disclosure - STOCK-BASED COMPENSATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockBasedCompensationDupontDetails" roleURI="http://dow.com/role/StockBasedCompensationDupontDetails">
+        <link:definition>2495401 - Disclosure - STOCK-BASED COMPENSATION (DuPont) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquity" roleURI="http://dow.com/role/StockholdersEquity">
+        <link:definition>2192100 - Disclosure - STOCKHOLDERS' EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquitySharesOfDupontCommonStockTables" roleURI="http://dow.com/role/StockholdersEquitySharesOfDupontCommonStockTables">
+        <link:definition>2392301 - Disclosure - STOCKHOLDERS' EQUITY Shares of DuPont Common Stock (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityStockholdersEquityNarrativeDetails" roleURI="http://dow.com/role/StockholdersEquityStockholdersEquityNarrativeDetails">
+        <link:definition>2492405 - Disclosure - STOCKHOLDERS' EQUITY Stockholders' Equity Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquitySummaryOfAccumulatedOtherComprehensiveLossDetails" roleURI="http://dow.com/role/StockholdersEquitySummaryOfAccumulatedOtherComprehensiveLossDetails">
+        <link:definition>2492403 - Disclosure - STOCKHOLDERS' EQUITY - Summary of Accumulated Other Comprehensive Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquitySummaryOfReclassificationsOutOfAccumulatedOtherComprehensiveLossDetails" roleURI="http://dow.com/role/StockholdersEquitySummaryOfReclassificationsOutOfAccumulatedOtherComprehensiveLossDetails">
+        <link:definition>2492404 - Disclosure - STOCKHOLDERS' EQUITY - Summary of Reclassifications Out of Accumulated Other Comprehensive Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTables" roleURI="http://dow.com/role/StockholdersEquityTables">
+        <link:definition>2392302 - Disclosure - STOCKHOLDERS' EQUITY (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryOfSignificantAccountingPolicies" roleURI="http://dow.com/role/SummaryOfSignificantAccountingPolicies">
+        <link:definition>2101100 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SummaryOfSignificantAccountingPoliciesPolicies" roleURI="http://dow.com/role/SummaryOfSignificantAccountingPoliciesPolicies">
+        <link:definition>2201201 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformation" roleURI="http://dow.com/role/SupplementaryInformation">
+        <link:definition>21100100 - Disclosure - SUPPLEMENTARY INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationCashCashEquivalentsAndRestrictedCashDetails" roleURI="http://dow.com/role/SupplementaryInformationCashCashEquivalentsAndRestrictedCashDetails">
+        <link:definition>24100403 - Disclosure - SUPPLEMENTARY INFORMATION - Cash, Cash Equivalents and Restricted Cash (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationSummaryOfSundryIncomeExpenseNetDetails" roleURI="http://dow.com/role/SupplementaryInformationSummaryOfSundryIncomeExpenseNetDetails">
+        <link:definition>24100402 - Disclosure - SUPPLEMENTARY INFORMATION - Summary of Sundry Income (Expense) - Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SupplementaryInformationTables" roleURI="http://dow.com/role/SupplementaryInformationTables">
+        <link:definition>23100301 - Disclosure - SUPPLEMENTARY INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xsd:appinfo>
+  </xsd:annotation>
+  <xsd:element abstract="true" id="dd_A1BRevolvingCreditFacilityMember" name="A1BRevolvingCreditFacilityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_A2019RestructuringProgramDomain" name="A2019RestructuringProgramDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_A2020RestructuringProgramMember" name="A2020RestructuringProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_Abbottvs.HistoricalEIDMember" name="Abbottvs.HistoricalEIDMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_AccountingStandardsUpdate201802Domain" name="AccountingStandardsUpdate201802Domain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_AccountsAndNotesReceivableOtherMember" name="AccountsAndNotesReceivableOtherMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_AccrualForEnvironmentalLossContingenciesPotentialExposureInExcessOfAccrual" name="AccrualForEnvironmentalLossContingenciesPotentialExposureInExcessOfAccrual" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_AccruedAndOtherCurrentLiabilitiesMember" name="AccruedAndOtherCurrentLiabilitiesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_AdditionalannualPFOAliabilitiespaidbyChemours" name="AdditionalannualPFOAliabilitiespaidbyChemours" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_AdditionalannualPFOAliabilitiespaidbyHistoricalEID" name="AdditionalannualPFOAliabilitiespaidbyHistoricalEID" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_AdjustedforSignificantItemMember" name="AdjustedforSignificantItemMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_AgricultureDivisionMember" name="AgricultureDivisionMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_AssetRelatedChargesAndOtherMember" name="AssetRelatedChargesAndOtherMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_AssetsNoncurrentExcludingNoncurrentInvestmentsAndPropertyPlantAndEquipmentAbstract" name="AssetsNoncurrentExcludingNoncurrentInvestmentsAndPropertyPlantAndEquipmentAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_BiomaterialsMember" name="BiomaterialsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_BusinessCombinationIntegrationAndSeparationRelatedCosts" name="BusinessCombinationIntegrationAndSeparationRelatedCosts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_BusinessCombinationIntegrationAndSeparationRelatedCostsIncludingAdjustments" name="BusinessCombinationIntegrationAndSeparationRelatedCostsIncludingAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_BusinessCombinationsInventoryFairValueAdjustment" name="BusinessCombinationsInventoryFairValueAdjustment" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_CECLAbstract" name="CECLAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_CashEquivalentsAccumulatedGrossUnrealizedGainBeforeTax" name="CashEquivalentsAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashEquivalentsAccumulatedGrossUnrealizedLossBeforeTax" name="CashEquivalentsAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashEquivalentsFairValue" name="CashEquivalentsFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAccumulatedGrossUnrealizedGainBeforeTax" name="CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAccumulatedGrossUnrealizedLossBeforeTax" name="CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAmortizedCostBasis" name="CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsAmortizedCostBasis" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsFairValue" name="CashandRestrictedCashEquivalentsMarketableSecuritiesandOtherInvestmentsFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_CashcashequivalentsandrestrictedcashequivalentsFairValueDisclosure" name="CashcashequivalentsandrestrictedcashequivalentsFairValueDisclosure" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_ChemoursMember" name="ChemoursMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ChemoursSuitMember" name="ChemoursSuitMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_Claimrelatedtopendinglitigation" name="Claimrelatedtopendinglitigation" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_CleanTechnologiesMember" name="CleanTechnologiesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ContributionstoDow" name="ContributionstoDow" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ContributiontoCorteva" name="ContributiontoCorteva" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_CortevaDomain" name="CortevaDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_CostsHistoricallyAllocatedtotheMaterialsScienceandAgricultureBusinesses" name="CostsHistoricallyAllocatedtotheMaterialsScienceandAgricultureBusinesses" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_CumulativeEffectOfNewAccountingPrinciple" name="CumulativeEffectOfNewAccountingPrinciple" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_CurrentPortionMember" name="CurrentPortionMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_CustomerandSupplierGuaranteeBankBorrowingsMember" name="CustomerandSupplierGuaranteeBankBorrowingsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DCHSCHoldingsLLCMember" name="DCHSCHoldingsLLCMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DebtOfferingAbstract" name="DebtOfferingAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DeferredChargesAndOtherAssetsMember" name="DeferredChargesAndOtherAssetsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DerivativeAssetsLiabilitiesAccumulatedGrossUnrealizedGainBeforeTax" name="DerivativeAssetsLiabilitiesAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_DerivativeAssetsLiabilitiesAccumulatedGrossUnrealizedLossBeforeTax" name="DerivativeAssetsLiabilitiesAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_DiscontinuedOperationsComponentsofIncomeAbstract" name="DiscontinuedOperationsComponentsofIncomeAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationAmortizationofIntangibles" name="DisposalGroupIncludingDiscontinuedOperationAmortizationofIntangibles" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationIncomelossfromEquityMethodInvestments" name="DisposalGroupIncludingDiscontinuedOperationIncomelossfromEquityMethodInvestments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationIntegrationandSeparationCosts" name="DisposalGroupIncludingDiscontinuedOperationIntegrationandSeparationCosts" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationNonoperatingIncomeExpense" name="DisposalGroupIncludingDiscontinuedOperationNonoperatingIncomeExpense" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationResearchandDevelopmentExpense" name="DisposalGroupIncludingDiscontinuedOperationResearchandDevelopmentExpense" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_DisposalGroupIncludingDiscontinuedOperationRestructuringSettlementAndImpairmentProvisions" name="DisposalGroupIncludingDiscontinuedOperationRestructuringSettlementAndImpairmentProvisions" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DivestituresAbstract" name="DivestituresAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DocumentAndEntityInformationAbstract" name="DocumentAndEntityInformationAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DowAndDuPontMergerMember" name="DowAndDuPontMergerMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DowDuPontCostSynergyProgramMember" name="DowDuPontCostSynergyProgramMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DowMember" name="DowMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DuPontMember" name="DuPontMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DuPontTeijinFilmsMember" name="DuPontTeijinFilmsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_DuPontandCortevaMember" name="DuPontandCortevaMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_EffectofDerivativeInstrumentsAbstract" name="EffectofDerivativeInstrumentsAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ElectronicsAndImagingSegmentMember" name="ElectronicsAndImagingSegmentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_EntityListingsExchangeDomain" name="EntityListingsExchangeDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_EquityAffiliatesGuaranteeBankBorrowingsMember" name="EquityAffiliatesGuaranteeBankBorrowingsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_EquityMethodInvestmentLiabilityNoncurrent" name="EquityMethodInvestmentLiabilityNoncurrent" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_EquityMethodInvestmentOwnershipInterestNumberOfAffiliates" name="EquityMethodInvestmentOwnershipInterestNumberOfAffiliates" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="instant"/>
+  <xsd:element id="dd_EquityMethodInvestmentSummarizedFinancialInformationIntercompanyRevenueandCostofSales" name="EquityMethodInvestmentSummarizedFinancialInformationIntercompanyRevenueandCostofSales" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_EquitySecuritiesAccumulatedGrossUnrealizedGainBeforeTax" name="EquitySecuritiesAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_EquitySecuritiesAccumulatedGrossUnrealizedLossBeforeTax" name="EquitySecuritiesAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_EquitySecuritiesAmortizedCostBasis" name="EquitySecuritiesAmortizedCostBasis" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_EquitySecuritiesFairValue" name="EquitySecuritiesFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_Equitymethodinvestmentaccruedandothercurrentliabilities" name="Equitymethodinvestmentaccruedandothercurrentliabilities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_Equitymethodinvestmentnetofinvestmentliabilities" name="Equitymethodinvestmentnetofinvestmentliabilities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_EuropeMiddleEastandAfricaMember" name="EuropeMiddleEastandAfricaMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_FairValueDisclosuresFairValueMeasurementsonaNonrecurringBasisAbstract" name="FairValueDisclosuresFairValueMeasurementsonaNonrecurringBasisAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_FirefighterFoamCasesDomain" name="FirefighterFoamCasesDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_GainLossonDispositionofBusinessNetofTax" name="GainLossonDispositionofBusinessNetofTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_GuaranteePaymentTimingAxis" name="GuaranteePaymentTimingAxis" nillable="true" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_GuaranteePaymentTimingDomain" name="GuaranteePaymentTimingDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HSCgroupMember" name="HSCgroupMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HealthandBiosciencesMember" name="HealthandBiosciencesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HealthcareSpecialtyMember" name="HealthcareSpecialtyMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HemlockSemiconductorL.L.C.Member" name="HemlockSemiconductorL.L.C.Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HistoricalEIDAndChemoursMember" name="HistoricalEIDAndChemoursMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_HistoricalEIDMember" name="HistoricalEIDMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ImageSolutionsMember" name="ImageSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_IncomeLossFromEquityMethodInvestmentsDomain" name="IncomeLossFromEquityMethodInvestmentsDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_IncreaseDecreaseInInventoriesExcludingInventoryAcquiredInBusinessCombination" name="IncreaseDecreaseInInventoriesExcludingInventoryAcquiredInBusinessCombination" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_IndemnificationAsset" name="IndemnificationAsset" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_IndemnificationLiabilities" name="IndemnificationLiabilities" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_IndustrialConsumerMember" name="IndustrialConsumerMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_IntegrationandSeparationCostsTableTextBlock" name="IntegrationandSeparationCostsTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_InterconnectSolutionsMember" name="InterconnectSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_InventoryAbstract" name="InventoryAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_Leachv.DuPontMember" name="Leachv.DuPontMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_LitigationSettlementMedicalMonitoringProgramEscrowAccountDisbursements" name="LitigationSettlementMedicalMonitoringProgramEscrowAccountDisbursements" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_LitigationandEnvironmentalDomain" name="LitigationandEnvironmentalDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_LongTermDebtAccumulatedGrossUnrealizedGainBeforeTax" name="LongTermDebtAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_LongTermDebtAccumulatedGrossUnrealizedLossBeforeTax" name="LongTermDebtAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_LongTermDebtIncludingDebtDuewithinoneyearFairValue" name="LongTermDebtIncludingDebtDuewithinoneyearFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_LossContingencyLimitedSharingOfPotentialFutureLiabilitiesCostsIncurred" name="LossContingencyLimitedSharingOfPotentialFutureLiabilitiesCostsIncurred" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_LossContingencyLimitedSharingOfPotentialFutureLiabilitiesMaximumAnnualLiabilityThreshold" name="LossContingencyLimitedSharingOfPotentialFutureLiabilitiesMaximumAnnualLiabilityThreshold" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_LossContingencyNumberOfAdditionalPlaintiffs" name="LossContingencyNumberOfAdditionalPlaintiffs" nillable="true" substitutionGroup="xbrli:item" type="xbrli:integerItemType" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_MajorProductLineAxis" name="MajorProductLineAxis" nillable="true" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_MajorProductLineDomain" name="MajorProductLineDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_MarketableSecuritiesMember" name="MarketableSecuritiesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_MaterialsScienceAbstract" name="MaterialsScienceAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_MaterialsScienceDivisionMember" name="MaterialsScienceDivisionMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_MobilitySolutionsMember" name="MobilitySolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_MoneyMarketFundsAccumulatedGrossUnrealizedGainBeforeTax" name="MoneyMarketFundsAccumulatedGrossUnrealizedGainBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_MoneyMarketFundsAccumulatedGrossUnrealizedLossBeforeTax" name="MoneyMarketFundsAccumulatedGrossUnrealizedLossBeforeTax" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_MoneyMarketFundsFairValue" name="MoneyMarketFundsFairValue" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_NBBridgeLoanMember" name="NBBridgeLoanMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_NBfinancingMember" name="NBfinancingMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_NBseniorunsecuredtermloanfacilityMember" name="NBseniorunsecuredtermloanfacilityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_NaturalResourcesandOtherEnvironmentalMember" name="NaturalResourcesandOtherEnvironmentalMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_NonPFASStrayLiabilitiesThreshold" name="NonPFASStrayLiabilitiesThreshold" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_NonPFASStrayLiabilitiespercentsplitafterThreshold" name="NonPFASStrayLiabilitiespercentsplitafterThreshold" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="instant"/>
+  <xsd:element id="dd_NonconsolidatedAffiliatesInvestmentsTableTextBlock" name="NonconsolidatedAffiliatesInvestmentsTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_NoncontrollingInterestDecreaseFromDividendsToJointVenture" name="NoncontrollingInterestDecreaseFromDividendsToJointVenture" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_NoncontrollingInterestDecreasefromspinoffofDowandCorteva" name="NoncontrollingInterestDecreasefromspinoffofDowandCorteva" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_NoncontrollingInterestIncreaseDecreaseFromOtherActivity" name="NoncontrollingInterestIncreaseDecreaseFromOtherActivity" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_NutritionAndBiosciencesSegmentMember" name="NutritionAndBiosciencesSegmentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_Old364dayRevolvingCreditFacilityMember" name="Old364dayRevolvingCreditFacilityMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_OnetimecashpaymentrelatedtoproposedNBtransaction" name="OnetimecashpaymentrelatedtoproposedNBtransaction" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_OperatingIncomeLossBeforeInterestTaxesDepreciationAmortizationForeignExchangeGainsLossesAndSignificantItems" name="OperatingIncomeLossBeforeInterestTaxesDepreciationAmortizationForeignExchangeGainsLossesAndSignificantItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_PFOAMattersMember" name="PFOAMattersMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_PFOAMultiDistrictLitigationMDLMember" name="PFOAMultiDistrictLitigationMDLMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_PercentageSplitofPFASLiabilitiesundertheSeparationAgreement" name="PercentageSplitofPFASLiabilitiesundertheSeparationAgreement" nillable="true" substitutionGroup="xbrli:item" type="num:percentItemType" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_PharmaSolutionsMember" name="PharmaSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_PhotovoltaicAdvancedMaterialsMember" name="PhotovoltaicAdvancedMaterialsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_PrincipalnonconsolidatedaffiliateMember" name="PrincipalnonconsolidatedaffiliateMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ProFormaAdjustments" name="ProFormaAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ProFormaOperatingIncomeLossBeforeInterestTaxesDepreciationAndAmortizationAndSignificantItems" name="ProFormaOperatingIncomeLossBeforeInterestTaxesDepreciationAndAmortizationAndSignificantItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ProvisionforincometaxesondiscontinuedoperationsMember" name="ProvisionforincometaxesondiscontinuedoperationsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_RecentAccountingGuidanceAbstract" name="RecentAccountingGuidanceAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ReclassificationofStrandedTaxEffects" name="ReclassificationofStrandedTaxEffects" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ReconciliationOfIncomeFromContinuingOperationsNetOfTaxToProFormaOperatingProfitLossBeforeInterestTaxesDepreciationAndAmortizationTableTextBlock" name="ReconciliationOfIncomeFromContinuingOperationsNetOfTaxToProFormaOperatingProfitLossBeforeInterestTaxesDepreciationAndAmortizationTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_RestructuringSettlementAndImpairmentProvisionsDomain" name="RestructuringSettlementAndImpairmentProvisionsDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_RestructuringSettlementandImpairmentProvisionsIncludingAdjustments" name="RestructuringSettlementandImpairmentProvisionsIncludingAdjustments" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_RetainedandAssumedatDivestitureDomain" name="RetainedandAssumedatDivestitureDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SafetyAndConstructionSegmentMember" name="SafetyAndConstructionSegmentMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SafetySolutionsMember" name="SafetySolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ScheduleOfFairValueOfFinancialInstrumentsTableTextBlock" name="ScheduleOfFairValueOfFinancialInstrumentsTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ScheduleOfNoncontrollingInterestTableTextBlock" name="ScheduleOfNoncontrollingInterestTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ScheduleOfSundryIncomeExpenseLineItems" name="ScheduleOfSundryIncomeExpenseLineItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ScheduleOfSundryIncomeExpenseTable" name="ScheduleOfSundryIncomeExpenseTable" nillable="true" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ScheduleofCommonStockandTreasuryStockosrollforwardTableTextBlock" name="ScheduleofCommonStockandTreasuryStockosrollforwardTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ScheduleofIntangibleAssetsLineItems" name="ScheduleofIntangibleAssetsLineItems" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ScheduleofIntangibleAssetsTable" name="ScheduleofIntangibleAssetsTable" nillable="true" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ScheduleofLeaseAssetsandLiabilitiesTableTextBlock" name="ScheduleofLeaseAssetsandLiabilitiesTableTextBlock" nillable="true" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SemiconductorTechnologiesMember" name="SemiconductorTechnologiesMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SeniorFixedRateNotesdue2020Member" name="SeniorFixedRateNotesdue2020Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_Seniorfloatingratenotedue2020Member" name="Seniorfloatingratenotedue2020Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_Seniorunsecurednotesdue2023Member" name="Seniorunsecurednotesdue2023Member" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SharesofDuPontCommonStockAbstract" name="SharesofDuPontCommonStockAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_ShelterSolutionsMember" name="ShelterSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_ShortTermInvestmentsFairValueDisclosure" name="ShortTermInvestmentsFairValueDisclosure" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_StockIssuedDuringPeriodValueNewIssuesAndTreasuryStockReissued" name="StockIssuedDuringPeriodValueNewIssuesAndTreasuryStockReissued" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_StockholdersEquityNarrativeAbstract" name="StockholdersEquityNarrativeAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element id="dd_StrayLiabilitiesThresholdrelatedtoPFASPerParty" name="StrayLiabilitiesThresholdrelatedtoPFASPerParty" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element id="dd_StrayLiabilitiesThresholdrelatedtoPFASTotal" name="StrayLiabilitiesThresholdrelatedtoPFASTotal" nillable="true" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <xsd:element abstract="true" id="dd_SummaryIntangiblesbySegmentAbstract" name="SummaryIntangiblesbySegmentAbstract" nillable="true" substitutionGroup="xbrli:item" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_SustainableSolutionsMember" name="SustainableSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_TotalCompanyDomain" name="TotalCompanyDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_TransportationIndustrialMember" name="TransportationIndustrialMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_TypeofIndemnificationAxis" name="TypeofIndemnificationAxis" nillable="true" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_TypeofIndemnificationDomain" name="TypeofIndemnificationDomain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_U.S.CanadaMember" name="U.S.CanadaMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_UnearnedEmployeeStockOwnershipPlanESOPMember" name="UnearnedEmployeeStockOwnershipPlanESOPMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <xsd:element abstract="true" id="dd_WaterSolutionsMember" name="WaterSolutionsMember" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+</xsd:schema>

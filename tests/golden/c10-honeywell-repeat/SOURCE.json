@@ -1,0 +1,89 @@
+{
+  "case": "c10-honeywell-repeat",
+  "why": "Honeywell's 10-K for 2021 states fiscal year 2020, as its 10-K for 2020 does (4c2b choice A; 5b repeated-period).",
+  "accession_no": "0000773840-22-000018",
+  "cik": 773840,
+  "form": "10-K",
+  "known_at": "2022-02-11T17:37:32Z",
+  "filed_date": "2022-02-11",
+  "filers": [
+    773840
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "hon-20211231.htm",
+      "kind": "primary",
+      "size": 5517399,
+      "sha256": "b32e362bee5bcccbf51955b4a1e3e27d13afa8165d687675388612d3f2692300"
+    },
+    {
+      "name": "hon-20211231_htm.xml",
+      "kind": "instance",
+      "size": 6400219,
+      "sha256": "5071a7813e1b8df48f9c5f43903a2ac71dc5236265050d8a7f67c7515d75cb41"
+    },
+    {
+      "name": "hon-20211231.xsd",
+      "kind": "schema",
+      "size": 136384,
+      "sha256": "74009cddf481d85bce5df584610e330717c5b72595cf42567d17af3593348f38"
+    },
+    {
+      "name": "hon-20211231_cal.xml",
+      "kind": "linkbase",
+      "size": 179039,
+      "sha256": "bccc21b28252163ad42884974aabe0d9c00778e79f7b54ea8fcca67d9a320669"
+    },
+    {
+      "name": "hon-20211231_def.xml",
+      "kind": "linkbase",
+      "size": 685820,
+      "sha256": "f1e2b47434c47ebe5e8b72b8b4116349f2a3e698bcb3c94841c51f36d5381449"
+    },
+    {
+      "name": "hon-20211231_lab.xml",
+      "kind": "linkbase",
+      "size": 1593877,
+      "sha256": "8313f8b04598cf39b979d2260257a0fae15e4f73e96a8f20623e4d7daa5dc293"
+    },
+    {
+      "name": "hon-20211231_pre.xml",
+      "kind": "linkbase",
+      "size": 1076742,
+      "sha256": "59f1f004cdb1fa3ceb91178f730dcd6340b7cb0b4224bfcc5a0367776239149a"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "hon-20211231.xsd",
+      "size": 135204,
+      "sha256": "07573170dec34d19db5975c2cb966ab9d784f1774d56c96fb5716fed21d7bbae"
+    },
+    {
+      "name": "hon-20211231_htm.xml",
+      "size": 3757,
+      "sha256": "1d54ee352fc798d6a0052ac98cf61b2b8eb7f92f394c841d38a6cb68618a3d3f"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (12 of 12)"
+    ],
+    "linkbases_removed": [
+      "hon-20211231_lab.xml",
+      "hon-20211231_pre.xml",
+      "hon-20211231_cal.xml",
+      "hon-20211231_def.xml"
+    ],
+    "dei_text_dropped": 43,
+    "facts_kept": 18,
+    "facts_total": 3108,
+    "contexts_kept": 4,
+    "contexts_total": 862,
+    "units_kept": 2,
+    "units_total": 9,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

@@ -1,0 +1,90 @@
+{
+  "case": "c13-restating-original",
+  "why": "The 10-K the 10-K/A of c13 restates: the values as first known (D1).",
+  "accession_no": "0001628280-25-007817",
+  "cik": 1959348,
+  "form": "10-K",
+  "known_at": "2025-02-25T22:03:34Z",
+  "filed_date": "2025-02-25",
+  "filers": [
+    1959348
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "klg-20241228.htm",
+      "kind": "primary",
+      "size": 2050307,
+      "sha256": "00626cc0163c09fe31a21eec304c1f1eb580bbb94330ae9763a27aea7b00f5c9"
+    },
+    {
+      "name": "klg-20241228_htm.xml",
+      "kind": "instance",
+      "size": 2005420,
+      "sha256": "e09139a562e84d926e3078d2f2ff3a274ab172fdfe19587459fff1827e073893"
+    },
+    {
+      "name": "klg-20241228.xsd",
+      "kind": "schema",
+      "size": 65549,
+      "sha256": "e859989f803521ffc0cb0ee2bf7d606773ce0d781318280ac55742dff40e84f2"
+    },
+    {
+      "name": "klg-20241228_cal.xml",
+      "kind": "linkbase",
+      "size": 137363,
+      "sha256": "1f67b1c1794b3a48e77fc83be6ce94be4e654f693ab592ce0b65da922309a1ee"
+    },
+    {
+      "name": "klg-20241228_def.xml",
+      "kind": "linkbase",
+      "size": 358471,
+      "sha256": "637b3e9d9935c384747f1f9dba78ea1f8bbb4fcc3947d52c5fe33bdc9420828b"
+    },
+    {
+      "name": "klg-20241228_lab.xml",
+      "kind": "linkbase",
+      "size": 923353,
+      "sha256": "f115762fc5e944848c4ef82bdde8f7b74de4a142b6c3b3f0336cfc74a4044eb6"
+    },
+    {
+      "name": "klg-20241228_pre.xml",
+      "kind": "linkbase",
+      "size": 671999,
+      "sha256": "97fac2394f91191184407858cdb15220262d4700305f107d2640d005e9ce6c73"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "klg-20241228.xsd",
+      "size": 64367,
+      "sha256": "6c866b372fcde1f4b5b3110c1d857f99780750f44a5606906443deec00d9eb31"
+    },
+    {
+      "name": "klg-20241228_htm.xml",
+      "size": 8848,
+      "sha256": "6017e748da08a49b654a63dff2b5a04a2bf78c0d1d22e2c743f949c0ffd607ff"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "differs-from (40 of 125)",
+      "anchors (9 of 9)"
+    ],
+    "linkbases_removed": [
+      "klg-20241228_pre.xml",
+      "klg-20241228_def.xml",
+      "klg-20241228_lab.xml",
+      "klg-20241228_cal.xml"
+    ],
+    "dei_text_dropped": 32,
+    "facts_kept": 50,
+    "facts_total": 1290,
+    "contexts_kept": 6,
+    "contexts_total": 275,
+    "units_kept": 3,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

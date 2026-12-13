@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:aig="http://www.aigcorporate.com/20191231" xmlns:country="http://xbrl.sec.gov/country/2017-01-31" xmlns:dei="http://xbrl.sec.gov/dei/2019-01-31" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2019-01-31" xmlns:stpr="http://xbrl.sec.gov/stpr/2018-01-31" xmlns:us-gaap="http://fasb.org/us-gaap/2019-01-31" xmlns:utr="http://www.xbrl.org/2009/utr" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><link:schemaRef xlink:href="aig-20191231.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:AffordableHousingPartnershipMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:OtherVIEMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:RealEstateAndInvestmentFundsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:SecuritizationVehiclesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c6">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:AIGLifeHoldingsUSIncMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c7">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:OtherSubsidiariesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c8">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:ValidusHoldingsLtdMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c9">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">srt:ParentCompanyMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c10">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c11">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidationItemsAxis">srt:ConsolidationEliminationsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c12">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidationItemsAxis">us-gaap:IntersegmentEliminationMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c13">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">aig:GeneralInsuranceMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c14">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">aig:LifeAndRetirementMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c15">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">us-gaap:CorporateAndOtherMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2018-12-31</instant>
+        </period>
+    </context><context id="c16">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c17">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:AffordableHousingPartnershipMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c18">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:OtherVIEMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c19">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:RealEstateAndInvestmentFundsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c20">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="aig:VariableInterestEntitiesByTypeOfActivityAxis">aig:SecuritizationVehiclesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c21">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:AIGLifeHoldingsUSIncMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c22">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:OtherSubsidiariesMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c23">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">aig:ValidusHoldingsLtdMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c24">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">srt:ParentCompanyMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c25">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidatedEntitiesAxis">us-gaap:VariableInterestEntityPrimaryBeneficiaryMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c26">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidationItemsAxis">srt:ConsolidationEliminationsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c27">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="srt:ConsolidationItemsAxis">us-gaap:IntersegmentEliminationMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c28">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:DisposalGroupClassificationAxis">us-gaap:DisposalGroupHeldforsaleNotDiscontinuedOperationsMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:IncomeStatementBalanceSheetAndAdditionalDisclosuresByDisposalGroupsIncludingDiscontinuedOperationsAxis">aig:FortitudeMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c29">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">aig:GeneralInsuranceMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c30">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">aig:LifeAndRetirementMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c31">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">us-gaap:CorporateAndOtherMember</xbrldi:explicitMember>
+                <xbrldi:explicitMember dimension="us-gaap:SubsegmentsConsolidationItemsAxis">us-gaap:ReportableSubsegmentsMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c32">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+        </entity>
+        <period>
+            <startDate>2019-01-01</startDate>
+            <endDate>2019-12-31</endDate>
+        </period>
+    </context><context id="c33">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000005272</identifier>
+        </entity>
+        <period>
+            <startDate>2019-10-01</startDate>
+            <endDate>2019-12-31</endDate>
+        </period>
+    </context><unit id="u1">
+        <measure>iso4217:USD</measure>
+    </unit><us-gaap:Assets contextRef="c16" decimals="-6" unitRef="u1">525064000000</us-gaap:Assets><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">491984000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c16" decimals="-6" unitRef="u1">525064000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Revenues contextRef="c32" decimals="-6" unitRef="u1">49746000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c32" decimals="-6" unitRef="u1">3348000000</us-gaap:NetIncomeLoss><us-gaap:Revenues contextRef="c32" decimals="-6" unitRef="u1">49746000000</us-gaap:Revenues><us-gaap:Assets contextRef="c29" decimals="-6" unitRef="u1">109871000000</us-gaap:Assets><us-gaap:Assets contextRef="c13" decimals="-6" unitRef="u1">110007000000</us-gaap:Assets><us-gaap:Assets contextRef="c30" decimals="-6" unitRef="u1">280721000000</us-gaap:Assets><us-gaap:Assets contextRef="c14" decimals="-6" unitRef="u1">247219000000</us-gaap:Assets><us-gaap:Assets contextRef="c31" decimals="-6" unitRef="u1">142745000000</us-gaap:Assets><us-gaap:Assets contextRef="c15" decimals="-6" unitRef="u1">140428000000</us-gaap:Assets><us-gaap:Assets contextRef="c27" decimals="-6" unitRef="u1">-8273000000</us-gaap:Assets><us-gaap:Assets contextRef="c12" decimals="-6" unitRef="u1">-5670000000</us-gaap:Assets><us-gaap:Assets contextRef="c16" decimals="-6" unitRef="u1">525064000000</us-gaap:Assets><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">491984000000</us-gaap:Assets><us-gaap:Revenues contextRef="c32" decimals="-6" unitRef="u1">49746000000</us-gaap:Revenues><us-gaap:Assets contextRef="c28" decimals="-8" unitRef="u1">2500000000</us-gaap:Assets><us-gaap:Assets contextRef="c19" decimals="-6" unitRef="u1">6023000000</us-gaap:Assets><us-gaap:Assets contextRef="c20" decimals="-6" unitRef="u1">16419000000</us-gaap:Assets><us-gaap:Assets contextRef="c17" decimals="-6" unitRef="u1">3933000000</us-gaap:Assets><us-gaap:Assets contextRef="c18" decimals="-6" unitRef="u1">85000000</us-gaap:Assets><us-gaap:Assets contextRef="c25" decimals="-6" unitRef="u1">26460000000</us-gaap:Assets><us-gaap:Assets contextRef="c4" decimals="-6" unitRef="u1">5792000000</us-gaap:Assets><us-gaap:Assets contextRef="c5" decimals="-6" unitRef="u1">16859000000</us-gaap:Assets><us-gaap:Assets contextRef="c2" decimals="-6" unitRef="u1">3536000000</us-gaap:Assets><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u1">96000000</us-gaap:Assets><us-gaap:Assets contextRef="c10" decimals="-6" unitRef="u1">26283000000</us-gaap:Assets><us-gaap:Revenues contextRef="c33" decimals="-6" unitRef="u1">11815000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c33" decimals="-6" unitRef="u1">929000000</us-gaap:NetIncomeLoss><us-gaap:Assets contextRef="c24" decimals="-6" unitRef="u1">97799000000</us-gaap:Assets><us-gaap:Assets contextRef="c23" decimals="-6" unitRef="u1">5447000000</us-gaap:Assets><us-gaap:Assets contextRef="c21" decimals="-6" unitRef="u1">30242000000</us-gaap:Assets><us-gaap:Assets contextRef="c22" decimals="-6" unitRef="u1">506312000000</us-gaap:Assets><us-gaap:Assets contextRef="c26" decimals="-6" unitRef="u1">-114736000000</us-gaap:Assets><us-gaap:Assets contextRef="c16" decimals="-6" unitRef="u1">525064000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c16" decimals="-6" unitRef="u1">525064000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Assets contextRef="c9" decimals="-6" unitRef="u1">88172000000</us-gaap:Assets><us-gaap:Assets contextRef="c8" decimals="-6" unitRef="u1">5838000000</us-gaap:Assets><us-gaap:Assets contextRef="c6" decimals="-6" unitRef="u1">25191000000</us-gaap:Assets><us-gaap:Assets contextRef="c7" decimals="-6" unitRef="u1">474385000000</us-gaap:Assets><us-gaap:Assets contextRef="c11" decimals="-6" unitRef="u1">-101602000000</us-gaap:Assets><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">491984000000</us-gaap:Assets><us-gaap:Revenues contextRef="c32" decimals="-6" unitRef="u1">49746000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c32" decimals="-6" unitRef="u1">3348000000</us-gaap:NetIncomeLoss><us-gaap:Assets contextRef="c24" decimals="-6" unitRef="u1">97799000000</us-gaap:Assets><us-gaap:Assets contextRef="c9" decimals="-6" unitRef="u1">88172000000</us-gaap:Assets></xbrl>

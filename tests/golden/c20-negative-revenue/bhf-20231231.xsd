@@ -1,0 +1,1165 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:bhf="http://www.brighthousefinancial.com/20231231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types1="http://www.xbrl.org/dtr/type/2020-01-21" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2022-03-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.brighthousefinancial.com/20231231">
+  <xs:import namespace="http://fasb.org/srt/2023" schemaLocation="https://xbrl.fasb.org/srt/2023/elts/srt-2023.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2023" schemaLocation="https://xbrl.fasb.org/us-gaap/2023/elts/us-gaap-2023.xsd"/>
+  <xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.xbrl.org/2003/xlink-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2020-01-21" schemaLocation="https://www.xbrl.org/dtr/type/2020-01-21/types.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2022-03-31" schemaLocation="https://www.xbrl.org/dtr/type/2022-03-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2023" schemaLocation="https://xbrl.sec.gov/dei/2023/dei-2023.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2023" schemaLocation="https://xbrl.sec.gov/ecd/2023/ecd-2023.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="DocumentandEntityInformation" roleURI="http://www.brighthousefinancial.com/role/DocumentandEntityInformation">
+        <link:definition>0000001 - Document - Document and Entity Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AuditInformation" roleURI="http://www.brighthousefinancial.com/role/AuditInformation">
+        <link:definition>0000002 - Document - Audit Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheets" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedBalanceSheets">
+        <link:definition>0000003 - Statement - Consolidated Balance Sheets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsParenthetical" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedBalanceSheetsParenthetical">
+        <link:definition>0000004 - Statement - Consolidated Balance Sheets (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofOperations" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedStatementsofOperations">
+        <link:definition>0000005 - Statement - Consolidated Statements of Operations</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofOperationsParenthetical" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedStatementsofOperationsParenthetical">
+        <link:definition>0000006 - Statement - Consolidated Statements of Operations (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsOfComprehensiveIncomeLoss" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedStatementsOfComprehensiveIncomeLoss">
+        <link:definition>0000007 - Statement - Consolidated Statements Of Comprehensive Income (Loss)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofEquity" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedStatementsofEquity">
+        <link:definition>0000008 - Statement - Consolidated Statements of Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofCashFlows" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedStatementsofCashFlows">
+        <link:definition>0000009 - Statement - Consolidated Statements of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPolicies" roleURI="http://www.brighthousefinancial.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPolicies">
+        <link:definition>0000010 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialServicesInsuranceASU201812Transition" roleURI="http://www.brighthousefinancial.com/role/FinancialServicesInsuranceASU201812Transition">
+        <link:definition>0000011 - Disclosure - Financial Services, Insurance, ASU 2018-12 Transition</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformation" roleURI="http://www.brighthousefinancial.com/role/SegmentInformation">
+        <link:definition>0000012 - Disclosure - Segment Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilities" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilities">
+        <link:definition>0000013 - Disclosure - Insurance Liabilities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefits" roleURI="http://www.brighthousefinancial.com/role/MarketRiskBenefits">
+        <link:definition>0000014 - Disclosure - Market Risk Benefits</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccounts" roleURI="http://www.brighthousefinancial.com/role/SeparateAccounts">
+        <link:definition>0000015 - Disclosure - Separate Accounts</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangibles" roleURI="http://www.brighthousefinancial.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangibles">
+        <link:definition>0000016 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Other Intangibles</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Reinsurance" roleURI="http://www.brighthousefinancial.com/role/Reinsurance">
+        <link:definition>0000017 - Disclosure - Reinsurance</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Investments" roleURI="http://www.brighthousefinancial.com/role/Investments">
+        <link:definition>0000018 - Disclosure - Investments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Derivatives" roleURI="http://www.brighthousefinancial.com/role/Derivatives">
+        <link:definition>0000019 - Disclosure - Derivatives</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValue" roleURI="http://www.brighthousefinancial.com/role/FairValue">
+        <link:definition>0000020 - Disclosure - Fair Value</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebt" roleURI="http://www.brighthousefinancial.com/role/LongtermDebt">
+        <link:definition>0000021 - Disclosure - Long-term Debt</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Equity" roleURI="http://www.brighthousefinancial.com/role/Equity">
+        <link:definition>0000022 - Disclosure - Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpenses" roleURI="http://www.brighthousefinancial.com/role/OtherRevenuesandOtherExpenses">
+        <link:definition>0000023 - Disclosure - Other Revenues and Other Expenses</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EmployeeBenefitPlan" roleURI="http://www.brighthousefinancial.com/role/EmployeeBenefitPlan">
+        <link:definition>0000024 - Disclosure - Employee Benefit Plan</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTax" roleURI="http://www.brighthousefinancial.com/role/IncomeTax">
+        <link:definition>0000025 - Disclosure - Income Tax</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShare" roleURI="http://www.brighthousefinancial.com/role/EarningsPerCommonShare">
+        <link:definition>0000026 - Disclosure - Earnings Per Common Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ContingenciesCommitmentsandGuarantees" roleURI="http://www.brighthousefinancial.com/role/ContingenciesCommitmentsandGuarantees">
+        <link:definition>0000027 - Disclosure - Contingencies, Commitments and Guarantees</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InterimReporting" roleURI="http://www.brighthousefinancial.com/role/InterimReporting">
+        <link:definition>0000028 - Disclosure - Interim Reporting</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEvents" roleURI="http://www.brighthousefinancial.com/role/SubsequentEvents">
+        <link:definition>0000029 - Disclosure - Subsequent Events</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedSummaryofInvestmentsOtherThanInvestmentsinRelatedParties" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedSummaryofInvestmentsOtherThanInvestmentsinRelatedParties">
+        <link:definition>0000030 - Disclosure - Consolidated Summary of Investments - Other Than Investments in Related Parties</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompany" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompany">
+        <link:definition>0000031 - Disclosure - Condensed Financial Information (Parent Company)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedSupplementaryInsuranceInformation" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedSupplementaryInsuranceInformation">
+        <link:definition>0000032 - Disclosure - Consolidated Supplementary Insurance Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedReinsurance" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedReinsurance">
+        <link:definition>0000033 - Disclosure - Consolidated Reinsurance</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.brighthousefinancial.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>9954471 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialServicesInsuranceASU201812TransitionTables" roleURI="http://www.brighthousefinancial.com/role/FinancialServicesInsuranceASU201812TransitionTables">
+        <link:definition>9954472 - Disclosure - Financial Services, Insurance, ASU 2018-12 Transition (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationTables" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationTables">
+        <link:definition>9954473 - Disclosure - Segment Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesTables" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesTables">
+        <link:definition>9954474 - Disclosure - Insurance Liabilities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefitsTables" roleURI="http://www.brighthousefinancial.com/role/MarketRiskBenefitsTables">
+        <link:definition>9954475 - Disclosure - Market Risk Benefits (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountsTables" roleURI="http://www.brighthousefinancial.com/role/SeparateAccountsTables">
+        <link:definition>9954476 - Disclosure - Separate Accounts (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesTables" roleURI="http://www.brighthousefinancial.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesTables">
+        <link:definition>9954477 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Other Intangibles (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceTables" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceTables">
+        <link:definition>9954478 - Disclosure - Reinsurance (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsTables" roleURI="http://www.brighthousefinancial.com/role/InvestmentsTables">
+        <link:definition>9954479 - Disclosure - Investments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesTables" roleURI="http://www.brighthousefinancial.com/role/DerivativesTables">
+        <link:definition>9954480 - Disclosure - Derivatives (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueTables" roleURI="http://www.brighthousefinancial.com/role/FairValueTables">
+        <link:definition>9954481 - Disclosure - Fair Value (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtTables" roleURI="http://www.brighthousefinancial.com/role/LongtermDebtTables">
+        <link:definition>9954482 - Disclosure - Long-term Debt (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityTables" roleURI="http://www.brighthousefinancial.com/role/EquityTables">
+        <link:definition>9954483 - Disclosure - Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesTables" roleURI="http://www.brighthousefinancial.com/role/OtherRevenuesandOtherExpensesTables">
+        <link:definition>9954484 - Disclosure - Other Revenues and Other Expenses (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxTables" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxTables">
+        <link:definition>9954485 - Disclosure - Income Tax (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShareTables" roleURI="http://www.brighthousefinancial.com/role/EarningsPerCommonShareTables">
+        <link:definition>9954486 - Disclosure - Earnings Per Common Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InterimReportingTables" roleURI="http://www.brighthousefinancial.com/role/InterimReportingTables">
+        <link:definition>9954487 - Disclosure - Interim Reporting (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesNarrativeDetails">
+        <link:definition>9954488 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EffectofTransitionAdjustmentsonStockholdersEquityASU201812TransitionDetails" roleURI="http://www.brighthousefinancial.com/role/EffectofTransitionAdjustmentsonStockholdersEquityASU201812TransitionDetails">
+        <link:definition>9954489 - Disclosure - Effect of Transition Adjustments on Stockholders' Equity, ASU 2018-12 Transition (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ChangesinLFPBsASU201812TransitionDetails" roleURI="http://www.brighthousefinancial.com/role/ChangesinLFPBsASU201812TransitionDetails">
+        <link:definition>9954490 - Disclosure - Changes in LFPBs, ASU 2018-12 Transition (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ChangesinliabilitiesclassifiedasMRBsASU201812TransitionDetails" roleURI="http://www.brighthousefinancial.com/role/ChangesinliabilitiesclassifiedasMRBsASU201812TransitionDetails">
+        <link:definition>9954491 - Disclosure - Changes in liabilities classified as MRBs, ASU 2018-12 Transition (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ChangesinDACandVOBAASU201812TransitionDetails" roleURI="http://www.brighthousefinancial.com/role/ChangesinDACandVOBAASU201812TransitionDetails">
+        <link:definition>9954492 - Disclosure - Changes in DAC and VOBA, ASU 2018-12 Transition (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ASU201812TransitionBSDetails" roleURI="http://www.brighthousefinancial.com/role/ASU201812TransitionBSDetails">
+        <link:definition>9954493 - Disclosure - ASU 2018-12 Transition BS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ASU201812TransitionISDetails" roleURI="http://www.brighthousefinancial.com/role/ASU201812TransitionISDetails">
+        <link:definition>9954494 - Disclosure - ASU 2018-12 Transition IS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationOperatingResultsDetails" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationOperatingResultsDetails">
+        <link:definition>9954495 - Disclosure - Segment Information (Operating Results) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationAssetsDetails" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationAssetsDetails">
+        <link:definition>9954496 - Disclosure - Segment Information (Assets) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationReconciliationofOperatingRevenuestoTotalRevenuesDetails" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationReconciliationofOperatingRevenuestoTotalRevenuesDetails">
+        <link:definition>9954497 - Disclosure - Segment Information (Reconciliation of Operating Revenues to Total Revenues) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationPremiumsUniversalLifeandInvestmentTypeProductPolicyFeesandOtherRevenuesbyMajorProductGroupDetails" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationPremiumsUniversalLifeandInvestmentTypeProductPolicyFeesandOtherRevenuesbyMajorProductGroupDetails">
+        <link:definition>9954498 - Disclosure - Segment Information (Premiums, Universal Life and Investment-Type Product Policy Fees and Other Revenues by Major Product Group) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/SegmentInformationNarrativeDetails">
+        <link:definition>9954499 - Disclosure - Segment Information (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesFuturePolicyBenefitsInformationbyProductDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesFuturePolicyBenefitsInformationbyProductDetails">
+        <link:definition>9954500 - Disclosure - Insurance Liabilities (Future Policy Benefits Information by Product) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesFuturePolicyBenefitsSOPDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesFuturePolicyBenefitsSOPDetails">
+        <link:definition>9954501 - Disclosure - Insurance Liabilities (Future Policy Benefits - SOP) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesFuturePolicyBenefitsReconciliationDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesFuturePolicyBenefitsReconciliationDetails">
+        <link:definition>9954502 - Disclosure - Insurance Liabilities (Future Policy Benefits - Reconciliation) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesPolicyholderAccountBalancesDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesPolicyholderAccountBalancesDetails">
+        <link:definition>9954503 - Disclosure - Insurance Liabilities (Policyholder Account Balances) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesReconciliationofPolicyholderAccountBalancesDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesReconciliationofPolicyholderAccountBalancesDetails">
+        <link:definition>9954504 - Disclosure - Insurance Liabilities (Reconciliation of Policyholder Account Balances) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesBalanceofAccountValuesbyrangeofguaranteedminimumcreditingratesDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesBalanceofAccountValuesbyrangeofguaranteedminimumcreditingratesDetails">
+        <link:definition>9954505 - Disclosure - Insurance Liabilities (Balance of Account Values by range of guaranteed minimum crediting rates) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesLiabilityforFuturePolicyBenefitsNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesLiabilityforFuturePolicyBenefitsNarrativeDetails">
+        <link:definition>9954506 - Disclosure - Insurance Liabilities (Liability for Future Policy Benefits - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InsuranceLiabilitiesObligationsUnderFundingAgreementsNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InsuranceLiabilitiesObligationsUnderFundingAgreementsNarrativeDetails">
+        <link:definition>9954507 - Disclosure - Insurance Liabilities (Obligations Under Funding Agreements - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefitsDetails" roleURI="http://www.brighthousefinancial.com/role/MarketRiskBenefitsDetails">
+        <link:definition>9954508 - Disclosure - Market Risk Benefits (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountsSeparateAccountLiabilityDetails" roleURI="http://www.brighthousefinancial.com/role/SeparateAccountsSeparateAccountLiabilityDetails">
+        <link:definition>9954509 - Disclosure - Separate Accounts (Separate Account Liability) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountsReconciliationofSeparateAccountLiabilityDetails" roleURI="http://www.brighthousefinancial.com/role/SeparateAccountsReconciliationofSeparateAccountLiabilityDetails">
+        <link:definition>9954510 - Disclosure - Separate Accounts (Reconciliation of Separate Account Liability) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountsAggregateFVofAssetsSupportingSeparateAccountsDetails" roleURI="http://www.brighthousefinancial.com/role/SeparateAccountsAggregateFVofAssetsSupportingSeparateAccountsDetails">
+        <link:definition>9954511 - Disclosure - Separate Accounts (Aggregate FV of Assets Supporting Separate Accounts) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountsNetAmountatRiskandCashSurrenderValueDetails" roleURI="http://www.brighthousefinancial.com/role/SeparateAccountsNetAmountatRiskandCashSurrenderValueDetails">
+        <link:definition>9954512 - Disclosure - Separate Accounts (Net Amount at Risk and Cash Surrender Value) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesInformationRegardingDACandVOBADetails" roleURI="http://www.brighthousefinancial.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesInformationRegardingDACandVOBADetails">
+        <link:definition>9954513 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Other Intangibles (Information Regarding DAC and VOBA) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesInformationRegardingDSIDetails" roleURI="http://www.brighthousefinancial.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesInformationRegardingDSIDetails">
+        <link:definition>9954514 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Other Intangibles (Information Regarding DSI) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesUnearnedRevenueDetails" roleURI="http://www.brighthousefinancial.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandOtherIntangiblesUnearnedRevenueDetails">
+        <link:definition>9954515 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Other Intangibles (Unearned Revenue) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceEffectsofReinsuranceonEarningsDetails" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceEffectsofReinsuranceonEarningsDetails">
+        <link:definition>9954516 - Disclosure - Reinsurance (Effects of Reinsurance on Earnings) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceEffectsofReinsuranceonBalanceSheetDetails" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceEffectsofReinsuranceonBalanceSheetDetails">
+        <link:definition>9954517 - Disclosure - Reinsurance (Effects of Reinsurance on Balance Sheet) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceReinsuranceIntroductionNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceReinsuranceIntroductionNarrativeDetails">
+        <link:definition>9954518 - Disclosure - Reinsurance (Reinsurance Introduction - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceReinsuranceRecoverablesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceReinsuranceRecoverablesNarrativeDetails">
+        <link:definition>9954519 - Disclosure - Reinsurance (Reinsurance Recoverables - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReinsuranceReinsuranceReinsuranceDepositPartBNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/ReinsuranceReinsuranceReinsuranceDepositPartBNarrativeDetails">
+        <link:definition>9954520 - Disclosure - Reinsurance Reinsurance (Reinsurance Deposit Part B - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesbySectorDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsFixedMaturitySecuritiesbySectorDetails">
+        <link:definition>9954521 - Disclosure - Investments (Fixed Maturity Securities by Sector) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMaturitiesofFixedMaturitySecuritiesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsMaturitiesofFixedMaturitySecuritiesDetails">
+        <link:definition>9954522 - Disclosure - Investments (Maturities of Fixed Maturity Securities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsContinuousGrossUnrealizedLossesforFixedMaturitySecuritiesbySectorDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsContinuousGrossUnrealizedLossesforFixedMaturitySecuritiesbySectorDetails">
+        <link:definition>9954523 - Disclosure - Investments (Continuous Gross Unrealized Losses for Fixed Maturity Securities by Sector) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsRollforwardoftheAllowanceforCreditLossesforFixedMaturitySecuritiesbySectorDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsRollforwardoftheAllowanceforCreditLossesforFixedMaturitySecuritiesbySectorDetails">
+        <link:definition>9954524 - Disclosure - Investments (Rollforward of the Allowance for Credit Losses for Fixed Maturity Securities by Sector) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansbyPortfolioSegmentDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsMortgageLoansbyPortfolioSegmentDetails">
+        <link:definition>9954525 - Disclosure - Investments (Mortgage Loans by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsRollforwardoftheAllowanceforCreditLossesforMortgageLoansbyPortfolioSegmentDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsRollforwardoftheAllowanceforCreditLossesforMortgageLoansbyPortfolioSegmentDetails">
+        <link:definition>9954526 - Disclosure - Investments (Rollforward of the Allowance for Credit Losses for Mortgage Loans by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsPCDMortgageLoansDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsPCDMortgageLoansDetails">
+        <link:definition>9954527 - Disclosure - Investments (PCD Mortgage Loans) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsCreditQualityofMortgageLoansbyPortfolioSegmentDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsCreditQualityofMortgageLoansbyPortfolioSegmentDetails">
+        <link:definition>9954528 - Disclosure - Investments (Credit Quality of Mortgage Loans by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsPastDueMortgageLoansbyPortfolioSegmentDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsPastDueMortgageLoansbyPortfolioSegmentDetails">
+        <link:definition>9954529 - Disclosure - Investments (Past Due Mortgage Loans by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansinNonaccrualStatusbyPortfolioSegmentDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsMortgageLoansinNonaccrualStatusbyPortfolioSegmentDetails">
+        <link:definition>9954530 - Disclosure - Investments (Mortgage Loans in Nonaccrual Status by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsNetUnrealizedInvestmentGainsLossesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsNetUnrealizedInvestmentGainsLossesDetails">
+        <link:definition>9954531 - Disclosure - Investments (Net Unrealized Investment Gains (Losses)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsChangesinNetUnrealizedInvestmentGainsLossesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsChangesinNetUnrealizedInvestmentGainsLossesDetails">
+        <link:definition>9954532 - Disclosure - Investments (Changes in Net Unrealized Investment Gains (Losses)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSecuritiesLendingDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsSecuritiesLendingDetails">
+        <link:definition>9954533 - Disclosure - Investments (Securities Lending) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSecuritiesLendingRemainingTenorDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsSecuritiesLendingRemainingTenorDetails">
+        <link:definition>9954534 - Disclosure - Investments (Securities Lending Remaining Tenor) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsInvestedAssetsonDepositHeldInTrustandPledgedasCollateralDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsInvestedAssetsonDepositHeldInTrustandPledgedasCollateralDetails">
+        <link:definition>9954535 - Disclosure - Investments (Invested Assets on Deposit, Held In Trust and Pledged as Collateral) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsVariableInterestEntitiesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsVariableInterestEntitiesDetails">
+        <link:definition>9954536 - Disclosure - Investments (Variable Interest Entities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsNetInvestmentIncomeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsNetInvestmentIncomeDetails">
+        <link:definition>9954537 - Disclosure - Investments (Net Investment Income) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsComponentsofNetInvestmentGainsLossesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsComponentsofNetInvestmentGainsLossesDetails">
+        <link:definition>9954538 - Disclosure - Investments (Components of Net Investment Gains (Losses)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSalesorDisposalsofFixedMaturitySecuritiesDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsSalesorDisposalsofFixedMaturitySecuritiesDetails">
+        <link:definition>9954539 - Disclosure - Investments (Sales or Disposals of Fixed Maturity Securities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesbySectorNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsFixedMaturitySecuritiesbySectorNarrativeDetails">
+        <link:definition>9954540 - Disclosure - Investments (Fixed Maturity Securities by Sector) - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsFixedMaturitySecuritiesNarrativeDetails">
+        <link:definition>9954541 - Disclosure - Investments (Fixed Maturity Securities - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsMortgageLoansNarrativeDetails">
+        <link:definition>9954542 - Disclosure - Investments (Mortgage Loans - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsOtherInvestedAssetsAndLeveragedLeasesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsOtherInvestedAssetsAndLeveragedLeasesNarrativeDetails">
+        <link:definition>9954543 - Disclosure - Investments (Other Invested Assets And Leveraged Leases - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSecuritiesLendingNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsSecuritiesLendingNarrativeDetails">
+        <link:definition>9954544 - Disclosure - Investments (Securities Lending - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsInvestedAssetsonDepositHeldinTrustandPledgedasCollateralNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsInvestedAssetsonDepositHeldinTrustandPledgedasCollateralNarrativeDetails">
+        <link:definition>9954545 - Disclosure - Investments (Invested Assets on Deposit, Held in Trust and Pledged as Collateral - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsCollectivelySignificantEquityMethodInvestmentsNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsCollectivelySignificantEquityMethodInvestmentsNarrativeDetails">
+        <link:definition>9954546 - Disclosure - Investments (Collectively Significant Equity Method Investments - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsNetInvestmentIncomeNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsNetInvestmentIncomeNarrativeDetails">
+        <link:definition>9954547 - Disclosure - Investments (Net Investment Income - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsComponentsofNetInvestmentGainsLossesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/InvestmentsComponentsofNetInvestmentGainsLossesNarrativeDetails">
+        <link:definition>9954548 - Disclosure - Investments (Components of Net Investment Gains (Losses) - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesPrimaryRisksManagedbyDerivativesDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesPrimaryRisksManagedbyDerivativesDetails">
+        <link:definition>9954549 - Disclosure - Derivatives (Primary Risks Managed by Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesDerivativesPertainingtoHedgedItemsDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesDerivativesPertainingtoHedgedItemsDetails">
+        <link:definition>9954550 - Disclosure - Derivatives (Derivatives Pertaining to Hedged Items) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditDerivativesDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesCreditDerivativesDetails">
+        <link:definition>9954551 - Disclosure - Derivatives (Credit Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEstimatedFairValueofDerivativesAssetsandLiabilitiesafterMasterNettingAgreementsandCashCollateralDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesEstimatedFairValueofDerivativesAssetsandLiabilitiesafterMasterNettingAgreementsandCashCollateralDetails">
+        <link:definition>9954552 - Disclosure - Derivatives (Estimated Fair Value of Derivatives Assets and Liabilities after Master Netting Agreements and Cash Collateral) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditRiskonFreestandingDerivativesDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesCreditRiskonFreestandingDerivativesDetails">
+        <link:definition>9954553 - Disclosure - Derivatives (Credit Risk on Freestanding Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesDerivativesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/DerivativesDerivativesNarrativeDetails">
+        <link:definition>9954554 - Disclosure - Derivatives (Derivatives - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueRecurringFairValueMeasurementsDetails" roleURI="http://www.brighthousefinancial.com/role/FairValueRecurringFairValueMeasurementsDetails">
+        <link:definition>9954555 - Disclosure - Fair Value (Recurring Fair Value Measurements) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueAssetsandLiabilitiesMeasuredQuantitativeInformationDetails" roleURI="http://www.brighthousefinancial.com/role/FairValueAssetsandLiabilitiesMeasuredQuantitativeInformationDetails">
+        <link:definition>9954556 - Disclosure - Fair Value (Assets and Liabilities Measured - Quantitative Information) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueUnobservableInputReconciliationDetails" roleURI="http://www.brighthousefinancial.com/role/FairValueUnobservableInputReconciliationDetails">
+        <link:definition>9954557 - Disclosure - Fair Value (Unobservable Input Reconciliation) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueFinancialInstrumentsCarriedatOtherThanFairValueDetails" roleURI="http://www.brighthousefinancial.com/role/FairValueFinancialInstrumentsCarriedatOtherThanFairValueDetails">
+        <link:definition>9954558 - Disclosure - Fair Value (Financial Instruments Carried at Other Than Fair Value) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtDetails" roleURI="http://www.brighthousefinancial.com/role/LongtermDebtDetails">
+        <link:definition>9954559 - Disclosure - Long-term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LongtermDebtNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/LongtermDebtNarrativeDetails">
+        <link:definition>9954560 - Disclosure - Long-term Debt (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityPreferredStockDetails" roleURI="http://www.brighthousefinancial.com/role/EquityPreferredStockDetails">
+        <link:definition>9954561 - Disclosure - Equity (Preferred Stock) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityPreferredStockDividendsDetails" roleURI="http://www.brighthousefinancial.com/role/EquityPreferredStockDividendsDetails">
+        <link:definition>9954562 - Disclosure - Equity (Preferred Stock Dividends) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityCommonStockDetails" roleURI="http://www.brighthousefinancial.com/role/EquityCommonStockDetails">
+        <link:definition>9954563 - Disclosure - Equity (Common Stock) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityShareBasedCompensationExpenseDetails" roleURI="http://www.brighthousefinancial.com/role/EquityShareBasedCompensationExpenseDetails">
+        <link:definition>9954564 - Disclosure - Equity (Share-Based Compensation Expense) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityRSUsandPSUsDetails" roleURI="http://www.brighthousefinancial.com/role/EquityRSUsandPSUsDetails">
+        <link:definition>9954565 - Disclosure - Equity (RSUs and PSUs) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityStatutoryNetIncomeLossDetails" roleURI="http://www.brighthousefinancial.com/role/EquityStatutoryNetIncomeLossDetails">
+        <link:definition>9954566 - Disclosure - Equity (Statutory Net Income/Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityStatutoryCapitalandSurplusDetails" roleURI="http://www.brighthousefinancial.com/role/EquityStatutoryCapitalandSurplusDetails">
+        <link:definition>9954567 - Disclosure - Equity (Statutory Capital and Surplus) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityDividendRestrictionsDetails" roleURI="http://www.brighthousefinancial.com/role/EquityDividendRestrictionsDetails">
+        <link:definition>9954568 - Disclosure - Equity (Dividend Restrictions) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityComponentsofAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.brighthousefinancial.com/role/EquityComponentsofAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9954569 - Disclosure - Equity (Components of Accumulated Other Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.brighthousefinancial.com/role/EquityReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9954570 - Disclosure - Equity (Reclassifications Out of Accumulated Other Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityPreferredStockCommonStockNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EquityPreferredStockCommonStockNarrativeDetails">
+        <link:definition>9954571 - Disclosure - Equity (Preferred Stock &amp; Common Stock - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityShareBasedCompensationNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EquityShareBasedCompensationNarrativeDetails">
+        <link:definition>9954572 - Disclosure - Equity (Share-Based Compensation - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityStatutoryEquityandIncomeNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EquityStatutoryEquityandIncomeNarrativeDetails">
+        <link:definition>9954573 - Disclosure - Equity (Statutory Equity and Income - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityCaptiveEquityandIncomeNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EquityCaptiveEquityandIncomeNarrativeDetails">
+        <link:definition>9954574 - Disclosure - Equity (Captive Equity and Income - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityCaptiveDividendRestrictionNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EquityCaptiveDividendRestrictionNarrativeDetails">
+        <link:definition>9954575 - Disclosure - Equity (Captive Dividend Restriction - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesOtherExpensesDetails" roleURI="http://www.brighthousefinancial.com/role/OtherRevenuesandOtherExpensesOtherExpensesDetails">
+        <link:definition>9954576 - Disclosure - Other Revenues and Other Expenses (Other Expenses) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesOtherRevenuesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/OtherRevenuesandOtherExpensesOtherRevenuesNarrativeDetails">
+        <link:definition>9954577 - Disclosure - Other Revenues and Other Expenses (Other Revenues - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EmployeeBenefitPlansEmployeeBenefitPlansNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/EmployeeBenefitPlansEmployeeBenefitPlansNarrativeDetails">
+        <link:definition>9954578 - Disclosure - Employee Benefit Plans (Employee Benefit Plans - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxProvisionforIncomeTaxDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxProvisionforIncomeTaxDetails">
+        <link:definition>9954579 - Disclosure - Income Tax (Provision for Income Tax) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxRateReconciliationDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxRateReconciliationDetails">
+        <link:definition>9954580 - Disclosure - Income Tax (Rate Reconciliation) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxNetDeferredIncomeTaxAssetsandLiabilitiesDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxNetDeferredIncomeTaxAssetsandLiabilitiesDetails">
+        <link:definition>9954581 - Disclosure - Income Tax (Net Deferred Income Tax Assets and Liabilities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxNetOperatingLossCarryforwardsDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxNetOperatingLossCarryforwardsDetails">
+        <link:definition>9954582 - Disclosure - Income Tax (Net Operating Loss Carryforwards) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxTaxCreditCarryforwardsDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxTaxCreditCarryforwardsDetails">
+        <link:definition>9954583 - Disclosure - Income Tax (Tax Credit Carryforwards) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxReconciliationofUnrecognizedTaxBenefitsDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxReconciliationofUnrecognizedTaxBenefitsDetails">
+        <link:definition>9954584 - Disclosure - Income Tax (Reconciliation of Unrecognized Tax Benefits) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/IncomeTaxNarrativeDetails">
+        <link:definition>9954585 - Disclosure - Income Tax (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShareDetails" roleURI="http://www.brighthousefinancial.com/role/EarningsPerCommonShareDetails">
+        <link:definition>9954586 - Disclosure - Earnings Per Common Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ContingenciesCommitmentsandGuaranteesContingenciesCommitmentsandGuaranteesNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/ContingenciesCommitmentsandGuaranteesContingenciesCommitmentsandGuaranteesNarrativeDetails">
+        <link:definition>9954587 - Disclosure - Contingencies, Commitments and Guarantees (Contingencies, Commitments and Guarantees - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InterimReportingDetails" roleURI="http://www.brighthousefinancial.com/role/InterimReportingDetails">
+        <link:definition>9954588 - Disclosure - Interim Reporting (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubsequentEventSubsequentEventsNarrativeDetails" roleURI="http://www.brighthousefinancial.com/role/SubsequentEventSubsequentEventsNarrativeDetails">
+        <link:definition>9954589 - Disclosure - Subsequent Event (Subsequent Events - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedSummaryofInvestmentsOtherThanInvestmentsinRelatedPartiesDetails" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedSummaryofInvestmentsOtherThanInvestmentsinRelatedPartiesDetails">
+        <link:definition>9954590 - Disclosure - Consolidated Summary of Investments - Other Than Investments in Related Parties (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyCondensedBalanceSheetsDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyCondensedBalanceSheetsDetails">
+        <link:definition>9954591 - Disclosure - Condensed Financial Information (Parent Company) (Condensed Balance Sheets) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyCondensedBalanceSheetsInsetsDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyCondensedBalanceSheetsInsetsDetails">
+        <link:definition>9954592 - Disclosure - Condensed Financial Information (Parent Company) (Condensed Balance Sheets Insets) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyCondensedStatementsofOperationsDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyCondensedStatementsofOperationsDetails">
+        <link:definition>9954593 - Disclosure - Condensed Financial Information (Parent Company) (Condensed Statements of Operations) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyCondensedStatementsofCashFlowsDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyCondensedStatementsofCashFlowsDetails">
+        <link:definition>9954594 - Disclosure - Condensed Financial Information (Parent Company) (Condensed Statements of Cash Flows) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyInvestmentinSubsidiaryFootnoteDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyInvestmentinSubsidiaryFootnoteDetails">
+        <link:definition>9954595 - Disclosure - Condensed Financial Information (Parent Company) (Investment in Subsidiary Footnote) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CondensedFinancialInformationParentCompanyLongtermandShorttermDebtFootnoteDetails" roleURI="http://www.brighthousefinancial.com/role/CondensedFinancialInformationParentCompanyLongtermandShorttermDebtFootnoteDetails">
+        <link:definition>9954596 - Disclosure - Condensed Financial Information (Parent Company) (Long-term and Short-term Debt Footnote) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedSupplementaryInsuranceInformationBalanceSheetItemsDetails" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedSupplementaryInsuranceInformationBalanceSheetItemsDetails">
+        <link:definition>9954597 - Disclosure - Consolidated Supplementary Insurance Information (Balance Sheet Items) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedSupplementaryInsuranceInformationIncomeStatementItemsDetails" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedSupplementaryInsuranceInformationIncomeStatementItemsDetails">
+        <link:definition>9954598 - Disclosure - Consolidated Supplementary Insurance Information (Income Statement Items) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedReinsuranceDetails" roleURI="http://www.brighthousefinancial.com/role/ConsolidatedReinsuranceDetails">
+        <link:definition>9954599 - Disclosure - Consolidated Reinsurance (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="bhf_IntercompanyLiquidityFacilitiesMember" abstract="true" name="IntercompanyLiquidityFacilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_FinancingReceivableAllowanceForCreditLossesAsPercentageOfNotesReceivableNet" abstract="false" name="FinancingReceivableAllowanceForCreditLossesAsPercentageOfNotesReceivableNet" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitCumulativeIncreaseDecreaseFromModelRefinements" abstract="false" name="LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitCumulativeIncreaseDecreaseFromModelRefinements" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DscGreaterThan120PercentMember" abstract="true" name="DscGreaterThan120PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PercentageOfOtherInvestedAssetsComprisedOfFreestandingDerivativesWithPositiveEstimatedFairValues" abstract="false" name="PercentageOfOtherInvestedAssetsComprisedOfFreestandingDerivativesWithPositiveEstimatedFairValues" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_NotesReceivableNetAsPercentageOfNotesReceivableNet" abstract="false" name="NotesReceivableNetAsPercentageOfNotesReceivableNet" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_ProceedsFromSalesOrDisposalsOfFixedMaturityAndEquitySecuritiesAndComponentsOfFixedMaturityAndEquitySecuritiesNetInvestmentGainsAndLossesTableTextBlock" abstract="false" name="ProceedsFromSalesOrDisposalsOfFixedMaturityAndEquitySecuritiesAndComponentsOfFixedMaturityAndEquitySecuritiesNetInvestmentGainsAndLossesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="bhf_SupplementaryInsuranceInformationPremiumRevenueAndPolicyCharges" abstract="false" name="SupplementaryInsuranceInformationPremiumRevenueAndPolicyCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_BHFSeniorNotesDue2030Member" abstract="true" name="BHFSeniorNotesDue2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_Ltv76To80PercentMember" abstract="true" name="Ltv76To80PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_EquityTotalReturnSwapsMember" abstract="true" name="EquityTotalReturnSwapsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ExpirationPeriodFourthFourYearsByDeferredTaxAssetMember" abstract="true" name="ExpirationPeriodFourthFourYearsByDeferredTaxAssetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_IndemnitiesAndGuaranteesContractualLimitationRange" abstract="false" name="IndemnitiesAndGuaranteesContractualLimitationRange" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_SupplementaryInsuranceInformationFuturePolicyBenefitsOtherPolicyRelatedBalancesAndPolicyholderDividendObligation" abstract="false" name="SupplementaryInsuranceInformationFuturePolicyBenefitsOtherPolicyRelatedBalancesAndPolicyholderDividendObligation" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_RevolvingCreditFacilityMaturing2027Member" abstract="true" name="RevolvingCreditFacilityMaturing2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="bhf_UniversalLifeAndInvestmentTypeProductPolicyFeesAbstract" abstract="true" name="UniversalLifeAndInvestmentTypeProductPolicyFeesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_CommissionsFeesAndOtherIncomeAssumed" abstract="false" name="CommissionsFeesAndOtherIncomeAssumed" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_BHFSeniorNotesdue2027Member" abstract="true" name="BHFSeniorNotesdue2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_AnnuitiesMember" abstract="true" name="AnnuitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_UnearnedRevenueTableTextBlock" abstract="false" name="UnearnedRevenueTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="bhf_Ltv65To75PercentMember" abstract="true" name="Ltv65To75PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_SupplementaryInsuranceInformationUnearnedRevenue" abstract="false" name="SupplementaryInsuranceInformationUnearnedRevenue" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDeferredIncomeTaxBenefitExpense" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDeferredIncomeTaxBenefitExpense" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_OutstandingFundingAgreementsToCertainSpecialPurposeEntitiesInactivePlan" abstract="false" name="OutstandingFundingAgreementsToCertainSpecialPurposeEntitiesInactivePlan" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ShareBasedCompensationTransactionsIncreaseDecrease" abstract="false" name="ShareBasedCompensationTransactionsIncreaseDecrease" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ExpirationPeriodSecondFourYearsByDeferredTaxAssetMember" abstract="true" name="ExpirationPeriodSecondFourYearsByDeferredTaxAssetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_IncomeTaxExpenseOnChangeInUnrealizedGainOrLoss" abstract="false" name="IncomeTaxExpenseOnChangeInUnrealizedGainOrLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_PremiumsEarnedAbstract" abstract="true" name="PremiumsEarnedAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_FinancingReceivablesEqualToGreaterThan180DaysPastDueMember" abstract="true" name="FinancingReceivablesEqualToGreaterThan180DaysPastDueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_RunoffMember" abstract="true" name="RunoffMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CashPaidInConnectionWithFreestandingDerivatives" abstract="false" name="CashPaidInConnectionWithFreestandingDerivatives" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitChangeInFairValueGainLossNet" abstract="false" name="MarketRiskBenefitChangeInFairValueGainLossNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ExpirationDateByDeferredTaxAssetDomain" abstract="true" name="ExpirationDateByDeferredTaxAssetDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NonCashDistributionsReceivable" abstract="false" name="NonCashDistributionsReceivable" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_LtvGreaterThan80PercentMember" abstract="true" name="LtvGreaterThan80PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ReinsuranceRecoverablesCeded" abstract="false" name="ReinsuranceRecoverablesCeded" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_RestrictedCashandCashEquivalentsDomain" abstract="true" name="RestrictedCashandCashEquivalentsDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_DeferredRevenueAmortizationExpense" abstract="false" name="DeferredRevenueAmortizationExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ChangesInNetUnrealizedInvestmentGainsLossesRelatedToInsuranceLiabilityGainLossRecognition" abstract="false" name="ChangesInNetUnrealizedInvestmentGainsLossesRelatedToInsuranceLiabilityGainLossRecognition" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_Percentofcashsavingsincludedintaxreceivableagreement" abstract="false" name="Percentofcashsavingsincludedintaxreceivableagreement" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_MeanReversionRate" abstract="false" name="MeanReversionRate" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="bhf_FinancialInstrumentIncomeProducingStatusAxis" abstract="true" name="FinancialInstrumentIncomeProducingStatusAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_OtherIncomeCeded" abstract="false" name="OtherIncomeCeded" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_LeveragedLeasesTerm" abstract="false" name="LeveragedLeasesTerm" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="bhf_TransitionServicesAgreements" abstract="false" name="TransitionServicesAgreements" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_FiveLargestCededReinsurersMember" abstract="true" name="FiveLargestCededReinsurersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NetDerivativesMember" abstract="true" name="NetDerivativesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PensionRiskTransferAnnuities" abstract="false" name="PensionRiskTransferAnnuities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetDerivativeGainLossMember" abstract="true" name="NetDerivativeGainLossMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitDiscountedBeforeReinsurance" abstract="false" name="LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitDiscountedBeforeReinsurance" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_UniversalLifeInsuranceWithSecondaryGuaranteesMember" abstract="true" name="UniversalLifeInsuranceWithSecondaryGuaranteesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_OtherInvestmentsFairValueDisclosure" abstract="false" name="OtherInvestmentsFairValueDisclosure" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_InterestrateforwardMember" abstract="true" name="InterestrateforwardMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_InvestedAssetsPledgedAsCollateral" abstract="false" name="InvestedAssetsPledgedAsCollateral" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ShortTermIntercompanyLoans" abstract="false" name="ShortTermIntercompanyLoans" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_LongTermCareInsuranceMember" abstract="true" name="LongTermCareInsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_DerivativeAssetCollateralObligationToReturnSecuritiesOffset" abstract="false" name="DerivativeAssetCollateralObligationToReturnSecuritiesOffset" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_GainsLossesOnDerivativesNet" abstract="false" name="GainsLossesOnDerivativesNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DirectInsuranceCommissionsAndFees" abstract="false" name="DirectInsuranceCommissionsAndFees" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodPerformanceFactorAdjustment" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodPerformanceFactorAdjustment" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="bhf_NetLiabilityForFuturePolicyBenefitsForNonparticipatingTraditionalLimitedPaymentContractsAndUniversalLifeTypeContractsWithSecondaryGuaranteesReportedInPrecedingTablesMember" abstract="true" name="NetLiabilityForFuturePolicyBenefitsForNonparticipatingTraditionalLimitedPaymentContractsAndUniversalLifeTypeContractsWithSecondaryGuaranteesReportedInPrecedingTablesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CashSurrenderValue" abstract="false" name="CashSurrenderValue" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToOtherInvestments" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToOtherInvestments" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DerivativeAOCIAssociatedWithCashFlowHedgesPreTax" abstract="false" name="DerivativeAOCIAssociatedWithCashFlowHedgesPreTax" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitChangeInFairValueGainLossDirect" abstract="false" name="MarketRiskBenefitChangeInFairValueGainLossDirect" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossSubtotalOfInvestmentGainsLossesComponents" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossSubtotalOfInvestmentGainsLossesComponents" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_BaMember" abstract="true" name="BaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_DscLessThan100PercentMember" abstract="true" name="DscLessThan100PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NetAmountAtRisk" abstract="false" name="NetAmountAtRisk" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_LeveragedLeasesAllowanceForCreditLosses" abstract="false" name="LeveragedLeasesAllowanceForCreditLosses" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_CededInsuranceCommissionsAndFees" abstract="false" name="CededInsuranceCommissionsAndFees" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_Cashreceivedinconnectionwithfreestandingderivatives" abstract="false" name="Cashreceivedinconnectionwithfreestandingderivatives" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NonIncomeProducingMember" abstract="true" name="NonIncomeProducingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_MetlifeIncMember" abstract="true" name="MetlifeIncMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ULSGLiabilityForProfitsFollowedByLossesIncludingTheEffectsOfUnrealizedGainsAndLossesMember" abstract="true" name="ULSGLiabilityForProfitsFollowedByLossesIncludingTheEffectsOfUnrealizedGainsAndLossesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitChangeInFairValueGainLossCeded" abstract="false" name="MarketRiskBenefitChangeInFairValueGainLossCeded" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitDecrementIncreaseDecrease" abstract="false" name="MarketRiskBenefitDecrementIncreaseDecrease" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_Dsc100To120PercentMember" abstract="true" name="Dsc100To120PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ChangesInNetUnrealizedInvestmentGainsLossesAttributableToCompany" abstract="false" name="ChangesInNetUnrealizedInvestmentGainsLossesAttributableToCompany" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossAttributableToCompany" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossAttributableToCompany" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_InstitutionalSpreadMarginMember" abstract="true" name="InstitutionalSpreadMarginMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_DeferredProfitLiabilitiesRelatedToIncomeStructuredSettlementAndPensionTransferRiskAnnuitiesMember" abstract="true" name="DeferredProfitLiabilitiesRelatedToIncomeStructuredSettlementAndPensionTransferRiskAnnuitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ExpirationDateByDeferredTaxAssetAxis" abstract="true" name="ExpirationDateByDeferredTaxAssetAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_ShortTermIntercompanyLoansMember" abstract="true" name="ShortTermIntercompanyLoansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CededCreditRiskReinsuranceRecoverablesPercentage" abstract="false" name="CededCreditRiskReinsuranceRecoverablesPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_DebtSecuritiesAvailableForSaleWriteoff" abstract="false" name="DebtSecuritiesAvailableForSaleWriteoff" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetChangeInPayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" abstract="false" name="NetChangeInPayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_StructuredSettlementAndPensionRiskTransferAnnuitiesMember" abstract="true" name="StructuredSettlementAndPensionRiskTransferAnnuitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_EstablishmentCosts" abstract="false" name="EstablishmentCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DebtServiceCoverageAxis" abstract="true" name="DebtServiceCoverageAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_BrighthouseReinsuranceCompanyofDelawareMember" abstract="true" name="BrighthouseReinsuranceCompanyofDelawareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_LiabilityForFuturePolicyBenefitExpectedNetPremiumCumulativeIncreaseDecreaseFromModelRefinements" abstract="false" name="LiabilityForFuturePolicyBenefitExpectedNetPremiumCumulativeIncreaseDecreaseFromModelRefinements" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NonRecourseDebtDue2030Member" abstract="true" name="NonRecourseDebtDue2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CaaAndLowerMember" abstract="true" name="CaaAndLowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NotDesignatedPreferredStockMember" abstract="true" name="NotDesignatedPreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDebtSecuritiesThatWereTemporarilyImpaired" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDebtSecuritiesThatWereTemporarilyImpaired" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitEffectOfChangesInRiskMargin" abstract="false" name="MarketRiskBenefitEffectOfChangesInRiskMargin" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_InitialRecognitionOfDeferredProfitLiabilities" abstract="false" name="InitialRecognitionOfDeferredProfitLiabilities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DerivativesSubjectToCreditContingentProvisionsMember" abstract="true" name="DerivativesSubjectToCreditContingentProvisionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_OtherComponentsOfAOCIMember" abstract="true" name="OtherComponentsOfAOCIMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_Maturity30to180DaysMember" abstract="true" name="Maturity30to180DaysMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_RestrictedCashandCashEquivalents1Axis" abstract="true" name="RestrictedCashandCashEquivalents1Axis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeLessThan0200Member" abstract="true" name="PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeLessThan0200Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_AuthorizationUnder10b51PlanMember" abstract="true" name="AuthorizationUnder10b51PlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NotesReceivableGrossAsPercentageOfNotesReceivableNet" abstract="false" name="NotesReceivableGrossAsPercentageOfNotesReceivableNet" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_GainLossOnRepurchaseOfDebtInstrumentPrincipal" abstract="false" name="GainLossOnRepurchaseOfDebtInstrumentPrincipal" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_FarmerMacFundingAgreementsMember" abstract="true" name="FarmerMacFundingAgreementsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_UsGaap_HybridOptionMemberMember" abstract="true" name="UsGaap_HybridOptionMemberMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NewEnglandLifeInsuranceCompanyMember" abstract="true" name="NewEnglandLifeInsuranceCompanyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BrighthouseLifeInsuranceCompanyMember" abstract="true" name="BrighthouseLifeInsuranceCompanyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PerformanceFactor" abstract="false" name="PerformanceFactor" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_RestrictedCashAndCashEquivalentsMember" abstract="true" name="RestrictedCashAndCashEquivalentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CededReinsuranceMember" abstract="true" name="CededReinsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_StructuredSettlementAndPensionRiskTransferAnnuitiesDomain" abstract="true" name="StructuredSettlementAndPensionRiskTransferAnnuitiesDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_MeasurementInputLongTermEquityVolatilitiesMember" abstract="true" name="MeasurementInputLongTermEquityVolatilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_CededCreditRiskReinsuranceRecoverablesNet" abstract="false" name="CededCreditRiskReinsuranceRecoverablesNet" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_AssumedReinsuranceMember" abstract="true" name="AssumedReinsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ExpirationPeriodThirdFourYearsByDeferredTaxAssetMember" abstract="true" name="ExpirationPeriodThirdFourYearsByDeferredTaxAssetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ExpirationPeriodFirstFourYearsByDeferredTaxAssetMember" abstract="true" name="ExpirationPeriodFirstFourYearsByDeferredTaxAssetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_AssumedInsuranceCommissionsAndFees" abstract="false" name="AssumedInsuranceCommissionsAndFees" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_CompanyOwnedLifeInsuranceMember" abstract="true" name="CompanyOwnedLifeInsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PercentageofReinvestmentPortfolioInvestedInLiquidAssets" abstract="false" name="PercentageofReinvestmentPortfolioInvestedInLiquidAssets" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_SecuritiesLendingReinvestmentPortfolioEstimatedFairValue" abstract="false" name="SecuritiesLendingReinvestmentPortfolioEstimatedFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_AaaAaMember" abstract="true" name="AaaAaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BHFSeniorNotesDue2051Member" abstract="true" name="BHFSeniorNotesDue2051Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BLICRepurchaseFacilityMember" abstract="true" name="BLICRepurchaseFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PolicyholderContractDepositsFairValueDisclosure" abstract="false" name="PolicyholderContractDepositsFairValueDisclosure" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_IncomeAnnuityDomain" abstract="true" name="IncomeAnnuityDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BHFSeniorNotesdue2047Member" abstract="true" name="BHFSeniorNotesdue2047Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_AgriculturalPortfolioSegmentMember" abstract="true" name="AgriculturalPortfolioSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_DebtSecuritiesAvailableForSaleWithAllowanceForCreditLossNumberOfPositions" abstract="false" name="DebtSecuritiesAvailableForSaleWithAllowanceForCreditLossNumberOfPositions" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="bhf_LtvLessThan65PercentMember" abstract="true" name="LtvLessThan65PercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDerivatives" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossRelatedToDerivatives" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_VariableIncomeAnnuities" abstract="false" name="VariableIncomeAnnuities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_OtherIncomeDirect" abstract="false" name="OtherIncomeDirect" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NotesReceivableGrossByDebtServiceCoverageRatioAsPercentageOfNotesReceivableGross" abstract="false" name="NotesReceivableGrossByDebtServiceCoverageRatioAsPercentageOfNotesReceivableGross" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_BRCDCommittedCreditFacilityMember" abstract="true" name="BRCDCommittedCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_RevolvingCreditFacilityMaturing2024Member" abstract="true" name="RevolvingCreditFacilityMaturing2024Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BHHoldingsMember" abstract="true" name="BHHoldingsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="bhf_NotesReceivableGrossByPerformanceStatusAsPercentageOfNotesReceivableGross" abstract="false" name="NotesReceivableGrossByPerformanceStatusAsPercentageOfNotesReceivableGross" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0200To0399Member" abstract="true" name="PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0200To0399Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BrighthouseServicesLLCMember" abstract="true" name="BrighthouseServicesLLCMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="bhf_StructuredSecuritiesMember" abstract="true" name="StructuredSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_BaaMember" abstract="true" name="BaaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ExpirationPeriodForIndefiniteNumberOfYearsByDeferredTaxAssetMember" abstract="true" name="ExpirationPeriodForIndefiniteNumberOfYearsByDeferredTaxAssetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_RollforwardsTotalMember" abstract="true" name="RollforwardsTotalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_PolicyholderAccountBalancesGrossOfPolicyLoansAndExcludesExcessingInterestReserves" abstract="false" name="PolicyholderAccountBalancesGrossOfPolicyLoansAndExcludesExcessingInterestReserves" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_TotalAccountBalances" abstract="false" name="TotalAccountBalances" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_LifeMember" abstract="true" name="LifeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_FinancingReceivables90To179DaysPastDueMember" abstract="true" name="FinancingReceivables90To179DaysPastDueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitsTextBlock" abstract="false" name="MarketRiskBenefitsTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="bhf_NonLitigationLossMember" abstract="true" name="NonLitigationLossMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_FinancialInstrumentIncomeProducingStatusDomain" abstract="true" name="FinancialInstrumentIncomeProducingStatusDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLoss" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLoss" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossAllocatedFromInsuranceLiabilityLossRecognition" abstract="false" name="NetUnrealizedInvestmentGainsLossesIncludedInAccumulatedOtherComprehensiveIncomeLossAllocatedFromInsuranceLiabilityLossRecognition" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DeferredRevenueCapitalization" abstract="false" name="DeferredRevenueCapitalization" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitChangeInFairValueGainLossAssumed" abstract="false" name="MarketRiskBenefitChangeInFairValueGainLossAssumed" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DerivativeLiabilityCollateralRightToReclaimSecuritiesOffset" abstract="false" name="DerivativeLiabilityCollateralRightToReclaimSecuritiesOffset" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValuePerformanceFactorAdjustment" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValuePerformanceFactorAdjustment" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:perShareItemType"/>
+  <xs:element id="bhf_OtherInvestedAssetsMember" abstract="true" name="OtherInvestedAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_OutstandingFundingAgreementsToCertainSpecialPurposeEntities" abstract="false" name="OutstandingFundingAgreementsToCertainSpecialPurposeEntities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DebtServiceCoverageDomain" abstract="true" name="DebtServiceCoverageDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_ChangesInNetUnrealizedInvestmentGainsLossesRelatedToUnrealizedInvestmentGainsLossesDuringPeriod" abstract="false" name="ChangesInNetUnrealizedInvestmentGainsLossesRelatedToUnrealizedInvestmentGainsLossesDuringPeriod" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_TermWholeLifeInsuranceMember" abstract="true" name="TermWholeLifeInsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_LeveragedLeasesByPerformanceStatusAsPercentageOfLeveragedLeases" abstract="false" name="LeveragedLeasesByPerformanceStatusAsPercentageOfLeveragedLeases" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="bhf_FairValueMortgageLoansNetNotOnRecurringBasis" abstract="false" name="FairValueMortgageLoansNetNotOnRecurringBasis" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitsAndRelatedAdjustments" abstract="false" name="MarketRiskBenefitsAndRelatedAdjustments" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_InvestedAssetsOnDepositHeldInTrustAndPledgedAsCollateral" abstract="false" name="InvestedAssetsOnDepositHeldInTrustAndPledgedAsCollateral" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_IncomeLossBeforeEquityInEarningsLossesOfSubsidiaries" abstract="false" name="IncomeLossBeforeEquityInEarningsLossesOfSubsidiaries" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_MarketRiskBenefitWeightedAverageAttainedAgeOfContractHolder" abstract="false" name="MarketRiskBenefitWeightedAverageAttainedAgeOfContractHolder" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="bhf_MortgageBackedAndAssetBackedSecuritiesMember" abstract="true" name="MortgageBackedAndAssetBackedSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_GainsLossesDeferredInAccumulatedOtherComprehensiveIncomeLossOnDerivativesEffectivePortion" abstract="false" name="GainsLossesDeferredInAccumulatedOtherComprehensiveIncomeLossOnDerivativesEffectivePortion" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_DirectReinsuranceMember" abstract="true" name="DirectReinsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="bhf_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="bhf_NetChangeInOtherInvestedAssets" abstract="false" name="NetChangeInOtherInvestedAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="bhf_JuniorSubordinatedDebenturesdue2058Member" abstract="true" name="JuniorSubordinatedDebenturesdue2058Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+</xs:schema>

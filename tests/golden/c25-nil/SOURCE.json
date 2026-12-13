@@ -1,0 +1,95 @@
+{
+  "case": "c25-nil",
+  "why": "Numeric facts stated as nil.",
+  "accession_no": "0001996810-26-000163",
+  "cik": 1996810,
+  "form": "10-Q",
+  "known_at": "2026-10-28T10:19:15Z",
+  "filed_date": "2026-10-28",
+  "filers": [
+    1996810
+  ],
+  "selection": "survey 2026-12-13",
+  "source_files": [
+    {
+      "name": "gev-20260930.htm",
+      "kind": "primary",
+      "size": 3649907,
+      "sha256": "781c2be182d9f7113280f4d394d5565b8d92003efe2f8a46251d2d13e2172025"
+    },
+    {
+      "name": "gev-20260930_htm.xml",
+      "kind": "instance",
+      "size": 3371052,
+      "sha256": "174393022412530021e662ac67414603ee44468ff0ec1a7a50731c59ee3ac73f"
+    },
+    {
+      "name": "gev-20260930.xsd",
+      "kind": "schema",
+      "size": 72947,
+      "sha256": "6eac168c8c00c47041dd7b827b19b1ec45258cb1a68c4f76413d1e36dcd74d81"
+    },
+    {
+      "name": "gev-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 115962,
+      "sha256": "231d3fcee53bd09647e9afc544c6222ed710f5818ab370fc1933242e9fe92ac7"
+    },
+    {
+      "name": "gev-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 415606,
+      "sha256": "c24f44bb52773768bd9d731857a186b2323fa976d2d86c0c66344688201d0774"
+    },
+    {
+      "name": "gev-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 792692,
+      "sha256": "b86f6253acb0ff7825aebc849cec17b3419a2b064267aca9b3585ae2e10001c0"
+    },
+    {
+      "name": "gev-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 627844,
+      "sha256": "799a7e4435cc3ea14c9cb957c5946a34ee1f2d03928d682a283b87793f0ddded"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "gev-20260930.xsd",
+      "size": 71765,
+      "sha256": "531e8440e03c0a9bed4ef12641923815750b18714809969a14160c0f5bcf1adc"
+    },
+    {
+      "name": "gev-20260930_htm.xml",
+      "size": 4355,
+      "sha256": "51b8f85bd376182ce8d5ea7186eb23482a0553fde32b58260ef6bc2348afa1a0"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "nil (2 of 2)",
+      "anchors (15 of 15)"
+    ],
+    "linkbases_removed": [
+      "gev-20260930_pre.xml",
+      "gev-20260930_def.xml",
+      "gev-20260930_lab.xml",
+      "gev-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 24,
+    "facts_kept": 22,
+    "facts_total": 1721,
+    "contexts_kept": 4,
+    "contexts_total": 484,
+    "units_kept": 2,
+    "units_total": 8,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": [
+    {
+      "table": "no balance sheet or income statement table found in the primary document",
+      "route": "the owner's choice: a browser download, recorded with its SHA-256"
+    }
+  ]
+}

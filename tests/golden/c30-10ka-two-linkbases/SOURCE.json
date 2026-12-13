@@ -1,0 +1,82 @@
+{
+  "case": "c30-10ka-two-linkbases",
+  "why": "A 10-K/A with a schema and only two linkbases, kept with the excerpt.",
+  "accession_no": "0001140361-25-016679",
+  "cik": 1792044,
+  "form": "10-K/A",
+  "known_at": "2025-04-30T20:30:42Z",
+  "filed_date": "2025-04-30",
+  "filers": [
+    1792044
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "ny20042022x3_10ka.htm",
+      "kind": "primary",
+      "size": 1645617,
+      "sha256": "14a908ce6b47b95fa6d6ac44ef60c1c8d8eb4efce76306f54ef824fab4fcf465"
+    },
+    {
+      "name": "ny20042022x3_10ka_htm.xml",
+      "kind": "instance",
+      "size": 6764,
+      "sha256": "aabce8d4c80e4fca8db2244164818498c3a84f9096201e87cc862ecc23b09260"
+    },
+    {
+      "name": "vtrs-20241231.xsd",
+      "kind": "schema",
+      "size": 3410,
+      "sha256": "dc6c6b027b5867e160f12d16c4febc7add1d8925448f627e4329464422be1a7e"
+    },
+    {
+      "name": "vtrs-20241231_lab.xml",
+      "kind": "linkbase",
+      "size": 865,
+      "sha256": "5376bd1c449795b654a6de8d391b3ed33f9b8acefce1e274deb5cfcd63c299a0"
+    },
+    {
+      "name": "vtrs-20241231_pre.xml",
+      "kind": "linkbase",
+      "size": 1299,
+      "sha256": "55bf4d4dae299675db3dd184b03c05265a3018606f96fe29e407ea1aed50505a"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "ny20042022x3_10ka_htm.xml",
+      "size": 1761,
+      "sha256": "4a1f4418bf9d8222f0e7dd6340debb0afaa2e37c4baa8ba63f81cc95f10156ab"
+    },
+    {
+      "name": "vtrs-20241231.xsd",
+      "size": 2933,
+      "sha256": "29b7d75b785708d2ceabeeafaec9a94c6c734e63f137cc192f1df4264e9bd70f"
+    },
+    {
+      "name": "vtrs-20241231_lab.xml",
+      "size": 285,
+      "sha256": "cbe3036271ea35bb49f9ab1214257886f7287499b0c2cc0b63990c8808913334"
+    },
+    {
+      "name": "vtrs-20241231_pre.xml",
+      "size": 717,
+      "sha256": "b98fdd1f0a645d1edf030f23e91619f258fea6bef2ac5a13a45e87b3b549501a"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (0 of 0)"
+    ],
+    "linkbases_removed": [],
+    "dei_text_dropped": 31,
+    "facts_kept": 6,
+    "facts_total": 43,
+    "contexts_kept": 3,
+    "contexts_total": 3,
+    "units_kept": 2,
+    "units_total": 2,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

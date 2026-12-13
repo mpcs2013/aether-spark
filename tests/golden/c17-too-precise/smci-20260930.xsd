@@ -1,0 +1,710 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:smci="http://www.supermicro.com/20260930" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.supermicro.com/20260930">
+  <xs:import namespace="http://fasb.org/srt/2026" schemaLocation="https://xbrl.fasb.org/srt/2026/elts/srt-2026.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2026" schemaLocation="https://xbrl.fasb.org/us-gaap/2026/elts/us-gaap-2026.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2026" schemaLocation="https://xbrl.sec.gov/country/2026/country-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2026" schemaLocation="https://xbrl.sec.gov/dei/2026/dei-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2026" schemaLocation="https://xbrl.sec.gov/ecd/2026/ecd-2026.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="Cover" roleURI="http://www.supermicro.com/role/Cover">
+        <link:definition>0000001 - Document - Cover</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDBALANCESHEETS" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDBALANCESHEETS">
+        <link:definition>9952151 - Statement - CONDENSED CONSOLIDATED BALANCE SHEETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDBALANCESHEETSParenthetical" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDBALANCESHEETSParenthetical">
+        <link:definition>9952152 - Statement - CONDENSED CONSOLIDATED BALANCE SHEETS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFOPERATIONS" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFOPERATIONS">
+        <link:definition>9952153 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFOPERATIONSParenthetical" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFOPERATIONSParenthetical">
+        <link:definition>9952154 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME">
+        <link:definition>9952155 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITY" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITY">
+        <link:definition>9952156 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>9952157 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONDENSEDCONSOLIDATEDSTATEMENTSOFCASHFLOWSParenthetical" roleURI="http://www.supermicro.com/role/CONDENSEDCONSOLIDATEDSTATEMENTSOFCASHFLOWSParenthetical">
+        <link:definition>9952158 - Statement - CONDENSED CONSOLIDATED STATEMENTS OF CASH FLOWS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OrganizationandSummaryofSignificantAccountingPolicies" roleURI="http://www.supermicro.com/role/OrganizationandSummaryofSignificantAccountingPolicies">
+        <link:definition>9952159 - Disclosure - Organization and Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformation" roleURI="http://www.supermicro.com/role/SegmentInformation">
+        <link:definition>9952160 - Disclosure - Segment Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasurements" roleURI="http://www.supermicro.com/role/FinancialInstrumentsandFairValueMeasurements">
+        <link:definition>9952161 - Disclosure - Financial Instruments and Fair Value Measurements</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonmarketableEquitySecurities" roleURI="http://www.supermicro.com/role/NonmarketableEquitySecurities">
+        <link:definition>9952162 - Disclosure - Non-marketable Equity Securities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetIncomeperCommonShare" roleURI="http://www.supermicro.com/role/NetIncomeperCommonShare">
+        <link:definition>9952163 - Disclosure - Net Income per Common Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponents" roleURI="http://www.supermicro.com/role/BalanceSheetComponents">
+        <link:definition>9952164 - Disclosure - Balance Sheet Components</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesPurchaseAgreement" roleURI="http://www.supermicro.com/role/ReceivablesPurchaseAgreement">
+        <link:definition>9952165 - Disclosure - Receivables Purchase Agreement</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoans" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoans">
+        <link:definition>9952166 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConvertibleNotes" roleURI="http://www.supermicro.com/role/ConvertibleNotes">
+        <link:definition>9952167 - Disclosure - Convertible Notes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Leases" roleURI="http://www.supermicro.com/role/Leases">
+        <link:definition>9952168 - Disclosure - Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactions" roleURI="http://www.supermicro.com/role/RelatedPartyTransactions">
+        <link:definition>9952169 - Disclosure - Related Party Transactions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensation" roleURI="http://www.supermicro.com/role/StockbasedCompensation">
+        <link:definition>9952170 - Disclosure - Stock-based Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquity" roleURI="http://www.supermicro.com/role/StockholdersEquity">
+        <link:definition>9952171 - Disclosure - Stockholders' Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxes" roleURI="http://www.supermicro.com/role/IncomeTaxes">
+        <link:definition>9952172 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingencies" roleURI="http://www.supermicro.com/role/CommitmentsandContingencies">
+        <link:definition>9952173 - Disclosure - Commitments and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OrganizationandSummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.supermicro.com/role/OrganizationandSummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>9955511 - Disclosure - Organization and Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationTables" roleURI="http://www.supermicro.com/role/SegmentInformationTables">
+        <link:definition>9955512 - Disclosure - Segment Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasurementsTables" roleURI="http://www.supermicro.com/role/FinancialInstrumentsandFairValueMeasurementsTables">
+        <link:definition>9955513 - Disclosure - Financial Instruments and Fair Value Measurements (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonmarketableEquitySecuritiesTables" roleURI="http://www.supermicro.com/role/NonmarketableEquitySecuritiesTables">
+        <link:definition>9955514 - Disclosure - Non-marketable Equity Securities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetIncomeperCommonShareTables" roleURI="http://www.supermicro.com/role/NetIncomeperCommonShareTables">
+        <link:definition>9955515 - Disclosure - Net Income per Common Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsTables" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsTables">
+        <link:definition>9955516 - Disclosure - Balance Sheet Components (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesPurchaseAgreementTables" roleURI="http://www.supermicro.com/role/ReceivablesPurchaseAgreementTables">
+        <link:definition>9955517 - Disclosure - Receivables Purchase Agreement (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoansTables" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoansTables">
+        <link:definition>9955518 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConvertibleNotesTables" roleURI="http://www.supermicro.com/role/ConvertibleNotesTables">
+        <link:definition>9955519 - Disclosure - Convertible Notes - (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesTables" roleURI="http://www.supermicro.com/role/LeasesTables">
+        <link:definition>9955520 - Disclosure - Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsTables" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsTables">
+        <link:definition>9955521 - Disclosure - Related Party Transactions (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationTables" roleURI="http://www.supermicro.com/role/StockbasedCompensationTables">
+        <link:definition>9955522 - Disclosure - Stock-based Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityTables" roleURI="http://www.supermicro.com/role/StockholdersEquityTables">
+        <link:definition>9955523 - Disclosure - Stockholders' Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OrganizationandSummaryofSignificantAccountingPoliciesDetails" roleURI="http://www.supermicro.com/role/OrganizationandSummaryofSignificantAccountingPoliciesDetails">
+        <link:definition>9955524 - Disclosure - Organization and Summary of Significant Accounting Policies (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationNarrativeDetails" roleURI="http://www.supermicro.com/role/SegmentInformationNarrativeDetails">
+        <link:definition>9955525 - Disclosure - Segment Information - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationNarrativeDetails_1" roleURI="http://www.supermicro.com/role/SegmentInformationNarrativeDetails_1">
+        <link:definition>9955525 - Disclosure - Segment Information - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationScheduleofDisaggregationofRevenueDetails" roleURI="http://www.supermicro.com/role/SegmentInformationScheduleofDisaggregationofRevenueDetails">
+        <link:definition>9955526 - Disclosure - Segment Information - Schedule of Disaggregation of Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasurementsScheduleofCashEquivalentsandLongTermInvestmentsMeasuredatFairvalueonaRecurringBasisDetails" roleURI="http://www.supermicro.com/role/FinancialInstrumentsandFairValueMeasurementsScheduleofCashEquivalentsandLongTermInvestmentsMeasuredatFairvalueonaRecurringBasisDetails">
+        <link:definition>9955527 - Disclosure - Financial Instruments and Fair Value Measurements - Schedule of Cash Equivalents and Long-Term Investments Measured at Fair value on a Recurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FinancialInstrumentsandFairValueMeasurementsNarrativeDetails" roleURI="http://www.supermicro.com/role/FinancialInstrumentsandFairValueMeasurementsNarrativeDetails">
+        <link:definition>9955528 - Disclosure - Financial Instruments and Fair Value Measurements - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonmarketableEquitySecuritiesScheduleofNonmarketableEquitySecuritiesDetails" roleURI="http://www.supermicro.com/role/NonmarketableEquitySecuritiesScheduleofNonmarketableEquitySecuritiesDetails">
+        <link:definition>9955529 - Disclosure - Non-marketable Equity Securities - Schedule of Non-marketable Equity Securities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NonmarketableEquitySecuritiesNarrativeDetails" roleURI="http://www.supermicro.com/role/NonmarketableEquitySecuritiesNarrativeDetails">
+        <link:definition>9955530 - Disclosure - Non-marketable Equity Securities - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="NetIncomeperCommonShareDetails" roleURI="http://www.supermicro.com/role/NetIncomeperCommonShareDetails">
+        <link:definition>9955531 - Disclosure - Net Income per Common Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofCashCashEquivalentsRestrictedCashDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofCashCashEquivalentsRestrictedCashDetails">
+        <link:definition>9955532 - Disclosure - Balance Sheet Components - Schedule of Cash, Cash Equivalents, Restricted Cash (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofInventoriesDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofInventoriesDetails">
+        <link:definition>9955533 - Disclosure - Balance Sheet Components - Schedule of Inventories (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsNarrativeDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsNarrativeDetails">
+        <link:definition>9955534 - Disclosure - Balance Sheet Components - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofPrepaidExpensesandOtherCurrentAssetsDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofPrepaidExpensesandOtherCurrentAssetsDetails">
+        <link:definition>9955535 - Disclosure - Balance Sheet Components - Schedule of Prepaid Expenses and Other Current Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofPropertyPlantandEquipmentNetDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofPropertyPlantandEquipmentNetDetails">
+        <link:definition>9955536 - Disclosure - Balance Sheet Components - Schedule of Property, Plant, and Equipment, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofOtherAssetsDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofOtherAssetsDetails">
+        <link:definition>9955537 - Disclosure - Balance Sheet Components - Schedule of Other Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofAccruedLiabilitiesDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofAccruedLiabilitiesDetails">
+        <link:definition>9955538 - Disclosure - Balance Sheet Components - Schedule of Accrued Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BalanceSheetComponentsScheduleofProductWarrantiesDetails" roleURI="http://www.supermicro.com/role/BalanceSheetComponentsScheduleofProductWarrantiesDetails">
+        <link:definition>9955539 - Disclosure - Balance Sheet Components - Schedule of Product Warranties (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesPurchaseAgreementNarrativeDetails" roleURI="http://www.supermicro.com/role/ReceivablesPurchaseAgreementNarrativeDetails">
+        <link:definition>9955540 - Disclosure - Receivables Purchase Agreement - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesPurchaseAgreementScheduleofTradereceivablesSoldandDiscountonTradeReceivablesSoldDetails" roleURI="http://www.supermicro.com/role/ReceivablesPurchaseAgreementScheduleofTradereceivablesSoldandDiscountonTradeReceivablesSoldDetails">
+        <link:definition>9955541 - Disclosure - Receivables Purchase Agreement - Schedule of Trade receivables Sold and Discount on Trade Receivables Sold (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ReceivablesPurchaseAgreementScheduleofTradeReceivablesthatRemainedOutstandingandUncollectedDetails" roleURI="http://www.supermicro.com/role/ReceivablesPurchaseAgreementScheduleofTradeReceivablesthatRemainedOutstandingandUncollectedDetails">
+        <link:definition>9955542 - Disclosure - Receivables Purchase Agreement - Schedule of Trade Receivables that Remained Outstanding and Uncollected (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofShorttermandLongtermDebtDetails" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofShorttermandLongtermDebtDetails">
+        <link:definition>9955543 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans - Schedule of Short-term and Long-term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofAvailableBorrowingsandInterestRatesforShorttermandLongtermDebtDetails" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofAvailableBorrowingsandInterestRatesforShorttermandLongtermDebtDetails">
+        <link:definition>9955544 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans - Schedule of Available Borrowings and Interest Rates for Short-term and Long-term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofMaturitiesofRevolvingLinesofCreditandTermLoansDetails" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoansScheduleofMaturitiesofRevolvingLinesofCreditandTermLoansDetails">
+        <link:definition>9955545 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans - Schedule of Maturities of Revolving Lines of Credit and Term Loans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LinesofCreditRevolvingCreditFacilitiesandTermLoansNarrativeDetails" roleURI="http://www.supermicro.com/role/LinesofCreditRevolvingCreditFacilitiesandTermLoansNarrativeDetails">
+        <link:definition>9955546 - Disclosure - Lines of Credit, Revolving Credit Facilities, and Term Loans - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConvertibleNotesScheduleofConvertibleDebtDetails" roleURI="http://www.supermicro.com/role/ConvertibleNotesScheduleofConvertibleDebtDetails">
+        <link:definition>9955547 - Disclosure - Convertible Notes - Schedule of Convertible Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConvertibleNotesNarrativeDetails" roleURI="http://www.supermicro.com/role/ConvertibleNotesNarrativeDetails">
+        <link:definition>9955548 - Disclosure - Convertible Notes - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofLeaseCostsandCashFlowInformationDetails" roleURI="http://www.supermicro.com/role/LeasesScheduleofLeaseCostsandCashFlowInformationDetails">
+        <link:definition>9955549 - Disclosure - Leases - Schedule of Lease Costs and Cash Flow Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofROUAssetsandLeaseLiabilitiesDetails" roleURI="http://www.supermicro.com/role/LeasesScheduleofROUAssetsandLeaseLiabilitiesDetails">
+        <link:definition>9955550 - Disclosure - Leases - Schedule of ROU Assets and Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesNarrativeDetails" roleURI="http://www.supermicro.com/role/LeasesNarrativeDetails">
+        <link:definition>9955551 - Disclosure - Leases - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofOperatingLeaseLeaseIncomeDetails" roleURI="http://www.supermicro.com/role/LeasesScheduleofOperatingLeaseLeaseIncomeDetails">
+        <link:definition>9955552 - Disclosure - Leases - Schedule of Operating Lease, Lease Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofFutureTotalMinimumSublicensePaymentsDetails" roleURI="http://www.supermicro.com/role/LeasesScheduleofFutureTotalMinimumSublicensePaymentsDetails">
+        <link:definition>9955553 - Disclosure - Leases - Schedule of Future Total Minimum Sublicense Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails" roleURI="http://www.supermicro.com/role/LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails">
+        <link:definition>9955554 - Disclosure - Leases - Schedule of Maturities of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails_1" roleURI="http://www.supermicro.com/role/LeasesScheduleofMaturitiesofOperatingLeaseLiabilitiesDetails_1">
+        <link:definition>9955554 - Disclosure - Leases - Schedule of Maturities of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsNarrativeDetails">
+        <link:definition>9955555 - Disclosure - Related Party Transactions - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsDealingswithAblecomNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsDealingswithAblecomNarrativeDetails">
+        <link:definition>9955556 - Disclosure - Related Party Transactions - Dealings with Ablecom Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsDealingswithCompuwareNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsDealingswithCompuwareNarrativeDetails">
+        <link:definition>9955557 - Disclosure - Related Party Transactions - Dealings with Compuware Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsDealingswithLeadtekResearchIncNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsDealingswithLeadtekResearchIncNarrativeDetails">
+        <link:definition>9955558 - Disclosure - Related Party Transactions - Dealings with Leadtek Research Inc Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsDealingswithInvestmentinaCorporateVentureNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsDealingswithInvestmentinaCorporateVentureNarrativeDetails">
+        <link:definition>9955559 - Disclosure - Related Party Transactions - Dealings with Investment in a Corporate Venture Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsOtherTransactionsNarrativeDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsOtherTransactionsNarrativeDetails">
+        <link:definition>9955560 - Disclosure - Related Party Transactions - Other Transactions Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyTransactionsScheduleofRelatedPartyTransactionsDetails" roleURI="http://www.supermicro.com/role/RelatedPartyTransactionsScheduleofRelatedPartyTransactionsDetails">
+        <link:definition>9955561 - Disclosure - Related Party Transactions - Schedule of Related Party Transactions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationEquityIncentivePlanDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationEquityIncentivePlanDetails">
+        <link:definition>9955562 - Disclosure - Stock-based Compensation - Equity Incentive Plan (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationDeterminingFairValueDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationDeterminingFairValueDetails">
+        <link:definition>9955563 - Disclosure - Stock-based Compensation - Determining Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofStockOptionValuationAssumptionsDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofStockOptionValuationAssumptionsDetails">
+        <link:definition>9955564 - Disclosure - Stock-based Compensation - Schedule of Stock Option Valuation Assumptions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofStockbasedCompensationExpenseDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofStockbasedCompensationExpenseDetails">
+        <link:definition>9955565 - Disclosure - Stock-based Compensation - Schedule of Stock-based Compensation Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofStockbasedCompensationExpenseDetails_1" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofStockbasedCompensationExpenseDetails_1">
+        <link:definition>9955565 - Disclosure - Stock-based Compensation - Schedule of Stock-based Compensation Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationStockOptionActivityNarrativeDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationStockOptionActivityNarrativeDetails">
+        <link:definition>9955566 - Disclosure - Stock-based Compensation - Stock Option Activity Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofOperationalandStockPriceMilestonesDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofOperationalandStockPriceMilestonesDetails">
+        <link:definition>9955567 - Disclosure - Stock-based Compensation - Schedule of Operational and Stock Price Milestones (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofStockOptionActivitySummaryDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofStockOptionActivitySummaryDetails">
+        <link:definition>9955568 - Disclosure - Stock-based Compensation - Schedule of Stock Option Activity Summary (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationScheduleofRSUActivityDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationScheduleofRSUActivityDetails">
+        <link:definition>9955569 - Disclosure - Stock-based Compensation - Schedule of RSU Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockbasedCompensationRSUActivityNarrativeDetails" roleURI="http://www.supermicro.com/role/StockbasedCompensationRSUActivityNarrativeDetails">
+        <link:definition>9955570 - Disclosure - Stock-based Compensation - RSU Activity Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityPreferredStockandCommonStockDetails" roleURI="http://www.supermicro.com/role/StockholdersEquityPreferredStockandCommonStockDetails">
+        <link:definition>9955571 - Disclosure - Stockholders' Equity - Preferred Stock and Common Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityOfferingsofCommonStockDetails" roleURI="http://www.supermicro.com/role/StockholdersEquityOfferingsofCommonStockDetails">
+        <link:definition>9955572 - Disclosure - Stockholders' Equity - Offerings of Common Stock (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityMandatoryConvertiblePreferredStockOfferingDetails" roleURI="http://www.supermicro.com/role/StockholdersEquityMandatoryConvertiblePreferredStockOfferingDetails">
+        <link:definition>9955573 - Disclosure - Stockholders’ Equity - Mandatory Convertible Preferred Stock Offering (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityScheduleofStockConversionsDetails" roleURI="http://www.supermicro.com/role/StockholdersEquityScheduleofStockConversionsDetails">
+        <link:definition>9955574 - Disclosure - Stockholders’ Equity - Schedule of Stock Conversions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StockholdersEquityAttheMarketOfferingProgramDetails" roleURI="http://www.supermicro.com/role/StockholdersEquityAttheMarketOfferingProgramDetails">
+        <link:definition>9955575 - Disclosure - Stockholders’ Equity - At-the-Market Offering Program (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxesDetails" roleURI="http://www.supermicro.com/role/IncomeTaxesDetails">
+        <link:definition>9955576 - Disclosure - Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CommitmentsandContingenciesDetails" roleURI="http://www.supermicro.com/role/CommitmentsandContingenciesDetails">
+        <link:definition>9955577 - Disclosure - Commitments and Contingencies (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="smci_CommonStock0.001ParValuePerShareMember" abstract="true" name="CommonStock0.001ParValuePerShareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DepositarySharesEachRepresentingA120thInterestInAShareOf7.00OfSeriesAMandatoryConvertiblePreferredStockParValue0.001Member" abstract="true" name="DepositarySharesEachRepresentingA120thInterestInAShareOf7.00OfSeriesAMandatoryConvertiblePreferredStockParValue0.001Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_LineOfCreditAndTermLoansCurrentMaturities" abstract="false" name="LineOfCreditAndTermLoansCurrentMaturities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_LineOfCreditAndTermLoansNoncurrentMaturities" abstract="false" name="LineOfCreditAndTermLoansNoncurrentMaturities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_ProceedsRelatedToReceivablePurchaseAgreementNet" abstract="false" name="ProceedsRelatedToReceivablePurchaseAgreementNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_DividendExpendituresIncurredButNotYetPaid" abstract="false" name="DividendExpendituresIncurredButNotYetPaid" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_NonMarketableEquityInvestmentsTextBlock" abstract="false" name="NonMarketableEquityInvestmentsTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="smci_ScheduleOfPrepaidExpensesAndOtherCurrentAssetsTableTextBlock" abstract="false" name="ScheduleOfPrepaidExpensesAndOtherCurrentAssetsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="smci_AssetsAndLiabilitiesLesseeTableTextBlock" abstract="false" name="AssetsAndLiabilitiesLesseeTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="smci_SummaryOfOperationalAndStockPriceMilestonesTableTextBlock" abstract="false" name="SummaryOfOperationalAndStockPriceMilestonesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="smci_CustomerOneMember" abstract="true" name="CustomerOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CustomerTwoMember" abstract="true" name="CustomerTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CustomerThreeMember" abstract="true" name="CustomerThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ServiceAndSoftwareMember" abstract="true" name="ServiceAndSoftwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_RevenuePerformanceObligationPaymentTerm" abstract="false" name="RevenuePerformanceObligationPaymentTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_OtherCountriesMember" abstract="true" name="OtherCountriesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MarketableSecuritiesMember" abstract="true" name="MarketableSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ConvertibleSeniorNotesDue2029Member" abstract="true" name="ConvertibleSeniorNotesDue2029Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ConvertibleSeniorNotesDue2028Member" abstract="true" name="ConvertibleSeniorNotesDue2028Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ConvertibleSeniorNotesDue2030Member" abstract="true" name="ConvertibleSeniorNotesDue2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EquitySecuritiesWithoutReadilyDeterminableFairValueInitialCost" abstract="false" name="EquitySecuritiesWithoutReadilyDeterminableFairValueInitialCost" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_SublessorMember" abstract="true" name="SublessorMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_AmperaInc.Member" abstract="true" name="AmperaInc.Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EquitySecuritiesWithoutReadilyDeterminableFairValueRealizedGainLossOnDisposal" abstract="false" name="EquitySecuritiesWithoutReadilyDeterminableFairValueRealizedGainLossOnDisposal" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_EquitySecuritiesWithoutReadilyDeterminableFairValueNetGainLoss" abstract="false" name="EquitySecuritiesWithoutReadilyDeterminableFairValueNetGainLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_RelatedPartyPercentageOfBoard" abstract="false" name="RelatedPartyPercentageOfBoard" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_IncrementalCommonSharesAttributableToDilutiveEffectOfSecurities" abstract="false" name="IncrementalCommonSharesAttributableToDilutiveEffectOfSecurities" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="smci_ProvisionForExcessAndObsoleteInventoryAndLowerOfCostAndNetRealizableValueAdjustments" abstract="false" name="ProvisionForExcessAndObsoleteInventoryAndLowerOfCostAndNetRealizableValueAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_PrepaidInventoryCurrent" abstract="false" name="PrepaidInventoryCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_BuildingAndLeaseholdImpovementsMember" abstract="true" name="BuildingAndLeaseholdImpovementsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_TariffReceivableNoncurrent" abstract="false" name="TariffReceivableNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_LineOfCreditAndTermLoanMember" abstract="true" name="LineOfCreditAndTermLoanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_AccruedCustomerDepositsCurrent" abstract="false" name="AccruedCustomerDepositsCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_ImportTaxAndTariffLiabilitiesCurrent" abstract="false" name="ImportTaxAndTariffLiabilitiesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_ReceivablePurchaseAgreementPayableToPurchasersCurrent" abstract="false" name="ReceivablePurchaseAgreementPayableToPurchasersCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_ReceivablesPurchaseAgreementMember" abstract="true" name="ReceivablesPurchaseAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_PurchaseReceivableDiscountPercentage" abstract="false" name="PurchaseReceivableDiscountPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_DebtInstrumentTerminationWrittenNoticePeriod" abstract="false" name="DebtInstrumentTerminationWrittenNoticePeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_LongTermAndShortTermDebtTypeAxis" abstract="true" name="LongTermAndShortTermDebtTypeAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="smci_LongTermAndShortTermDebtTypeDomain" abstract="true" name="LongTermAndShortTermDebtTypeDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CTBCCreditLinesMember" abstract="true" name="CTBCCreditLinesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ChangHwaBankLinesOfCreditMember" abstract="true" name="ChangHwaBankLinesOfCreditMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_E.SUNBankCreditLinesMember" abstract="true" name="E.SUNBankCreditLinesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MegaBankCreditLinesMember" abstract="true" name="MegaBankCreditLinesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_FirstBankCreditLinesMember" abstract="true" name="FirstBankCreditLinesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_JPMorganRevolvingCreditFacilityMember" abstract="true" name="JPMorganRevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CTBCRevolvingCreditFacilitiesMember" abstract="true" name="CTBCRevolvingCreditFacilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ChangHwaBankTermLoanDueOctober152026Member" abstract="true" name="ChangHwaBankTermLoanDueOctober152026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CTBCBankTermLoanDue2030Member" abstract="true" name="CTBCBankTermLoanDue2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CTBCTermLoanFacilityDueAugust152026Member" abstract="true" name="CTBCTermLoanFacilityDueAugust152026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_E.SUNBankTermLoanFacilityDueSeptember152026Member" abstract="true" name="E.SUNBankTermLoanFacilityDueSeptember152026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_E.SUNBankTermLoanFacilityDueAugust152027Member" abstract="true" name="E.SUNBankTermLoanFacilityDueAugust152027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MegaBankTermLoanFacilityDueOctober32026Member" abstract="true" name="MegaBankTermLoanFacilityDueOctober32026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_TermLoanMember" abstract="true" name="TermLoanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ChangHwaBankMember" abstract="true" name="ChangHwaBankMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DrawDownInstrumentsMember" abstract="true" name="DrawDownInstrumentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_NumberOfLoanContractsEnteredInto" abstract="false" name="NumberOfLoanContractsEnteredInto" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_ConvertibleSeniorNotesDue2030OverallotmentOptionMember" abstract="true" name="ConvertibleSeniorNotesDue2030OverallotmentOptionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DebtCovenantAxis" abstract="true" name="DebtCovenantAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="smci_DebtCovenantDomain" abstract="true" name="DebtCovenantDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DebtCovenantRedemptionOptionOneMember" abstract="true" name="DebtCovenantRedemptionOptionOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DebtCovenantRedemptionOptionTwoMember" abstract="true" name="DebtCovenantRedemptionOptionTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CappedCallInitialStrikePrice" abstract="false" name="CappedCallInitialStrikePrice" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="smci_DebtInstrumentCappedCallTransactionCapPricePerShare" abstract="false" name="DebtInstrumentCappedCallTransactionCapPricePerShare" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="smci_DebtInstrumentCovenantPercentageOfPrincipalRepaidUponRequestFollowingFundamentalChange" abstract="false" name="DebtInstrumentCovenantPercentageOfPrincipalRepaidUponRequestFollowingFundamentalChange" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_DebtInstrumentCappedCallInterestRatePercentage" abstract="false" name="DebtInstrumentCappedCallInterestRatePercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_VernonCaliforniaMember" abstract="true" name="VernonCaliforniaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_OperatingLeaseAgreementNumberOfTranches" abstract="false" name="OperatingLeaseAgreementNumberOfTranches" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_LessorOperatingLeasePaymentToBeReceivedAfterYearFour" abstract="false" name="LessorOperatingLeasePaymentToBeReceivedAfterYearFour" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_LesseeOperatingLeaseLiabilityToBePaidAfterYearFour" abstract="false" name="LesseeOperatingLeaseLiabilityToBePaidAfterYearFour" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_AblecomTechnologyMember" abstract="true" name="AblecomTechnologyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_SteveLiangAndOtherFamilyMembersMember" abstract="true" name="SteveLiangAndOtherFamilyMembersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CharlesLiangAndWifeMember" abstract="true" name="CharlesLiangAndWifeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_RelatedPartyOwnershipPercentage" abstract="false" name="RelatedPartyOwnershipPercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_PurchaseObligationTypeAxis" abstract="true" name="PurchaseObligationTypeAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="smci_PurchaseObligationTypeDomain" abstract="true" name="PurchaseObligationTypeDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_NonCancellablePurchaseObligationMember" abstract="true" name="NonCancellablePurchaseObligationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_LessorOperatingLeaseNumberOfParcelsOfLand" abstract="false" name="LessorOperatingLeaseNumberOfParcelsOfLand" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_RelatedPartyTransactionProductPurchasePercent" abstract="false" name="RelatedPartyTransactionProductPurchasePercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_LineOfCreditFacilityPaymentTerm" abstract="false" name="LineOfCreditFacilityPaymentTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_CompuwareMember" abstract="true" name="CompuwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CompuwareReferredCustomerMember" abstract="true" name="CompuwareReferredCustomerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_PowerSuppliesPurchasedBenchmarkMember" abstract="true" name="PowerSuppliesPurchasedBenchmarkMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_SalesCommissionsAndFeesPercentage" abstract="false" name="SalesCommissionsAndFeesPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_LeadtekMember" abstract="true" name="LeadtekMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_AblecomAndCompuwareMember" abstract="true" name="AblecomAndCompuwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ServersMember" abstract="true" name="ServersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_NumberOfBoardOfDirectorsServed" abstract="false" name="NumberOfBoardOfDirectorsServed" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_NumberOfBoardOfDirectors" abstract="false" name="NumberOfBoardOfDirectors" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_CorporateVentureMember" abstract="true" name="CorporateVentureMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_InvestorInChinaMember" abstract="true" name="InvestorInChinaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EquityMethodInvestmentOwnershipPercentageDivested" abstract="false" name="EquityMethodInvestmentOwnershipPercentageDivested" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_GreenEarthMember" abstract="true" name="GreenEarthMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_CorporateVentureInChinaMember" abstract="true" name="CorporateVentureInChinaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_SellingAndMarketingExpenseNet" abstract="false" name="SellingAndMarketingExpenseNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_EquityIncentivePlanTwoThousandTwentyMember" abstract="true" name="EquityIncentivePlanTwoThousandTwentyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EquityIncentivePlan2016Member" abstract="true" name="EquityIncentivePlan2016Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EquityIncentivePlanTwoThousandTwentyMoreThanTenPercentOwnershipMember" abstract="true" name="EquityIncentivePlanTwoThousandTwentyMoreThanTenPercentOwnershipMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_EmployeeStockOptionsandRestrictedStockUnitsMember" abstract="true" name="EmployeeStockOptionsandRestrictedStockUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementByShareBasedPaymentAwardOwnershipThresholdForEmployeesToQualifyForExercisePricePerShareForIncentiveStockOptionsPercentage" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardOwnershipThresholdForEmployeesToQualifyForExercisePricePerShareForIncentiveStockOptionsPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriodAfterOneYear" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriodAfterOneYear" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_TwoThousandTwentyThreeCEOPerformanceAwardMember" abstract="true" name="TwoThousandTwentyThreeCEOPerformanceAwardMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsNumberOfVestingTranches" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsNumberOfVestingTranches" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_MilestoneAxis" abstract="true" name="MilestoneAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="smci_MilestoneDomain" abstract="true" name="MilestoneDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MilestoneOneMember" abstract="true" name="MilestoneOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MilestoneTwoMember" abstract="true" name="MilestoneTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MilestoneThreeMember" abstract="true" name="MilestoneThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MilestoneFourMember" abstract="true" name="MilestoneFourMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_MilestoneFiveMember" abstract="true" name="MilestoneFiveMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsMarketPriceMilestoneNumberOfTradingDays" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsMarketPriceMilestoneNumberOfTradingDays" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsReleasedInPeriod" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsReleasedInPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="smci_ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsReleasedInPeriodWeightedAverageGrantDateFairValue" abstract="false" name="ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherthanOptionsReleasedInPeriodWeightedAverageGrantDateFairValue" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="smci_SeriesAMandatoryConvertiblePreferredStockMember" abstract="true" name="SeriesAMandatoryConvertiblePreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_NumberOfVotesPerCommonStockShare" abstract="false" name="NumberOfVotesPerCommonStockShare" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_UnderwrittenPublicOfferingMember" abstract="true" name="UnderwrittenPublicOfferingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_StockOfferingUnderwriterOptionTerm" abstract="false" name="StockOfferingUnderwriterOptionTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_DepositorySharesAndSeriesAMandatoryConvertiblePreferredStockMember" abstract="true" name="DepositorySharesAndSeriesAMandatoryConvertiblePreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_DepositarySharesMember" abstract="true" name="DepositarySharesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_SaleOfStockNumberOfAdditionalSharesIssuedInTransaction" abstract="false" name="SaleOfStockNumberOfAdditionalSharesIssuedInTransaction" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="smci_PreferredStockConvertibleThresholdConsecutiveTradingDays" abstract="false" name="PreferredStockConvertibleThresholdConsecutiveTradingDays" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="smci_PreferredStockConvertibleThresholdAppreciationPrice" abstract="false" name="PreferredStockConvertibleThresholdAppreciationPrice" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="smci_AtTheMarketOfferingProgramMember" abstract="true" name="AtTheMarketOfferingProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_SaleOfStockNumberOfSharesAvailableToBeSoldInTransactionValue" abstract="false" name="SaleOfStockNumberOfSharesAvailableToBeSoldInTransactionValue" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_IEEPATariffRefundMember" abstract="true" name="IEEPATariffRefundMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="smci_NumberOfPreviouslyStayedFederalDerivativeLitigationActionsConsolidated" abstract="false" name="NumberOfPreviouslyStayedFederalDerivativeLitigationActionsConsolidated" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_NumberOfAdditionalSubstantiallySimilarLawsuitsFiled" abstract="false" name="NumberOfAdditionalSubstantiallySimilarLawsuitsFiled" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_NumberOfIndividualsIndicted" abstract="false" name="NumberOfIndividualsIndicted" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="smci_PurchaseObligationLossLiability" abstract="false" name="PurchaseObligationLossLiability" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="smci_DavidWeigandMember" abstract="true" name="DavidWeigandMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+</xs:schema>

@@ -1,0 +1,64 @@
+{
+  "case": "c05-prologis-lp",
+  "why": "Prologis files with its LP, whose member only states the LP's CIK: every numeric fact stays the parent's (4c2a).",
+  "accession_no": "0001193125-26-051453",
+  "cik": 1045609,
+  "form": "10-K",
+  "known_at": "2026-02-13T21:21:28Z",
+  "filed_date": "2026-02-13",
+  "filers": [
+    1045609,
+    1045610
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "pld-20251231.htm",
+      "kind": "primary",
+      "size": 11507383,
+      "sha256": "a063bece97eab79f5add624f36ea730a28499d8dd498ac706c4811a0cbaa567a"
+    },
+    {
+      "name": "pld-20251231_htm.xml",
+      "kind": "instance",
+      "size": 10541271,
+      "sha256": "c2449244d3ec28da85c6b8e9458127bc76c02e6d87067de5e0ed8b560c63e6cf"
+    },
+    {
+      "name": "pld-20251231.xsd",
+      "kind": "schema",
+      "size": 3148005,
+      "sha256": "a57b99418de1466eddae947d056099cd3e5d150ef01db1b36742dc55a13bce45"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "pld-20251231.xsd",
+      "size": 169327,
+      "sha256": "c10c675e63ec8258e74181be686aed78f20afba2d79d58fe275b79850901916b"
+    },
+    {
+      "name": "pld-20251231_htm.xml",
+      "size": 11249,
+      "sha256": "f3ec98153302665e8b41332fe72968df496a11bb7afa4f1d0a657ef5a6f15102"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (9 of 9)",
+      "axis:dei:LegalEntityAxis (40 of 40)"
+    ],
+    "linkbases_removed": [
+      "an embedded linkbase"
+    ],
+    "dei_text_dropped": 69,
+    "facts_kept": 55,
+    "facts_total": 3587,
+    "contexts_kept": 8,
+    "contexts_total": 779,
+    "units_kept": 2,
+    "units_total": 23,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

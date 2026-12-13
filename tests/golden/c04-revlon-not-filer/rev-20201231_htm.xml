@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:country="http://xbrl.sec.gov/country/2020-01-31" xmlns:dei="http://xbrl.sec.gov/dei/2020-01-31" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:rev="http://www.revlon.com/20201231" xmlns:srt="http://fasb.org/srt/2020-01-31" xmlns:us-gaap="http://fasb.org/us-gaap/2020-01-31" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en-US"><link:schemaRef xlink:href="rev-20201231.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000887921</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">rev:RevlonConsumerProductsCorporationMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <startDate>2020-01-01</startDate>
+            <endDate>2020-12-31</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000887921</identifier>
+        </entity>
+        <period>
+            <startDate>2020-01-01</startDate>
+            <endDate>2020-12-31</endDate>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000887921</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">rev:RevlonConsumerProductsCorporationMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2019-12-31</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000887921</identifier>
+        </entity>
+        <period>
+            <instant>2020-12-31</instant>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000887921</identifier>
+            <segment>
+                <xbrldi:explicitMember dimension="dei:LegalEntityAxis">rev:RevlonConsumerProductsCorporationMember</xbrldi:explicitMember>
+            </segment>
+        </entity>
+        <period>
+            <instant>2020-12-31</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:AmendmentFlag contextRef="c1">false</dei:AmendmentFlag><dei:DocumentFiscalYearFocus contextRef="c1">2020</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:EntityCentralIndexKey contextRef="c1">0000890547</dei:EntityCentralIndexKey><dei:EntityVoluntaryFilers contextRef="c1">No</dei:EntityVoluntaryFilers><dei:CurrentFiscalYearEndDate contextRef="c1">--12-31</dei:CurrentFiscalYearEndDate><dei:EntityFileNumber contextRef="c1">33-59650</dei:EntityFileNumber><dei:EntityRegistrantName contextRef="c1">Revlon Consumer Products Corporation</dei:EntityRegistrantName><dei:EntityTaxIdentificationNumber contextRef="c1">13-3662953</dei:EntityTaxIdentificationNumber><dei:EntityIncorporationStateCountryCode contextRef="c1">DE</dei:EntityIncorporationStateCountryCode><dei:EntityAddressAddressLine1 contextRef="c1">One New York Plaza</dei:EntityAddressAddressLine1><dei:EntityAddressCityOrTown contextRef="c1">New York</dei:EntityAddressCityOrTown><dei:EntityAddressStateOrProvince contextRef="c1">NY</dei:EntityAddressStateOrProvince><dei:EntityAddressPostalZipCode contextRef="c1">10004</dei:EntityAddressPostalZipCode><dei:CityAreaCode contextRef="c1">212-</dei:CityAreaCode><dei:LocalPhoneNumber contextRef="c1">527-4000</dei:LocalPhoneNumber><dei:EntityWellKnownSeasonedIssuer contextRef="c1">No</dei:EntityWellKnownSeasonedIssuer><dei:EntityCurrentReportingStatus contextRef="c1">No</dei:EntityCurrentReportingStatus><dei:EntityFilerCategory contextRef="c1">Non-accelerated Filer</dei:EntityFilerCategory><dei:EntitySmallBusiness contextRef="c1">true</dei:EntitySmallBusiness><dei:EntityEmergingGrowthCompany contextRef="c1">false</dei:EntityEmergingGrowthCompany><dei:EntityShellCompany contextRef="c1">false</dei:EntityShellCompany><dei:IcfrAuditorAttestationFlag contextRef="c1">false</dei:IcfrAuditorAttestationFlag><dei:EntityCommonStockSharesOutstanding contextRef="c5" decimals="INF" unitRef="u1">5260</dei:EntityCommonStockSharesOutstanding><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c4" decimals="-5" unitRef="u2">97100000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c4" decimals="-5" unitRef="u2">2527700000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c4" decimals="-5" unitRef="u2">2527700000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-5" unitRef="u2">1904300000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:NetIncomeLoss contextRef="c2" decimals="-5" unitRef="u2">-619000000.0</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c2" decimals="-5" unitRef="u2">-619000000.0</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c2" decimals="-5" unitRef="u2">-619000000.0</us-gaap:NetIncomeLoss><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c5" decimals="-5" unitRef="u2">97100000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-5" unitRef="u2">104300000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:AllowanceForDoubtfulAccountsReceivableCurrent contextRef="c5" decimals="-5" unitRef="u2">13000000.0</us-gaap:AllowanceForDoubtfulAccountsReceivableCurrent><us-gaap:AllowanceForDoubtfulAccountsReceivableCurrent contextRef="c3" decimals="-5" unitRef="u2">11400000</us-gaap:AllowanceForDoubtfulAccountsReceivableCurrent><us-gaap:AccountsReceivableNetCurrent contextRef="c5" decimals="-5" unitRef="u2">352300000</us-gaap:AccountsReceivableNetCurrent><us-gaap:AccountsReceivableNetCurrent contextRef="c3" decimals="-5" unitRef="u2">423400000</us-gaap:AccountsReceivableNetCurrent><us-gaap:InventoryNet contextRef="c5" decimals="-5" unitRef="u2">462600000</us-gaap:InventoryNet><us-gaap:InventoryNet contextRef="c3" decimals="-5" unitRef="u2">448400000</us-gaap:InventoryNet><us-gaap:PrepaidExpenseAndOtherAssetsCurrent contextRef="c5" decimals="-5" unitRef="u2">130500000</us-gaap:PrepaidExpenseAndOtherAssetsCurrent><us-gaap:PrepaidExpenseAndOtherAssetsCurrent contextRef="c3" decimals="-5" unitRef="u2">131400000</us-gaap:PrepaidExpenseAndOtherAssetsCurrent><us-gaap:DueFromRelatedPartiesCurrent contextRef="c5" decimals="-5" unitRef="u2">170000000.0</us-gaap:DueFromRelatedPartiesCurrent><us-gaap:DueFromRelatedPartiesCurrent contextRef="c3" decimals="-5" unitRef="u2">161200000</us-gaap:DueFromRelatedPartiesCurrent><us-gaap:AssetsCurrent contextRef="c5" decimals="-5" unitRef="u2">1212500000</us-gaap:AssetsCurrent><us-gaap:AssetsCurrent contextRef="c3" decimals="-5" unitRef="u2">1268700000</us-gaap:AssetsCurrent><rev:PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization contextRef="c5" decimals="-5" unitRef="u2">528900000</rev:PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization><rev:PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization contextRef="c3" decimals="-5" unitRef="u2">488100000</rev:PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c4" decimals="-5" unitRef="u2">97100000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c4" decimals="-5" unitRef="u2">97100000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c4" decimals="-5" unitRef="u2">97100000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-5" unitRef="u2">1904300000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-5" unitRef="u2">1904300000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:NetIncomeLoss contextRef="c2" decimals="-5" unitRef="u2">-619000000.0</us-gaap:NetIncomeLoss></xbrl>

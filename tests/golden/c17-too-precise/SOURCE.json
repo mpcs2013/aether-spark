@@ -1,0 +1,90 @@
+{
+  "case": "c17-too-precise",
+  "why": "A value with more decimal places than Decimal(38, 6) holds: kept out as too-precise (5a).",
+  "accession_no": "0001375365-26-000027",
+  "cik": 1375365,
+  "form": "10-Q",
+  "known_at": "2026-11-06T00:25:23Z",
+  "filed_date": "2026-11-06",
+  "filers": [
+    1375365
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "smci-20260930.htm",
+      "kind": "primary",
+      "size": 1712582,
+      "sha256": "5cc51750519d2900e42cc72cbdb719c47e7dd31a349773fd55196af0b6aab1d5"
+    },
+    {
+      "name": "smci-20260930_htm.xml",
+      "kind": "instance",
+      "size": 1795299,
+      "sha256": "a1e48a65658b75787818b2cceb4d2045a47b4cfe5325644541fbb8caefa0d8a1"
+    },
+    {
+      "name": "smci-20260930.xsd",
+      "kind": "schema",
+      "size": 79694,
+      "sha256": "edac0fd296e00945c69f5b01ffd3d79a14cdcc2782dc09655600eafd9f6d0980"
+    },
+    {
+      "name": "smci-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 105044,
+      "sha256": "9ff29d39277fd303b77d89cf908434b6e4b11efeb01d3cf744a5add2b670da97"
+    },
+    {
+      "name": "smci-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 494657,
+      "sha256": "582b62910791a17f12cd425f992b85ea3affe0bee0d067e324ea2816847b2e23"
+    },
+    {
+      "name": "smci-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 880958,
+      "sha256": "df73b8c6bb23ad5790fa82306b37c3492b6924d41ed039026480d633ed17fe0b"
+    },
+    {
+      "name": "smci-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 745117,
+      "sha256": "329303c7a8b6db8cd00962765c7f1c8b61191d0e6fc79ac51bbb5bdc7ca494f2"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "smci-20260930.xsd",
+      "size": 78492,
+      "sha256": "2f890fdb70f3072db2531871a99cd275270fce9082a30f40be7410e428c9207e"
+    },
+    {
+      "name": "smci-20260930_htm.xml",
+      "size": 5547,
+      "sha256": "ace9f4592a3e98c3dc3f706fc5480dd1a9bdcee3d0096d9dd787ebb6d117f2dd"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "too-precise (3 of 3)",
+      "anchors (10 of 10)"
+    ],
+    "linkbases_removed": [
+      "smci-20260930_pre.xml",
+      "smci-20260930_def.xml",
+      "smci-20260930_lab.xml",
+      "smci-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 27,
+    "facts_kept": 18,
+    "facts_total": 1276,
+    "contexts_kept": 6,
+    "contexts_total": 365,
+    "units_kept": 3,
+    "units_total": 15,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

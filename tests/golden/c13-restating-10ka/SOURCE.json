@@ -1,0 +1,90 @@
+{
+  "case": "c13-restating-10ka",
+  "why": "A 10-K/A restating values of its 10-K: second rows for the same contexts, the first kept (D1, point in time).",
+  "accession_no": "0001628280-25-038568",
+  "cik": 1959348,
+  "form": "10-K/A",
+  "known_at": "2025-08-07T11:01:03Z",
+  "filed_date": "2025-08-07",
+  "filers": [
+    1959348
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "klg-20241228.htm",
+      "kind": "primary",
+      "size": 2308836,
+      "sha256": "ba280582cba9505c4842afe08911b3cc19c176490e8d27aeb225cbf72b12ebde"
+    },
+    {
+      "name": "klg-20241228_htm.xml",
+      "kind": "instance",
+      "size": 2816562,
+      "sha256": "5bbd1141343f73ab75cf9c4472d1ecccad805f5ed7123f89f9f065587ed5f3d0"
+    },
+    {
+      "name": "klg-20241228.xsd",
+      "kind": "schema",
+      "size": 68513,
+      "sha256": "c7e1dbddaebd7768a409ee6ebff3ef557b64cc49ce108c9125aef3266b92d4d1"
+    },
+    {
+      "name": "klg-20241228_cal.xml",
+      "kind": "linkbase",
+      "size": 137366,
+      "sha256": "154c9a8509396b35c89822266b07661280e4fece9629dbafb3ea343118636b0a"
+    },
+    {
+      "name": "klg-20241228_def.xml",
+      "kind": "linkbase",
+      "size": 401811,
+      "sha256": "f154c2fe5be96e8e3dd97290869cea2ee6812b8df37e91fe2d4938b6a7a7c623"
+    },
+    {
+      "name": "klg-20241228_lab.xml",
+      "kind": "linkbase",
+      "size": 940913,
+      "sha256": "6ebb21b4beb461fefc19b95f85f23bab58546f1c0de612ed0c6c397e290c6274"
+    },
+    {
+      "name": "klg-20241228_pre.xml",
+      "kind": "linkbase",
+      "size": 733541,
+      "sha256": "1b71150769fe6b62864cf0d8b5aa303a98436cc3934ea3f0e5b8347d3d3b26ff"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "klg-20241228.xsd",
+      "size": 67331,
+      "sha256": "de71ca7fd45b6295b6b686917f5c28e68e7be8fec161212203641a68f698b853"
+    },
+    {
+      "name": "klg-20241228_htm.xml",
+      "size": 10015,
+      "sha256": "6281be1383c2fdfb074065cb92ff80bab6582eff948a665103ad3ddadeaf542e"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "differs-from (40 of 168)",
+      "anchors (17 of 17)"
+    ],
+    "linkbases_removed": [
+      "klg-20241228_pre.xml",
+      "klg-20241228_def.xml",
+      "klg-20241228_lab.xml",
+      "klg-20241228_cal.xml"
+    ],
+    "dei_text_dropped": 32,
+    "facts_kept": 58,
+    "facts_total": 1798,
+    "contexts_kept": 7,
+    "contexts_total": 312,
+    "units_kept": 3,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

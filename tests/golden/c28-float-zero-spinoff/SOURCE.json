@@ -1,0 +1,75 @@
+{
+  "case": "c28-float-zero-spinoff",
+  "why": "A float of 0 in the first 10-K after a spin-off: not a member (4c choice 6).",
+  "accession_no": "0001932393-23-000025",
+  "cik": 1932393,
+  "form": "10-K",
+  "known_at": "2023-02-15T13:46:32Z",
+  "filed_date": "2023-02-15",
+  "filers": [
+    1932393
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "gehc-20221231.htm",
+      "kind": "primary",
+      "size": 2201742,
+      "sha256": "44f722532fe305840afce9d5a1f9a63df8fad5d78f8f3a423d863b79c00c541b"
+    },
+    {
+      "name": "gehc-20221231_htm.xml",
+      "kind": "instance",
+      "size": 19088,
+      "sha256": "7df05adfe697f8706115ccff1d8d795ce370f711cfe258930c6cf8ac5f387b33"
+    },
+    {
+      "name": "gehc-20221231.xsd",
+      "kind": "schema",
+      "size": 2541,
+      "sha256": "38ca470848fbc399d94c934715a4ef5b92ed2500464daa69727de16ef25b6145"
+    },
+    {
+      "name": "gehc-20221231_lab.xml",
+      "kind": "linkbase",
+      "size": 39535,
+      "sha256": "13b4de742e9e31b2ffbbcb7c852a1c2b8c8a806c3ec557abdabe527db7b6d9e7"
+    },
+    {
+      "name": "gehc-20221231_pre.xml",
+      "kind": "linkbase",
+      "size": 20975,
+      "sha256": "809b000ebb08790c629f44162fe238a3ad6c10fa06bab064e9700a563ec2768d"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "gehc-20221231.xsd",
+      "size": 1866,
+      "sha256": "6374e0d2e568c3d6955eeba9f79eed874585c35c3b77cb019135bf3a3ba5dbe3"
+    },
+    {
+      "name": "gehc-20221231_htm.xml",
+      "size": 1724,
+      "sha256": "fcff1871bd0a7e65b3ae93359c882e6ac2b871ae811bd0832fcd0773df7d1e02"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (0 of 0)"
+    ],
+    "linkbases_removed": [
+      "gehc-20221231_lab.xml",
+      "gehc-20221231_pre.xml"
+    ],
+    "dei_text_dropped": 31,
+    "facts_kept": 6,
+    "facts_total": 37,
+    "contexts_kept": 3,
+    "contexts_total": 3,
+    "units_kept": 2,
+    "units_total": 2,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

@@ -1,0 +1,90 @@
+{
+  "case": "c21-balance-identity",
+  "why": "Assets differ from Liabilities and Equity beyond their rounding: loaded and flagged (5b balance-identity).",
+  "accession_no": "0001645590-19-000044",
+  "cik": 1645590,
+  "form": "10-K",
+  "known_at": "2019-12-12T22:49:10Z",
+  "filed_date": "2019-12-13",
+  "filers": [
+    1645590
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "hpe-10312019x10k.htm",
+      "kind": "primary",
+      "size": 6326442,
+      "sha256": "347c2c144504a76f153204a27f11b7de46c34f1f439686d46f78ff4dc9af6c8b"
+    },
+    {
+      "name": "hpe-10312019x10k_htm.xml",
+      "kind": "instance",
+      "size": 7632203,
+      "sha256": "99d82ede18d916cc669244419de25522572adfe9ffafabaf798cfd02d4160475"
+    },
+    {
+      "name": "hpe-20191031.xsd",
+      "kind": "schema",
+      "size": 128444,
+      "sha256": "35f52a7f5e675919ce2424730b17eac8d6dda2693725d47f4ba6ac584031152f"
+    },
+    {
+      "name": "hpe-20191031_cal.xml",
+      "kind": "linkbase",
+      "size": 246766,
+      "sha256": "8aaf6097d35101c35c11ea7acad7bcdde5fdeb227271886f14b55cd6535e02ea"
+    },
+    {
+      "name": "hpe-20191031_def.xml",
+      "kind": "linkbase",
+      "size": 931834,
+      "sha256": "dee9abf748df38592d899b8555aa0e920429b36118f9fd530745225c7dec46eb"
+    },
+    {
+      "name": "hpe-20191031_lab.xml",
+      "kind": "linkbase",
+      "size": 2088580,
+      "sha256": "5492ffa6e1dcdc52ddbae994e9cfeffac9d9e570953bd90cee6e66b815a0b870"
+    },
+    {
+      "name": "hpe-20191031_pre.xml",
+      "kind": "linkbase",
+      "size": 1276492,
+      "sha256": "40a15dc148e81997cbc9ec2d91abc88e01f83b9e0f789148956a233b905d23f9"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "hpe-10312019x10k_htm.xml",
+      "size": 2264,
+      "sha256": "e7e245df51847861c0836742411e7acd5ee17ac90b193c3b99b5a2010f941e43"
+    },
+    {
+      "name": "hpe-20191031.xsd",
+      "size": 127229,
+      "sha256": "2bc4973a0a35d0d20cfae2c675396e962a18ceec6eb37402c08d7ae5f6ed33d9"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "concept:us-gaap:Assets (5 of 5)",
+      "concept:us-gaap:LiabilitiesAndStockholdersEquity (3 of 3)"
+    ],
+    "linkbases_removed": [
+      "hpe-20191031_cal.xml",
+      "hpe-20191031_def.xml",
+      "hpe-20191031_lab.xml",
+      "hpe-20191031_pre.xml"
+    ],
+    "dei_text_dropped": 0,
+    "facts_kept": 8,
+    "facts_total": 3113,
+    "contexts_kept": 3,
+    "contexts_total": 913,
+    "units_kept": 1,
+    "units_total": 15,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

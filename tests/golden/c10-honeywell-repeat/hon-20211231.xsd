@@ -1,0 +1,1058 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:hon="http://honeywell.com/20211231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2020-01-21" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:srt-types="http://fasb.org/srt-types/2021-01-31" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://honeywell.com/20211231">
+  <xs:import namespace="http://fasb.org/srt-types/2021-01-31" schemaLocation="https://xbrl.fasb.org/srt/2021/elts/srt-types-2021-01-31.xsd"/>
+  <xs:import namespace="http://fasb.org/srt/2021-01-31" schemaLocation="https://xbrl.fasb.org/srt/2021/elts/srt-2021-01-31.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2021-01-31" schemaLocation="https://xbrl.fasb.org/us-gaap/2021/elts/us-gaap-2021-01-31.xsd"/>
+  <xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.xbrl.org/2003/xlink-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2020-01-21" schemaLocation="https://www.xbrl.org/dtr/type/2020-01-21/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2021" schemaLocation="https://xbrl.sec.gov/country/2021/country-2021.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2021q4" schemaLocation="https://xbrl.sec.gov/dei/2021q4/dei-2021q4.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="DOCUMENTANDENTITYINFORMATION" roleURI="http://honeywell.com/role/DOCUMENTANDENTITYINFORMATION">
+        <link:definition>000010001 - Document - DOCUMENT AND ENTITY INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AUDITINFORMATION" roleURI="http://honeywell.com/role/AUDITINFORMATION">
+        <link:definition>000020002 - Document - AUDIT INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFOPERATIONS" roleURI="http://honeywell.com/role/CONSOLIDATEDSTATEMENTOFOPERATIONS">
+        <link:definition>100010003 - Statement - CONSOLIDATED STATEMENT OF OPERATIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFCOMPREHENSIVEINCOME" roleURI="http://honeywell.com/role/CONSOLIDATEDSTATEMENTOFCOMPREHENSIVEINCOME">
+        <link:definition>100020004 - Statement - CONSOLIDATED STATEMENT OF COMPREHENSIVE INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEET" roleURI="http://honeywell.com/role/CONSOLIDATEDBALANCESHEET">
+        <link:definition>100030005 - Statement - CONSOLIDATED BALANCE SHEET</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="StatementofFinancialPositionClassifiedParentheticals" roleURI="http://honeywell.com/role/StatementofFinancialPositionClassifiedParentheticals">
+        <link:definition>140044001 - Statement - Statement of Financial Position, Classified (Parentheticals)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFCASHFLOWS" roleURI="http://honeywell.com/role/CONSOLIDATEDSTATEMENTOFCASHFLOWS">
+        <link:definition>100050006 - Statement - CONSOLIDATED STATEMENT OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFSHAREOWNERSEQUITY" roleURI="http://honeywell.com/role/CONSOLIDATEDSTATEMENTOFSHAREOWNERSEQUITY">
+        <link:definition>100060007 - Statement - CONSOLIDATED STATEMENT OF SHAREOWNERS EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES" roleURI="http://honeywell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES">
+        <link:definition>210011001 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies" roleURI="http://honeywell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies">
+        <link:definition>220022001 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESDetails" roleURI="http://honeywell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESDetails">
+        <link:definition>240034002 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACQUISITIONSANDDIVESTITURES" roleURI="http://honeywell.com/role/ACQUISITIONSANDDIVESTITURES">
+        <link:definition>210041002 - Disclosure - ACQUISITIONS AND DIVESTITURES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACQUISITIONSANDDIVESTITURESTables" roleURI="http://honeywell.com/role/ACQUISITIONSANDDIVESTITURESTables">
+        <link:definition>230053001 - Disclosure - ACQUISITIONS AND DIVESTITURES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACQUISITIONSANDDIVESTITURESDetails" roleURI="http://honeywell.com/role/ACQUISITIONSANDDIVESTITURESDetails">
+        <link:definition>240064003 - Disclosure - ACQUISITIONS AND DIVESTITURES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS" roleURI="http://honeywell.com/role/REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS">
+        <link:definition>210071003 - Disclosure - REVENUE RECOGNITION AND CONTRACTS WITH CUSTOMERS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERSTables" roleURI="http://honeywell.com/role/REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERSTables">
+        <link:definition>230083002 - Disclosure - REVENUE RECOGNITION AND CONTRACTS WITH CUSTOMERS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERSDetails" roleURI="http://honeywell.com/role/REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERSDetails">
+        <link:definition>240094004 - Disclosure - REVENUE RECOGNITION AND CONTRACTS WITH CUSTOMERS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS2Details" roleURI="http://honeywell.com/role/REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS2Details">
+        <link:definition>240104005 - Disclosure - REVENUE RECOGNITION AND CONTRACTS WITH CUSTOMERS 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS3Details" roleURI="http://honeywell.com/role/REVENUERECOGNITIONANDCONTRACTSWITHCUSTOMERS3Details">
+        <link:definition>240114006 - Disclosure - REVENUE RECOGNITION AND CONTRACTS WITH CUSTOMERS 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGES" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGES">
+        <link:definition>210121004 - Disclosure - REPOSITIONING AND OTHER CHARGES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGESTables" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGESTables">
+        <link:definition>230133003 - Disclosure - REPOSITIONING AND OTHER CHARGES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGESDetails" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGESDetails">
+        <link:definition>240144007 - Disclosure - REPOSITIONING AND OTHER CHARGES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGES2Details" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGES2Details">
+        <link:definition>240154008 - Disclosure - REPOSITIONING AND OTHER CHARGES 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGES3Details" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGES3Details">
+        <link:definition>240164009 - Disclosure - REPOSITIONING AND OTHER CHARGES 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGES4Details" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGES4Details">
+        <link:definition>240174010 - Disclosure - REPOSITIONING AND OTHER CHARGES 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REPOSITIONINGANDOTHERCHARGES5Details" roleURI="http://honeywell.com/role/REPOSITIONINGANDOTHERCHARGES5Details">
+        <link:definition>240184011 - Disclosure - REPOSITIONING AND OTHER CHARGES 5 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXES" roleURI="http://honeywell.com/role/INCOMETAXES">
+        <link:definition>210191005 - Disclosure - INCOME TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESTables" roleURI="http://honeywell.com/role/INCOMETAXESTables">
+        <link:definition>230203004 - Disclosure - INCOME TAXES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXDetails" roleURI="http://honeywell.com/role/INCOMETAXDetails">
+        <link:definition>240214012 - Disclosure - INCOME TAX (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAX2Details" roleURI="http://honeywell.com/role/INCOMETAX2Details">
+        <link:definition>240224013 - Disclosure - INCOME TAX 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAX3Details" roleURI="http://honeywell.com/role/INCOMETAX3Details">
+        <link:definition>240234014 - Disclosure - INCOME TAX 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAX4Details" roleURI="http://honeywell.com/role/INCOMETAX4Details">
+        <link:definition>240244015 - Disclosure - INCOME TAX 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAX5Details" roleURI="http://honeywell.com/role/INCOMETAX5Details">
+        <link:definition>240254016 - Disclosure - INCOME TAX 5 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAX6Details" roleURI="http://honeywell.com/role/INCOMETAX6Details">
+        <link:definition>240264017 - Disclosure - INCOME TAX 6 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIES" roleURI="http://honeywell.com/role/INVENTORIES">
+        <link:definition>210271006 - Disclosure - INVENTORIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESTables" roleURI="http://honeywell.com/role/INVENTORIESTables">
+        <link:definition>230283005 - Disclosure - INVENTORIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESDetails" roleURI="http://honeywell.com/role/INVENTORIESDetails">
+        <link:definition>240294018 - Disclosure - INVENTORIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTNET" roleURI="http://honeywell.com/role/PROPERTYPLANTANDEQUIPMENTNET">
+        <link:definition>210301007 - Disclosure - PROPERTY, PLANT AND EQUIPMENT-NET</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTNETTables" roleURI="http://honeywell.com/role/PROPERTYPLANTANDEQUIPMENTNETTables">
+        <link:definition>230313006 - Disclosure - PROPERTY, PLANT AND EQUIPMENT-NET (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTNETDetails" roleURI="http://honeywell.com/role/PROPERTYPLANTANDEQUIPMENTNETDetails">
+        <link:definition>240324019 - Disclosure - PROPERTY, PLANT AND EQUIPMENT-NET (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLESNET" roleURI="http://honeywell.com/role/GOODWILLANDOTHERINTANGIBLESNET">
+        <link:definition>210331008 - Disclosure - GOODWILL AND OTHER INTANGIBLES-NET</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLESNETTables" roleURI="http://honeywell.com/role/GOODWILLANDOTHERINTANGIBLESNETTables">
+        <link:definition>230343007 - Disclosure - GOODWILL AND OTHER INTANGIBLES-NET (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSNETDetails" roleURI="http://honeywell.com/role/GOODWILLANDOTHERINTANGIBLEASSETSNETDetails">
+        <link:definition>240354020 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - NET (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LONGTERMDEBTANDCREDITAGREEMENTS" roleURI="http://honeywell.com/role/LONGTERMDEBTANDCREDITAGREEMENTS">
+        <link:definition>210361009 - Disclosure - LONG-TERM DEBT AND CREDIT AGREEMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LONGTERMDEBTANDCREDITAGREEMENTSTables" roleURI="http://honeywell.com/role/LONGTERMDEBTANDCREDITAGREEMENTSTables">
+        <link:definition>230373008 - Disclosure - LONG-TERM DEBT AND CREDIT AGREEMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LONGTERMDEBTANDCREDITAGREEMENTSDetails" roleURI="http://honeywell.com/role/LONGTERMDEBTANDCREDITAGREEMENTSDetails">
+        <link:definition>240384021 - Disclosure - LONG-TERM DEBT AND CREDIT AGREEMENTS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES" roleURI="http://honeywell.com/role/LEASES">
+        <link:definition>210391010 - Disclosure - LEASES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESTables" roleURI="http://honeywell.com/role/LEASESTables">
+        <link:definition>230403009 - Disclosure - LEASES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESDetails" roleURI="http://honeywell.com/role/LEASESDetails">
+        <link:definition>240414022 - Disclosure - LEASES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES2Details" roleURI="http://honeywell.com/role/LEASES2Details">
+        <link:definition>240424023 - Disclosure - LEASES 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES3Details" roleURI="http://honeywell.com/role/LEASES3Details">
+        <link:definition>240434024 - Disclosure - LEASES 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES4Details" roleURI="http://honeywell.com/role/LEASES4Details">
+        <link:definition>240444025 - Disclosure - LEASES 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES5Details" roleURI="http://honeywell.com/role/LEASES5Details">
+        <link:definition>240454026 - Disclosure - LEASES 5 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS">
+        <link:definition>210461011 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONSTables" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONSTables">
+        <link:definition>230473010 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONSDetails" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONSDetails">
+        <link:definition>240484027 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS2Details" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS2Details">
+        <link:definition>240494028 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS3Details" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS3Details">
+        <link:definition>240504029 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS4Details" roleURI="http://honeywell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGTRANSACTIONS4Details">
+        <link:definition>240514030 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING TRANSACTIONS 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTS" roleURI="http://honeywell.com/role/FAIRVALUEMEASUREMENTS">
+        <link:definition>210521012 - Disclosure - FAIR VALUE MEASUREMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSTables" roleURI="http://honeywell.com/role/FAIRVALUEMEASUREMENTSTables">
+        <link:definition>230533011 - Disclosure - FAIR VALUE MEASUREMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSDetails" roleURI="http://honeywell.com/role/FAIRVALUEMEASUREMENTSDetails">
+        <link:definition>240544031 - Disclosure - FAIR VALUE MEASUREMENTS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTS2Details" roleURI="http://honeywell.com/role/FAIRVALUEMEASUREMENTS2Details">
+        <link:definition>240554032 - Disclosure - FAIR VALUE MEASUREMENTS 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDLIABILITIES" roleURI="http://honeywell.com/role/ACCRUEDLIABILITIES">
+        <link:definition>210561013 - Disclosure - ACCRUED LIABILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDLIABILITIESTables" roleURI="http://honeywell.com/role/ACCRUEDLIABILITIESTables">
+        <link:definition>230573012 - Disclosure - ACCRUED LIABILITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDLIABILITIESDetails" roleURI="http://honeywell.com/role/ACCRUEDLIABILITIESDetails">
+        <link:definition>240584033 - Disclosure - ACCRUED LIABILITIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERLIABILITIES" roleURI="http://honeywell.com/role/OTHERLIABILITIES">
+        <link:definition>210591014 - Disclosure - OTHER LIABILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERLIABILITIESTables" roleURI="http://honeywell.com/role/OTHERLIABILITIESTables">
+        <link:definition>230603013 - Disclosure - OTHER LIABILITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERLIABILITIESDetails" roleURI="http://honeywell.com/role/OTHERLIABILITIESDetails">
+        <link:definition>240614034 - Disclosure - OTHER LIABILITIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANS" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANS">
+        <link:definition>210621015 - Disclosure - STOCK-BASED COMPENSATION PLANS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANSTables" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANSTables">
+        <link:definition>230633014 - Disclosure - STOCK-BASED COMPENSATION PLANS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANSDetails" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANSDetails">
+        <link:definition>240644035 - Disclosure - STOCK-BASED COMPENSATION PLANS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANS2Details" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANS2Details">
+        <link:definition>240654036 - Disclosure - STOCK-BASED COMPENSATION PLANS 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANS3Details" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANS3Details">
+        <link:definition>240664037 - Disclosure - STOCK BASED COMPENSATION PLANS 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONPLANSRSUSDetails" roleURI="http://honeywell.com/role/STOCKBASEDCOMPENSATIONPLANSRSUSDetails">
+        <link:definition>240674038 - Disclosure - STOCK-BASED COMPENSATION PLANS - RSUS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHARE" roleURI="http://honeywell.com/role/EARNINGSPERSHARE">
+        <link:definition>210681016 - Disclosure - EARNINGS PER SHARE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHARETables" roleURI="http://honeywell.com/role/EARNINGSPERSHARETables">
+        <link:definition>230693015 - Disclosure - EARNINGS PER SHARE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREDetails" roleURI="http://honeywell.com/role/EARNINGSPERSHAREDetails">
+        <link:definition>240704039 - Disclosure - EARNINGS PER SHARE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS" roleURI="http://honeywell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS">
+        <link:definition>210711017 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSTables" roleURI="http://honeywell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSTables">
+        <link:definition>230723016 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSDetails" roleURI="http://honeywell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSDetails">
+        <link:definition>240734040 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS2Details" roleURI="http://honeywell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS2Details">
+        <link:definition>240744041 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS3Details" roleURI="http://honeywell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS3Details">
+        <link:definition>240754042 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALSTOCK" roleURI="http://honeywell.com/role/CAPITALSTOCK">
+        <link:definition>210761018 - Disclosure - CAPITAL STOCK</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALSTOCKDetails" roleURI="http://honeywell.com/role/CAPITALSTOCKDetails">
+        <link:definition>240774043 - Disclosure - CAPITAL STOCK (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES">
+        <link:definition>210781019 - Disclosure - COMMITMENTS AND CONTINGENCIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIESTables" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIESTables">
+        <link:definition>230793017 - Disclosure - COMMITMENTS AND CONTINGENCIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIESDetails" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIESDetails">
+        <link:definition>240804044 - Disclosure - COMMITMENTS AND CONTINGENCIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES2Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES2Details">
+        <link:definition>240814045 - Disclosure - COMMITMENTS AND CONTINGENCIES 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES3Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES3Details">
+        <link:definition>240824046 - Disclosure - COMMITMENTS AND CONTINGENCIES 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES4Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES4Details">
+        <link:definition>240834047 - Disclosure - COMMITMENTS AND CONTINGENCIES 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES5Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES5Details">
+        <link:definition>240844048 - Disclosure - COMMITMENTS AND CONTINGENCIES 5 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES6Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES6Details">
+        <link:definition>240854049 - Disclosure - COMMITMENTS AND CONTINGENCIES 6 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSNDCONTINGENCIES7Details" roleURI="http://honeywell.com/role/COMMITMENTSNDCONTINGENCIES7Details">
+        <link:definition>240864050 - Disclosure - COMMITMENTS ND CONTINGENCIES 7 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES8Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES8Details">
+        <link:definition>240874051 - Disclosure - COMMITMENTS AND CONTINGENCIES 8 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES9Details" roleURI="http://honeywell.com/role/COMMITMENTSANDCONTINGENCIES9Details">
+        <link:definition>240884052 - Disclosure - COMMITMENTS AND CONTINGENCIES 9 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITS" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITS">
+        <link:definition>210891020 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITSTables" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITSTables">
+        <link:definition>230903018 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITSDetails" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITSDetails">
+        <link:definition>240914053 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITS2Details" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITS2Details">
+        <link:definition>240924054 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITS3Details" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITS3Details">
+        <link:definition>240934055 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSOIONANDOTHERPOSTRETIREMENTBENEFITS4Details" roleURI="http://honeywell.com/role/PENSOIONANDOTHERPOSTRETIREMENTBENEFITS4Details">
+        <link:definition>240944056 - Disclosure - PENSOION AND OTHER POSTRETIREMENT BENEFITS 4 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDOTHERPOSTRETIREMENTBENEFITS5Details" roleURI="http://honeywell.com/role/PENSIONANDOTHERPOSTRETIREMENTBENEFITS5Details">
+        <link:definition>240954057 - Disclosure - PENSION AND OTHER POSTRETIREMENT BENEFITS 5 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSE" roleURI="http://honeywell.com/role/OTHERINCOMEEXPENSE">
+        <link:definition>210961021 - Disclosure - OTHER (INCOME) EXPENSE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSETables" roleURI="http://honeywell.com/role/OTHERINCOMEEXPENSETables">
+        <link:definition>230973019 - Disclosure - OTHER (INCOME) EXPENSE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OTHERINCOMEEXPENSEDetails" roleURI="http://honeywell.com/role/OTHERINCOMEEXPENSEDetails">
+        <link:definition>240984058 - Disclosure - OTHER (INCOME) EXPENSE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTFINANCIALDATA" roleURI="http://honeywell.com/role/SEGMENTFINANCIALDATA">
+        <link:definition>210991022 - Disclosure - SEGMENT FINANCIAL DATA</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTFINANCIALDATATables" roleURI="http://honeywell.com/role/SEGMENTFINANCIALDATATables">
+        <link:definition>231003020 - Disclosure - SEGMENT FINANCIAL DATA (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTFINANCIALDATADetails" roleURI="http://honeywell.com/role/SEGMENTFINANCIALDATADetails">
+        <link:definition>241014059 - Disclosure - SEGMENT FINANCIAL DATA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTFINANCIALDATA2Details" roleURI="http://honeywell.com/role/SEGMENTFINANCIALDATA2Details">
+        <link:definition>241024060 - Disclosure - SEGMENT FINANCIAL DATA 2 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GEOGRAPHICAREASFINANCIALDATA" roleURI="http://honeywell.com/role/GEOGRAPHICAREASFINANCIALDATA">
+        <link:definition>211031023 - Disclosure - GEOGRAPHIC AREAS FINANCIAL DATA</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GEOGRAPHICAREASFINANCIALDATATables" roleURI="http://honeywell.com/role/GEOGRAPHICAREASFINANCIALDATATables">
+        <link:definition>231043021 - Disclosure - GEOGRAPHIC AREAS FINANCIAL DATA (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GEOGRAPHICAREASFINANCIALDATADetails" roleURI="http://honeywell.com/role/GEOGRAPHICAREASFINANCIALDATADetails">
+        <link:definition>241054061 - Disclosure - GEOGRAPHIC AREAS FINANCIAL DATA (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCASHFLOWINFORMATION" roleURI="http://honeywell.com/role/SUPPLEMENTALCASHFLOWINFORMATION">
+        <link:definition>211061024 - Disclosure - SUPPLEMENTAL CASH FLOW INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCASHFLOWINFORMATIONTables" roleURI="http://honeywell.com/role/SUPPLEMENTALCASHFLOWINFORMATIONTables">
+        <link:definition>231073022 - Disclosure - SUPPLEMENTAL CASH FLOW INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCASHFLOWINFORMATIONDetails" roleURI="http://honeywell.com/role/SUPPLEMENTALCASHFLOWINFORMATIONDetails">
+        <link:definition>241084062 - Disclosure - SUPPLEMENTAL CASH FLOW INFORMATION (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="hon_LossContingencyIndemnityReceivable" abstract="false" name="LossContingencyIndemnityReceivable" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DeferredTaxLiabilitiesOtherAssetBasisDifferences" abstract="false" name="DeferredTaxLiabilitiesOtherAssetBasisDifferences" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanAccumulatedBenefitObligationAbstract" abstract="true" name="DefinedBenefitPlanAccumulatedBenefitObligationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_NavAssetsPrivateFundsMember" abstract="true" name="NavAssetsPrivateFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_AmortizationOfPensionAndOpebDomain" abstract="true" name="AmortizationOfPensionAndOpebDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DateOfAuthorizationAxis" abstract="true" name="DateOfAuthorizationAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DirectPrivateInvestmentsMember" abstract="true" name="DirectPrivateInvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlansInterestCostsMember" abstract="true" name="DefinedBenefitPlansInterestCostsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DeferredTaxAssetsLineItems" abstract="true" name="DeferredTaxAssetsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IndustrialDevelopmentBondObligationsFloatingRateMaturingAtVariousDatesThrough2037Member" abstract="true" name="IndustrialDevelopmentBondObligationsFloatingRateMaturingAtVariousDatesThrough2037Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ResolutionValuesPerClaimAbstract" abstract="true" name="ResolutionValuesPerClaimAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RightOfUseAssetsObtainedInExchangeForLeaseAbstract" abstract="true" name="RightOfUseAssetsObtainedInExchangeForLeaseAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_TypeOfContingencyDomain" abstract="true" name="TypeOfContingencyDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherMattersLineItems" abstract="true" name="OtherMattersLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_QuantinuumMember" abstract="true" name="QuantinuumMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GainLossOnSaleOfNonstrategicBusinessesAndAssets" abstract="false" name="GainLossOnSaleOfNonstrategicBusinessesAndAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DiseaseDistributionMesotheliomaAndOtherCancerClaims" abstract="false" name="DiseaseDistributionMesotheliomaAndOtherCancerClaims" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="hon_NavAssetsComingledFundsMember" abstract="true" name="NavAssetsComingledFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ExercisePriceRange1000013499Member" abstract="true" name="ExercisePriceRange1000013499Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanBenefitObligationAxis" abstract="true" name="DefinedBenefitPlanBenefitObligationAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_LongTermDebtAndCreditAgreementsDetailsAbstract" abstract="true" name="LongTermDebtAndCreditAgreementsDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanDisclosureAbstract" abstract="true" name="DefinedBenefitPlanDisclosureAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_TimingOfPaymentsUnderTheConfirmedPlanAxis" abstract="true" name="TimingOfPaymentsUnderTheConfirmedPlanAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfBendixLossContingenciesLitigationClaimsActivityTableTextBlock" abstract="false" name="ScheduleOfBendixLossContingenciesLitigationClaimsActivityTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_DefinedBenefitPlansServiceCostMember" abstract="true" name="DefinedBenefitPlansServiceCostMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PropertyPlantAndEquipmentParagraphDetailsAbstract" abstract="true" name="PropertyPlantAndEquipmentParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes135Due2025Member" abstract="true" name="Notes135Due2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanChangeInPlanAssetsOther" abstract="false" name="DefinedBenefitPlanChangeInPlanAssetsOther" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_IncomeTaxDetailsAbstract" abstract="true" name="IncomeTaxDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_NetPaymentsForRepositioningAndOtherCharges" abstract="false" name="NetPaymentsForRepositioningAndOtherCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_GarrettBankruptcyPlanDomain" abstract="true" name="GarrettBankruptcyPlanDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_MandatoryRedemptionDiscountRate" abstract="false" name="MandatoryRedemptionDiscountRate" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="hon_ReimbursementReceivableIndemnificationAndReimbursementAgreement" abstract="false" name="ReimbursementReceivableIndemnificationAndReimbursementAgreement" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LossContingencyClaimsAbstract" abstract="true" name="LossContingencyClaimsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_GarrettIndemnificationAndReimbursementAgreementDomain" abstract="true" name="GarrettIndemnificationAndReimbursementAgreementDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SyndicateOfBanksMember" abstract="true" name="SyndicateOfBanksMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TotalFinancingLeaseCost" abstract="false" name="TotalFinancingLeaseCost" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_OptionsActivityFootnoteAbstract" abstract="true" name="OptionsActivityFootnoteAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DeferredTaxAssetsNetOperatingAndCapitalLossCarryforwards" abstract="false" name="DeferredTaxAssetsNetOperatingAndCapitalLossCarryforwards" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_IndemnificationAndReimbursementAgreementAnnualCap" abstract="false" name="IndemnificationAndReimbursementAgreementAnnualCap" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LongTermDebtAndCreditAgreementsAbstract" abstract="true" name="LongTermDebtAndCreditAgreementsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes570Due2036Member" abstract="true" name="Notes570Due2036Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ScheduleOfOtherNoncurrentLiabilitiesTableTextBlock" abstract="false" name="ScheduleOfOtherNoncurrentLiabilitiesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_NarcoAsbestosLossContingencyLiabilityMember" abstract="true" name="NarcoAsbestosLossContingencyLiabilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_StockIncentivePlanMember" abstract="true" name="StockIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ExercisePriceRange1350018099Member" abstract="true" name="ExercisePriceRange1350018099Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_StockIssuedDuringPeriodSharesForEmployeeSavingsAndOptionPlans" abstract="false" name="StockIssuedDuringPeriodSharesForEmployeeSavingsAndOptionPlans" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="hon_PaymentsForRepositioningAndOtherChargesAbstract" abstract="true" name="PaymentsForRepositioningAndOtherChargesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfDefinedBenefitPlansFundingPolicyTable" abstract="true" name="ScheduleOfDefinedBenefitPlansFundingPolicyTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_LossContingencyRelatedReceivableIncreaseDecreaseDueToSettlementsAndWriteoffs" abstract="false" name="LossContingencyRelatedReceivableIncreaseDecreaseDueToSettlementsAndWriteoffs" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_AOCITable" abstract="true" name="AOCITable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" abstract="true" name="OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IndemnityAndReimbursementReceivableRecordedInOtherCurrentAssets" abstract="false" name="IndemnityAndReimbursementReceivableRecordedInOtherCurrentAssets" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_FairValueMeasurementWithUnobservableInputsReconciliationRecurringBasisAssetUnrealizedGainLossRelatingToAssetsStillHeld" abstract="false" name="FairValueMeasurementWithUnobservableInputsReconciliationRecurringBasisAssetUnrealizedGainLossRelatingToAssetsStillHeld" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LineOfCreditFacilityBorrowingCapacityOfPriorAgreement" abstract="false" name="LineOfCreditFacilityBorrowingCapacityOfPriorAgreement" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_RepositioningAndOtherCharges4DetailsAbstract" abstract="true" name="RepositioningAndOtherCharges4DetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_HomeAndBuildingTechnologiesMember" abstract="true" name="HomeAndBuildingTechnologiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_RockyResearchAndSineGroupMember" abstract="true" name="RockyResearchAndSineGroupMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NetInvestmentEuroDenominatedCommercialPaperMember" abstract="true" name="NetInvestmentEuroDenominatedCommercialPaperMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_EuroNotes130Due2023Member" abstract="true" name="EuroNotes130Due2023Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_EnvironmentalLiabilitiesMember" abstract="true" name="EnvironmentalLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GoodwillAndIntangibleAssetsParagraphDetailsAbstract" abstract="true" name="GoodwillAndIntangibleAssetsParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IndemnityAndReimbursementReceivableRecordedInOtherAssets" abstract="false" name="IndemnityAndReimbursementReceivableRecordedInOtherAssets" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterestLineItems" abstract="true" name="ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterestLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentToPensionAndOtherPostretirementBenefitsNetOfTax" abstract="false" name="OtherComprehensiveIncomeLossForeignCurrencyTransactionAndTranslationAdjustmentToPensionAndOtherPostretirementBenefitsNetOfTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DeferredtaxassetsTable" abstract="true" name="DeferredtaxassetsTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_EffectiveForeignIncomeTaxRateIncreaseDecreasePercent" abstract="false" name="EffectiveForeignIncomeTaxRateIncreaseDecreasePercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_PensionMarkToMarket" abstract="false" name="PensionMarkToMarket" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_EnvironmentalMattersAbstract" abstract="true" name="EnvironmentalMattersAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_StockOptionsWeightedAverageExercisePriceAbstract" abstract="true" name="StockOptionsWeightedAverageExercisePriceAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentShortTermMoneyMarketMember" abstract="true" name="FixedIncomeInvestmentShortTermMoneyMarketMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_UopMember" abstract="true" name="UopMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TotalAcquisitionsMember" abstract="true" name="TotalAcquisitionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Notes110Due2027Member" abstract="true" name="Notes110Due2027Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_AccruedLiabilitiesCurrentTablesAbstract" abstract="true" name="AccruedLiabilitiesCurrentTablesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_MedicareSubsidyDomain" abstract="true" name="MedicareSubsidyDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CommerciaAviationLaftermarketMember" abstract="true" name="CommerciaAviationLaftermarketMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PensionAndOtherEmployeeRelatedLiabilitiesNoncurrent" abstract="false" name="PensionAndOtherEmployeeRelatedLiabilitiesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ExercisepriceRange27006499memberMember" abstract="true" name="ExercisepriceRange27006499memberMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_The2020NotesMember" abstract="true" name="The2020NotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanPurchases" abstract="false" name="DefinedBenefitPlanPurchases" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_The2020EuroNotesMember" abstract="true" name="The2020EuroNotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CommercialAviationOriginalEquipmentMember" abstract="true" name="CommercialAviationOriginalEquipmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherClaims" abstract="false" name="OtherClaims" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="hon_Notes185Due2021Member" abstract="true" name="Notes185Due2021Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_The15Billion364DayCreditAgreementMember" abstract="true" name="The15Billion364DayCreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherInternationalMember" abstract="true" name="OtherInternationalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PensionAndOtherPostretirementBenefits3DetailsAbstract" abstract="true" name="PensionAndOtherPostretirementBenefits3DetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RealEstateFundsGlobalMember" abstract="true" name="RealEstateFundsGlobalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GarrettLitigationAndBankruptcyProceedingsTable" abstract="true" name="GarrettLitigationAndBankruptcyProceedingsTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RestructuringReserveAndOtherChargesPeriodIncreaseDecrease" abstract="false" name="RestructuringReserveAndOtherChargesPeriodIncreaseDecrease" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_IncomeStatementImpactFromStockOptionsAbstract" abstract="true" name="IncomeStatementImpactFromStockOptionsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_UndistributedEarningsAndProfitsOfForeignAffiliates" abstract="false" name="UndistributedEarningsAndProfitsOfForeignAffiliates" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LossContingencyChangeInEstimateOfFutureClaims" abstract="false" name="LossContingencyChangeInEstimateOfFutureClaims" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_FiveYearCreditAgreementMember" abstract="true" name="FiveYearCreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SummaryOfDerivativeInstrumentsByHedgeDesignationLineItems" abstract="true" name="SummaryOfDerivativeInstrumentsByHedgeDesignationLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentCorporateBondsMember" abstract="true" name="FixedIncomeInvestmentCorporateBondsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_AccruedLiabilitiesDisclosureTextBlock" abstract="false" name="AccruedLiabilitiesDisclosureTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_AmortizationAdjustmentFromAociPensionAndOtherPostretirementBenefitPlansMember" abstract="true" name="AmortizationAdjustmentFromAociPensionAndOtherPostretirementBenefitPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_LossContingencyByNatureOfContingencyLineItems" abstract="true" name="LossContingencyByNatureOfContingencyLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_LossContingencyByNatureOfContingency1LineItems" abstract="true" name="LossContingencyByNatureOfContingency1LineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_GarrettLitigationAndBankruptcyProceedingsLineItems" abstract="true" name="GarrettLitigationAndBankruptcyProceedingsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Commitmentsandcontingenciesdetailsabstract" abstract="true" name="Commitmentsandcontingenciesdetailsabstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_AmountsRecognizedInConsolidatedBalanceSheetAbstract" abstract="true" name="AmountsRecognizedInConsolidatedBalanceSheetAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfPretaxImpactOfTotalRepositioningTable" abstract="true" name="ScheduleOfPretaxImpactOfTotalRepositioningTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RetailFootwearMember" abstract="true" name="RetailFootwearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanBenefitsPaidChangeInPlanAssets" abstract="false" name="DefinedBenefitPlanBenefitsPaidChangeInPlanAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DateOfAuthorizationDomain" abstract="true" name="DateOfAuthorizationDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ScheduleOfBenefitPaymentsReflectingExpectedFutureServiceTableTextBlock" abstract="false" name="ScheduleOfBenefitPaymentsReflectingExpectedFutureServiceTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_DeterminableLivesTable" abstract="true" name="DeterminableLivesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_UnrecognizedTaxBenefitsChangesResultingFromForeignCurrencyTranslation" abstract="false" name="UnrecognizedTaxBenefitsChangesResultingFromForeignCurrencyTranslation" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_Debentures6625Due2028Member" abstract="true" name="Debentures6625Due2028Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FloatingRateNotesDue2022Member" abstract="true" name="FloatingRateNotesDue2022Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NonEmployeeDirectorsPlanMember" abstract="true" name="NonEmployeeDirectorsPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_A20200819Member" abstract="true" name="A20200819Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ScheduleOfShareBasedCompensationIncomeStatementImpactFromRsusTableTextBlock" abstract="false" name="ScheduleOfShareBasedCompensationIncomeStatementImpactFromRsusTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_COVID19RelatedMember" abstract="true" name="COVID19RelatedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_BuildingSolutionsMember" abstract="true" name="BuildingSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FundingPolicyParagraphDetailsLineItems" abstract="true" name="FundingPolicyParagraphDetailsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes28Due2050Member" abstract="true" name="Notes28Due2050Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ReimbursementsFromIndemnificationAndReimbursementAgreement" abstract="false" name="ReimbursementsFromIndemnificationAndReimbursementAgreement" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_The2022CallableNotesMember" abstract="true" name="The2022CallableNotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_February122021Member" abstract="true" name="February122021Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_WithinOneYearMember" abstract="true" name="WithinOneYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Debentures9065Due2033Member" abstract="true" name="Debentures9065Due2033Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_LongTermDebtAndCreditAgreementsTablesAbstract" abstract="true" name="LongTermDebtAndCreditAgreementsTablesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_SpecialtyProductsMember" abstract="true" name="SpecialtyProductsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Notes483Due2022Member" abstract="true" name="Notes483Due2022Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_InventoriesDetailsAbstract" abstract="true" name="InventoriesDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_CashReceivedByHoneywell" abstract="false" name="CashReceivedByHoneywell" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_IncomeFromContinuingOperationsBeforeTaxReclassificationOutOfAoci" abstract="false" name="IncomeFromContinuingOperationsBeforeTaxReclassificationOutOfAoci" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LossContingencies5Table" abstract="true" name="LossContingencies5Table" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_AOCILineItems" abstract="true" name="AOCILineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfShareBasedCompensationIncomeStatementImpactFromStockOptionsTableTextBlock" abstract="false" name="ScheduleOfShareBasedCompensationIncomeStatementImpactFromStockOptionsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_ScheduleOfAccrualForEnvironmentalLossContingenciesRollForwardTableTextBlock" abstract="false" name="ScheduleOfAccrualForEnvironmentalLossContingenciesRollForwardTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanBenefitsPaidChangeInProjectedBenefitObligation" abstract="false" name="DefinedBenefitPlanBenefitsPaidChangeInProjectedBenefitObligation" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_NARCOAndBendixAsbestosRelatedLossContingencyLiabilityMember" abstract="true" name="NARCOAndBendixAsbestosRelatedLossContingencyLiabilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanFairValueAssetsByMeasurementTable" abstract="true" name="DefinedBenefitPlanFairValueAssetsByMeasurementTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes570Due2037Member" abstract="true" name="Notes570Due2037Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GarrettIndemnificationAndReimbursementAgreementAxis" abstract="true" name="GarrettIndemnificationAndReimbursementAgreementAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfBendixLossContingenciesDiseaseDistributionOfUnresolvedLitigationClaimsTableTextBlock" abstract="false" name="ScheduleOfBendixLossContingenciesDiseaseDistributionOfUnresolvedLitigationClaimsTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_PerformanceMaterialsAndTechnologiesMember" abstract="true" name="PerformanceMaterialsAndTechnologiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_InterestAndOtherFinancialChargesMember" abstract="true" name="InterestAndOtherFinancialChargesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PretaxImpactOfTotalNetRepositioningAndOtherChargesBySegmentLineItems" abstract="true" name="PretaxImpactOfTotalNetRepositioningAndOtherChargesBySegmentLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherLiabilitiesCurrentTablesAbstract" abstract="true" name="OtherLiabilitiesCurrentTablesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfInsuranceRecoveriesForAsbestosLossContingenciesRollForwardTableTextBlock" abstract="false" name="ScheduleOfInsuranceRecoveriesForAsbestosLossContingenciesRollForwardTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_ReimbursementReceivablesCharge" abstract="false" name="ReimbursementReceivablesCharge" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_WithoutImpactOfMedicareSubsidyMember" abstract="true" name="WithoutImpactOfMedicareSubsidyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CapitalStockParagraphDetailsAbstract" abstract="true" name="CapitalStockParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_TheConfirmedPlanMember" abstract="true" name="TheConfirmedPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SegmentReportingSegmentProfitLoss" abstract="false" name="SegmentReportingSegmentProfitLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ReclassificationAdjustmentFromAociPensionAndOtherPostretirementBenefitPlansMember" abstract="true" name="ReclassificationAdjustmentFromAociPensionAndOtherPostretirementBenefitPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_April2019Member" abstract="true" name="April2019Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_RestructuringReserveAccrualAdjustmentsMember" abstract="true" name="RestructuringReserveAccrualAdjustmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PaymentOverTimeMember" abstract="true" name="PaymentOverTimeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NotesMember" abstract="true" name="NotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GoodwillAndIntangibleAssetsNetDetailsAbstract" abstract="true" name="GoodwillAndIntangibleAssetsNetDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_StockOptionsNumberOfOptionsAbstract" abstract="true" name="StockOptionsNumberOfOptionsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherIncomeAndExpensesLineItems" abstract="true" name="OtherIncomeAndExpensesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ResolutionValuesofMalignantClaims1" abstract="false" name="ResolutionValuesofMalignantClaims1" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="srt-types:perUnitItemType"/>
+  <xs:element id="hon_ForeignPlansExcludedFromPostretirementBenefitObligations" abstract="false" name="ForeignPlansExcludedFromPostretirementBenefitObligations" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanPlansWithBenefitObligationsInExcessOfPlanAssetsParagraphDetailsLineItems" abstract="true" name="DefinedBenefitPlanPlansWithBenefitObligationsInExcessOfPlanAssetsParagraphDetailsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IncomeTaxExaminationParagraphDetailsAbstract" abstract="true" name="IncomeTaxExaminationParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes425Due2021Member" abstract="true" name="Notes425Due2021Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_EffectiveIncomeTaxRateReconciliationRepatriationForeignEarningsTaxCutActOf2017" abstract="false" name="EffectiveIncomeTaxRateReconciliationRepatriationForeignEarningsTaxCutActOf2017" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentInsuranceContractsMember" abstract="true" name="FixedIncomeInvestmentInsuranceContractsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ContractWithCustomerAssetsAndLiabilitiesNetChange" abstract="false" name="ContractWithCustomerAssetsAndLiabilitiesNetChange" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DerivativeInstrumentsGainLossRecognizedInAOCITableTextBlock" abstract="false" name="DerivativeInstrumentsGainLossRecognizedInAOCITableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_OtherAssetsWithDeterminableLivesLineItems" abstract="true" name="OtherAssetsWithDeterminableLivesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ExercisePriceRange65008999Member" abstract="true" name="ExercisePriceRange65008999Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DeferredTaxAssetsTaxDeferredExpenseAsbestosAndEnvironmental" abstract="false" name="DeferredTaxAssetsTaxDeferredExpenseAsbestosAndEnvironmental" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_LossContingencyIncreaseDecreaseOfExpectedResolutionValuesForPendingClaims" abstract="false" name="LossContingencyIncreaseDecreaseOfExpectedResolutionValuesForPendingClaims" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_NetInvestmentCrossCurrencySwapMember" abstract="true" name="NetInvestmentCrossCurrencySwapMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ScheduleOfBendixLossContingenciesAverageLitigationClaimValuesTableTextBlock" abstract="false" name="ScheduleOfBendixLossContingenciesAverageLitigationClaimValuesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_Effectiveincometaxratereconciliationdeductionsemployeesharebasedpayments" abstract="false" name="Effectiveincometaxratereconciliationdeductionsemployeesharebasedpayments" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_FairValueInputsLevel1AndLevel2Member" abstract="true" name="FairValueInputsLevel1AndLevel2Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_HoneywellInternationalMember" abstract="true" name="HoneywellInternationalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TotalPlanAssetsExcludingNavAssetsMember" abstract="true" name="TotalPlanAssetsExcludingNavAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ServicesMember" abstract="true" name="ServicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FiniteAndIndefiniteOtherIntangibleAssetsAbstract" abstract="true" name="FiniteAndIndefiniteOtherIntangibleAssetsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentMortgageAssetBackedSecuritiesMember" abstract="true" name="FixedIncomeInvestmentMortgageAssetBackedSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_The15BillionSecond364DayCreditAgreementMember" abstract="true" name="The15BillionSecond364DayCreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Notes2.30Due2024Member" abstract="true" name="Notes2.30Due2024Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TaxExpenseParagraphDetailsAbstract" abstract="true" name="TaxExpenseParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_AsbestosRelatedLiabilitiesInsuranceRecoveriesRollForward" abstract="true" name="AsbestosRelatedLiabilitiesInsuranceRecoveriesRollForward" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_GeographicAreasFinancialDataDisclosureTextBlock" abstract="false" name="GeographicAreasFinancialDataDisclosureTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_LossContingencyIndemnificationAgreementsDisclosureLineItems" abstract="true" name="LossContingencyIndemnificationAgreementsDisclosureLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_LossContingencyInsuranceReceiptsForAsbestosRelatedLiabilities" abstract="false" name="LossContingencyInsuranceReceiptsForAsbestosRelatedLiabilities" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_Euro00TermLoanDue2024Member" abstract="true" name="Euro00TermLoanDue2024Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NetRepositioningAndOtherChargesLineItems" abstract="true" name="NetRepositioningAndOtherChargesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ResideoMember" abstract="true" name="ResideoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SecondPartialRedemptionMember" abstract="true" name="SecondPartialRedemptionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsWeightedAverageGrantDateFairValueAbstract" abstract="true" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsWeightedAverageGrantDateFairValueAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_TermLoanDue2022Member" abstract="true" name="TermLoanDue2022Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FirstPartialRedemptionMember" abstract="true" name="FirstPartialRedemptionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CambridgeQuantumComputingMember" abstract="true" name="CambridgeQuantumComputingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SignificantAccountingPoliciesOtherDetailsAbstract" abstract="true" name="SignificantAccountingPoliciesOtherDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_EffectiveIncomeTaxRateReconciliationReservesForTaxContingencies" abstract="false" name="EffectiveIncomeTaxRateReconciliationReservesForTaxContingencies" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_PropertyPlantAndEquipmentDetailsLineItems" abstract="true" name="PropertyPlantAndEquipmentDetailsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes215Due2022Member" abstract="true" name="Notes215Due2022Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanSalesAndSettlements" abstract="false" name="DefinedBenefitPlanSalesAndSettlements" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_PetrobrasMember" abstract="true" name="PetrobrasMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ReimbursementReceivablesPolicyTextBlock" abstract="false" name="ReimbursementReceivablesPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_ControllingInterestOwnershipPercentageByParent" abstract="false" name="ControllingInterestOwnershipPercentageByParent" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_PropertyPlantAndEquipmentDetailsAbstract" abstract="true" name="PropertyPlantAndEquipmentDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes195Due2030Member" abstract="true" name="Notes195Due2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GarrettIndemnificationAndTaxMattersAgreementMember" abstract="true" name="GarrettIndemnificationAndTaxMattersAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlansWithObligationsInExcessOfPlanAssetsTable" abstract="true" name="DefinedBenefitPlansWithObligationsInExcessOfPlanAssetsTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_MedicareWithAndWithoutSubsidyAxis" abstract="true" name="MedicareWithAndWithoutSubsidyAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_SafetyAndRetailMember" abstract="true" name="SafetyAndRetailMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_IncomeTax2DetailsAbstract" abstract="true" name="IncomeTax2DetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RestructuringReserveDivestitures" abstract="false" name="RestructuringReserveDivestitures" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_StatementEquityComponentsAxis2Axis" abstract="true" name="StatementEquityComponentsAxis2Axis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherIncomeAndExpensesTable" abstract="true" name="OtherIncomeAndExpensesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OutstandingUnvestedOptions" abstract="false" name="OutstandingUnvestedOptions" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="hon_UsCompaniesCommonStocksMember" abstract="true" name="UsCompaniesCommonStocksMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CapitalStockAbstract" abstract="true" name="CapitalStockAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_GoodwillAndOtherIntangibleAssetsNetTablesAbstract" abstract="true" name="GoodwillAndOtherIntangibleAssetsNetTablesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RevenueFromContractWithCustomerPercentage" abstract="false" name="RevenueFromContractWithCustomerPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_NetInvestmentEuroDenominatedLongtermDebtMember" abstract="true" name="NetInvestmentEuroDenominatedLongtermDebtMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ScheduleOfAccrualForAsbestosLossContingenciesRollForwardTableTextBlock" abstract="false" name="ScheduleOfAccrualForAsbestosLossContingenciesRollForwardTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_GarrettMinimumEBITDA" abstract="false" name="GarrettMinimumEBITDA" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_EarningsPerShareTablesAbstract" abstract="true" name="EarningsPerShareTablesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ExportSalesIncludedInNetSalesOfUnitedStates" abstract="false" name="ExportSalesIncludedInNetSalesOfUnitedStates" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_NavAssetsRealEstateFundsMember" abstract="true" name="NavAssetsRealEstateFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_IndefiniteMember" abstract="true" name="IndefiniteMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_IndustrialDevelopmentBond" abstract="false" name="IndustrialDevelopmentBond" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_OtherIncludingFinanceLeasesAndDebtIssuanceCosts82WeightedAverageMaturingAtVariousDatesThrough2026Member" abstract="true" name="OtherIncludingFinanceLeasesAndDebtIssuanceCosts82WeightedAverageMaturingAtVariousDatesThrough2026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_YearOneAfterEffectiveDateOfPlanMember" abstract="true" name="YearOneAfterEffectiveDateOfPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherOperatingAndNonoperatingExpense" abstract="false" name="OtherOperatingAndNonoperatingExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_BuildingProductsMember" abstract="true" name="BuildingProductsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_BendixAsbestosLossContingencyLiabilityMember" abstract="true" name="BendixAsbestosLossContingencyLiabilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SupplementalCashFlowInformationCommonStockContributedToSavingsPlans" abstract="false" name="SupplementalCashFlowInformationCommonStockContributedToSavingsPlans" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanBenefitObligationDomain" abstract="true" name="DefinedBenefitPlanBenefitObligationDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_EuroNotes225Due2028Member" abstract="true" name="EuroNotes225Due2028Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NetChangeInEffectiveTaxRateFromPriorPeriod" abstract="false" name="NetChangeInEffectiveTaxRateFromPriorPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_WarehouseAndWorkflowSolutionsMember" abstract="true" name="WarehouseAndWorkflowSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ShareBasedCompensationArrangementByShareBasedPaymentStockOptionsLineItems" abstract="true" name="ShareBasedCompensationArrangementByShareBasedPaymentStockOptionsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_ScheduleOfAccrualForAsbestosLossContingenciesBalanceSheetClassificationTableTextBlock" abstract="false" name="ScheduleOfAccrualForAsbestosLossContingenciesBalanceSheetClassificationTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_NetRepositioningAndOtherChargesParagraphDetailsAbstract" abstract="true" name="NetRepositioningAndOtherChargesParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes270Due2029Member" abstract="true" name="Notes270Due2029Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DateOfIssuanceAxis" abstract="true" name="DateOfIssuanceAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RedemptionAmendmentsAxis" abstract="true" name="RedemptionAmendmentsAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_TaxYear2041Member" abstract="true" name="TaxYear2041Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GeographicAreasLineItems" abstract="true" name="GeographicAreasLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Euro75TermLoanDue2032Member" abstract="true" name="Euro75TermLoanDue2032Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TypeOfContingencyAxis" abstract="true" name="TypeOfContingencyAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_CashPaidForAmountsIncludedInTheMeasurementOfLeaseLiabilitiesAbstract" abstract="true" name="CashPaidForAmountsIncludedInTheMeasurementOfLeaseLiabilitiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_LossContingencyClaimsLineItems" abstract="true" name="LossContingencyClaimsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IncomeFromContinuingOperationsBeforeTaxesAbstract" abstract="true" name="IncomeFromContinuingOperationsBeforeTaxesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DateOfIssuanceDomain" abstract="true" name="DateOfIssuanceDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentInsuranceBuyInContractsMember" abstract="true" name="FixedIncomeInvestmentInsuranceBuyInContractsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanContributionsByEmployerOfMarketableSecurities" abstract="false" name="DefinedBenefitPlanContributionsByEmployerOfMarketableSecurities" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_IncomeStatementImpactFromRsusAbstract" abstract="true" name="IncomeStatementImpactFromRsusAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_InitialPaymentMember" abstract="true" name="InitialPaymentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_PensionAndOtherPostretirementBenefits4DetailsAbstract" abstract="true" name="PensionAndOtherPostretirementBenefits4DetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DefinedBenefitPensionPlanRealizedGainsLossesDuringPeriod" abstract="false" name="DefinedBenefitPensionPlanRealizedGainsLossesDuringPeriod" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_EarningsPerShareParagraphDetailsAbstract" abstract="true" name="EarningsPerShareParagraphDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_StockIssuedDuringPeriodValuesForEmployeeSavingsAndOptionPlans" abstract="false" name="StockIssuedDuringPeriodValuesForEmployeeSavingsAndOptionPlans" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_SettlementAgreementMember" abstract="true" name="SettlementAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_StockOptionLineItems" abstract="true" name="StockOptionLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_RevenueRemainingPerformanceObligationExpectedTimingOfSatisfactionAxis" abstract="true" name="RevenueRemainingPerformanceObligationExpectedTimingOfSatisfactionAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_PensionNotionalAmount" abstract="false" name="PensionNotionalAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ScheduleOfStockBasedCompensationPlansAxis" abstract="true" name="ScheduleOfStockBasedCompensationPlansAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherIncomeExpenseExcludingEquityOfAffiliatedCompanies" abstract="false" name="OtherIncomeExpenseExcludingEquityOfAffiliatedCompanies" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DerivativeInstrumentGainLossAbstract" abstract="true" name="DerivativeInstrumentGainLossAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_SafetyAndProductivitySolutionsMember" abstract="true" name="SafetyAndProductivitySolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_TangibleAndIntangibleAssetImpairmentMember" abstract="true" name="TangibleAndIntangibleAssetImpairmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_EquityComponent2Domain" abstract="true" name="EquityComponent2Domain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GreaterThanOneYearMember" abstract="true" name="GreaterThanOneYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_GeographicAreasFinancialDataAbstract" abstract="true" name="GeographicAreasFinancialDataAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DefenseServicesMember" abstract="true" name="DefenseServicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ExpectedVestedOptions" abstract="false" name="ExpectedVestedOptions" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="hon_ExercisePriceRange90009999Member" abstract="true" name="ExercisePriceRange90009999Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_FinancialStatementImpactAbstractFromStockOptionsExercisedAbstract" abstract="true" name="FinancialStatementImpactAbstractFromStockOptionsExercisedAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_StockBasedCompensationPlansDomain" abstract="true" name="StockBasedCompensationPlansDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ChangesInAccumulatedOtherComprehensiveIncomeByComponentTable" abstract="true" name="ChangesInAccumulatedOtherComprehensiveIncomeByComponentTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_GoodwillAcquisitionsAndDivestitures" abstract="false" name="GoodwillAcquisitionsAndDivestitures" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_EmployeeServiceShareBasedCompensationTaxBenefitRealizedFromExerciseOfStockOptions1" abstract="false" name="EmployeeServiceShareBasedCompensationTaxBenefitRealizedFromExerciseOfStockOptions1" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_TimingOfPaymentsUnderTheConfirmedPlanDomain" abstract="true" name="TimingOfPaymentsUnderTheConfirmedPlanDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_AmortizationOfPensionAndOpebAxis" abstract="true" name="AmortizationOfPensionAndOpebAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_NetOfMedicareSubsidyMember" abstract="true" name="NetOfMedicareSubsidyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Notes175Due2031Member" abstract="true" name="Notes175Due2031Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_NoncontrollingInterestIncreaseDecreaseFromAcquistionsDivestituresAndOtherTransactions" abstract="false" name="NoncontrollingInterestIncreaseDecreaseFromAcquistionsDivestituresAndOtherTransactions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_SegmentFinancialDataDetailsAbstract" abstract="true" name="SegmentFinancialDataDetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanAssumedHealthCareCostTrendRatesTableTextBlock" abstract="false" name="DefinedBenefitPlanAssumedHealthCareCostTrendRatesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_BusinessDomain" abstract="true" name="BusinessDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DivestitureAxis" abstract="true" name="DivestitureAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_FinanceLeaseRightOfUseAssetPlantPropertyAndEquipmentGross" abstract="false" name="FinanceLeaseRightOfUseAssetPlantPropertyAndEquipmentGross" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_AnnualTrustCap" abstract="false" name="AnnualTrustCap" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_CostsAndOperatingAndNonoperatingExpenses" abstract="false" name="CostsAndOperatingAndNonoperatingExpenses" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_PretaxDistributionOfTotaINetRepositioningAndOtherChargesByIncomeStatementClassificationTableTextBlock" abstract="false" name="PretaxDistributionOfTotaINetRepositioningAndOtherChargesByIncomeStatementClassificationTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_AccumulatedOtherComprehensiveIncomeLossAbstract" abstract="true" name="AccumulatedOtherComprehensiveIncomeLossAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_BusinessAxis" abstract="true" name="BusinessAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_PretaxImpactOfTotalNetRepositioningAndOtherChargesBySegmentTableTextBlock" abstract="false" name="PretaxImpactOfTotalNetRepositioningAndOtherChargesBySegmentTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_AdvancedSensingTechnologiesMember" abstract="true" name="AdvancedSensingTechnologiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_InternationalCommonStocksMember" abstract="true" name="InternationalCommonStocksMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SpartaSystemsMember" abstract="true" name="SpartaSystemsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_IncomeTaxExaminationUnrecognizedTaxBenefitsFromExamination" abstract="false" name="IncomeTaxExaminationUnrecognizedTaxBenefitsFromExamination" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ForeignEffectiveIncomeTaxRate" abstract="false" name="ForeignEffectiveIncomeTaxRate" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="hon_EuroNotes65Due2020Member" abstract="true" name="EuroNotes65Due2020Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_LossContingencyDiseaseDistributionOfUnresolvedClaimsAbstract" abstract="true" name="LossContingencyDiseaseDistributionOfUnresolvedClaimsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_OtherOperatingAndNonoperatingIncomeExpense" abstract="false" name="OtherOperatingAndNonoperatingIncomeExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_TimingOfSatisfactionDomain" abstract="true" name="TimingOfSatisfactionDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherPostretirementBenefitsMember" abstract="true" name="OtherPostretirementBenefitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SharebasedCompensationArrangementBySharebasedPaymentAwardFairValueOfOptionsVestedInPeriod" abstract="false" name="SharebasedCompensationArrangementBySharebasedPaymentAwardFairValueOfOptionsVestedInPeriod" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_DefinedBenefitPensionPlansAndDefinedBenefitPostretirementPlansDisclosureLineItems" abstract="true" name="DefinedBenefitPensionPlansAndDefinedBenefitPostretirementPlansDisclosureLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_Notes3812Due2047Member" abstract="true" name="Notes3812Due2047Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SharebasedCompensationSharesAuthorizedUnderStockOptionPlansExercisePriceRangeOutstandingOptionsWeightedAverageExercisePriceBeginningBalanceCurrentYear" abstract="false" name="SharebasedCompensationSharesAuthorizedUnderStockOptionPlansExercisePriceRangeOutstandingOptionsWeightedAverageExercisePriceBeginningBalanceCurrentYear" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:decimalItemType"/>
+  <xs:element id="hon_TermLoanAgreementMember" abstract="true" name="TermLoanAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DefinedBenefitPlanSettlementAndCurtailmentsPlanAssets" abstract="false" name="DefinedBenefitPlanSettlementAndCurtailmentsPlanAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_GoodwillAndOtherIntangibleAssetsNetAbstract" abstract="true" name="GoodwillAndOtherIntangibleAssetsNetAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_IndemnificationAndReimbursementAgreementMinimumAmount" abstract="false" name="IndemnificationAndReimbursementAgreementMinimumAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ScheduleOfShareBasedCompensationFinancialStatementImpactFromStockOptionsExercisedTableTextBlock" abstract="false" name="ScheduleOfShareBasedCompensationFinancialStatementImpactFromStockOptionsExercisedTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_FixedIncomeInvestmentsGovernmentSecuritiesMember" abstract="true" name="FixedIncomeInvestmentsGovernmentSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ValuationAllowanceIncreaseDecreaseToTaxExpense" abstract="false" name="ValuationAllowanceIncreaseDecreaseToTaxExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ScheduleOfAccrualForEnvironmentalLossContingenciesBalanceSheetClassificationTableTextBlock" abstract="false" name="ScheduleOfAccrualForEnvironmentalLossContingenciesBalanceSheetClassificationTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_FinanceLeaseRightOfUseAssetAccumulatedDepreciation" abstract="false" name="FinanceLeaseRightOfUseAssetAccumulatedDepreciation" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_ProductsMember" abstract="true" name="ProductsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ProductivitySolutionsAndServicesMember" abstract="true" name="ProductivitySolutionsAndServicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_RealEstatePropertiesMember" abstract="true" name="RealEstatePropertiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_Notes250Due2026Member" abstract="true" name="Notes250Due2026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ResolutionValuesOfNonMalignantClaims1" abstract="false" name="ResolutionValuesOfNonMalignantClaims1" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="srt-types:perUnitItemType"/>
+  <xs:element id="hon_HoneywellProcessSolutionsMember" abstract="true" name="HoneywellProcessSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_RedemptionAmendmentsDomain" abstract="true" name="RedemptionAmendmentsDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ProfitLossReclassificationsOutOfAoci" abstract="false" name="ProfitLossReclassificationsOutOfAoci" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_Notes5375Due2041Member" abstract="true" name="Notes5375Due2041Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_OtherOperatingAndNonoperatingIncome" abstract="false" name="OtherOperatingAndNonoperatingIncome" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_NetRepositioningAndOtherChargesByIncomeStatementClassificationLineItems" abstract="true" name="NetRepositioningAndOtherChargesByIncomeStatementClassificationLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_AuthorizedAmountOfCommonStockValueOfShareRepurchaseProgram" abstract="false" name="AuthorizedAmountOfCommonStockValueOfShareRepurchaseProgram" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_GarrettBankruptcyAxis" abstract="true" name="GarrettBankruptcyAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DeferredTaxLiabilitiesCompensationAndBenefitsPensions" abstract="false" name="DeferredTaxLiabilitiesCompensationAndBenefitsPensions" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_TaxYear2040Member" abstract="true" name="TaxYear2040Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_AsbestosRelatedContingenciesAndInsuranceRecoveriesPolicyPolicyTextBlock" abstract="false" name="AsbestosRelatedContingenciesAndInsuranceRecoveriesPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="hon_OtherComprehensiveIncomeDefinedBenefitPlansEffectOfForeignCurrencyTranslationOnPlanAssetsAndNetPeriodicBenefitCostBeforeTax" abstract="false" name="OtherComprehensiveIncomeDefinedBenefitPlansEffectOfForeignCurrencyTranslationOnPlanAssetsAndNetPeriodicBenefitCostBeforeTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_HoneywellCommonStockMember" abstract="true" name="HoneywellCommonStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_CommitmentsAndContingencies7DetailsAbstract" abstract="true" name="CommitmentsAndContingencies7DetailsAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_DerivativeInstrumentsAndHedgingActivityParagraghAbstract" abstract="true" name="DerivativeInstrumentsAndHedgingActivityParagraghAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="hon_AsbestosRelatedLitigationChargesNetOfInsurance" abstract="false" name="AsbestosRelatedLitigationChargesNetOfInsurance" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_AerospaceMember" abstract="true" name="AerospaceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_DivestitureDomain" abstract="true" name="DivestitureDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_ExpenseRelatedToUOPMatters" abstract="false" name="ExpenseRelatedToUOPMatters" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="hon_Notes335Due2023Member" abstract="true" name="Notes335Due2023Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="hon_SpinoffAbstract" abstract="true" name="SpinoffAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+</xs:schema>

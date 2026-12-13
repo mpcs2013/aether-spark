@@ -1,0 +1,90 @@
+{
+  "case": "c04-revlon-not-filer",
+  "why": "Revlon names Revlon Consumer Products, which the SEC's header does not list: its member stays a dimension of the parent's facts (the owner's choice of 2026-12-06).",
+  "accession_no": "0000887921-21-000003",
+  "cik": 887921,
+  "form": "10-K",
+  "known_at": "2021-03-11T12:49:42Z",
+  "filed_date": "2021-03-11",
+  "filers": [
+    887921
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "rev-20201231.htm",
+      "kind": "primary",
+      "size": 6268202,
+      "sha256": "252a75cd8dc47d56e07e0d0c9a59cbc8b2aa66d317de0de14b11060ac62a5440"
+    },
+    {
+      "name": "rev-20201231_htm.xml",
+      "kind": "instance",
+      "size": 6318334,
+      "sha256": "9e9096b559e1044cbcd71e9652c77e0a22587b1d9a3679810a6f5b588fc37ab2"
+    },
+    {
+      "name": "rev-20201231.xsd",
+      "kind": "schema",
+      "size": 135817,
+      "sha256": "cae3dc560023edb96ee114136f1c568cf7d671c90b730d94145f1cfc06bcf22d"
+    },
+    {
+      "name": "rev-20201231_cal.xml",
+      "kind": "linkbase",
+      "size": 187629,
+      "sha256": "1295377c1a1c0d5487ed0b71fa8d74796343581bfab2101a5ab153eaa7e70d27"
+    },
+    {
+      "name": "rev-20201231_def.xml",
+      "kind": "linkbase",
+      "size": 1131220,
+      "sha256": "375649f6baf57763565bdc79fad9bc002b0f134270820f567e61a8b262158b4d"
+    },
+    {
+      "name": "rev-20201231_lab.xml",
+      "kind": "linkbase",
+      "size": 1419959,
+      "sha256": "ce58fbbd878817eefc8c5e9486f27fea8becfbbd23cbac6e5bd515d84e63d998"
+    },
+    {
+      "name": "rev-20201231_pre.xml",
+      "kind": "linkbase",
+      "size": 1306511,
+      "sha256": "4f1af7685563a25c2a4154ed85f4050b79027f26e8e662b643efea3627b23403"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "rev-20201231.xsd",
+      "size": 134637,
+      "sha256": "0d3399de546cefdb9f093a3f3363e2631154151f2cf56bdae9ff1fd22a83e032"
+    },
+    {
+      "name": "rev-20201231_htm.xml",
+      "size": 8563,
+      "sha256": "af641daf0cf4d67ae6897e3298352aaeace7fa540e51c664e09a57dc8c7d2418"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (13 of 13)",
+      "axis:dei:LegalEntityAxis (40 of 1312)"
+    ],
+    "linkbases_removed": [
+      "rev-20201231_lab.xml",
+      "rev-20201231_cal.xml",
+      "rev-20201231_def.xml",
+      "rev-20201231_pre.xml"
+    ],
+    "dei_text_dropped": 0,
+    "facts_kept": 53,
+    "facts_total": 3294,
+    "contexts_kept": 5,
+    "contexts_total": 937,
+    "units_kept": 2,
+    "units_total": 12,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}
