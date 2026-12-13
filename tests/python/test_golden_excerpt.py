@@ -591,6 +591,20 @@ def test_dei_facts_are_recognised_by_their_namespace_not_their_prefix(tmp_path: 
     assert "Planted" not in names and "DocumentType" in names
 
 
+@pytest.mark.parametrize("version", ["2025", "2021q4", "2019-01-31", "2014-01-31"])
+def test_every_dei_namespace_form_keeps_the_facts_the_pipeline_reads(
+    tmp_path: Path, version: str
+) -> None:
+    # The first golden run (5c1b) found eight excerpts of dated-namespace filings without their
+    # fiscal year: the pattern knew years and quarters only
+    dated = INSTANCE.replace(
+        'xmlns:dei="http://xbrl.sec.gov/dei/2025"', f'xmlns:dei="http://xbrl.sec.gov/dei/{version}"'
+    )
+    case = _excerpt_of(tmp_path, dated, [{"kind": "anchors"}])
+    names = {n for n, _ in _facts(case / "ex-20251231_htm.xml")}
+    assert {"DocumentFiscalYearFocus", "DocumentFiscalPeriodFocus", "DocumentType"} <= names
+
+
 def test_a_long_dei_fact_is_refused(tmp_path: Path) -> None:
     long = INSTANCE.replace(">10-K</dei:DocumentType>", ">" + "x" * 2001 + "</dei:DocumentType>")
     with pytest.raises(tool.Refused, match="dei fact longer"):

@@ -62,8 +62,8 @@
     },
     {
       "name": "dupont1q2033120_htm.xml",
-      "size": 2765,
-      "sha256": "e2a5e9bc1e89764fa61bef4bcb686f121be45aa830bee65f20d9987e29226be8"
+      "size": 3479,
+      "sha256": "8cfa2c559680358e332225e2d1d290ca97bdea3bc8472c26d399f5f98a2614da"
     }
   ],
   "cut": {
@@ -77,12 +77,12 @@
       "dd-20200331_lab.xml",
       "dd-20200331_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 10,
+    "dei_text_dropped": 27,
+    "facts_kept": 15,
     "facts_total": 1203,
-    "contexts_kept": 3,
+    "contexts_kept": 4,
     "contexts_total": 317,
-    "units_kept": 1,
+    "units_kept": 2,
     "units_total": 6,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

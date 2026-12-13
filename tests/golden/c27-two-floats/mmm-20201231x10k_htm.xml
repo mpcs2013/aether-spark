@@ -11,10 +11,24 @@
             <identifier scheme="http://www.sec.gov/CIK">0000066740</identifier>
         </entity>
         <period>
+            <instant>2021-01-31</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000066740</identifier>
+        </entity>
+        <period>
+            <instant>2020-06-30</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000066740</identifier>
+        </entity>
+        <period>
             <startDate>2020-10-01</startDate>
             <endDate>2020-12-31</endDate>
         </period>
-    </context><context id="c3">
+    </context><context id="c5">
         <entity>
             <identifier scheme="http://www.sec.gov/CIK">0000066740</identifier>
         </entity>
@@ -24,4 +38,6 @@
         </period>
     </context><unit id="u1">
         <measure>iso4217:USD</measure>
-    </unit><us-gaap:Revenues contextRef="c3" decimals="-6" unitRef="u1">32184000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c3" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:NetIncomeLoss contextRef="c3" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c3" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c3" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Revenues contextRef="c3" decimals="-6" unitRef="u1">32184000000</us-gaap:Revenues><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:Assets><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-6" unitRef="u1">8583000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c3" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:NetIncomeLoss contextRef="c2" decimals="-6" unitRef="u1">1389000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c3" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss></xbrl>
+    </unit><unit id="u2">
+        <measure>shares</measure>
+    </unit><dei:DocumentFiscalYearFocus contextRef="c5">2020</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c5">FY</dei:DocumentFiscalPeriodFocus><dei:EntityCentralIndexKey contextRef="c5">0000066740</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c5">10-K</dei:DocumentType><dei:EntityPublicFloat contextRef="c2" decimals="-8" unitRef="u1">101700000000</dei:EntityPublicFloat><dei:EntityPublicFloat contextRef="c3" decimals="-8" unitRef="u1">89900000000</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c2" decimals="-5" unitRef="u2">579100000</dei:EntityCommonStockSharesOutstanding><us-gaap:Revenues contextRef="c5" decimals="-6" unitRef="u1">32184000000</us-gaap:Revenues><us-gaap:NetIncomeLoss contextRef="c5" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:NetIncomeLoss contextRef="c5" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c5" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c5" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Revenues contextRef="c5" decimals="-6" unitRef="u1">32184000000</us-gaap:Revenues><us-gaap:Assets contextRef="c1" decimals="-6" unitRef="u1">47344000000</us-gaap:Assets><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c4" decimals="-6" unitRef="u1">8583000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c5" decimals="-6" unitRef="u1">32184000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:NetIncomeLoss contextRef="c4" decimals="-6" unitRef="u1">1389000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c5" decimals="-6" unitRef="u1">5384000000</us-gaap:NetIncomeLoss></xbrl>

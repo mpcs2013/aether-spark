@@ -1,0 +1,12 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1755672,dei:EntityCommonStockSharesOutstanding,xbrli:shares,667323000,0,2026-11-05,2026-11-05,,2026,Q3,not in the statement tables (cover page)
+30554,dei:EntityCommonStockSharesOutstanding,xbrli:shares,200,0,2026-11-05,2026-11-05,,2026,Q3,not in the statement tables (cover page; EIDP's shares)
+1755672,us-gaap:Assets,iso4217:USD,43031000000,-6,2026-09-30,2026-09-30,,2026,Q3,t16 Corteva balance sheet: Total Assets / September 30 2026 (43031 in millions)
+1755672,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,3932000000,-6,2026-09-30,2026-09-30,,2026,Q3,t16 Corteva balance sheet: Cash and cash equivalents / September 30 2026 (3932)
+30554,us-gaap:CommonStockParOrStatedValuePerShare,iso4217:USD/xbrli:shares,0.30,2,2026-09-30,2026-09-30,,2026,Q3,t94 EIDP balance sheet: Common stock caption ($0.30 par value)
+1755672,us-gaap:DebtInstrumentCarryingAmount,iso4217:USD,550000000,-6,2026-09-30,2026-09-30,dei:LegalEntityAxis=ctva:VylorMember;us-gaap:CreditFacilityAxis=ctva:NotesMaturing2031Member;us-gaap:LongtermDebtTypeAxis=us-gaap:SeniorNotesMember,2026,Q3,not in the statement tables (debt note; a legal entity without a CIK stays a dimension)
+1755672,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,43031000000,-6,2026-09-30,2026-09-30,,2026,Q3,t16 Corteva balance sheet: Total Liabilities and Equity / September 30 2026 (43031)
+1755672,us-gaap:NetIncomeLoss,iso4217:USD,-570000000,-6,2026-07-01,2026-09-30,,2026,Q3,t14 income statement: Net income (loss) attributable to Corteva / three months 2026 ((570))
+1755672,us-gaap:NetIncomeLoss,iso4217:USD,1311000000,-6,2026-01-01,2026-09-30,,2026,Q3,t14 income statement: Net income (loss) attributable to Corteva / nine months 2026 (1311)
+1755672,us-gaap:Revenues,iso4217:USD,2458000000,-6,2026-07-01,2026-09-30,,2026,Q3,t14 income statement: Net sales / three months 2026 (2458)
+1755672,us-gaap:Revenues,iso4217:USD,13742000000,-6,2026-01-01,2026-09-30,,2026,Q3,t14 income statement: Net sales / nine months 2026 (13742)

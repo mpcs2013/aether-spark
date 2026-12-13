@@ -57,8 +57,8 @@
   "excerpt_files": [
     {
       "name": "cost-20190901.xml",
-      "size": 12050,
-      "sha256": "fa24b545a9e32945cd6120fc2b2770c376135d5e9a21c39e6e5ba5244fc3bd00"
+      "size": 13141,
+      "sha256": "a555d782089fd2104f882cc0f4fd2d6e0546dc49e84b800b4eb6a514108006f4"
     },
     {
       "name": "cost-20190901.xsd",
@@ -76,12 +76,12 @@
       "cost-20190901_lab.xml",
       "cost-20190901_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 8,
+    "dei_text_dropped": 12,
+    "facts_kept": 14,
     "facts_total": 1031,
-    "contexts_kept": 3,
+    "contexts_kept": 5,
     "contexts_total": 223,
-    "units_kept": 1,
+    "units_kept": 2,
     "units_total": 6,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

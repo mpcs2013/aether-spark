@@ -20,8 +20,24 @@
 			<xbrli:identifier scheme="http://www.sec.gov/CIK">0000909832</xbrli:identifier>
 		</xbrli:entity>
 		<xbrli:period>
+			<xbrli:instant>2019-02-17</xbrli:instant>
+		</xbrli:period>
+	</xbrli:context><xbrli:context id="c4">
+		<xbrli:entity>
+			<xbrli:identifier scheme="http://www.sec.gov/CIK">0000909832</xbrli:identifier>
+		</xbrli:entity>
+		<xbrli:period>
 			<xbrli:instant>2019-09-01</xbrli:instant>
 		</xbrli:period>
+	</xbrli:context><xbrli:context id="c5">
+		<xbrli:entity>
+			<xbrli:identifier scheme="http://www.sec.gov/CIK">0000909832</xbrli:identifier>
+		</xbrli:entity>
+		<xbrli:period>
+			<xbrli:instant>2019-10-03</xbrli:instant>
+		</xbrli:period>
 	</xbrli:context><xbrli:unit id="u1">
+		<xbrli:measure>xbrli:shares</xbrli:measure>
+	</xbrli:unit><xbrli:unit id="u2">
 		<xbrli:measure>iso4217:USD</xbrli:measure>
-	</xbrli:unit><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u1">45400000000</us-gaap:Assets><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-6" unitRef="u1">8384000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c3" decimals="-6" unitRef="u1">45400000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u1">1097000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c2" decimals="-6" unitRef="u1">3659000000</us-gaap:NetIncomeLoss><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u1">47498000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-6" unitRef="u1">152703000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u1">152703000000</us-gaap:Revenues></xbrli:xbrl>
+	</xbrli:unit><dei:DocumentFiscalPeriodFocus contextRef="c2">Q4</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalYearFocus contextRef="c2">2019</dei:DocumentFiscalYearFocus><dei:DocumentType contextRef="c2">10-K</dei:DocumentType><dei:EntityCentralIndexKey contextRef="c2">0000909832</dei:EntityCentralIndexKey><dei:EntityCommonStockSharesOutstanding contextRef="c5" decimals="INF" unitRef="u1">439656950</dei:EntityCommonStockSharesOutstanding><dei:EntityPublicFloat contextRef="c3" decimals="0" unitRef="u2">95005703244</dei:EntityPublicFloat><us-gaap:Assets contextRef="c4" decimals="-6" unitRef="u2">45400000000</us-gaap:Assets><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c4" decimals="-6" unitRef="u2">8384000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c4" decimals="-6" unitRef="u2">45400000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">1097000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c2" decimals="-6" unitRef="u2">3659000000</us-gaap:NetIncomeLoss><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">47498000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c2" decimals="-6" unitRef="u2">152703000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">152703000000</us-gaap:Revenues></xbrli:xbrl>

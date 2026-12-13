@@ -1,0 +1,8 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+773840,dei:EntityCommonStockSharesOutstanding,xbrli:shares,685818771,0,2022-01-28,2022-01-28,,2020,FY,not in the statement tables (cover page; the filing's own fiscal year label 2020 for its 2021 report)
+773840,dei:EntityPublicFloat,iso4217:USD,152800000000,-8,2021-06-30,2021-06-30,,2020,FY,not in the statement tables (cover page)
+773840,us-gaap:Assets,iso4217:USD,64470000000,-6,2021-12-31,2021-12-31,,2020,FY,t46 balance sheet: Total assets / 2021 (64470 in millions)
+773840,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,10959000000,-6,2021-12-31,2021-12-31,,2020,FY,t46 balance sheet: Cash and cash equivalents / 2021 (10959)
+773840,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,64470000000,-6,2021-12-31,2021-12-31,,2020,FY,t46 balance sheet: Total liabilities redeemable noncontrolling interest and shareowners' equity / 2021 (64470)
+773840,us-gaap:NetIncomeLoss,iso4217:USD,5542000000,-6,2021-01-01,2021-12-31,,2020,FY,t44 income statement: Net income attributable to Honeywell / 2021 (5542)
+773840,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,34392000000,-6,2021-01-01,2021-12-31,,2020,FY,t44 income statement: Net sales / 2021 (34392)

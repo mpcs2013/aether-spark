@@ -1,0 +1,10 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1571996,dei:EntityCommonStockSharesOutstanding,xbrli:shares,276744341,INF,2026-03-09,2026-03-09,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassAMember,2026,FY,not in the statement tables (cover page; Class A)
+1571996,dei:EntityCommonStockSharesOutstanding,xbrli:shares,50645975,INF,2026-03-09,2026-03-09,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassBMember,2026,FY,not in the statement tables (cover page; Class B)
+1571996,dei:EntityCommonStockSharesOutstanding,xbrli:shares,318358135,INF,2026-03-09,2026-03-09,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassCMember,2026,FY,not in the statement tables (cover page; Class C)
+1571996,dei:EntityPublicFloat,iso4217:USD,39200000000,-8,2025-08-01,2025-08-01,,2026,FY,not in the statement tables (cover page)
+1571996,us-gaap:Assets,iso4217:USD,101286000000,-6,2026-01-30,2026-01-30,,2026,FY,t27 balance sheet: Total assets / January 30 2026 (101286 in millions)
+1571996,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,11528000000,-6,2026-01-30,2026-01-30,,2026,FY,t27 balance sheet: Cash and cash equivalents / January 30 2026 (11528)
+1571996,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,101286000000,-6,2026-01-30,2026-01-30,,2026,FY,t27 balance sheet: Total liabilities and stockholders' equity / January 30 2026 (101286)
+1571996,us-gaap:NetIncomeLoss,iso4217:USD,5936000000,-6,2025-02-01,2026-01-30,,2026,FY,t28 income statement: Net income / year ended January 30 2026 (5936)
+1571996,us-gaap:Revenues,iso4217:USD,113538000000,-6,2025-02-01,2026-01-30,,2026,FY,t28 income statement: Total net revenue / year ended January 30 2026 (113538)

@@ -1,0 +1,8 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+200406,dei:EntityCommonStockSharesOutstanding,xbrli:shares,2604286303,INF,2023-02-10,2023-02-10,,2022,FY,not in the statement tables (cover page)
+200406,dei:EntityPublicFloat,iso4217:USD,472000000000,-9,2022-07-03,2022-07-03,,2022,FY,not in the statement tables (cover page)
+200406,us-gaap:Assets,iso4217:USD,187378000000,-6,2023-01-01,2023-01-01,,2022,FY,t68 balance sheet: Total assets / 2022 (187378 in millions; year ends January 1 2023)
+200406,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,14127000000,-6,2023-01-01,2023-01-01,,2022,FY,t68 balance sheet: Cash and cash equivalents / 2022 (14127)
+200406,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,187378000000,-6,2023-01-01,2023-01-01,,2022,FY,t68 balance sheet: Total liabilities and shareholders' equity / 2022 (187378)
+200406,us-gaap:NetIncomeLoss,iso4217:USD,17941000000,-6,2022-01-03,2023-01-01,,2022,FY,t77 cash flows: Net earnings / 2022 (17941)
+200406,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,94943000000,-6,2022-01-03,2023-01-01,,2022,FY,not in the statement tables (the statement of earnings is not among the copied tables)

@@ -62,8 +62,8 @@
     },
     {
       "name": "aig-20191231_htm.xml",
-      "size": 20512,
-      "sha256": "b0699b857ff5f357c529202d2ca7fca4354e6192f91110dce172b8eb7fec98c6"
+      "size": 22399,
+      "sha256": "e963ec15fe307422e10917c5d805b77153e977f70ae11540ef099157bee69e92"
     }
   ],
   "cut": {
@@ -77,12 +77,12 @@
       "aig-20191231_def.xml",
       "aig-20191231_lab.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 47,
+    "dei_text_dropped": 42,
+    "facts_kept": 54,
     "facts_total": 11418,
-    "contexts_kept": 33,
+    "contexts_kept": 36,
     "contexts_total": 3128,
-    "units_kept": 1,
+    "units_kept": 3,
     "units_total": 7,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

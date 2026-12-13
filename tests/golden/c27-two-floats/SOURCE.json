@@ -62,8 +62,8 @@
     },
     {
       "name": "mmm-20201231x10k_htm.xml",
-      "size": 3162,
-      "sha256": "51868cc9021b55afd69846e1af5be97992130223a363e85fa4cb60256aa680ab"
+      "size": 4304,
+      "sha256": "27ce60e613c12a769a47ac26c9de924174561c82e8403a0095bf493449396c81"
     }
   ],
   "cut": {
@@ -76,12 +76,12 @@
       "mmm-20201231_def.xml",
       "mmm-20201231_lab.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 13,
+    "dei_text_dropped": 45,
+    "facts_kept": 20,
     "facts_total": 3459,
-    "contexts_kept": 3,
+    "contexts_kept": 5,
     "contexts_total": 1312,
-    "units_kept": 1,
+    "units_kept": 2,
     "units_total": 21,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

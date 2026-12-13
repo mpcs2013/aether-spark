@@ -1,0 +1,13 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1099219,dei:EntityCommonStockSharesOutstanding,xbrli:shares,628442143,INF,2026-10-30,2026-10-30,,2026,Q3,not in the statement tables (cover page)
+1099219,us-gaap:Assets,iso4217:USD,744608000000,-6,2026-09-30,2026-09-30,,2026,Q3,t9 balance sheet: Total assets / September 30 2026 (744608 in millions)
+1099219,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,19786000000,-6,2026-09-30,2026-09-30,,2026,Q3,t9 balance sheet: Cash and cash equivalents principally at estimated fair value / September 30 2026 (19786)
+1099219,us-gaap:DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPosition12MonthsOrLongerNumberOfPositions,xbrli:pure,9850000000,INF,2025-12-31,2025-12-31,,2026,Q3,not in the statement tables (investments note; the filing's value is 1000000 times the 10-K's 9850 for the same date: c19-scale-reference)
+1099219,us-gaap:DebtSecuritiesAvailableForSaleContinuousUnrealizedLossPositionLessThan12MonthsNumberOfPositions,xbrli:pure,5489000000,INF,2025-12-31,2025-12-31,,2026,Q3,not in the statement tables (investments note; the filing's value is 1000000 times the 10-K's 5489 for the same date: c19-scale-reference)
+1099219,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,744608000000,-6,2026-09-30,2026-09-30,,2026,Q3,t9 balance sheet: Total liabilities mezzanine equity and equity / September 30 2026 (744608)
+1099219,us-gaap:NetIncomeLoss,iso4217:USD,2397000000,-6,2026-07-01,2026-09-30,,2026,Q3,t10 income statement: Net income (loss) attributable to MetLife Inc. / three months 2026 (2397)
+1099219,us-gaap:NetIncomeLoss,iso4217:USD,4318000000,-6,2026-01-01,2026-09-30,,2026,Q3,t10 income statement: Net income (loss) attributable to MetLife Inc. / nine months 2026 (4318)
+1099219,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,728000000,-6,2026-07-01,2026-09-30,,2026,Q3,t115 revenue note table: Total revenues related to service contracts from customers / three months 2026 (728)
+1099219,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,2187000000,-6,2026-01-01,2026-09-30,,2026,Q3,t115 revenue note table: Total revenues related to service contracts from customers / nine months 2026 (2187)
+1099219,us-gaap:Revenues,iso4217:USD,20522000000,-6,2026-07-01,2026-09-30,,2026,Q3,t10 income statement: Total revenues / three months 2026 (20522)
+1099219,us-gaap:Revenues,iso4217:USD,58750000000,-6,2026-01-01,2026-09-30,,2026,Q3,t10 income statement: Total revenues / nine months 2026 (58750)

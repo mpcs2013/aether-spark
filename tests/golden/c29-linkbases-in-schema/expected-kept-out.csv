@@ -1,0 +1,2 @@
+rule,cik,concept,unit,period_start,period_end,dimensions,values,more_values,checked_against
+too-precise,789019,dei:EntityListingParValuePerShare,iso4217:USD/xbrli:shares,2025-07-01,2026-06-30,,0.00000625@INF,0,not in the statement tables (cover page: $0.00000625 par value; eight decimal places so kept out)

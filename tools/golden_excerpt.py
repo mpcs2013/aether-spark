@@ -45,7 +45,9 @@ XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 TAXONOMY_HOSTS = frozenset({"xbrl.fasb.org", "xbrl.sec.gov", "www.xbrl.org"})
 PLAIN = re.compile(r"[A-Za-z0-9._-]+")
 ACCESSION = re.compile(r"[0-9]{10}-[0-9]{2}-[0-9]{6}")
-DEI = re.compile(r"http://xbrl\.sec\.gov/dei/\d{4}(q\d)?")
+# dei's namespaces: a year (`dei/2025`), a quarterly release (`dei/2021q4`) or, before 2021, a date
+# (`dei/2019-01-31`); the pipeline reads them all (xbrl.py, DEI)
+DEI = re.compile(r"http://xbrl\.sec\.gov/dei/\d{4}(q\d|-\d{2}-\d{2})?")
 NAMESPACE = re.compile(r"https?://[\x21-\x7e]{1,200}")
 FORM = re.compile(r"[A-Z0-9/-]{1,12}")
 KNOWN_AT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")

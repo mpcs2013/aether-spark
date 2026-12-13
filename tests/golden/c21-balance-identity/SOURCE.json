@@ -57,8 +57,8 @@
   "excerpt_files": [
     {
       "name": "hpe-10312019x10k_htm.xml",
-      "size": 2264,
-      "sha256": "e7e245df51847861c0836742411e7acd5ee17ac90b193c3b99b5a2010f941e43"
+      "size": 3575,
+      "sha256": "c93a123bd427a9debb883ac0fe0f9e910b571a282e3428527197a8a36142a9f1"
     },
     {
       "name": "hpe-20191031.xsd",
@@ -77,12 +77,12 @@
       "hpe-20191031_lab.xml",
       "hpe-20191031_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 8,
+    "dei_text_dropped": 27,
+    "facts_kept": 14,
     "facts_total": 3113,
-    "contexts_kept": 3,
+    "contexts_kept": 6,
     "contexts_total": 913,
-    "units_kept": 1,
+    "units_kept": 2,
     "units_total": 15,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

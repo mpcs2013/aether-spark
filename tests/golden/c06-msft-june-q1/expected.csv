@@ -1,0 +1,7 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+789019,dei:EntityCommonStockSharesOutstanding,xbrli:shares,7426194552,0,2026-10-22,2026-10-22,,2027,Q1,not in the statement tables (cover page)
+789019,us-gaap:Assets,iso4217:USD,779403000000,-6,2026-09-30,2026-09-30,,2027,Q1,t9 balance sheet: Total assets / September 30 2026 (779403 in millions)
+789019,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,20281000000,-6,2026-09-30,2026-09-30,,2027,Q1,t9 balance sheet: Cash and cash equivalents / September 30 2026 (20281)
+789019,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,779403000000,-6,2026-09-30,2026-09-30,,2027,Q1,t9 balance sheet: Total liabilities and stockholders' equity / September 30 2026 (779403)
+789019,us-gaap:NetIncomeLoss,iso4217:USD,36629000000,-6,2026-07-01,2026-09-30,,2027,Q1,t7 income statement: Net income / three months 2026 (36629)
+789019,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,92279000000,-6,2026-07-01,2026-09-30,,2027,Q1,t7 income statement: Total revenue / three months 2026 (92279)

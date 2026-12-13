@@ -62,13 +62,13 @@
     },
     {
       "name": "chk-20201231_htm.xml",
-      "size": 915,
-      "sha256": "ae792c325006137b57539184929b5572aec7595a5982d50c27b5e65ddd551b22"
+      "size": 1872,
+      "sha256": "cdecce9f7a687e776e9402f1942a106095268ab9cbce4adae583d0a313dd5155"
     }
   ],
   "cut": {
     "selectors": [
-      "anchors (1 of 1)"
+      "anchors (0 of 0)"
     ],
     "linkbases_removed": [
       "chk-20201231_lab.xml",
@@ -76,12 +76,12 @@
       "chk-20201231_def.xml",
       "chk-20201231_pre.xml"
     ],
-    "dei_text_dropped": 0,
-    "facts_kept": 1,
+    "dei_text_dropped": 36,
+    "facts_kept": 6,
     "facts_total": 42,
-    "contexts_kept": 1,
+    "contexts_kept": 3,
     "contexts_total": 7,
-    "units_kept": 1,
+    "units_kept": 2,
     "units_total": 2,
     "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
   },

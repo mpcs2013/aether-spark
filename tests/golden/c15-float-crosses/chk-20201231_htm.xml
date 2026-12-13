@@ -6,6 +6,23 @@
         <period>
             <instant>2021-04-23</instant>
         </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000895126</identifier>
+        </entity>
+        <period>
+            <instant>2020-06-30</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000895126</identifier>
+        </entity>
+        <period>
+            <startDate>2020-01-01</startDate>
+            <endDate>2020-12-31</endDate>
+        </period>
     </context><unit id="u1">
         <measure>shares</measure>
-    </unit><dei:EntityCommonStockSharesOutstanding contextRef="c1" decimals="INF" unitRef="u1">97907081</dei:EntityCommonStockSharesOutstanding></xbrl>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:DocumentFiscalYearFocus contextRef="c3">2020</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c3">FY</dei:DocumentFiscalPeriodFocus><dei:EntityCentralIndexKey contextRef="c3">0000895126</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c3">10-K/A</dei:DocumentType><dei:EntityPublicFloat contextRef="c2" decimals="-6" unitRef="u2">48000000</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c1" decimals="INF" unitRef="u1">97907081</dei:EntityCommonStockSharesOutstanding></xbrl>

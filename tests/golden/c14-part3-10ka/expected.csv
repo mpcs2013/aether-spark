@@ -1,0 +1,3 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1065088,dei:EntityCommonStockSharesOutstanding,xbrli:shares,461000000,-6,2025-05-26,2025-05-26,,2024,FY,not in the statement tables (cover page; a Part III 10-K/A has no statements)
+1065088,dei:EntityPublicFloat,iso4217:USD,26462543018,0,2024-06-30,2024-06-30,,2024,FY,not in the statement tables (cover page; a Part III 10-K/A has no statements)
