@@ -61,12 +61,18 @@ excerpt)
         [[ "$name" =~ $PLAIN ]] || { echo "golden-excerpt: not a case name: ${name:0:40}" >&2; exit 2; }
     done
     # The cases that may come back: those asked for, or every case of cases.json (a repository
-    # file, read on the host); a folder the container writes under any other name is ignored
+    # file, read on the host with grep, as not every host has Python: the dev container has none);
+    # a folder the container writes under any other name is ignored
     if [ "$#" -gt 0 ]; then
         wanted=("$@")
     else
-        mapfile -t wanted < <(python3 -I -c 'import json, sys; print("\n".join(json.load(open(sys.argv[1]))["cases"]))' "$repo/tests/golden/cases.json")
+        mapfile -t wanted < <(grep -oE '"c[0-9]{2}-[a-z0-9-]+"[[:space:]]*:[[:space:]]*\{' \
+            "$repo/tests/golden/cases.json" | sed -E 's/^"([^"]+)".*/\1/')
     fi
+    [ "${#wanted[@]}" -gt 0 ] || {
+        echo "golden-excerpt: no case names read from tests/golden/cases.json; nothing was run" >&2
+        exit 2
+    }
     is_wanted() { local w; for w in "${wanted[@]}"; do [ "$w" = "$1" ] && return 0; done; return 1; }
     small() { [ "$(stat -c %s -- "$1")" -le "$2" ]; }
     scratch="$(mktemp -d)"

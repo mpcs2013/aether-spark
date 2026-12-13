@@ -73,6 +73,10 @@ def _run(
     bin_dir.mkdir(exist_ok=True)
     (bin_dir / "docker").write_text(FAKE_DOCKER, encoding="utf-8")
     (bin_dir / "docker").chmod(0o755)
+    # Not every host has Python (the dev container has none; CI, PR #208): the wrapper must not
+    # need it, so here it always fails
+    (bin_dir / "python3").write_text("#!/bin/sh\nexit 127\n", encoding="utf-8")
+    (bin_dir / "python3").chmod(0o755)
     raw = tmp_path / "raw"
     raw.mkdir(exist_ok=True)
     contracts = tmp_path / "contracts.jsonl"
@@ -148,6 +152,14 @@ def test_the_container_gets_the_pipeline_hardening_and_no_network(
         assert flag in joined
     assert any(a.endswith(",dst=/raw,readonly") for a in args)
     assert not any("/run/secrets" in a or "docker.sock" in a for a in args)
+
+
+def test_no_case_names_read_is_refused(repo: Path, tmp_path: Path) -> None:
+    (repo / "tests" / "golden" / "cases.json").write_text('{"cases": {}}', encoding="utf-8")
+    code, out, run_args = _run(repo, tmp_path, "excerpt", "CONTRACTS")
+    assert code == 2
+    assert "no case names read" in out
+    assert run_args == []
 
 
 def test_root_is_refused(repo: Path, tmp_path: Path) -> None:
