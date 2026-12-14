@@ -1,0 +1,2 @@
+rule,cik,accession_no,concept,unit,period_start,period_end,dimensions,value,other_accession_no,other_value,detail,from,until,checked_against
+negative-value,1685040,0001685040-24-000007,us-gaap:Revenues,iso4217:USD,2022-10-01,2022-12-31,,-127000000,,,,2024-02-22 22:01:52.000,,t155 quarterly results 2022 block: Total revenues / December 31 ((127) in millions: the negative revenue)

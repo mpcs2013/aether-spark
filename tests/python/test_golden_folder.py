@@ -39,7 +39,8 @@ XSI = "{http://www.w3.org/2001/XMLSchema-instance}"
 XSD = "{http://www.w3.org/2001/XMLSchema}"
 SCHEMA_REFS = {f"{XSD}{n}" for n in ("import", "include", "redefine", "override")}
 # A case's own records beside its excerpt: its source, and its expected rows (golden_check.py)
-RECORDS = {"SOURCE.json", "expected.csv", "expected-kept-out.csv"}
+# expected-flagged.csv (5c2a): only where a flagged rule (5b) applies, so not every case has one
+RECORDS = {"SOURCE.json", "expected.csv", "expected-kept-out.csv", "expected-flagged.csv"}
 DEI = re.compile(r"http://xbrl\.sec\.gov/dei/.+")
 
 

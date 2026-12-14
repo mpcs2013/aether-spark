@@ -1423,6 +1423,143 @@ pipeline_down() { # the store emptied as it was, so the restart below leaves the
 }
 check "the worker is removed with its test jobs and files" pipeline_down
 
+echo "--- the golden cases in the stack: real filings as real jobs; D1, D2 and the flagged rules on real data (data-plane.md, 5c2a)"
+# The golden excerpts (tests/golden/, 34 filings: c32 has no XBRL, c33 is c19-scale's filing) are
+# queued as the ingester would queue them, with the closure as the only taxonomy store and the
+# committed manifest beside it (the made-up taxonomies above sit at the same addresses, so they are
+# gone first). The worker loads them; then what the stores answer is compared with the cases'
+# expected files (tests/stack/golden_jobs.py, golden_check.py's comparisons): the rows and kept-out
+# records, the view every reader uses at 70 moments (D1), the flagged rules (expected-flagged.csv),
+# and all of it again after every job ran a second time (D2). Facts stay in this throw-away
+# ClickHouse (append-only), so every question names the golden companies
+golden="$repo/tests/golden"
+# -B: importing golden_check.py writes no __pycache__ into the working tree
+golden_jobs() { python3 -I -B "$repo/tests/stack/golden_jobs.py" "$@"; }
+golden_store_fill() {
+    # CI builds the closure's folder before layer 3 (the golden job's step and cache); here it is
+    # built from the real store, in the pipeline image with no network, so nothing can be fetched,
+    # with only what the builder reads mounted (read-only) and the golden check's limits
+    local src=${AETHERSPARK_GOLDEN_TAXONOMY_DIR:-} store=/srv/taxonomies uid gid
+    if [ -z "$src" ]; then
+        [ -n "${WSL_DISTRO_NAME:-}" ] && store=/mnt/e/aetherspark/taxonomies
+        [ -f "$store/MANIFEST.sha256" ] || { echo "no taxonomy store at $store (CI passes AETHERSPARK_GOLDEN_TAXONOMY_DIR)"; return 1; }
+        uid="$(id -u)" gid="$(id -g)"
+        (( 10#$uid != 0 && 10#$gid != 0 )) || { echo "not as root"; return 1; }
+        src="$work/golden-taxonomies"
+        mkdir -p "$src" || return 1
+        docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+            --user "$uid:$gid" --memory 1g --pids-limit 32 --env-file /dev/null \
+            --mount "type=bind,src=$repo/tools/golden_taxonomies.py,dst=/t/golden_taxonomies.py,readonly" \
+            --mount "type=bind,src=$repo/tests/golden/taxonomy,dst=/committed,readonly" \
+            --mount "type=bind,src=$repo/deploy/taxonomies/MANIFEST.sha256,dst=/t/MANIFEST.sha256,readonly" \
+            --mount "type=bind,src=$store,dst=/store,readonly" --mount "type=bind,src=$src,dst=/out" \
+            --entrypoint python aetherspark/pipeline:local -I -B /t/golden_taxonomies.py \
+            --closure /committed/closure.txt --manifest /t/MANIFEST.sha256 --committed /committed \
+            --cache /store --out /out >"$work/golden-taxonomies.log" 2>&1 \
+            || { tail -20 "$work/golden-taxonomies.log"; return 1; }
+        # (The output stays in the log: the whole store stands in for the cache, so its files
+        # outside the closure are named in warnings each time, which is expected here)
+    fi
+    [ -z "$(ls -A "$work/taxonomies")" ] || { echo "the store is not empty: $(ls -A "$work/taxonomies")"; return 1; }
+    cp -R "$src"/. "$work/taxonomies/" \
+        && cmp "$work/taxonomies/MANIFEST.sha256" "$repo/deploy/taxonomies/MANIFEST.sha256" \
+        && golden_jobs store "$golden" "$work/taxonomies"
+}
+check "the taxonomy store holds the closure's 130 files, each with its size and SHA-256, and the committed manifest, nothing else and no link" golden_store_fill
+golden_accs="$(golden_jobs accessions "$golden")"
+golden_ciks="$(golden_jobs ciks "$golden")"
+golden_lists() {
+    [ "$(printf '%s' "$golden_accs" | tr ',' '\n' | grep -c .)" = 34 ] && [ -n "$golden_ciks" ] \
+        || { echo "accessions: '$golden_accs', companies: '$golden_ciks'"; return 1; }
+}
+check "the 34 golden filings and their companies are listed" golden_lists
+golden_settled() { # as pipeline_settled, for the golden filings; Arelle loads the real taxonomy
+    local open
+    for _ in $(seq 1 300); do
+        open="$(owner_sql "select count(*) from ingest_ops.job_runs where accession_no in ($golden_accs) and status in ('queued', 'running')")" || return 1
+        [ "$open" = 0 ] && return 0
+        sleep 2
+    done
+    echo "jobs still open: $open"
+    dc logs --tail 20 pipeline 2>&1
+    return 1
+}
+golden_up() {
+    golden_jobs prepare "$golden" "$work/raw" >"$work/golden-jobs.sql" \
+        && owner_sql "$(cat "$work/golden-jobs.sql")" >/dev/null \
+        && dc up -d --wait pipeline \
+        && golden_settled
+}
+check "the 34 golden filings queued as the ingester would, the worker started; every job ends" golden_up
+golden_done() {
+    local done
+    done="$(owner_sql "select count(*) from ingest_ops.job_runs where accession_no in ($golden_accs) and status = 'done'")" || return 1
+    [ "$done" = 34 ] || { owner_sql "select accession_no || ' ' || status || ' ' || coalesce(reason, '') from ingest_ops.job_runs where accession_no in ($golden_accs) and status != 'done'"; return 1; }
+}
+check "... and all 34 are done" golden_done
+golden_facts() { # the stored rows and kept-out records as JSON lines
+    mkdir -p "$work/golden" || return 1
+    owner_ch "SELECT accession_no, cik, concept, unit, toString(value) AS value, decimals, toString(period_start) AS period_start, toString(period_end) AS period_end, dimensions, fiscal_year, fiscal_period, toString(known_at) AS known_at, form FROM research.facts WHERE accession_no IN ($golden_accs) FORMAT JSONEachRow" \
+        >"$work/golden/$1-rows.jsonl" \
+        && owner_sql "select json_build_object('accession_no', accession_no, 'rule', rule, 'cik', cik, 'concept', concept, 'unit', unit, 'period_start', period_start::text, 'period_end', period_end::text, 'dimensions', dimensions, 'facts', facts, 'more_values', more_values)::text from pipeline.anomalies where accession_no in ($golden_accs)" \
+            >"$work/golden/$1-kept.jsonl"
+}
+golden_d7() {
+    golden_facts first || return 1
+    golden_jobs facts "$golden" "$work/golden/first-rows.jsonl" "$work/golden/first-kept.jsonl"
+}
+check "D7 through the stack: each filing's stored rows and kept-out records are exactly its expected ones, under its acceptance time and form" golden_d7
+golden_views() { # the two views at each moment, as JSON lines: $work/golden/<view>/<n>.jsonl
+    local n=0 at
+    rm -rf "$work/golden/as-of" "$work/golden/flagged" && mkdir -p "$work/golden/as-of" "$work/golden/flagged" || return 1
+    while read -r at; do
+        owner_ch "SELECT accession_no, cik, concept, unit, toString(value) AS value, decimals, toString(period_start) AS period_start, toString(period_end) AS period_end, dimensions, fiscal_year, fiscal_period FROM research.facts_as_of(as_of = '$at') WHERE cik IN ($golden_ciks) FORMAT JSONEachRow" \
+            >"$work/golden/as-of/$n.jsonl" || return 1
+        owner_ch "SELECT rule, cik, accession_no, concept, unit, toString(period_start) AS period_start, toString(period_end) AS period_end, dimensions, toString(value) AS value, other_accession_no, toString(other_value) AS other_value, detail FROM research.anomalies_as_of(as_of = '$at') WHERE cik IN ($golden_ciks) FORMAT JSONEachRow" \
+            >"$work/golden/flagged/$n.jsonl" || return 1
+        n=$((n + 1))
+    done < <(golden_jobs moments "$golden")
+    [ "$n" -gt 2 ] || { echo "only $n moments"; return 1; }
+}
+check "the views asked at every filing's acceptance, the millisecond before it, and before and after them all" golden_views
+check "D1 on real filings: at every moment, each context's latest version accepted by then, exactly (the restating 10-K/A after its acceptance only; a quarter and the year-to-date ending the same day both); nothing accepted later" \
+    golden_jobs as-of "$golden" "$work/golden/as-of"
+check "the flagged rules on real filings: at every moment exactly the rows of expected-flagged.csv then in force (a 10-K stating Q4; two counts 1,000,000 times the 10-K's; a negative revenue; assets apart from liabilities and equity)" \
+    golden_jobs flagged "$golden" "$work/golden/flagged"
+golden_again() { # D2: every golden job processed again; facts, kept-out records and views unchanged
+    local before after nothing
+    before="$(owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE accession_no IN ($golden_accs)")" || return 1
+    owner_sql "update ingest_ops.job_runs set status = 'queued', attempts = 0, reason = null, started_at = null, finished_at = null where accession_no in ($golden_accs)" >/dev/null || return 1
+    golden_settled || return 1
+    after="$(owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE accession_no IN ($golden_accs)")" || return 1
+    [ "$before" = "$after" ] || { echo "facts before: $before, after: $after"; return 1; }
+    nothing="$(owner_sql "select count(*) from ingest_ops.job_runs where accession_no in ($golden_accs) and status = 'done' and reason like '%; 0 facts loaded, %'")" || return 1
+    [ "$nothing" = 34 ] || { echo "jobs done again without new facts: $nothing of 34"; return 1; }
+    golden_facts again || return 1
+    golden_jobs facts "$golden" "$work/golden/again-rows.jsonl" "$work/golden/again-kept.jsonl" || return 1
+    golden_views && golden_jobs as-of "$golden" "$work/golden/as-of" && golden_jobs flagged "$golden" "$work/golden/flagged"
+}
+check "D2 on real filings: all 34 processed again load 0 new facts; rows (count and row hash), kept-out records, D1 and the flagged rows unchanged" golden_again
+golden_down() { # as pipeline_down: the store emptied, so the restart below leaves the pipeline out
+    # The files and the store go whatever the database's cleanup says, which is reported last
+    local folder status=0
+    dc rm -sf pipeline >/dev/null 2>&1
+    owner_sql "delete from ingest_ops.job_runs where accession_no in ($golden_accs);
+        delete from ref.filing_files where accession_no in ($golden_accs);
+        delete from ref.filing_filers where accession_no in ($golden_accs);
+        delete from ref.filings where accession_no in ($golden_accs);
+        delete from ref.issuers where name = 'golden case'" >/dev/null || status=1
+    while read -r folder; do
+        rm -rf "${work:?}/raw/$folder"
+        rmdir "$work/raw/${folder%/*}" 2>/dev/null || true # the company's folder, once empty
+    done < <(golden_jobs folders "$golden")
+    rm -rf "${work:?}/taxonomies/"* "$work/golden" "$work/golden-jobs.sql" "$work/golden-taxonomies" \
+        "$work/golden-taxonomies.log"
+    [ -z "$(ls -A "$work/taxonomies")" ] || status=1
+    return "$status"
+}
+check "the worker is removed with the golden jobs, their files and the store" golden_down
+
 echo "--- Keycloak: behind Traefik only, admin refused on the sign-in name (C3, C3b, C5, C10)"
 kc=keycloak.svc.aether.localhost
 via() { # name, path, curl options...: prints the status code; the body goes to $work/kc.body
