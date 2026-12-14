@@ -108,7 +108,7 @@ Design: [data-plane.md](architecture/data-plane.md) (owner's decisions of 2026-1
 - WP4.4 Validation & anomaly quarantine (NFR-DQ-04); golden-file set (≥ 30 tricky filings); G5v on every data-pipeline PR and Gate G4 checked by the owner until the quant-validator agent comes with WP2.6
 - WP4.5 Chunking + metadata for filings/footnotes. *Changed 2026-11-19:* no embeddings in P4a; embedding and the recall test (`halfvec(512)` vs full size, ADR-0007 change 1) come when LiteLLM exists (P5a, on the Spark in P5b)
 - **Dev universe:** ~100 deliberately hard companies × 10 years (ADR-0020); the full universe (numbers tier + text tier) is ingested on the Spark in WP5b.2
-- **Gate G4:** golden tests green; point-in-time test proves no look-ahead; CPU baseline recorded as a regression baseline (on the Spark, data-plane.md 5c; not an NFR-PERF-05 measurement, which WP5b.2 makes).
+- **Gate G4:** golden tests green; point-in-time test proves no look-ahead; CPU baseline recorded as a regression baseline (on the Spark, data-plane.md 5c; not an NFR-PERF-05 measurement, which WP5b.2 makes). The owner's checklist and the Spark's session for it: [gate-g4.md](runbooks/gate-g4.md) (2026-12-14).
 
 ### P4b — First research results *(added 2026-12-12, the owner; dates planned at its start)*
 Why: the goal is investment decisions ([00-vision.md](00-vision.md), Goal), and so far nothing answers an investment question. P4b turns the stored facts into results a person can check, before any model is involved. Each result later becomes a tool the advisor calls: WP5a.1's `fundamentals` query catalogue starts from P4b's queries. The order follows an external review of 2026-12-12, with the owner's adjustments.
