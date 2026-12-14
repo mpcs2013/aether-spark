@@ -5,9 +5,9 @@
 # could not use it.
 
 # CA bundle only: the Ubuntu base has none, and apt must fetch over HTTPS (the ops proxy allows 443 only)
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble@sha256:29940fa004965aebb98cf9629ecc139be9115c9469601111ed0a7830cb61b3d0 AS ca
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble@sha256:e60a649c0a61044645da005dc5bdc92cb987271f1236c5dcbbe6b3b55dca49e9 AS ca
 
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
 # Versions from noble-security, the same on amd64 and arm64. The archive keeps only the newest
 # version of a package per pocket, so a new Ubuntu security notice for squid or openssl makes this
