@@ -1,0 +1,2 @@
+rule,cik,accession_no,concept,unit,period_start,period_end,dimensions,value,other_accession_no,other_value,detail,from,until,checked_against
+form-period,909832,0000909832-19-000019,,,2019-09-01,2019-09-01,,,,,10-K states Q4,2019-10-10 22:06:12.000,,the case's rows state fiscal period Q4 (dei; cover page) in a 10-K; its period end 2019-09-01 is t56 balance sheet: TOTAL ASSETS / September 1 2019 (the latest date of its facts without dimensions)

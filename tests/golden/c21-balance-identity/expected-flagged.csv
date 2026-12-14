@@ -1,0 +1,2 @@
+rule,cik,accession_no,concept,unit,period_start,period_end,dimensions,value,other_accession_no,other_value,detail,from,until,checked_against
+balance-identity,1645590,0001645590-19-000044,us-gaap:Assets,iso4217:USD,2018-11-01,2018-11-01,,20469000000,0001645590-19-000044,8501000000,decimals -6,2019-12-12 22:49:10.000,,t193 adoption effects / As Adjusted: Subtotal assets 20469 against Subtotal liabilities and stockholders' equity 8501 (in millions: subtotals tagged as the totals; they differ by far more than a million)
