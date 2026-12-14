@@ -32,12 +32,20 @@ def _run(tmp_path: Path, output: str, code: int, **env: str) -> tuple[int, str, 
     (repo / "tools" / "golden_taxonomies.py").write_text(
         f"import sys\nprint({output!r}, end='')\nsys.exit({code})\n", encoding="utf-8"
     )
+    # The script runs python3; not every host has one on the system path (the dev container has
+    # none; CI, PR #214, as #208), so it is this test's own interpreter, first on the path
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "python3").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
+    (bin_dir / "python3").chmod(0o755)
+    path = f"{bin_dir}:/usr/bin:/bin"
+    assert shutil.which("python3", path=path) == str(bin_dir / "python3")
     temp = tmp_path / "temp"
     temp.mkdir()
     summary = tmp_path / "summary.md"
     summary.write_text("", encoding="utf-8")
     variables = {
-        "PATH": "/usr/bin:/bin",
+        "PATH": path,
         "RUNNER_TEMP": str(temp),
         "GITHUB_STEP_SUMMARY": str(summary),
         "ARCH": "arm64",
@@ -75,8 +83,10 @@ def test_each_warning_reaches_the_summary_under_the_architectures_heading(tmp_pa
 
 @linux_only
 def test_a_failed_build_fails_the_step_through_tee(tmp_path: Path) -> None:
-    code, _out, summary = _run(tmp_path, "golden-taxonomies: not fetched; no folder left\n", 1)
-    assert code != 0
+    code, out, summary = _run(tmp_path, "golden-taxonomies: not fetched; no folder left\n", 1)
+    # The tool's own failure (1, through tee), not a missing command (127)
+    assert code == 1
+    assert "no folder left" in out
     assert summary == ""
 
 
