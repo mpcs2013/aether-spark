@@ -175,6 +175,11 @@ SELECT count(*) || ' jobs queued again; the worker loads them now, and each job'
   FROM queued;
 COMMIT;
 SQL
+    # 5b: the reloaded facts exist only once the worker has loaded them, so the check is the owner's
+    # next step, not this script's
+    echo "reload: once the queue is empty, check the facts: just check-consistency (on the Spark: deploy/compose/stack/check-consistency.sh)"
 }
 
+# One owner command at a time (5b): reload, retry-failed and the consistency check share one lock
+owner_lock reload || exit $?
 owner_logged reload run

@@ -1,0 +1,8 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1996810,dei:EntityCommonStockSharesOutstanding,xbrli:shares,264677066,0,2026-09-30,2026-09-30,,2026,Q3,not in the statement tables (cover page; no tables copied for this filing)
+1996810,us-gaap:Assets,iso4217:USD,86220000000,-6,2026-09-30,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of financial position: Total assets / September 30 2026 (86220 in millions)
+1996810,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,86220000000,-6,2026-09-30,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of financial position: Total liabilities and equity / September 30 2026 (86220 in millions)
+1996810,us-gaap:NetIncomeLoss,iso4217:USD,1291000000,-6,2026-07-01,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of income: Net income (loss) attributable to GE Vernova / three months 2026 (1291 in millions)
+1996810,us-gaap:NetIncomeLoss,iso4217:USD,6704000000,-6,2026-01-01,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of income: Net income (loss) attributable to GE Vernova / nine months 2026 (6704 in millions)
+1996810,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,12642000000,-6,2026-07-01,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of income: Total revenues / three months 2026 (12642 in millions)
+1996810,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,33084000000,-6,2026-01-01,2026-09-30,,2026,Q3,owner's browser check 2026-12-13: 10-Q statement of income: Total revenues / nine months 2026 (33084 in millions)

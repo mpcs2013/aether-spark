@@ -1,0 +1,1323 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema xmlns:mmm="http://www.mmm.com/20201231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:srt-types="http://fasb.org/srt-types/2020-01-31" targetNamespace="http://www.mmm.com/20201231" elementFormDefault="qualified">
+  <annotation>
+    <appinfo>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedStatementOfIncome" id="StatementConsolidatedStatementOfIncome">
+        <link:definition>00100 - Statement - Consolidated Statement of Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedStatementOfComprehensiveIncome" id="StatementConsolidatedStatementOfComprehensiveIncome">
+        <link:definition>00200 - Statement - Consolidated Statement of Comprehensive Income</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedBalanceSheet" id="StatementConsolidatedBalanceSheet">
+        <link:definition>00300 - Statement - Consolidated Balance Sheet</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedStatementOfCashFlows" id="StatementConsolidatedStatementOfCashFlows">
+        <link:definition>00500 - Statement - Consolidated Statement of Cash Flows</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesEarningsPerShareDetails" id="DisclosureSignificantAccountingPoliciesEarningsPerShareDetails">
+        <link:definition>40111 - Disclosure - Significant Accounting Policies - Earnings Per Share (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureAcquisitionsAndDivestituresAcquisitionsDetails" id="DisclosureAcquisitionsAndDivestituresAcquisitionsDetails">
+        <link:definition>40301 - Disclosure - Acquisitions and Divestitures - Acquisitions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureGoodwillAndIntangibleAssetsAcquiredIntangibleAssetsDetails" id="DisclosureGoodwillAndIntangibleAssetsAcquiredIntangibleAssetsDetails">
+        <link:definition>40402 - Disclosure - Goodwill and Intangible Assets - Acquired Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalIncomeStatementInformationDetails" id="DisclosureSupplementalIncomeStatementInformationDetails">
+        <link:definition>40601 - Disclosure - Supplemental Income Statement Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalBalanceSheetInformationDetails" id="DisclosureSupplementalBalanceSheetInformationDetails">
+        <link:definition>40701 - Disclosure - Supplemental Balance Sheet Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformationAociRfDetails" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformationAociRfDetails">
+        <link:definition>40803 - Disclosure - Supplemental Equity and Comprehensive Income Information - AOCI rf (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformationReclassAociDetails" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformationReclassAociDetails">
+        <link:definition>40804 - Disclosure - Supplemental Equity and Comprehensive Income Information - Reclass AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesIncomeBeforeTaxesDetails" id="DisclosureIncomeTaxesIncomeBeforeTaxesDetails">
+        <link:definition>41001 - Disclosure - Income Taxes - Income Before Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesProvisionForIncomeTaxesDetails" id="DisclosureIncomeTaxesProvisionForIncomeTaxesDetails">
+        <link:definition>41002 - Disclosure - Income Taxes - Provision for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesDeferredTaxAssetsAndLiabilitiesDetails" id="DisclosureIncomeTaxesDeferredTaxAssetsAndLiabilitiesDetails">
+        <link:definition>41003 - Disclosure - Income Taxes - Deferred Tax Assets and Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesReconciliationOfEffectiveIncomeTaxRateDetails" id="DisclosureIncomeTaxesReconciliationOfEffectiveIncomeTaxRateDetails">
+        <link:definition>41006 - Disclosure - Income Taxes - Reconciliation of Effective Income Tax Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesCurrentAndNonCurrentDetails" id="DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesCurrentAndNonCurrentDetails">
+        <link:definition>41101 - Disclosure - Marketable Securities and Held-to-Maturity Debt Securities - Current and non-current (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesContractualMaturityDetails" id="DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesContractualMaturityDetails">
+        <link:definition>41102 - Disclosure - Marketable Securities and Held-to-Maturity Debt Securities - Contractual maturity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsFutureMaturitiesOfLongTermDebtDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsFutureMaturitiesOfLongTermDebtDetails">
+        <link:definition>41204 - Disclosure - Long-Term Debt and Short-Term Borrowings - Future Maturities of Long-term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansComponentsOfNetPeriodicBenefitCostAndOtherInformationDetails" id="DisclosurePensionAndPostretirementBenefitPlansComponentsOfNetPeriodicBenefitCostAndOtherInformationDetails">
+        <link:definition>41302 - Disclosure - Pension and Postretirement Benefit Plans - Components of net periodic benefit cost and other information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansComponentsOfNetPeriodicBenefitCostAndOtherInformationDetailsCalc2" id="DisclosurePensionAndPostretirementBenefitPlansComponentsOfNetPeriodicBenefitCostAndOtherInformationDetailsCalc2">
+        <link:definition>41302 - Disclosure - Pension and Postretirement Benefit Plans - Components of net periodic benefit cost and other information (Details) (calc 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansChangeInBenefitObligationAndPlanAssetsAndAmountsRecognizedInBalanceSheetAndAociDetails" id="DisclosurePensionAndPostretirementBenefitPlansChangeInBenefitObligationAndPlanAssetsAndAmountsRecognizedInBalanceSheetAndAociDetails">
+        <link:definition>41305 - Disclosure - Pension and Postretirement Benefit Plans - Change in Benefit Obligation and Plan Assets and Amounts Recognized in Balance Sheet and AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesOffsettingAssetsDetails" id="DisclosureDerivativesOffsettingAssetsDetails">
+        <link:definition>41411 - Disclosure - Derivatives - Offsetting Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesOffsettingLiabilitiesDetails" id="DisclosureDerivativesOffsettingLiabilitiesDetails">
+        <link:definition>41412 - Disclosure - Derivatives - Offsetting Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesUnconditionalPurchaseObligationsDetails" id="DisclosureCommitmentsAndContingenciesUnconditionalPurchaseObligationsDetails">
+        <link:definition>41601 - Disclosure - Commitments and Contingencies - Unconditional Purchase Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesComponentsOfLeaseExpenseDetails" id="DisclosureLeasesComponentsOfLeaseExpenseDetails">
+        <link:definition>41701 - Disclosure - Leases - Components of lease expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesSupplementalBalanceSheetInformationDetails" id="DisclosureLeasesSupplementalBalanceSheetInformationDetails">
+        <link:definition>41702 - Disclosure - Leases - Supplemental balance sheet information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesMaturitiesOfLeaseLiabilitiesDetails" id="DisclosureLeasesMaturitiesOfLeaseLiabilitiesDetails">
+        <link:definition>41705 - Disclosure - Leases - Maturities of lease liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesMaturitiesOfLeaseLiabilitiesDetailsCalc2" id="DisclosureLeasesMaturitiesOfLeaseLiabilitiesDetailsCalc2">
+        <link:definition>41707 - Disclosure - Leases - Maturities of lease liabilities (Details) (calc 2)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationCompensationDetails" id="DisclosureStockBasedCompensationCompensationDetails">
+        <link:definition>41802 - Disclosure - Stock-Based Compensation - Compensation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DocumentDocumentAndEntityInformation" id="DocumentDocumentAndEntityInformation">
+        <link:definition>00090 - Document - Document and Entity Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedStatementOfChangesInEquity" id="StatementConsolidatedStatementOfChangesInEquity">
+        <link:definition>00400 - Statement - Consolidated Statement of Changes in Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRestructuringActionsTables" id="DisclosureRestructuringActionsTables">
+        <link:definition>30503 - Disclosure - Restructuring Actions (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansTables" id="DisclosurePensionAndPostretirementBenefitPlansTables">
+        <link:definition>31303 - Disclosure - Pension and Postretirement Benefit Plans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesForeignCurrencyTranslationDetails" id="DisclosureSignificantAccountingPoliciesForeignCurrencyTranslationDetails">
+        <link:definition>40101 - Disclosure - Significant Accounting Policies - Foreign Currency Translation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesPpEDetails" id="DisclosureSignificantAccountingPoliciesPpEDetails">
+        <link:definition>40102 - Disclosure - Significant Accounting Policies - PP&amp;E (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesAcquiredIntangiblesDetails" id="DisclosureSignificantAccountingPoliciesAcquiredIntangiblesDetails">
+        <link:definition>40104 - Disclosure - Significant Accounting Policies - Acquired intangibles (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesInternalUseSoftwareDetails" id="DisclosureSignificantAccountingPoliciesInternalUseSoftwareDetails">
+        <link:definition>40109 - Disclosure - Significant Accounting Policies - Internal-use Software (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesLeasesDetails" id="DisclosureSignificantAccountingPoliciesLeasesDetails">
+        <link:definition>40112 - Disclosure - Significant Accounting Policies - Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesNewAccountingPronouncementsDetails" id="DisclosureSignificantAccountingPoliciesNewAccountingPronouncementsDetails">
+        <link:definition>40113 - Disclosure - Significant Accounting Policies - New Accounting Pronouncements (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRevenueDetails" id="DisclosureRevenueDetails">
+        <link:definition>40201 - Disclosure - Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRevenueDisaggregatedRevenueDetails" id="DisclosureRevenueDisaggregatedRevenueDetails">
+        <link:definition>40202 - Disclosure - Revenue - Disaggregated Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureAcquisitionsAndDivestituresDivestituresDetails" id="DisclosureAcquisitionsAndDivestituresDivestituresDetails">
+        <link:definition>40302 - Disclosure - Acquisitions and Divestitures - Divestitures (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureGoodwillAndIntangibleAssetsGoodwillBalanceByBusinessSegmentDetails" id="DisclosureGoodwillAndIntangibleAssetsGoodwillBalanceByBusinessSegmentDetails">
+        <link:definition>40401 - Disclosure - Goodwill and Intangible Assets - Goodwill balance by business segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRestructuringActionsDetails" id="DisclosureRestructuringActionsDetails">
+        <link:definition>40501 - Disclosure - Restructuring Actions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRestructuringActionsRollForwardDetails" id="DisclosureRestructuringActionsRollForwardDetails">
+        <link:definition>40502 - Disclosure - Restructuring Actions - Roll Forward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalBalanceSheetInformationPpEDetails" id="DisclosureSupplementalBalanceSheetInformationPpEDetails">
+        <link:definition>40702 - Disclosure - Supplemental Balance Sheet Information - PP&amp;E (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformationDividendsAndTransferOfOwnershipInterestDetails" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformationDividendsAndTransferOfOwnershipInterestDetails">
+        <link:definition>40802 - Disclosure - Supplemental Equity and Comprehensive Income Information - Dividends and Transfer of Ownership Interest (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesTaxEffectedOperatingLossCapitalLossAndTaxCreditCarryoversDetails" id="DisclosureIncomeTaxesTaxEffectedOperatingLossCapitalLossAndTaxCreditCarryoversDetails">
+        <link:definition>41007 - Disclosure - Income Taxes - Tax Effected Operating Loss, Capital Loss, and Tax Credit Carryovers (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesHeldToMaturityDebtSecuritiesDetails" id="DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesHeldToMaturityDebtSecuritiesDetails">
+        <link:definition>41103 - Disclosure - Marketable Securities and Held-to-Maturity Debt Securities - Held-to-Maturity Debt Securities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtDetails">
+        <link:definition>41201 - Disclosure - Long-Term Debt and Short-Term Borrowings - Long-Term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsPostSwapBorrowingLongTermDebtIncludingCurrentPortionDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsPostSwapBorrowingLongTermDebtIncludingCurrentPortionDetails">
+        <link:definition>41202 - Disclosure - Long-Term Debt and Short-Term Borrowings - Post-Swap Borrowing, Long-Term Debt, Including Current Portion (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsShortTermBorrowingsAndCurrentPortionOfLongTermDebtDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsShortTermBorrowingsAndCurrentPortionOfLongTermDebtDetails">
+        <link:definition>41203 - Disclosure - Long-Term Debt and Short-Term Borrowings - Short-Term Borrowings and Current Portion of Long-Term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsCreditFacilitiesDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsCreditFacilitiesDetails">
+        <link:definition>41205 - Disclosure - Long-Term Debt and Short-Term Borrowings - Credit Facilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtIssuancesDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtIssuancesDetails">
+        <link:definition>41206 - Disclosure - Long-Term Debt and Short-Term Borrowings - Long-Term Debt Issuances (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtMaturitiesAndExtinguishmentsDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsLongTermDebtMaturitiesAndExtinguishmentsDetails">
+        <link:definition>41207 - Disclosure - Long-Term Debt and Short-Term Borrowings - Long-Term Debt Maturities and Extinguishments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsFloatingRateNotesDetails" id="DisclosureLongTermDebtAndShortTermBorrowingsFloatingRateNotesDetails">
+        <link:definition>41208 - Disclosure - Long-Term Debt and Short-Term Borrowings - Floating Rate Notes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansNarrativeDetails" id="DisclosurePensionAndPostretirementBenefitPlansNarrativeDetails">
+        <link:definition>41301 - Disclosure - Pension and Postretirement Benefit Plans - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansPlanAmountNarrativeDetails" id="DisclosurePensionAndPostretirementBenefitPlansPlanAmountNarrativeDetails">
+        <link:definition>41303 - Disclosure - Pension and Postretirement Benefit Plans - Plan Amount Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansOpeningParagraphNarrativeDetails" id="DisclosurePensionAndPostretirementBenefitPlansOpeningParagraphNarrativeDetails">
+        <link:definition>41304 - Disclosure - Pension and Postretirement Benefit Plans - Opening Paragraph Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansSpecialTerminationBenefitsDetails" id="DisclosurePensionAndPostretirementBenefitPlansSpecialTerminationBenefitsDetails">
+        <link:definition>41306 - Disclosure - Pension and Postretirement Benefit Plans - Special termination benefits (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansUsPensionWeightedAveragesAndExpectedReturnsInformationDetails" id="DisclosurePensionAndPostretirementBenefitPlansUsPensionWeightedAveragesAndExpectedReturnsInformationDetails">
+        <link:definition>41307 - Disclosure - Pension and Postretirement Benefit Plans - US Pension Weighted Averages and Expected Returns Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansFutureBenefitPaymentsDetails" id="DisclosurePensionAndPostretirementBenefitPlansFutureBenefitPaymentsDetails">
+        <link:definition>41308 - Disclosure - Pension and Postretirement Benefit Plans - Future Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansPensionAssetFairValuesDetails" id="DisclosurePensionAndPostretirementBenefitPlansPensionAssetFairValuesDetails">
+        <link:definition>41309 - Disclosure - Pension and Postretirement Benefit Plans - Pension Asset Fair Values (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlansPensionAssetFairValueLevel3Details" id="DisclosurePensionAndPostretirementBenefitPlansPensionAssetFairValueLevel3Details">
+        <link:definition>41311 - Disclosure - Pension and Postretirement Benefit Plans - Pension Asset Fair Value Level 3 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesCashFlowHedgesDetails" id="DisclosureDerivativesCashFlowHedgesDetails">
+        <link:definition>41401 - Disclosure - Derivatives - Cash Flow Hedges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesCashFlowHedgesGainLossInOciOrReclassifiedFromAociDetails" id="DisclosureDerivativesCashFlowHedgesGainLossInOciOrReclassifiedFromAociDetails">
+        <link:definition>41402 - Disclosure - Derivatives - Cash Flow Hedges - Gain (Loss) in OCI or Reclassified from AOCI (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesCashFlowHedgesEffectiveAndIneffectivePortionsDetails" id="DisclosureDerivativesCashFlowHedgesEffectiveAndIneffectivePortionsDetails">
+        <link:definition>41403 - Disclosure - Derivatives - Cash Flow Hedges - Effective and Ineffective Portions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesFairValueHedgesDetails" id="DisclosureDerivativesFairValueHedgesDetails">
+        <link:definition>41404 - Disclosure - Derivatives - Fair Value Hedges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesFairValueHedgesIsLocationDetails" id="DisclosureDerivativesFairValueHedgesIsLocationDetails">
+        <link:definition>41405 - Disclosure - Derivatives - Fair Value Hedges - IS Location (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesCumulativeBasisAdjustmentForFairValueHedgesDetails" id="DisclosureDerivativesCumulativeBasisAdjustmentForFairValueHedgesDetails">
+        <link:definition>41406 - Disclosure - Derivatives - Cumulative Basis Adjustment for Fair Value Hedges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesNetInvestmentHedgesDetails" id="DisclosureDerivativesNetInvestmentHedgesDetails">
+        <link:definition>41407 - Disclosure - Derivatives - Net Investment Hedges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesNotDesignatedDetails" id="DisclosureDerivativesNotDesignatedDetails">
+        <link:definition>41408 - Disclosure - Derivatives - Not Designated (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesStatementOfIncomeLocationAndImpactOfCashFlowDetails" id="DisclosureDerivativesStatementOfIncomeLocationAndImpactOfCashFlowDetails">
+        <link:definition>41409 - Disclosure - Derivatives - Statement of Income Location and Impact of Cash Flow (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesBsLocationDetails" id="DisclosureDerivativesBsLocationDetails">
+        <link:definition>41410 - Disclosure - Derivatives - BS Location (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurementsRecurringBasisDetails" id="DisclosureFairValueMeasurementsRecurringBasisDetails">
+        <link:definition>41501 - Disclosure - Fair Value Measurements - Recurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurementsRecurringReconciliationDetails" id="DisclosureFairValueMeasurementsRecurringReconciliationDetails">
+        <link:definition>41502 - Disclosure - Fair Value Measurements - Recurring Reconciliation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurementsNonrecurringBasisDetails" id="DisclosureFairValueMeasurementsNonrecurringBasisDetails">
+        <link:definition>41503 - Disclosure - Fair Value Measurements - Nonrecurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurementsFinancialInstrumentsDetails" id="DisclosureFairValueMeasurementsFinancialInstrumentsDetails">
+        <link:definition>41504 - Disclosure - Fair Value Measurements - Financial Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesRespiratorDetails" id="DisclosureCommitmentsAndContingenciesRespiratorDetails">
+        <link:definition>41603 - Disclosure - Commitments and Contingencies - Respirator (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesEnvironmentalDetails" id="DisclosureCommitmentsAndContingenciesEnvironmentalDetails">
+        <link:definition>41604 - Disclosure - Commitments and Contingencies - Environmental (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesProductLiabilityDetails" id="DisclosureCommitmentsAndContingenciesProductLiabilityDetails">
+        <link:definition>41605 - Disclosure - Commitments and Contingencies - Product Liability (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesSecuritiesLitigationDetails" id="DisclosureCommitmentsAndContingenciesSecuritiesLitigationDetails">
+        <link:definition>41606 - Disclosure - Commitments and Contingencies - Securities Litigation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesFederalFalseClaimsActQuiTamLitigationDetails" id="DisclosureCommitmentsAndContingenciesFederalFalseClaimsActQuiTamLitigationDetails">
+        <link:definition>41607 - Disclosure - Commitments and Contingencies - Federal False Claims Act / Qui Tam Litigation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesSaleAndLeasedBackedAssetAndObligationDetails" id="DisclosureLeasesSaleAndLeasedBackedAssetAndObligationDetails">
+        <link:definition>41704 - Disclosure - Leases - Sale and Leased-backed asset and obligation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesDisclosuresRelatedToPeriodsPriorToAdoptionOfNewLeaseStandardDetails" id="DisclosureLeasesDisclosuresRelatedToPeriodsPriorToAdoptionOfNewLeaseStandardDetails">
+        <link:definition>41707 - Disclosure - Leases - Disclosures related to periods prior to adoption of new lease standard (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationDetails" id="DisclosureStockBasedCompensationDetails">
+        <link:definition>41801 - Disclosure - Stock-Based Compensation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationStockOptionsDetails" id="DisclosureStockBasedCompensationStockOptionsDetails">
+        <link:definition>41803 - Disclosure - Stock-Based Compensation - Stock Options (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationRsuRsPerformanceSharesDetails" id="DisclosureStockBasedCompensationRsuRsPerformanceSharesDetails">
+        <link:definition>41804 - Disclosure - Stock-Based Compensation - RSU, RS, Performance Shares (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationGeneralEmployeesStockPurchasePlanDetails" id="DisclosureStockBasedCompensationGeneralEmployeesStockPurchasePlanDetails">
+        <link:definition>41805 - Disclosure - Stock-Based Compensation - General Employees Stock Purchase Plan (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureBusinessSegmentsAndGeographicInformationDetails" id="DisclosureBusinessSegmentsAndGeographicInformationDetails">
+        <link:definition>41901 - Disclosure - Business Segments and Geographic Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureBusinessSegmentsAndGeographicInformationBusinessSegmentInformationDetails" id="DisclosureBusinessSegmentsAndGeographicInformationBusinessSegmentInformationDetails">
+        <link:definition>41902 - Disclosure - Business Segments and Geographic Information - Business Segment Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureQuarterlyDataUnauditedDetails" id="DisclosureQuarterlyDataUnauditedDetails">
+        <link:definition>42001 - Disclosure - Quarterly Data (Unaudited) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedBalanceSheetParenthetical" id="StatementConsolidatedBalanceSheetParenthetical">
+        <link:definition>00305 - Statement - Consolidated Balance Sheet (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementConsolidatedStatementOfChangesInEquityParenthetical" id="StatementConsolidatedStatementOfChangesInEquityParenthetical">
+        <link:definition>00405 - Statement - Consolidated Statement of Changes in Equity (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/StatementSupplementalShareInformation" id="StatementSupplementalShareInformation">
+        <link:definition>00410 - Statement - Supplemental Share Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPolicies" id="DisclosureSignificantAccountingPolicies">
+        <link:definition>10101 - Disclosure - Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRevenue" id="DisclosureRevenue">
+        <link:definition>10201 - Disclosure - Revenue</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureAcquisitionsAndDivestitures" id="DisclosureAcquisitionsAndDivestitures">
+        <link:definition>10301 - Disclosure - Acquisitions and Divestitures</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureGoodwillAndIntangibleAssets" id="DisclosureGoodwillAndIntangibleAssets">
+        <link:definition>10401 - Disclosure - Goodwill and Intangible Assets</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRestructuringActions" id="DisclosureRestructuringActions">
+        <link:definition>10501 - Disclosure - Restructuring Actions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalIncomeStatementInformation" id="DisclosureSupplementalIncomeStatementInformation">
+        <link:definition>10601 - Disclosure - Supplemental Income Statement Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalBalanceSheetInformation" id="DisclosureSupplementalBalanceSheetInformation">
+        <link:definition>10701 - Disclosure - Supplemental Balance Sheet Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformation" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformation">
+        <link:definition>10801 - Disclosure - Supplemental Equity and Comprehensive Income Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalCashFlowInformation" id="DisclosureSupplementalCashFlowInformation">
+        <link:definition>10901 - Disclosure - Supplemental Cash Flow Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxes" id="DisclosureIncomeTaxes">
+        <link:definition>11001 - Disclosure - Income Taxes</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecurities" id="DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecurities">
+        <link:definition>11101 - Disclosure - Marketable Securities and Held-to-Maturity Debt Securities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowings" id="DisclosureLongTermDebtAndShortTermBorrowings">
+        <link:definition>11201 - Disclosure - Long-Term Debt and Short-Term Borrowings</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosurePensionAndPostretirementBenefitPlans" id="DisclosurePensionAndPostretirementBenefitPlans">
+        <link:definition>11301 - Disclosure - Pension and Postretirement Benefit Plans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivatives" id="DisclosureDerivatives">
+        <link:definition>11401 - Disclosure - Derivatives</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurements" id="DisclosureFairValueMeasurements">
+        <link:definition>11501 - Disclosure - Fair Value Measurements</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingencies" id="DisclosureCommitmentsAndContingencies">
+        <link:definition>11601 - Disclosure - Commitments and Contingencies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeases" id="DisclosureLeases">
+        <link:definition>11701 - Disclosure - Leases</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensation" id="DisclosureStockBasedCompensation">
+        <link:definition>11801 - Disclosure - Stock-Based Compensation</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureBusinessSegmentsAndGeographicInformation" id="DisclosureBusinessSegmentsAndGeographicInformation">
+        <link:definition>11901 - Disclosure - Business Segments and Geographic Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureQuarterlyDataUnaudited" id="DisclosureQuarterlyDataUnaudited">
+        <link:definition>12001 - Disclosure - Quarterly Data (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesPolicies" id="DisclosureSignificantAccountingPoliciesPolicies">
+        <link:definition>20102 - Disclosure - Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesTables" id="DisclosureSignificantAccountingPoliciesTables">
+        <link:definition>30103 - Disclosure - Significant Accounting Policies (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureRevenueTables" id="DisclosureRevenueTables">
+        <link:definition>30203 - Disclosure - Revenue (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureAcquisitionsAndDivestituresTables" id="DisclosureAcquisitionsAndDivestituresTables">
+        <link:definition>30303 - Disclosure - Acquisitions and Divestitures (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureGoodwillAndIntangibleAssetsTables" id="DisclosureGoodwillAndIntangibleAssetsTables">
+        <link:definition>30403 - Disclosure - Goodwill and Intangible Assets (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalIncomeStatementInformationTables" id="DisclosureSupplementalIncomeStatementInformationTables">
+        <link:definition>30603 - Disclosure - Supplemental Income Statement Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalBalanceSheetInformationTables" id="DisclosureSupplementalBalanceSheetInformationTables">
+        <link:definition>30703 - Disclosure - Supplemental Balance Sheet Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformationTables" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformationTables">
+        <link:definition>30803 - Disclosure - Supplemental Equity and Comprehensive Income Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalCashFlowInformationTables" id="DisclosureSupplementalCashFlowInformationTables">
+        <link:definition>30903 - Disclosure - Supplemental Cash Flow Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesTables" id="DisclosureIncomeTaxesTables">
+        <link:definition>31003 - Disclosure - Income Taxes (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesTables" id="DisclosureMarketableSecuritiesAndHeldToMaturityDebtSecuritiesTables">
+        <link:definition>31103 - Disclosure - Marketable Securities and Held-to-Maturity Debt Securities (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLongTermDebtAndShortTermBorrowingsTables" id="DisclosureLongTermDebtAndShortTermBorrowingsTables">
+        <link:definition>31203 - Disclosure - Long-Term Debt and Short-Term Borrowings (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesTables" id="DisclosureDerivativesTables">
+        <link:definition>31403 - Disclosure - Derivatives (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureFairValueMeasurementsTables" id="DisclosureFairValueMeasurementsTables">
+        <link:definition>31503 - Disclosure - Fair Value Measurements (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesTables" id="DisclosureLeasesTables">
+        <link:definition>31703 - Disclosure - Leases (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureStockBasedCompensationTables" id="DisclosureStockBasedCompensationTables">
+        <link:definition>31803 - Disclosure - Stock-Based Compensation (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureBusinessSegmentsAndGeographicInformationTables" id="DisclosureBusinessSegmentsAndGeographicInformationTables">
+        <link:definition>31903 - Disclosure - Business Segments and Geographic Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureQuarterlyDataUnauditedTables" id="DisclosureQuarterlyDataUnauditedTables">
+        <link:definition>32003 - Disclosure - Quarterly Data (Unaudited) (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesConditionalAssetRetirementObligationsDetails" id="DisclosureSignificantAccountingPoliciesConditionalAssetRetirementObligationsDetails">
+        <link:definition>40103 - Disclosure - Significant Accounting Policies - Conditional Asset Retirement Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesPracticalExpedientsDetails" id="DisclosureSignificantAccountingPoliciesPracticalExpedientsDetails">
+        <link:definition>40105 - Disclosure - Significant Accounting Policies - Practical expedients (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesAccountsReceivableAndAllowancesDetails" id="DisclosureSignificantAccountingPoliciesAccountsReceivableAndAllowancesDetails">
+        <link:definition>40106 - Disclosure - Significant Accounting Policies - Accounts receivable and Allowances (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesAdvertisingAndMerchandisingExpenseDetails" id="DisclosureSignificantAccountingPoliciesAdvertisingAndMerchandisingExpenseDetails">
+        <link:definition>40107 - Disclosure - Significant Accounting Policies - Advertising and Merchandising Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesResearchAndDevelopmentExpensesDetails" id="DisclosureSignificantAccountingPoliciesResearchAndDevelopmentExpensesDetails">
+        <link:definition>40108 - Disclosure - Significant Accounting Policies - Research and Development Expenses (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSignificantAccountingPoliciesIncomeTaxesDetails" id="DisclosureSignificantAccountingPoliciesIncomeTaxesDetails">
+        <link:definition>40110 - Disclosure - Significant Accounting Policies - Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureGoodwillAndIntangibleAssetsSchedulesForAmortizationExpenseDetails" id="DisclosureGoodwillAndIntangibleAssetsSchedulesForAmortizationExpenseDetails">
+        <link:definition>40403 - Disclosure - Goodwill and Intangible Assets - Schedules for Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalEquityAndComprehensiveIncomeInformationStockNarrativeDetails" id="DisclosureSupplementalEquityAndComprehensiveIncomeInformationStockNarrativeDetails">
+        <link:definition>40801 - Disclosure - Supplemental Equity and Comprehensive Income Information - Stock Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureSupplementalCashFlowInformationDetails" id="DisclosureSupplementalCashFlowInformationDetails">
+        <link:definition>40901 - Disclosure - Supplemental Cash Flow Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesCumulativeEffectPeriodOfAdoptionAdjustmentDetails" id="DisclosureIncomeTaxesCumulativeEffectPeriodOfAdoptionAdjustmentDetails">
+        <link:definition>41005 - Disclosure - Income Taxes - Cumulative Effect, Period of Adoption, Adjustment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesReconciliationOfUnrecognizedTaxBenefitsUtbDetails" id="DisclosureIncomeTaxesReconciliationOfUnrecognizedTaxBenefitsUtbDetails">
+        <link:definition>41008 - Disclosure - Income Taxes - Reconciliation of unrecognized tax benefits (UTB) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureIncomeTaxesUndistributedEarningsAndForeignLocationInformationDetails" id="DisclosureIncomeTaxesUndistributedEarningsAndForeignLocationInformationDetails">
+        <link:definition>41009 - Disclosure - Income Taxes - Undistributed Earnings and Foreign Location Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureDerivativesCurrencyEffectsDetails" id="DisclosureDerivativesCurrencyEffectsDetails">
+        <link:definition>41413 - Disclosure - Derivatives - Currency Effects (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureCommitmentsAndContingenciesWarrantiesAndGuaranteesDetails" id="DisclosureCommitmentsAndContingenciesWarrantiesAndGuaranteesDetails">
+        <link:definition>41602 - Disclosure - Commitments and Contingencies - Warranties and Guarantees (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesSupplementalCashFlowAndOtherInformationDetails" id="DisclosureLeasesSupplementalCashFlowAndOtherInformationDetails">
+        <link:definition>41703 - Disclosure - Leases - Supplemental cash flow and other information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureLeasesOperatingLeasesNotYetCommencedDetails" id="DisclosureLeasesOperatingLeasesNotYetCommencedDetails">
+        <link:definition>41706 - Disclosure - Leases - Operating leases not yet commenced (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType roleURI="http://www.mmm.com/role/DisclosureQuarterlyDataUnauditedAdditionalInformationDetails" id="DisclosureQuarterlyDataUnauditedAdditionalInformationDetails">
+        <link:definition>42002 - Disclosure - Quarterly Data (Unaudited) - Additional Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      </appinfo>
+  </annotation>
+  <import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <import namespace="http://www.xbrl.org/2009/role/negated" schemaLocation="http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd"/>
+  <import namespace="http://xbrl.sec.gov/dei/2020-01-31" schemaLocation="https://xbrl.sec.gov/dei/2020/dei-2020-01-31.xsd"/>
+  <import namespace="http://www.xbrl.org/dtr/type/non-numeric" schemaLocation="http://www.xbrl.org/dtr/type/nonNumeric-2009-12-16.xsd"/>
+  <import namespace="http://www.xbrl.org/dtr/type/numeric" schemaLocation="http://www.xbrl.org/dtr/type/numeric-2009-12-16.xsd"/>
+  <import namespace="http://fasb.org/us-roles/2020-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2020/elts/us-roles-2020-01-31.xsd"/>
+  <import namespace="http://fasb.org/us-gaap/2020-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2020/elts/us-gaap-2020-01-31.xsd"/>
+  <import namespace="http://fasb.org/srt/2020-01-31" schemaLocation="http://xbrl.fasb.org/srt/2020/elts/srt-2020-01-31.xsd"/>
+  <import namespace="http://xbrl.sec.gov/country/2020-01-31" schemaLocation="https://xbrl.sec.gov/country/2020/country-2020-01-31.xsd"/>
+  <import namespace="http://xbrl.sec.gov/stpr/2018-01-31" schemaLocation="https://xbrl.sec.gov/stpr/2018/stpr-2018-01-31.xsd"/>
+  <import namespace="http://xbrl.sec.gov/exch/2020-01-31" schemaLocation="https://xbrl.sec.gov/exch/2020/exch-2020-01-31.xsd"/>
+  <element name="AdditionalCompaniesInvolvedInComplaint" id="mmm_AdditionalCompaniesInvolvedInComplaint" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="QuarterlyFeePaidToCoDefendantForRetentionOfLiability" id="mmm_QuarterlyFeePaidToCoDefendantForRetentionOfLiability" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersLitigationMember" name="EnvironmentalMattersLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersRegulatoryActivitiesMember" name="EnvironmentalMattersRegulatoryActivitiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersOtherEnvironmentalLitigationMember" name="EnvironmentalMattersOtherEnvironmentalLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="ForeignCurrencyDenominatedDebtMember" id="mmm_ForeignCurrencyDenominatedDebtMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfPFCsEPARequiredToHavePublicWaterSystemSuppliersMonitor" name="NumberOfPFCsEPARequiredToHavePublicWaterSystemSuppliersMonitor" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="NumberOfYearsAfterPhaseOutDecisionInMay2000ThatCompanyStoppedManufacturingPlusUsingVastMajorityOfPerfluorooctanylCompounds" id="mmm_NumberOfYearsAfterPhaseOutDecisionInMay2000ThatCompanyStoppedManufacturingPlusUsingVastMajorityOfPerfluorooctanylCompounds" type="xbrli:durationItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="LossContingencyAccrualAtCarryingValueRemediationPaymentsYears" id="mmm_LossContingencyAccrualAtCarryingValueRemediationPaymentsYears" type="xbrli:durationItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_ResearchDevelopmentAndRelatedExpenses" name="ResearchDevelopmentAndRelatedExpenses" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element name="ResearchDevelopmentAndRelatedExpensesMember" id="mmm_ResearchDevelopmentAndRelatedExpensesMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_RespiratorMaskAsbestosLitigationAearoMember" name="RespiratorMaskAsbestosLitigationAearoMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RespiratorMaskAsbestosLitigationExcludingAearoMember" name="RespiratorMaskAsbestosLitigationExcludingAearoMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RespiratorMaskAsbestosLitigationMember" name="RespiratorMaskAsbestosLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RespiratorMaskAsbestosLitigationWestVirginiaMember" name="RespiratorMaskAsbestosLitigationWestVirginiaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="ScheduleOfAmortizationExpenseForAcquiredIntangibleAssetsTableTextBlock" id="mmm_ScheduleOfAmortizationExpenseForAcquiredIntangibleAssetsTableTextBlock" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOptionsRestrictedStockAndRestrictedStockUnitsNumberOfParticipants" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOptionsRestrictedStockAndRestrictedStockUnitsNumberOfParticipants" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="instant"/>
+  <element id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodOther" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodOther" nillable="true" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValueOther" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValueOther" type="num:perShareItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPerformanceChangeInPeriodWeightedAverageGrantDateFairValue" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPerformanceChangeInPeriodWeightedAverageGrantDateFairValue" type="num:perShareItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardExpensePortionAttributableToRetireeEligiblePopulationPercent" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardExpensePortionAttributableToRetireeEligiblePopulationPercent" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardExpenseRecognitionEligibleForRetirementAge" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardExpenseRecognitionEligibleForRetirementAge" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyClaimsSettledAndTakenToTrialTotalNumber" name="LossContingencyClaimsSettledAndTakenToTrialTotalNumber" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="IncomeTaxAbstract" id="mmm_IncomeTaxAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_EffectiveIncomeTaxRateChangeFromPriorReportingPeriodToCurrentReportingPeriod" name="EffectiveIncomeTaxRateChangeFromPriorReportingPeriodToCurrentReportingPeriod" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPerformanceChangeInPeriod" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPerformanceChangeInPeriod" nillable="true" type="xbrli:sharesItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ProductLiabilityLitigationMember" name="ProductLiabilityLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalRemediationRegulatoryActivitiesAndLitigationMember" name="EnvironmentalRemediationRegulatoryActivitiesAndLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2022Member" name="FixedRateMediumTermNoteDue2022Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="MasterNettingAgreementSupportedByPrimaryCounterpartysParentGuaranteeNumber" id="mmm_MasterNettingAgreementSupportedByPrimaryCounterpartysParentGuaranteeNumber" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="DerivativesSubjectToMasterNettingAgreementsMember" id="mmm_DerivativesSubjectToMasterNettingAgreementsMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="CreditSupportAgreementByPrimaryCounterpartysParentNumber" id="mmm_CreditSupportAgreementByPrimaryCounterpartysParentNumber" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_BusinessAcquisitionPurchasePriceAllocationGoodwillAmount1" name="BusinessAcquisitionPurchasePriceAllocationGoodwillAmount1" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="debit"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardDeliveredBasedOnPerformancePercentage" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardDeliveredBasedOnPerformancePercentage" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_SupplementalShareInformationTreasuryStockRollforward" name="SupplementalShareInformationTreasuryStockRollforward" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="BuildingsAndLeaseholdImprovementsMemberMember" id="mmm_BuildingsAndLeaseholdImprovementsMemberMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_InsuranceRelatedReceivablesPrepaidExpensesAndOtherCurrent" name="InsuranceRelatedReceivablesPrepaidExpensesAndOtherCurrent" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="debit"/>
+  <element name="InsuranceRelatedReceivablesAndOtherNoncurrent" id="mmm_InsuranceRelatedReceivablesAndOtherNoncurrent" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <element name="EmployeeBenefitsLiabilityNoncurrent" id="mmm_EmployeeBenefitsLiabilityNoncurrent" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <element name="DeferredTaxAssetsDeferredExpenseProductAndOtherClaims" id="mmm_DeferredTaxAssetsDeferredExpenseProductAndOtherClaims" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <element name="DeferredTaxAssetsDeferredExpenseMiscellaneousAccruals" id="mmm_DeferredTaxAssetsDeferredExpenseMiscellaneousAccruals" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="debit" xbrli:periodType="instant"/>
+  <element id="mmm_DeferredTaxAssetsOperatingLossAndCapitalLossCarryforwards" name="DeferredTaxAssetsOperatingLossAndCapitalLossCarryforwards" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="debit"/>
+  <element name="DeferredTaxLiabilitiesProductAndOtherInsuranceReceivables" id="mmm_DeferredTaxLiabilitiesProductAndOtherInsuranceReceivables" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <element name="DeferredTaxAssetsOtherTaxCarryforwardsExpirationDateInYears" id="mmm_DeferredTaxAssetsOtherTaxCarryforwardsExpirationDateInYears" type="xbrli:durationItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRate30YearBondDue2037Member" name="FixedRate30YearBondDue2037Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateEurobondDue2021Member" name="FloatingRateEurobondDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateEurobondDue2021Member" name="FixedRateEurobondDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRate30YearDebentureDue2028Member" name="FixedRate30YearDebentureDue2028Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateNoteDue2041Member" name="FloatingRateNoteDue2041Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateNoteDue2044Member" name="FloatingRateNoteDue2044Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="CurrentPortionOfLongTermDebtMember" id="mmm_CurrentPortionOfLongTermDebtMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="OtherShortTermBorrowingsMember" id="mmm_OtherShortTermBorrowingsMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateLongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths" name="FloatingRateLongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_RepurchasePriceOfFloatingRateNotesAsPercentage" name="RepurchasePriceOfFloatingRateNotesAsPercentage" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
+  <element id="mmm_YearsAfterDateOfIssuancePutOptionsCommenceNumber" name="YearsAfterDateOfIssuancePutOptionsCommenceNumber" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LineOfCreditFacilityMaximumIncreaseAvailableSubjectToLenderApproval" name="LineOfCreditFacilityMaximumIncreaseAvailableSubjectToLenderApproval" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_RequiredMinimumEBITDAToInterestRatio" name="RequiredMinimumEBITDAToInterestRatio" nillable="true" type="xbrli:pureItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
+  <element id="mmm_EBITDAToInterestRatioCalculatedConsecutiveQuarters" name="EBITDAToInterestRatioCalculatedConsecutiveQuarters" nillable="true" type="xbrli:pureItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="DefinedBenefitPlanNumberOfPlansWorldwideMinimum" id="mmm_DefinedBenefitPlanNumberOfPlansWorldwideMinimum" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="instant"/>
+  <element name="DefinedBenefitPlanNumberOfPlansMinimum" id="mmm_DefinedBenefitPlanNumberOfPlansMinimum" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="instant"/>
+  <element name="NumberOfCountriesInWhichRetirementPlansSponsored" id="mmm_NumberOfCountriesInWhichRetirementPlansSponsored" type="xbrli:integerItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="instant"/>
+  <element id="mmm_DefinedContributionPlanEmployerMatchHiredBefore2009" name="DefinedContributionPlanEmployerMatchHiredBefore2009" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="DefinedContributionPlanPostretirementPlanHiredAfter2009Percentage" id="mmm_DefinedContributionPlanPostretirementPlanHiredAfter2009Percentage" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="MaximumAmountOfCertainNonqualifiedUnfundedPensionAndPostretirementBenefitPlansObligationsNotIncludedInBenefitObligationReconciliation" id="mmm_MaximumAmountOfCertainNonqualifiedUnfundedPensionAndPostretirementBenefitPlansObligationsNotIncludedInBenefitObligationReconciliation" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="credit" xbrli:periodType="duration"/>
+  <element name="DefinedBenefitPlanChangeInFairValueOfPlanAssetsSettlementsCurtailmentsSpecialTerminationBenefitsAndOther" id="mmm_DefinedBenefitPlanChangeInFairValueOfPlanAssetsSettlementsCurtailmentsSpecialTerminationBenefitsAndOther" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="debit" xbrli:periodType="duration"/>
+  <element name="OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" id="mmm_OtherChangesInPlanAssetsAndBenefitObligationsRecognizedInOtherComprehensiveIncomeLossAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherComprehensiveIncomeLossAmortizationPensionAndOtherPostretirementBenefitPlansTransitionAssetObligationRecognizedInPeriodicBenefitCostBeforeTax" name="OtherComprehensiveIncomeLossAmortizationPensionAndOtherPostretirementBenefitPlansTransitionAssetObligationRecognizedInPeriodicBenefitCostBeforeTax" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_OtherComprehensiveIncomeDefinedBenefitPlanAmortizationOfGainsLosses" name="OtherComprehensiveIncomeDefinedBenefitPlanAmortizationOfGainsLosses" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element name="DefinedBenefitPlanPercentageChangeInDiscountRateUsedCalculatingBenefitObligationFromPreviousFiscalYear" id="mmm_DefinedBenefitPlanPercentageChangeInDiscountRateUsedCalculatingBenefitObligationFromPreviousFiscalYear" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanAssetsExpectedLongTermRateOfReturnAbstract" name="DefinedBenefitPlanAssetsExpectedLongTermRateOfReturnAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitExpectedReturnOnAssetsPercentage" name="DefinedBenefitExpectedReturnOnAssetsPercentage" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element name="LongTermUSPensionSecuritiesAxis" id="mmm_LongTermUSPensionSecuritiesAxis" type="xbrli:stringItemType" substitutionGroup="xbrldt:dimensionItem" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="SecurityTypesForUSPensionDomain" id="mmm_SecurityTypesForUSPensionDomain" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="DefinedBenefitPlanActualAverageAnnualReturn" id="mmm_DefinedBenefitPlanActualAverageAnnualReturn" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsOverTenYearsPercentage" id="mmm_DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsOverTenYearsPercentage" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsOverTwentyFiveYearsPercentage" id="mmm_DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsOverTwentyFiveYearsPercentage" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_PrivateEquityMember" name="PrivateEquityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AbsoluteReturnMember" name="AbsoluteReturnMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_USEquityMember" name="USEquityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NonUSEquitiesMember" name="NonUSEquitiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_GrowthEquityPublicMember" name="GrowthEquityPublicMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ValueEquitiesMember" name="ValueEquitiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CoreEquitiesMember" name="CoreEquitiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DomesticGovernmentDebtSecuritiesMember" name="DomesticGovernmentDebtSecuritiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PreferredAndConvertibleSecuritiesMember" name="PreferredAndConvertibleSecuritiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_GrowthEquityMember" name="GrowthEquityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_InsuranceContractsMember" name="InsuranceContractsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AbsoluteReturnDerivativesMember" name="AbsoluteReturnDerivativesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherAbsoluteReturnMember" name="OtherAbsoluteReturnMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_EurobondDue2021Member" name="EurobondDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEmployeeStockPurchasePlanMarketGrantPricePercentage" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEmployeeStockPurchasePlanMarketGrantPricePercentage" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEmployeeStockPurchasePlanMarketDiscount" id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardEmployeeStockPurchasePlanMarketDiscount" type="num:percentItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element name="WarrantiesGuaranteesAbstract" id="mmm_WarrantiesGuaranteesAbstract" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="FiveYearLineOfCreditMember" id="mmm_FiveYearLineOfCreditMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPFOAInDrinkingWaterAllowedPerProvisionalHealthAdvisories" name="AmountOfPFOAInDrinkingWaterAllowedPerProvisionalHealthAdvisories" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPFOSInDrinkingWaterAllowedPerProvisionalHealthAdvisories" name="AmountOfPFOSInDrinkingWaterAllowedPerProvisionalHealthAdvisories" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2019Member" name="FixedRateMediumTermNoteDue2019Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2044Member" name="FixedRateMediumTermNoteDue2044Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="ImpactOnBasicEarningsPerShareDueToRestrictedStockUnitDividends" id="mmm_ImpactOnBasicEarningsPerShareDueToRestrictedStockUnitDividends" type="num:perShareItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_ImpactFromPurchaseOfSubsidiaryShares" name="ImpactFromPurchaseOfSubsidiaryShares" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element name="ContingentLiabilityClaimsAndOtherCurrent" id="mmm_ContingentLiabilityClaimsAndOtherCurrent" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <element name="ContingentLiabilityClaimsAndOtherNoncurrent" id="mmm_ContingentLiabilityClaimsAndOtherNoncurrent" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" abstract="false" nillable="true" xbrli:balance="credit" xbrli:periodType="instant"/>
+  <element id="mmm_PostSwapBorrowingTotalLongTermDebtByFixedOrFloatingRateTableTextBlock" name="PostSwapBorrowingTotalLongTermDebtByFixedOrFloatingRateTableTextBlock" nillable="true" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateEuroMediumTermNoteDue2026Member" name="FixedRateEuroMediumTermNoteDue2026Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="FixedRateLongTermDebtMember" id="mmm_FixedRateLongTermDebtMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element name="FloatingRateLongTermDebtMember" id="mmm_FloatingRateLongTermDebtMember" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_LineOfCreditFacilityPriorBorrowingCapacity" name="LineOfCreditFacilityPriorBorrowingCapacity" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_FloatingRateEuroMediumTermNoteDue2020Member" name="FloatingRateEuroMediumTermNoteDue2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateEuroMediumTermNoteDue2023Member" name="FixedRateEuroMediumTermNoteDue2023Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element name="FixedRateEuroMediumTermNoteDue2030Member" id="mmm_FixedRateEuroMediumTermNoteDue2030Member" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" nillable="true" xbrli:periodType="duration"/>
+  <element id="mmm_PortionOfDebtInstrumentDesignatedAsNetInvestmentHedge" name="PortionOfDebtInstrumentDesignatedAsNetInvestmentHedge" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_DefinedBenefitPlanSpecialTerminationBenefitsNumberOfAdditionalYearsOfPensionService" name="DefinedBenefitPlanSpecialTerminationBenefitsNumberOfAdditionalYearsOfPensionService" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanSpecialTerminationBenefitsNumberOfAdditionalYearsOfAgeOfPensionServiceForCertainBenefitCalculations" name="DefinedBenefitPlanSpecialTerminationBenefitsNumberOfAdditionalYearsOfAgeOfPensionServiceForCertainBenefitCalculations" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanSpecialTerminationBenefitsNumberOfParticipants" name="DefinedBenefitPlanSpecialTerminationBenefitsNumberOfParticipants" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_PropertyPlantAndEquipmentUsefulLifeMajority" name="PropertyPlantAndEquipmentUsefulLifeMajority" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LongTermIncentivePlanMember" name="LongTermIncentivePlanMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DisposalGroupNotDiscontinuedOperationGainLossOnDisposalAfterTax" name="DisposalGroupNotDiscontinuedOperationGainLossOnDisposalAfterTax" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2018Member" name="FixedRateMediumTermNoteDue2018Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2020Member" name="FixedRateMediumTermNoteDue2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2025Member" name="FixedRateMediumTermNoteDue2025Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OriginalPercentageMedicalInflationIndexationByCompanyInYear" name="OriginalPercentageMedicalInflationIndexationByCompanyInYear" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ScheduleofrestructuringbyincomestatementlineTableTextblock" name="ScheduleofrestructuringbyincomestatementlineTableTextblock" nillable="true" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_Floatingratemediumtermnotedue2020Member" name="Floatingratemediumtermnotedue2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_IndexAndLongshortEquityMember" name="IndexAndLongshortEquityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PartnershipInvestmentsMember" name="PartnershipInvestmentsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedIncomeAndOtherMember" name="FixedIncomeAndOtherMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PercentageOfPlanAssetsWithin401hAccount" name="PercentageOfPlanAssetsWithin401hAccount" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_June2014MediumTermNotesIssuedMember" name="June2014MediumTermNotesIssuedMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_August2015MediumTermNotesIssuedMember" name="August2015MediumTermNotesIssuedMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CurrentBalanceSheetLocationMember" name="CurrentBalanceSheetLocationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NoncurrentBalanceSheetLocationMember" name="NoncurrentBalanceSheetLocationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfPublicWaterSuppliesEpaReportedResults" name="NumberOfPublicWaterSuppliesEpaReportedResults" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithPfoa" name="NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithPfoa" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithPfos" name="NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithPfos" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfLocalWaterWorksWaterAuthoritySuppliesWater" name="NumberOfLocalWaterWorksWaterAuthoritySuppliesWater" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ProductLiabilityBairHuggerMember" name="ProductLiabilityBairHuggerMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ChinaHongKongMember" name="ChinaHongKongMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToRestructuringActions" name="ImpactOnDilutedEarningsPerShareRelatedToRestructuringActions" nillable="true" type="num:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_PartnershipInvestmentsAbsoluteReturnMember" name="PartnershipInvestmentsAbsoluteReturnMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateNotesDue2027And2040And2041Member" name="FloatingRateNotesDue2027And2040And2041Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CashFlowHedgeGainLossToBeReclassifiedAfterTwoFiscalYears" name="CashFlowHedgeGainLossToBeReclassifiedAfterTwoFiscalYears" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_CashFlowHedgeGainLossToBeReclassifiedOneYearAfterNextFiscalYear" name="CashFlowHedgeGainLossToBeReclassifiedOneYearAfterNextFiscalYear" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_IndefiniteLivedTradenamesYearsInExistence" name="IndefiniteLivedTradenamesYearsInExistence" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateEuroMediumTermNoteDue2022Member" name="FixedRateEuroMediumTermNoteDue2022Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateEuroMediumTermNoteDue2031Member" name="FixedRateEuroMediumTermNoteDue2031Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RevisedPercentageMedicalInflationIndexationByCompanyInYear" name="RevisedPercentageMedicalInflationIndexationByCompanyInYear" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPfoaAndPfosInDrinkingWaterAllowedPerEpaLifetimeHealthAdvisoryLevels" name="AmountOfPfoaAndPfosInDrinkingWaterAllowedPerEpaLifetimeHealthAdvisoryLevels" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithBothPfoaAndPfos" name="NumberOfWaterSuppliesThatReportedAboveAdvisoryLevelWithBothPfoaAndPfos" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfSamplesFromWaterSuppliesUsedForTesting" name="NumberOfSamplesFromWaterSuppliesUsedForTesting" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_UsDistrictCourtForDistrictOfMinnesotaMember" name="UsDistrictCourtForDistrictOfMinnesotaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_TaxEffectedOperatingLossCapitalLossAndTaxCreditCarryovers" name="TaxEffectedOperatingLossCapitalLossAndTaxCreditCarryovers" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="debit"/>
+  <element id="mmm_PrivateEquitySecuritiesMember" name="PrivateEquitySecuritiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2021Member" name="FixedRateMediumTermNotesDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2026Member" name="FixedRateMediumTermNotesDue2026Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2046Member" name="FixedRateMediumTermNotesDue2046Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" name="DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_EffectiveIncomeTaxRateReconciliationEmployeeShareBasedPayments" name="EffectiveIncomeTaxRateReconciliationEmployeeShareBasedPayments" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_CompanyMatchOfEligibleCompensationForCompanyDefinedContributionPlans" name="CompanyMatchOfEligibleCompensationForCompanyDefinedContributionPlans" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_RepurchaseAgreementsAndDerivativeMarginActivityMember" name="RepurchaseAgreementsAndDerivativeMarginActivityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StandAloneLettersOfCreditAndBankGuaranteesMember" name="StandAloneLettersOfCreditAndBankGuaranteesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_UsDistrictCourtOfNewYorkStateMember" name="UsDistrictCourtOfNewYorkStateMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ExitActivitiesCostIncurred" name="ExitActivitiesCostIncurred" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_PrimaryUSQualifiedPensionPlanMember" name="PrimaryUSQualifiedPensionPlanMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PaymentOfPensionAndOtherPostretirementBenefitContributions" name="PaymentOfPensionAndOtherPostretirementBenefitContributions" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_MinnesotaDepartmentOfHealthMember" name="MinnesotaDepartmentOfHealthMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPfoaInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" name="AmountOfPfoaInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPfosInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" name="AmountOfPfosInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfFederalBellwetherCases" name="NumberOfFederalBellwetherCases" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2023Member" name="FixedRateMediumTermNotesDue2023Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2027Member" name="FixedRateMediumTermNotesDue2027Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2047Member" name="FixedRateMediumTermNotesDue2047Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CommunicationMarketsDivisionMember" name="CommunicationMarketsDivisionMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsNumberOfYearsUsedInCalculationOfAverage" name="DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsNumberOfYearsUsedInCalculationOfAverage" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsNumberOfYearsUsedInCalculationOfAverage1" name="DefinedBenefitPlanAverageAnnualActualReturnOnPlanAssetsNumberOfYearsUsedInCalculationOfAverage1" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AmountOfPfbsInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" name="AmountOfPfbsInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersAqueousFilmFormingFoamLitigationMember" name="EnvironmentalMattersAqueousFilmFormingFoamLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfNewYorkStateMember" name="StateCourtOfNewYorkStateMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_TaxCutsAndJobsActOf2017AccruedIncomeTaxesCurrent" name="TaxCutsAndJobsActOf2017AccruedIncomeTaxesCurrent" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_TaxCutsAndJobsActOf2017AccruedIncomeTaxesNoncurrent" name="TaxCutsAndJobsActOf2017AccruedIncomeTaxesNoncurrent" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_PersonalSafetyProductOfferingsMember" name="PersonalSafetyProductOfferingsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_BusinessAcquisitionPurchasePriceAllocationAccountsPayableAndOtherLiabilities" name="BusinessAcquisitionPurchasePriceAllocationAccountsPayableAndOtherLiabilities" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_TaxCutsAndJobsActTransitionTaxPeriodForPayment" name="TaxCutsAndJobsActTransitionTaxPeriodForPayment" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_TaxCutsAndJobsActOf2017NoncurrentTransitionTaxProvision" name="TaxCutsAndJobsActOf2017NoncurrentTransitionTaxProvision" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_AbrasivesMember" name="AbrasivesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AdvancedMaterialsMember" name="AdvancedMaterialsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AutomotiveAftermarketMember" name="AutomotiveAftermarketMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CommercialSolutionsMember" name="CommercialSolutionsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PersonalSafetyMember" name="PersonalSafetyMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RoofingGranulesMember" name="RoofingGranulesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DrugDeliveryMember" name="DrugDeliveryMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FoodSafetyMember" name="FoodSafetyMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_HealthInformationSystemsMember" name="HealthInformationSystemsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OralCareMember" name="OralCareMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherHealthCareMember" name="OtherHealthCareMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ElectronicsMember" name="ElectronicsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ConsumerHealthCareMember" name="ConsumerHealthCareMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_HomeCareMember" name="HomeCareMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_HomeImprovementMember" name="HomeImprovementMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StationeryAndOfficeMember" name="StationeryAndOfficeMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherConsumerMember" name="OtherConsumerMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherUnallocatedGeographicalMember" name="OtherUnallocatedGeographicalMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AutomotiveAndAerospaceMember" name="AutomotiveAndAerospaceMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanNonoperatingExpenseBenefit" name="DefinedBenefitPlanNonoperatingExpenseBenefit" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_PortionOfDebtInstrumentDedesignatedAsNetInvestmentHedge" name="PortionOfDebtInstrumentDedesignatedAsNetInvestmentHedge" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_StateCourtOfLawrenceCountyAlabamaMember" name="StateCourtOfLawrenceCountyAlabamaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_U.s.DistrictCourtForNorthernDistrictOfAlabamaMember" name="U.s.DistrictCourtForNorthernDistrictOfAlabamaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfPutativeClassActionAndOtherLawsuits" name="NumberOfPutativeClassActionAndOtherLawsuits" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersOtherPfcRelatedEnvironmentalLitigationMember" name="EnvironmentalMattersOtherPfcRelatedEnvironmentalLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfUnnamedDefendants" name="NumberOfUnnamedDefendants" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyClaimsPrevailedAfterTakenToTrialNumber" name="LossContingencyClaimsPrevailedAfterTakenToTrialNumber" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfKentuckyMember" name="StateCourtOfKentuckyMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_Litigationsettlementexpensepunitive" name="Litigationsettlementexpensepunitive" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_AbrasivesGlassProductsBusinessMember" name="AbrasivesGlassProductsBusinessMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_TransportationSafetyMember" name="TransportationSafetyMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RestructuringActions2018Member" name="RestructuringActions2018Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ShareBasedCompensationArrangementByShareBasedPaymentAwardDeliveredEstimatedNumberOfSharesAtEndOfVestingPeriodPercentage" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardDeliveredEstimatedNumberOfSharesAtEndOfVestingPeriodPercentage" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_MedicalSolutionsMember" name="MedicalSolutionsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_HealthCareSegmentMember" name="HealthCareSegmentMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ConsumerSegmentMember" name="ConsumerSegmentMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AssetRelatedRestructuringMember" name="AssetRelatedRestructuringMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2021Member" name="FixedRateMediumTermNoteDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2024Member" name="FixedRateMediumTermNoteDue2024Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateMediumTermNoteDue2024Member" name="FloatingRateMediumTermNoteDue2024Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2028Member" name="FixedRateMediumTermNotesDue2028Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNoteDue2048Member" name="FixedRateMediumTermNoteDue2048Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_TerminationOfDerivative" name="TerminationOfDerivative" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_LossContingencyApproximateMilesOfRiverToBeCleanedNumber" name="LossContingencyApproximateMilesOfRiverToBeCleanedNumber" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfChemicalsOfConcern" name="NumberOfChemicalsOfConcern" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCommercialDrumConditioningFacilities" name="NumberOfCommercialDrumConditioningFacilities" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateMediumTermNote2Due2020Member" name="FloatingRateMediumTermNote2Due2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotes2Due2021Member" name="FixedRateMediumTermNotes2Due2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_BusinessSegmentsInAggregateMember" name="BusinessSegmentsInAggregateMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_MModalMember" name="MModalMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ThreeMIndiaLimitedMember" name="ThreeMIndiaLimitedMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AdjustmentForExitCostIncurred" name="AdjustmentForExitCostIncurred" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_EffectiveIncomeTaxRateReconciliationTaxCutsAndJobsActOf2017GlobalIntangibleLowTaxedIncomePercent" name="EffectiveIncomeTaxRateReconciliationTaxCutsAndJobsActOf2017GlobalIntangibleLowTaxedIncomePercent" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_EffectiveIncomeTaxRateReconciliationTaxCutsAndJobsActOf2017ForeignDerivedIntangibleIncomePercent" name="EffectiveIncomeTaxRateReconciliationTaxCutsAndJobsActOf2017ForeignDerivedIntangibleIncomePercent" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyClaimsYearsInLitigationNumber" name="LossContingencyClaimsYearsInLitigationNumber" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfCaliforniaMember" name="StateCourtOfCaliforniaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_USJudicialPanelOnMultidistrictLitigationMember" name="USJudicialPanelOnMultidistrictLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCompoundsForWhichEpaHasAskedForPublicCommentRegardingPossibleHealthEffectsOfVariousPerfluorinatedCompounds" name="NumberOfCompoundsForWhichEpaHasAskedForPublicCommentRegardingPossibleHealthEffectsOfVariousPerfluorinatedCompounds" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ChangeInAssumptionsDefinedBenefitPlanDiscountRateChangeIncreaseDecreaseOfProjectedBenefitObligation" name="ChangeInAssumptionsDefinedBenefitPlanDiscountRateChangeIncreaseDecreaseOfProjectedBenefitObligation" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ProductLiabilityBairHuggerAndMedicalMalpracticeClaimsMember" name="ProductLiabilityBairHuggerAndMedicalMalpracticeClaimsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_HidalgoCountyTexasMember" name="HidalgoCountyTexasMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ProductLiabilityDualEndedCombatArmsEarplugsMember" name="ProductLiabilityDualEndedCombatArmsEarplugsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlanBusinessCombinationsAndAcquisitionsTransfersPlanAssets" name="DefinedBenefitPlanBusinessCombinationsAndAcquisitionsTransfersPlanAssets" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_GainLossOnSaleOfBusinessIncludingCashReceived" name="GainLossOnSaleOfBusinessIncludingCashReceived" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_LeaseDisclosureTextBlock" name="LeaseDisclosureTextBlock" nillable="true" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LeaseBalanceSheetDisclosureTableTextBlock" name="LeaseBalanceSheetDisclosureTableTextBlock" nillable="true" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LeaseCashFlowAndOtherInformationDisclosureTableTextBlock" name="LeaseCashFlowAndOtherInformationDisclosureTableTextBlock" nillable="true" type="nonnum:textBlockItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_WeightedAverageRemainingLeaseTermAbstract" name="WeightedAverageRemainingLeaseTermAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_WeightedAverageDiscountRateAbstract" name="WeightedAverageDiscountRateAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CashPaidForAmountsIncludedInMeasurementOfLeaseLiabilitiesAbstract" name="CashPaidForAmountsIncludedInMeasurementOfLeaseLiabilitiesAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ROUAssetsObtainedInExchangeForLeaseLiabilitiesAbstract" name="ROUAssetsObtainedInExchangeForLeaseLiabilitiesAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LesseeOperatingLeaseLeaseNotYetCommencedAmount" name="LesseeOperatingLeaseLeaseNotYetCommencedAmount" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_ClosureAndMaskingSystemsMember" name="ClosureAndMaskingSystemsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesDue2029Member" name="FixedRateMediumTermNotesDue2029Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_IncreaseDecreaseInNetSalesDueToContinuedAlignmentOfCustomerAccountActivity" name="IncreaseDecreaseInNetSalesDueToContinuedAlignmentOfCustomerAccountActivity" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_IncreaseDecreaseInOperatingIncomeDueToContinuedAlignmentOfCustomerAccountActivity" name="IncreaseDecreaseInOperatingIncomeDueToContinuedAlignmentOfCustomerAccountActivity" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_IncreaseDecreaseInNetSalesDueToAdditionalActionsImpactingBusinessSegmentReporting" name="IncreaseDecreaseInNetSalesDueToAdditionalActionsImpactingBusinessSegmentReporting" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_IncreaseDecreaseInOperatingIncomeDueToAdditionalActionsImpactingBusinessSegmentReporting" name="IncreaseDecreaseInOperatingIncomeDueToAdditionalActionsImpactingBusinessSegmentReporting" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ShortTermBorrowingsAndCurrentPortionOfLongTermDebtMember" name="ShortTermBorrowingsAndCurrentPortionOfLongTermDebtMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberLesseeOperatingLeaseOptionToRenew" name="NumberLesseeOperatingLeaseOptionToRenew" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberLesseeFinanceLeaseOptionToRenew" name="NumberLesseeFinanceLeaseOptionToRenew" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
+  <element id="mmm_EffectsOfFairValueAndCashFlowHedgingAbstract" name="EffectsOfFairValueAndCashFlowHedgingAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_GainOrLossOnCashFlowHedgingRelationshipsAbstract" name="GainOrLossOnCashFlowHedgingRelationshipsAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_GainOrLossOnFairValueHedgingRelationshipsAbstract" name="GainOrLossOnFairValueHedgingRelationshipsAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LeasesFinanceAbstract" name="LeasesFinanceAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PropertyAndEquipmentFinanceLeasesMember" name="PropertyAndEquipmentFinanceLeasesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OperatingFinanceAbstract" name="OperatingFinanceAbstract" nillable="true" type="xbrli:stringItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_KentuckyAndWestVirginiaMember" name="KentuckyAndWestVirginiaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_EnvironmentalMattersAndLitigationRelatedToHistoricalPFSManufacturingOperationsNumberOfLandfillsTested" name="EnvironmentalMattersAndLitigationRelatedToHistoricalPFSManufacturingOperationsNumberOfLandfillsTested" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AdditionalAmountsOfPfoaInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" name="AdditionalAmountsOfPfoaInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AmountsOfPfhxsInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" name="AmountsOfPfhxsInDrinkingWaterAllowedPerMinnesotaDepartmentOfHealth" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_CityOfLakeElmoMember" name="CityOfLakeElmoMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_SalemCountyMember" name="SalemCountyMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfFacilitiesRelatedToManufactureAndDisposalOfPFS" name="NumberOfFacilitiesRelatedToManufactureAndDisposalOfPFS" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AdditionOfDerivativeNotional" name="AdditionOfDerivativeNotional" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_NumberOfInterestRateSwapContractsEnteredInPeriod" name="NumberOfInterestRateSwapContractsEnteredInPeriod" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_Notes1.500PercentDue2026Member" name="Notes1.500PercentDue2026Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_Notes0.375PercentDue2022Member" name="Notes0.375PercentDue2022Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_Notes0.950PercentDue2023Member" name="Notes0.950PercentDue2023Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_Notes1.750PercentDue2030Member" name="Notes1.750PercentDue2030Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_Notes1.500PercentDue2031Member" name="Notes1.500PercentDue2031Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_SoftwareLicenseContractTerm" name="SoftwareLicenseContractTerm" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_SafetyAndIndustrialSegmentMember" name="SafetyAndIndustrialSegmentMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CommunicationMarketsMember" name="CommunicationMarketsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ElectricalMarketsMember" name="ElectricalMarketsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_TransportationAndElectronicsSegmentMember" name="TransportationAndElectronicsSegmentMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherSafetyAndIndustrialMember" name="OtherSafetyAndIndustrialMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_SeparationAndPurificationSciencesMember" name="SeparationAndPurificationSciencesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AcelityIncAndItsKCISubsidiariesMember" name="AcelityIncAndItsKCISubsidiariesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_RestructuringActions2019Member" name="RestructuringActions2019Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LifeInsuranceAndDeathBenefitMaximum" name="LifeInsuranceAndDeathBenefitMaximum" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="debit"/>
+  <element id="mmm_LossContingencyAdditionalNewClaimsFiledNumber" name="LossContingencyAdditionalNewClaimsFiledNumber" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfPerfluorinatedMaterialsFBSAndFBSEE" name="NumberOfPerfluorinatedMaterialsFBSAndFBSEE" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ShortTermBorrowingsAndCurrentPortionOfLongTermDebt" name="ShortTermBorrowingsAndCurrentPortionOfLongTermDebt" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_IncomeImpactBeforeTax" name="IncomeImpactBeforeTax" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_ThirdLienSeniorSecuredNotesMaturing2021Member" name="ThirdLienSeniorSecuredNotesMaturing2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfClosedMunicipalLandfillsRegardingPossibleEnvironmentalAndHealthEffectsOfVariousPerfluorinatedCompounds" name="NumberOfClosedMunicipalLandfillsRegardingPossibleEnvironmentalAndHealthEffectsOfVariousPerfluorinatedCompounds" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_DecaturAlabamaPlantMember" name="DecaturAlabamaPlantMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_VariousStateCourtsMember" name="VariousStateCourtsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FederalCourtMember" name="FederalCourtMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherTransportationAndElectronicsMember" name="OtherTransportationAndElectronicsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesAggregateMember" name="FixedRateMediumTermNotesAggregateMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_GasAndFlameDetectionBusinessMember" name="GasAndFlameDetectionBusinessMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AdvancedBallisticProtectionBusinessMember" name="AdvancedBallisticProtectionBusinessMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2023Member" name="FixedRateRegisteredNoteDue2023Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2025Member" name="FixedRateRegisteredNoteDue2025Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2029Member" name="FixedRateRegisteredNoteDue2029Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2049Member" name="FixedRateRegisteredNoteDue2049Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNotesDue202320252029And2049Member" name="FixedRateRegisteredNotesDue202320252029And2049Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CreditFacilityExpiring2020Member" name="CreditFacilityExpiring2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_IndustrialAdhesivesAndTapesMember" name="IndustrialAdhesivesAndTapesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNote2Due2022Member" name="FixedRateMediumTermNote2Due2022Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNote2Due2024Member" name="FixedRateMediumTermNote2Due2024Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNote2Due2048Member" name="FixedRateMediumTermNote2Due2048Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ThreeHundredSixtyFourDayLineOfCreditMember" name="ThreeHundredSixtyFourDayLineOfCreditMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateMediumTermNotesRepaid2019Member" name="FixedRateMediumTermNotesRepaid2019Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DrugDeliveryBusinessMember" name="DrugDeliveryBusinessMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits" name="NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits" name="ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits" nillable="true" type="num:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NetIncomeAdjustmentRelatedToDeconsolidationOfVenezuelanSubsidiary" name="NetIncomeAdjustmentRelatedToDeconsolidationOfVenezuelanSubsidiary" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToDeconsolidationOfVenezuelanSubsidiary" name="ImpactOnDilutedEarningsPerShareRelatedToDeconsolidationOfVenezuelanSubsidiary" nillable="true" type="num:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ThirdLienSeniorSecuredNotesRelatedToInsubstanceDefeasanceMember" name="ThirdLienSeniorSecuredNotesRelatedToInsubstanceDefeasanceMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_VariousOtherBorrowingsMember" name="VariousOtherBorrowingsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_JapanSubsidiaryCreditFacilityMember" name="JapanSubsidiaryCreditFacilityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits1" name="NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits1" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits1" name="ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits1" nillable="true" type="num:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits2" name="NetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits2" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits2" name="ImpactOnDilutedEarningsPerShareRelatedToNetIncomeAdjustmentFromHistoricalPFSManufacturingOperationsAndCoalMineDustRespiratorMaskLawsuits2" nillable="true" type="num:perShareItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_VariousFederalCourtsMember" name="VariousFederalCourtsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_MultidistrictLitigationMember" name="MultidistrictLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AlabamaAndGeorgiaMember" name="AlabamaAndGeorgiaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CitiesDownstreamCoosaRiverMember" name="CitiesDownstreamCoosaRiverMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_SecuritiesLitigationMember" name="SecuritiesLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FederalFalseClaimsActQuiTamLitigationMember" name="FederalFalseClaimsActQuiTamLitigationMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfFormerEmployees" name="NumberOfFormerEmployees" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_GodeckeCaseMember" name="GodeckeCaseMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_USDistrictCourtOfEasternDistrictOfNewYorkMember" name="USDistrictCourtOfEasternDistrictOfNewYorkMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfFederalBellwetherCasesCourtIssuedFirstRoundDispositiveMotionRulings" name="NumberOfFederalBellwetherCasesCourtIssuedFirstRoundDispositiveMotionRulings" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_GermanySubsidiaryCreditFacilityMember" name="GermanySubsidiaryCreditFacilityMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitExpectedReturnOnAssetsNextFiscalYearpercentage" name="DefinedBenefitExpectedReturnOnAssetsNextFiscalYearpercentage" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FiveYearLineOfCreditAndThreeHundredSixtyFourDayLineOfCreditMember" name="FiveYearLineOfCreditAndThreeHundredSixtyFourDayLineOfCreditMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_CreditFacilityExpiringNovember2020Member" name="CreditFacilityExpiringNovember2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OCILossCashFlowHedgeCumulativeGainsLossesAfterTax" name="OCILossCashFlowHedgeCumulativeGainsLossesAfterTax" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_NumberOfActionsDeclinedToIntervene" name="NumberOfActionsDeclinedToIntervene" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
+  <element id="mmm_AggregateFixedRateRegisteredNotesMember" name="AggregateFixedRateRegisteredNotesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2030Member" name="FixedRateRegisteredNoteDue2030Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNoteDue2050Member" name="FixedRateRegisteredNoteDue2050Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfPartiesInvolvedInLitigation" name="NumberOfPartiesInvolvedInLitigation" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtMember" name="StateCourtMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCasesFiledByCurrentOrFormerFirefighters" name="NumberOfCasesFiledByCurrentOrFormerFirefighters" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCasesStayed" name="NumberOfCasesStayed" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_JacksonCountyMissouriMember" name="JacksonCountyMissouriMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfDerivativeLawsuitsFiled" name="NumberOfDerivativeLawsuitsFiled" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_RestructuringActions2020Member" name="RestructuringActions2020Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_COVID19PandemicMember" name="COVID19PandemicMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_UnitedKingdomPensionPlanMember" name="UnitedKingdomPensionPlanMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_AssetRelatedAndOtherRestructuringMember" name="AssetRelatedAndOtherRestructuringMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfWisconsinMember" name="StateCourtOfWisconsinMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_SubsidiariesOfPlaintiffsNumber" name="SubsidiariesOfPlaintiffsNumber" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_TotalNumberOfFederalBellwetherCases" name="TotalNumberOfFederalBellwetherCases" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_UsFederalCourtOfMichiganMember" name="UsFederalCourtOfMichiganMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyClaimsNumberServed" name="LossContingencyClaimsNumberServed" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCombinedPerfluorinatedCompounds" name="NumberOfCombinedPerfluorinatedCompounds" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfRecommendedOptionsForUtilizingWaterQualityAndSustainabilityFundSeekingPublicComment" name="NumberOfRecommendedOptionsForUtilizingWaterQualityAndSustainabilityFundSeekingPublicComment" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_ReinvestedEarningsOfForeignSubsidiariesPotentiallyRepatriated" name="ReinvestedEarningsOfForeignSubsidiariesPotentiallyRepatriated" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_NumberOfOtherPerfluorinatedCompoundsInDrinkingWaterStandards" name="NumberOfOtherPerfluorinatedCompoundsInDrinkingWaterStandards" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FundsToProvideExpandedMunicipalWaterService" name="FundsToProvideExpandedMunicipalWaterService" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_ParchmentMichiganMember" name="ParchmentMichiganMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LongTermCustomerReceivablesOriginationTermMaximum" name="LongTermCustomerReceivablesOriginationTermMaximum" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_CapitalizedComputerSoftwareAmortizationPeriod" name="CapitalizedComputerSoftwareAmortizationPeriod" nillable="true" type="xbrli:durationItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_FixedRateRegisteredNote2Due2025Member" name="FixedRateRegisteredNote2Due2025Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToDisposalGroupNotDiscontinuedOperationGainLossOnDisposalAfterTax" name="ImpactOnDilutedEarningsPerShareRelatedToDisposalGroupNotDiscontinuedOperationGainLossOnDisposalAfterTax" nillable="true" type="xbrli:decimalItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LitigationChargesRelatedToCertainPerfluorinatedCompoundMatters" name="LitigationChargesRelatedToCertainPerfluorinatedCompoundMatters" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_OperationalMarketingCapabilityRestructuringMember" name="OperationalMarketingCapabilityRestructuringMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfGuidanceDocumentsReleasedByEPRelatedToPerfluorinatedCompounds" name="NumberOfGuidanceDocumentsReleasedByEPRelatedToPerfluorinatedCompounds" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyNumberOfAdditionalPlaintiffs" name="LossContingencyNumberOfAdditionalPlaintiffs" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyNumberOfAmendedAdditionalPlaintiffs" name="LossContingencyNumberOfAmendedAdditionalPlaintiffs" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_LossContingencyNumberPlaintiffsDismissed" name="LossContingencyNumberPlaintiffsDismissed" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfLocalWaterProviders" name="NumberOfLocalWaterProviders" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_USCourtOfAppealsForEighthCircuitMember" name="USCourtOfAppealsForEighthCircuitMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfMinnesotaMember" name="StateCourtOfMinnesotaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_NumberOfCasesWithFiledAnswers" name="NumberOfCasesWithFiledAnswers" nillable="true" type="xbrli:integerItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_AreaNearDuPontAndSolvayFacilitiesMember" name="AreaNearDuPontAndSolvayFacilitiesMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_LitigationChargesRelatedToCertainPerfluorinatedCompoundMattersNet" name="LitigationChargesRelatedToCertainPerfluorinatedCompoundMattersNet" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_TaxExpenseReductionFromResolutionOfNaturalResourcesDamagesLawsuit" name="TaxExpenseReductionFromResolutionOfNaturalResourcesDamagesLawsuit" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_AfterTaxBenefitFromResolutionOfLitigation" name="AfterTaxBenefitFromResolutionOfLitigation" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_ImpactOnDilutedEarningsPerShareRelatedToResolutionOfLitigation" name="ImpactOnDilutedEarningsPerShareRelatedToResolutionOfLitigation" nillable="true" type="xbrli:decimalItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_DebtInstrumentInterestRateEffectivePercentage1" name="DebtInstrumentInterestRateEffectivePercentage1" nillable="true" type="num:percentItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+  <element id="mmm_InterestRateSwapAndTreasuryLockInAggregateMember" name="InterestRateSwapAndTreasuryLockInAggregateMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_StateCourtOfOklahomaMember" name="StateCourtOfOklahomaMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_PensionPlansDefinedBenefitAndOtherPostretirementBenefitPlansDefinedBenefitCombinedMember" name="PensionPlansDefinedBenefitAndOtherPostretirementBenefitPlansDefinedBenefitCombinedMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_FloatingRateMediumTermNoteDue2021Member" name="FloatingRateMediumTermNoteDue2021Member" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DivestitureRestructuringCharges" name="DivestitureRestructuringCharges" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_SecurityReceivedFromDivestitureOfBusinesses" name="SecurityReceivedFromDivestitureOfBusinesses" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+  <element id="mmm_UndistributedEarningsOfForeignSubsidiariesPrior" name="UndistributedEarningsOfForeignSubsidiariesPrior" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant" xbrli:balance="credit"/>
+  <element id="mmm_DefinedBenefitPlanIncreasesDecreaseRelatedToCurrencyExchangeRates" name="DefinedBenefitPlanIncreasesDecreaseRelatedToCurrencyExchangeRates" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_DefinedBenefitPlanIncreasesDecreaseRelatedToAggregateOfNetPurchasesAndNetUnrealizedGainsAndLosses" name="DefinedBenefitPlanIncreasesDecreaseRelatedToAggregateOfNetPurchasesAndNetUnrealizedGainsAndLosses" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_DefinedBenefitPlanIncreasesDecreaseForLevel3Assets" name="DefinedBenefitPlanIncreasesDecreaseForLevel3Assets" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="credit"/>
+  <element id="mmm_DefinedBenefitPlanAssetsExcludingReconcilingItemsMember" name="DefinedBenefitPlanAssetsExcludingReconcilingItemsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_DefinedBenefitPlansReconcilingItemsMember" name="DefinedBenefitPlansReconcilingItemsMember" nillable="true" type="nonnum:domainItemType" substitutionGroup="xbrli:item" abstract="true" xbrli:periodType="duration"/>
+  <element id="mmm_OtherComprehensiveIncomeLossPensionBenefitPlanAdjustmentNetOfTax" name="OtherComprehensiveIncomeLossPensionBenefitPlanAdjustmentNetOfTax" nillable="true" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" xbrli:balance="debit"/>
+</schema>

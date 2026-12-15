@@ -1,0 +1,95 @@
+{
+  "case": "c18-consistent-pair",
+  "why": "The same fact at two roundings that agree: loaded once, the more precise value (5a, XBRL's duplicate rule).",
+  "accession_no": "0001996810-26-000015",
+  "cik": 1996810,
+  "form": "10-K",
+  "known_at": "2026-01-29T21:16:47Z",
+  "filed_date": "2026-01-29",
+  "filers": [
+    1996810
+  ],
+  "selection": "survey 2026-12-13",
+  "source_files": [
+    {
+      "name": "gev-20251231.htm",
+      "kind": "primary",
+      "size": 6020594,
+      "sha256": "084ed663c88c9fff9628a1d9ae4160903f8f00f4dde4738532838c2f8bea7a97"
+    },
+    {
+      "name": "gev-20251231_htm.xml",
+      "kind": "instance",
+      "size": 6664462,
+      "sha256": "a19e7fc5a44f92eb375926adc525f941bd4af8180031cb5eb63c1419384f5a8a"
+    },
+    {
+      "name": "gev-20251231.xsd",
+      "kind": "schema",
+      "size": 111022,
+      "sha256": "a096614200696516c485b8ea208c63a129846bdf17d5959cedc9cd65f059913c"
+    },
+    {
+      "name": "gev-20251231_cal.xml",
+      "kind": "linkbase",
+      "size": 219865,
+      "sha256": "a187d4e61d8c363d263778334f6f88a8082237d3e3eedf6d938053e1ae5bdd33"
+    },
+    {
+      "name": "gev-20251231_def.xml",
+      "kind": "linkbase",
+      "size": 676841,
+      "sha256": "e51270e773a25e18f008db3327fbef32be02cc11dbed181f0b25594d6ca72fd0"
+    },
+    {
+      "name": "gev-20251231_lab.xml",
+      "kind": "linkbase",
+      "size": 1363652,
+      "sha256": "6c9d187250832192e32112d8770e254d375a7f1db1690f834e64ffc7c3b92ec3"
+    },
+    {
+      "name": "gev-20251231_pre.xml",
+      "kind": "linkbase",
+      "size": 1079928,
+      "sha256": "d7af69e6874a0007ca10c6d5bb0ff46de87c9d35ad3b8d317e5494a556e9c157"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "gev-20251231.xsd",
+      "size": 109840,
+      "sha256": "35e92b388cfb4e58a5f814f91ac987347237e5de8a1561d33abc3256542f5d7a"
+    },
+    {
+      "name": "gev-20251231_htm.xml",
+      "size": 4979,
+      "sha256": "0072b75b2ecec3bf820c1f7235c397f299bcdf52b55ed26238af0c4e35ad9e66"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "consistent-duplicates (4 of 4)",
+      "anchors (10 of 10)"
+    ],
+    "linkbases_removed": [
+      "gev-20251231_pre.xml",
+      "gev-20251231_def.xml",
+      "gev-20251231_lab.xml",
+      "gev-20251231_cal.xml"
+    ],
+    "dei_text_dropped": 32,
+    "facts_kept": 20,
+    "facts_total": 2652,
+    "contexts_kept": 5,
+    "contexts_total": 617,
+    "units_kept": 3,
+    "units_total": 8,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": [
+    {
+      "table": "no balance sheet or income statement table found in the primary document",
+      "route": "the owner's choice: a browser download, recorded with its SHA-256"
+    }
+  ]
+}

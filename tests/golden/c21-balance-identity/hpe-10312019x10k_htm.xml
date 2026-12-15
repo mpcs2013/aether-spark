@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:country="http://xbrl.sec.gov/country/2017-01-31" xmlns:dei="http://xbrl.sec.gov/dei/2019-01-31" xmlns:hpe="http://www.hpe.com/20191031" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2019-01-31" xmlns:us-gaap="http://fasb.org/us-gaap/2019-01-31" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><link:schemaRef xlink:href="hpe-20191031.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <startDate>2018-11-01</startDate>
+            <endDate>2019-10-31</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <instant>2018-10-31</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <instant>2019-04-30</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <instant>2019-10-31</instant>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <instant>2018-11-01</instant>
+        </period>
+    </context><context id="c6">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001645590</identifier>
+        </entity>
+        <period>
+            <instant>2019-11-30</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentFiscalYearFocus contextRef="c1">2019</dei:DocumentFiscalYearFocus><dei:EntityCentralIndexKey contextRef="c1">0001645590</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c1">10-K</dei:DocumentType><dei:EntityPublicFloat contextRef="c3" decimals="0" unitRef="u2">21263421512</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c6" decimals="INF" unitRef="u1">1292925893</dei:EntityCommonStockSharesOutstanding><us-gaap:Assets contextRef="c4" decimals="-6" unitRef="u2">51803000000</us-gaap:Assets><us-gaap:Assets contextRef="c2" decimals="-6" unitRef="u2">55493000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c4" decimals="-6" unitRef="u2">51803000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c2" decimals="-6" unitRef="u2">55493000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Assets contextRef="c5" decimals="-6" unitRef="u2">20469000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c5" decimals="-6" unitRef="u2">8501000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:Assets contextRef="c4" decimals="-6" unitRef="u2">51803000000</us-gaap:Assets><us-gaap:Assets contextRef="c2" decimals="-6" unitRef="u2">55493000000</us-gaap:Assets></xbrl>

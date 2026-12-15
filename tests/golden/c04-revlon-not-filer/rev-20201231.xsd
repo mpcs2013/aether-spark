@@ -1,0 +1,1036 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:rev="http://www.revlon.com/20201231" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.revlon.com/20201231">
+  <xs:import namespace="http://fasb.org/srt/2020-01-31" schemaLocation="http://xbrl.fasb.org/srt/2020/elts/srt-2020-01-31.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2020-01-31" schemaLocation="http://xbrl.fasb.org/us-gaap/2020/elts/us-gaap-2020-01-31.xsd"/>
+  <xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.xbrl.org/2003/xlink-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/non-numeric" schemaLocation="http://www.xbrl.org/dtr/type/nonNumeric-2009-12-16.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/numeric" schemaLocation="http://www.xbrl.org/dtr/type/numeric-2009-12-16.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2020-01-31" schemaLocation="https://xbrl.sec.gov/country/2020/country-2020-01-31.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2020-01-31" schemaLocation="https://xbrl.sec.gov/dei/2020/dei-2020-01-31.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="CoverPage" roleURI="http://www.revlon.com/role/CoverPage">
+        <link:definition>000010001 - Document - Cover Page</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETS" roleURI="http://www.revlon.com/role/CONSOLIDATEDBALANCESHEETS">
+        <link:definition>100010002 - Statement - CONSOLIDATED BALANCE SHEETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETSParenthetical" roleURI="http://www.revlon.com/role/CONSOLIDATEDBALANCESHEETSParenthetical">
+        <link:definition>100020003 - Statement - CONSOLIDATED BALANCE SHEETS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFOPERATIONSANDCOMPREHENSIVELOSS" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTSOFOPERATIONSANDCOMPREHENSIVELOSS">
+        <link:definition>100030004 - Statement - CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE LOSS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFOPERATIONSANDCOMPREHENSIVELOSSParenthetical" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTSOFOPERATIONSANDCOMPREHENSIVELOSSParenthetical">
+        <link:definition>100040005 - Statement - CONSOLIDATED STATEMENTS OF OPERATIONS AND COMPREHENSIVE LOSS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFSTOCKHOLDERSDEFICIENCY" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTOFSTOCKHOLDERSDEFICIENCY">
+        <link:definition>100050006 - Statement - CONSOLIDATED STATEMENT OF STOCKHOLDERS' DEFICIENCY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTOFSTOCKHOLDERSDEFICIENCYParenthetical" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTOFSTOCKHOLDERSDEFICIENCYParenthetical">
+        <link:definition>100060007 - Statement - CONSOLIDATED STATEMENT OF STOCKHOLDERS' DEFICIENCY (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>100070008 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWSParenthetical" roleURI="http://www.revlon.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWSParenthetical">
+        <link:definition>100080009 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES" roleURI="http://www.revlon.com/role/DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES">
+        <link:definition>210011001 - Disclosure - DESCRIPTION OF BUSINESS AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies" roleURI="http://www.revlon.com/role/DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies">
+        <link:definition>220022001 - Disclosure - DESCRIPTION OF BUSINESS AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables" roleURI="http://www.revlon.com/role/DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables">
+        <link:definition>230033001 - Disclosure - DESCRIPTION OF BUSINESS AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails" roleURI="http://www.revlon.com/role/DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails">
+        <link:definition>240044001 - Disclosure - DESCRIPTION OF BUSINESS AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESScheduleofCashandCashEquivalentsDetails" roleURI="http://www.revlon.com/role/DESCRIPTIONOFBUSINESSANDSUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESScheduleofCashandCashEquivalentsDetails">
+        <link:definition>240054002 - Disclosure - DESCRIPTION OF BUSINESS AND SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Schedule of Cash and Cash Equivalents (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGES" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGES">
+        <link:definition>210061002 - Disclosure - RESTRUCTURING CHARGES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESTables" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGESTables">
+        <link:definition>230073002 - Disclosure - RESTRUCTURING CHARGES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESNarrativeDetails" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGESNarrativeDetails">
+        <link:definition>240084003 - Disclosure - RESTRUCTURING CHARGES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESRestructuringandRelatedChargesActivityDetails" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGESRestructuringandRelatedChargesActivityDetails">
+        <link:definition>240094004 - Disclosure - RESTRUCTURING CHARGES - Restructuring and Related Charges Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESRestructuringandRelatedChargesbySegmentDetails" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGESRestructuringandRelatedChargesbySegmentDetails">
+        <link:definition>240104005 - Disclosure - RESTRUCTURING CHARGES - Restructuring and Related Charges by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGCHARGESRestructuringReserveDetails" roleURI="http://www.revlon.com/role/RESTRUCTURINGCHARGESRestructuringReserveDetails">
+        <link:definition>240114006 - Disclosure - RESTRUCTURING CHARGES - Restructuring Reserve (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIES" roleURI="http://www.revlon.com/role/INVENTORIES">
+        <link:definition>210121003 - Disclosure - INVENTORIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESTables" roleURI="http://www.revlon.com/role/INVENTORIESTables">
+        <link:definition>230133003 - Disclosure - INVENTORIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVENTORIESDetails" roleURI="http://www.revlon.com/role/INVENTORIESDetails">
+        <link:definition>240144007 - Disclosure - INVENTORIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PREPAIDEXPENSESANDOTHER" roleURI="http://www.revlon.com/role/PREPAIDEXPENSESANDOTHER">
+        <link:definition>210151004 - Disclosure - PREPAID EXPENSES AND OTHER</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PREPAIDEXPENSESANDOTHERTables" roleURI="http://www.revlon.com/role/PREPAIDEXPENSESANDOTHERTables">
+        <link:definition>230163004 - Disclosure - PREPAID EXPENSES AND OTHER (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PREPAIDEXPENSESANDOTHERDetails" roleURI="http://www.revlon.com/role/PREPAIDEXPENSESANDOTHERDetails">
+        <link:definition>240174008 - Disclosure - PREPAID EXPENSES AND OTHER (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENT" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENT">
+        <link:definition>210181005 - Disclosure - PROPERTY, PLANT AND EQUIPMENT</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTTables" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENTTables">
+        <link:definition>230193005 - Disclosure - PROPERTY, PLANT AND EQUIPMENT (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTPropertyPlantandEquipmentDetails" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENTPropertyPlantandEquipmentDetails">
+        <link:definition>240204009 - Disclosure - PROPERTY, PLANT AND EQUIPMENT - Property, Plant and Equipment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTNarrativeDetails" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENTNarrativeDetails">
+        <link:definition>240214010 - Disclosure - PROPERTY, PLANT AND EQUIPMENT - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTLeaseDisclosureDetails" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENTLeaseDisclosureDetails">
+        <link:definition>240224011 - Disclosure - PROPERTY, PLANT AND EQUIPMENT - Lease Disclosure (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PROPERTYPLANTANDEQUIPMENTMaturitiesofLeaseLiabilitiesDetails" roleURI="http://www.revlon.com/role/PROPERTYPLANTANDEQUIPMENTMaturitiesofLeaseLiabilitiesDetails">
+        <link:definition>240234012 - Disclosure - PROPERTY, PLANT AND EQUIPMENT - Maturities of Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNET" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNET">
+        <link:definition>210241006 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETTables" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETTables">
+        <link:definition>230253006 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETNarrativeDetails" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETNarrativeDetails">
+        <link:definition>240264013 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETChangesinGoodwillbySegmentDetails" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETChangesinGoodwillbySegmentDetails">
+        <link:definition>240274014 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET - Changes in Goodwill by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETFinitelivedandIndefinitelivedIntangibleAssetImpairmentsDetails" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETFinitelivedandIndefinitelivedIntangibleAssetImpairmentsDetails">
+        <link:definition>240284015 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET - Finite-lived and Indefinite-lived Intangible Asset Impairments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETSummaryofIntangibleAssetsDetails" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETSummaryofIntangibleAssetsDetails">
+        <link:definition>240294016 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET - Summary of Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNETEstimatedFutureAmortizationExpenseDetails" roleURI="http://www.revlon.com/role/GOODWILLANDINTANGIBLEASSETSNETEstimatedFutureAmortizationExpenseDetails">
+        <link:definition>240304017 - Disclosure - GOODWILL AND INTANGIBLE ASSETS, NET - Estimated Future Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIES" roleURI="http://www.revlon.com/role/ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIES">
+        <link:definition>210311007 - Disclosure - ACCRUED EXPENSES AND OTHER CURRENT LIABILITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIESTables" roleURI="http://www.revlon.com/role/ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIESTables">
+        <link:definition>230323007 - Disclosure - ACCRUED EXPENSES AND OTHER CURRENT LIABILITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIESComponentsofAccruedExpensesandOtherDetails" roleURI="http://www.revlon.com/role/ACCRUEDEXPENSESANDOTHERCURRENTLIABILITIESComponentsofAccruedExpensesandOtherDetails">
+        <link:definition>240334018 - Disclosure - ACCRUED EXPENSES AND OTHER CURRENT LIABILITIES - Components of Accrued Expenses and Other (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT" roleURI="http://www.revlon.com/role/DEBT">
+        <link:definition>210341008 - Disclosure - DEBT</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTTables" roleURI="http://www.revlon.com/role/DEBTTables">
+        <link:definition>230353008 - Disclosure - DEBT (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTComponentsofLongtermDebtDetails" roleURI="http://www.revlon.com/role/DEBTComponentsofLongtermDebtDetails">
+        <link:definition>240364019 - Disclosure - DEBT - Components of Long-term Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT575SeniorNotesExchangeOfferDetails" roleURI="http://www.revlon.com/role/DEBT575SeniorNotesExchangeOfferDetails">
+        <link:definition>240374020 - Disclosure - DEBT - 5.75% Senior Notes Exchange Offer (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT2020BrandCoRefinancingTransactionsDetails" roleURI="http://www.revlon.com/role/DEBT2020BrandCoRefinancingTransactionsDetails">
+        <link:definition>240384021 - Disclosure - DEBT - 2020 BrandCo Refinancing Transactions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT2016TermLoanFacilityExtensionAmendmentDetails" roleURI="http://www.revlon.com/role/DEBT2016TermLoanFacilityExtensionAmendmentDetails">
+        <link:definition>240394022 - Disclosure - DEBT - 2016 Term Loan Facility Extension Amendment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTRepurchasesof575SeniorNotesdue2021Details" roleURI="http://www.revlon.com/role/DEBTRepurchasesof575SeniorNotesdue2021Details">
+        <link:definition>240404023 - Disclosure - DEBT - Repurchases of 5.75% Senior Notes due 2021 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTPrepaymentofthe2019TermLoanFacilitydue2023Details" roleURI="http://www.revlon.com/role/DEBTPrepaymentofthe2019TermLoanFacilitydue2023Details">
+        <link:definition>240414024 - Disclosure - DEBT - Prepayment of the 2019 Term Loan Facility due 2023 (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTAmendmenttothe2018ForeignAssetBasedTermFacilityDetails" roleURI="http://www.revlon.com/role/DEBTAmendmenttothe2018ForeignAssetBasedTermFacilityDetails">
+        <link:definition>240424025 - Disclosure - DEBT - Amendment to the 2018 Foreign Asset-Based Term Facility (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTAmendmentsto2016RevolvingCreditFacilityAgreementDetails" roleURI="http://www.revlon.com/role/DEBTAmendmentsto2016RevolvingCreditFacilityAgreementDetails">
+        <link:definition>240434026 - Disclosure - DEBT - Amendments to 2016 Revolving Credit Facility Agreement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTMacAndrewsForbes2020RestatedLineofCreditFacilityDetails" roleURI="http://www.revlon.com/role/DEBTMacAndrewsForbes2020RestatedLineofCreditFacilityDetails">
+        <link:definition>240444027 - Disclosure - DEBT - MacAndrews &amp; Forbes 2020 Restated Line of Credit Facility (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTIncrementalRevolvingCreditFacilityunderthe2016TermLoanAgreementDetails" roleURI="http://www.revlon.com/role/DEBTIncrementalRevolvingCreditFacilityunderthe2016TermLoanAgreementDetails">
+        <link:definition>240454028 - Disclosure - DEBT - Incremental Revolving Credit Facility under the 2016 Term Loan Agreement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT2019TermLoanFacilityand2019SeniorLineofCreditFacilityAgreementDetails" roleURI="http://www.revlon.com/role/DEBT2019TermLoanFacilityand2019SeniorLineofCreditFacilityAgreementDetails">
+        <link:definition>240464029 - Disclosure - DEBT - 2019 Term Loan Facility and 2019 Senior Line of Credit Facility Agreement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTMarch2019Amendmenttothe2016RevolvingCreditFacilityAgreementDetails" roleURI="http://www.revlon.com/role/DEBTMarch2019Amendmenttothe2016RevolvingCreditFacilityAgreementDetails">
+        <link:definition>240474030 - Disclosure - DEBT - March 2019 Amendment to the 2016 Revolving Credit Facility Agreement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT2018ForeignAssetBasedTermLoanCreditAgreementDetails" roleURI="http://www.revlon.com/role/DEBT2018ForeignAssetBasedTermLoanCreditAgreementDetails">
+        <link:definition>240484031 - Disclosure - DEBT - 2018 Foreign Asset-Based Term Loan Credit Agreement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT2016TermLoanFacilityDetails" roleURI="http://www.revlon.com/role/DEBT2016TermLoanFacilityDetails">
+        <link:definition>240494032 - Disclosure - DEBT - 2016 Term Loan Facility (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT625SeniorNotesDetails" roleURI="http://www.revlon.com/role/DEBT625SeniorNotesDetails">
+        <link:definition>240504033 - Disclosure - DEBT - 6.25% Senior Notes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTDebtRedemptionPricesDetails" roleURI="http://www.revlon.com/role/DEBTDebtRedemptionPricesDetails">
+        <link:definition>240514034 - Disclosure - DEBT - Debt Redemption Prices (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTCovenantsDetails" roleURI="http://www.revlon.com/role/DEBTCovenantsDetails">
+        <link:definition>240524035 - Disclosure - DEBT - Covenants (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTForeignSubsidiariesDetails" roleURI="http://www.revlon.com/role/DEBTForeignSubsidiariesDetails">
+        <link:definition>240534036 - Disclosure - DEBT - Foreign Subsidiaries (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTS" roleURI="http://www.revlon.com/role/FAIRVALUEMEASUREMENTS">
+        <link:definition>210541009 - Disclosure - FAIR VALUE MEASUREMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSTables" roleURI="http://www.revlon.com/role/FAIRVALUEMEASUREMENTSTables">
+        <link:definition>230553009 - Disclosure - FAIR VALUE MEASUREMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSScheduleofFairValuesofFinancialLiabilitiesDetails" roleURI="http://www.revlon.com/role/FAIRVALUEMEASUREMENTSScheduleofFairValuesofFinancialLiabilitiesDetails">
+        <link:definition>240564037 - Disclosure - FAIR VALUE MEASUREMENTS - Schedule of Fair Values of Financial Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTS" roleURI="http://www.revlon.com/role/FINANCIALINSTRUMENTS">
+        <link:definition>210571010 - Disclosure - FINANCIAL INSTRUMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALINSTRUMENTSNarrativeDetails" roleURI="http://www.revlon.com/role/FINANCIALINSTRUMENTSNarrativeDetails">
+        <link:definition>240584038 - Disclosure - FINANCIAL INSTRUMENTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITS" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITS">
+        <link:definition>210591011 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSTables" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSTables">
+        <link:definition>230603010 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSNarrativeDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSNarrativeDetails">
+        <link:definition>240614039 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSAggregateReconciliationofProjectedBenefitObligationsPlanAssetsFundedStatusandAmountsRecognizedDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSAggregateReconciliationofProjectedBenefitObligationsPlanAssetsFundedStatusandAmountsRecognizedDetails">
+        <link:definition>240624040 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Aggregate Reconciliation of Projected Benefit Obligations, Plan Assets, Funded Status and Amounts Recognized (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSSummaryofAmountsRecognizedinRespecttoPensionPlansandOtherPostretirementBenefitPlansDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSSummaryofAmountsRecognizedinRespecttoPensionPlansandOtherPostretirementBenefitPlansDetails">
+        <link:definition>240634041 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Summary of Amounts Recognized in Respect to Pension Plans and Other Post-retirement Benefit Plans (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSProjectedBenefitObligationAccumulatedBenefitObligationandFairValueofPlanAssetsDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSProjectedBenefitObligationAccumulatedBenefitObligationandFairValueofPlanAssetsDetails">
+        <link:definition>240644042 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Projected Benefit Obligation, Accumulated Benefit Obligation, and Fair Value of Plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSComponentsofNetPeriodicBenefitCostsDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSComponentsofNetPeriodicBenefitCostsDetails">
+        <link:definition>240654043 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Components of Net Periodic Benefit Costs (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSClassificationofNetPeriodicPensionIncomeCostsDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSClassificationofNetPeriodicPensionIncomeCostsDetails">
+        <link:definition>240664044 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Classification of Net Periodic Pension (Income) Costs (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSSummaryofUnrecognizedComponentsofNetPeriodicBenefitCostDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSSummaryofUnrecognizedComponentsofNetPeriodicBenefitCostDetails">
+        <link:definition>240674045 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Summary of Unrecognized Components of Net Periodic Benefit Cost (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSWeightedaverageAssumptionsUsedtoDetermineProjectedBenefitObligationforCurrentYearDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSWeightedaverageAssumptionsUsedtoDetermineProjectedBenefitObligationforCurrentYearDetails">
+        <link:definition>240684046 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Weighted-average Assumptions Used to Determine Projected Benefit Obligation for Current Year (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSWeightedaverageAssumptionsUsedtoDetermineNetPeriodicBenefitCostDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSWeightedaverageAssumptionsUsedtoDetermineNetPeriodicBenefitCostDetails">
+        <link:definition>240694047 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Weighted-average Assumptions Used to Determine Net Periodic Benefit Cost (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSWeightedAverageRiskTargetRangesPerAssetClassDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSWeightedAverageRiskTargetRangesPerAssetClassDetails">
+        <link:definition>240704048 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Weighted Average Risk Target Ranges Per Asset Class (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSFairValueofPensionPlanAssetsDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSFairValueofPensionPlanAssetsDetails">
+        <link:definition>240714049 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Fair Value of Pension Plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSFairValueofAssetCategoriesDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSFairValueofAssetCategoriesDetails">
+        <link:definition>240724050 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Fair Value of Asset Categories (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSEstimatedFutureBenefitPaymentsDetails" roleURI="http://www.revlon.com/role/PENSIONANDPOSTRETIREMENTBENEFITSEstimatedFutureBenefitPaymentsDetails">
+        <link:definition>240734051 - Disclosure - PENSION AND POST-RETIREMENT BENEFITS - Estimated Future Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONPLAN" roleURI="http://www.revlon.com/role/STOCKCOMPENSATIONPLAN">
+        <link:definition>210741012 - Disclosure - STOCK COMPENSATION PLAN</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONPLANTables" roleURI="http://www.revlon.com/role/STOCKCOMPENSATIONPLANTables">
+        <link:definition>230753011 - Disclosure - STOCK COMPENSATION PLAN (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONPLANNarrativeDetails" roleURI="http://www.revlon.com/role/STOCKCOMPENSATIONPLANNarrativeDetails">
+        <link:definition>240764052 - Disclosure - STOCK COMPENSATION PLAN - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONPLANRestrictedStockUnitActivityDetails" roleURI="http://www.revlon.com/role/STOCKCOMPENSATIONPLANRestrictedStockUnitActivityDetails">
+        <link:definition>240774053 - Disclosure - STOCK COMPENSATION PLAN - Restricted Stock Unit Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONPLANActivityRelatedtoTimebasedandPerformancebasedRSUsandtheGrantDateFairValueDetails" roleURI="http://www.revlon.com/role/STOCKCOMPENSATIONPLANActivityRelatedtoTimebasedandPerformancebasedRSUsandtheGrantDateFairValueDetails">
+        <link:definition>240784054 - Disclosure - STOCK COMPENSATION PLAN - Activity Related to Time-based and Performance-based RSUs and the Grant Date Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXES" roleURI="http://www.revlon.com/role/INCOMETAXES">
+        <link:definition>210791013 - Disclosure - INCOME TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESTables" roleURI="http://www.revlon.com/role/INCOMETAXESTables">
+        <link:definition>230803012 - Disclosure - INCOME TAXES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails" roleURI="http://www.revlon.com/role/INCOMETAXESIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails">
+        <link:definition>240814055 - Disclosure - INCOME TAXES - Income Before Income Taxes and Provision for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails_1" roleURI="http://www.revlon.com/role/INCOMETAXESIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails_1">
+        <link:definition>240814055 - Disclosure - INCOME TAXES - Income Before Income Taxes and Provision for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESNarrativeDetails" roleURI="http://www.revlon.com/role/INCOMETAXESNarrativeDetails">
+        <link:definition>240824056 - Disclosure - INCOME TAXES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESReconciliationofTaxExpensetoStatutoryFederalIncomeTaxRateDetails" roleURI="http://www.revlon.com/role/INCOMETAXESReconciliationofTaxExpensetoStatutoryFederalIncomeTaxRateDetails">
+        <link:definition>240834057 - Disclosure - INCOME TAXES - Reconciliation of Tax Expense to Statutory Federal Income Tax Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESComponentsofDeferredTaxesDetails" roleURI="http://www.revlon.com/role/INCOMETAXESComponentsofDeferredTaxesDetails">
+        <link:definition>240844058 - Disclosure - INCOME TAXES - Components of Deferred Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESUnrecognizedTaxBenefitsDetails" roleURI="http://www.revlon.com/role/INCOMETAXESUnrecognizedTaxBenefitsDetails">
+        <link:definition>240854059 - Disclosure - INCOME TAXES - Unrecognized Tax Benefits (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVELOSS" roleURI="http://www.revlon.com/role/ACCUMULATEDOTHERCOMPREHENSIVELOSS">
+        <link:definition>210861014 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE LOSS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVELOSSTables" roleURI="http://www.revlon.com/role/ACCUMULATEDOTHERCOMPREHENSIVELOSSTables">
+        <link:definition>230873013 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE LOSS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVELOSSRollforwardofAccumulatedOtherComprehensiveLossDetails" roleURI="http://www.revlon.com/role/ACCUMULATEDOTHERCOMPREHENSIVELOSSRollforwardofAccumulatedOtherComprehensiveLossDetails">
+        <link:definition>240884060 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE LOSS - Roll-forward of Accumulated Other Comprehensive Loss (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKHOLDERSDEFICIENCY" roleURI="http://www.revlon.com/role/STOCKHOLDERSDEFICIENCY">
+        <link:definition>210891015 - Disclosure - STOCKHOLDERS' DEFICIENCY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKHOLDERSDEFICIENCYTables" roleURI="http://www.revlon.com/role/STOCKHOLDERSDEFICIENCYTables">
+        <link:definition>230903014 - Disclosure - STOCKHOLDERS' DEFICIENCY (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKHOLDERSDEFICIENCYCommonandTreasuryStockIssuedandorOutstandingDetails" roleURI="http://www.revlon.com/role/STOCKHOLDERSDEFICIENCYCommonandTreasuryStockIssuedandorOutstandingDetails">
+        <link:definition>240914061 - Disclosure - STOCKHOLDERS' DEFICIENCY - Common and Treasury Stock Issued and/or Outstanding (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKHOLDERSDEFICIENCYNarrativeDetails" roleURI="http://www.revlon.com/role/STOCKHOLDERSDEFICIENCYNarrativeDetails">
+        <link:definition>240924062 - Disclosure - STOCKHOLDERS' DEFICIENCY - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATION" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATION">
+        <link:definition>210931016 - Disclosure - SEGMENT DATA AND RELATED INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATIONTables" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATIONTables">
+        <link:definition>230943015 - Disclosure - SEGMENT DATA AND RELATED INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATIONNetSalesandSegmentProfitDetails" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATIONNetSalesandSegmentProfitDetails">
+        <link:definition>240954063 - Disclosure - SEGMENT DATA AND RELATED INFORMATION - Net Sales and Segment Profit (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATIONNarrativeDetails" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATIONNarrativeDetails">
+        <link:definition>240964064 - Disclosure - SEGMENT DATA AND RELATED INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATIONScheduleofNetSalesandLongLivedAssetsbyGeographicAreaDetails" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATIONScheduleofNetSalesandLongLivedAssetsbyGeographicAreaDetails">
+        <link:definition>240974065 - Disclosure - SEGMENT DATA AND RELATED INFORMATION - Schedule of Net Sales and Long-Lived Assets by Geographic Area (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTDATAANDRELATEDINFORMATIONScheduleofNetSalesbyClassesofSimilarProductsDetails" roleURI="http://www.revlon.com/role/SEGMENTDATAANDRELATEDINFORMATIONScheduleofNetSalesbyClassesofSimilarProductsDetails">
+        <link:definition>240984066 - Disclosure - SEGMENT DATA AND RELATED INFORMATION - Schedule of Net Sales by Classes of Similar Products (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARE" roleURI="http://www.revlon.com/role/REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARE">
+        <link:definition>210991017 - Disclosure - REVLON, INC. BASIC AND DILUTED EARNINGS (LOSS) PER COMMON SHARE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARETables" roleURI="http://www.revlon.com/role/REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARETables">
+        <link:definition>231003016 - Disclosure - REVLON, INC. BASIC AND DILUTED EARNINGS (LOSS) PER COMMON SHARE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARENarrativeDetails" roleURI="http://www.revlon.com/role/REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHARENarrativeDetails">
+        <link:definition>241014067 - Disclosure - REVLON, INC. BASIC AND DILUTED EARNINGS (LOSS) PER COMMON SHARE - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHAREComponentsofBasicandDilutedEarningsPerShareDetail" roleURI="http://www.revlon.com/role/REVLONINCBASICANDDILUTEDEARNINGSLOSSPERCOMMONSHAREComponentsofBasicandDilutedEarningsPerShareDetail">
+        <link:definition>241024068 - Disclosure - REVLON, INC. BASIC AND DILUTED EARNINGS (LOSS) PER COMMON SHARE - Components of Basic and Diluted Earnings Per Share (Detail)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTINGENCIES" roleURI="http://www.revlon.com/role/CONTINGENCIES">
+        <link:definition>211031018 - Disclosure - CONTINGENCIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONS" roleURI="http://www.revlon.com/role/RELATEDPARTYTRANSACTIONS">
+        <link:definition>211041019 - Disclosure - RELATED PARTY TRANSACTIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONSNarrativeDetails" roleURI="http://www.revlon.com/role/RELATEDPARTYTRANSACTIONSNarrativeDetails">
+        <link:definition>241054069 - Disclosure - RELATED PARTY TRANSACTIONS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATION" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATION">
+        <link:definition>211061020 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONTables" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONTables">
+        <link:definition>231073017 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONNarrativeDetails" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONNarrativeDetails">
+        <link:definition>241084070 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONBalanceSheetDetails" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONBalanceSheetDetails">
+        <link:definition>241094071 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION - Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONStatementofOperationsandComprehensiveIncomeDetails" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONStatementofOperationsandComprehensiveIncomeDetails">
+        <link:definition>241104072 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION - Statement of Operations and Comprehensive Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONStatementofCashFlowDetails" roleURI="http://www.revlon.com/role/PRODUCTSCORPORATIONANDSUBSIDIARIESGUARANTORFINANCIALINFORMATIONStatementofCashFlowDetails">
+        <link:definition>241114073 - Disclosure - PRODUCTS CORPORATION AND SUBSIDIARIES GUARANTOR FINANCIAL INFORMATION - Statement of Cash Flow (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUBSEQUENTEVENTS" roleURI="http://www.revlon.com/role/SUBSEQUENTEVENTS">
+        <link:definition>211121021 - Disclosure - SUBSEQUENT EVENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUBSEQUENTEVENTSDetails" roleURI="http://www.revlon.com/role/SUBSEQUENTEVENTSDetails">
+        <link:definition>241134074 - Disclosure - SUBSEQUENT EVENTS (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="rev_DebtInstrumentVariableRateFloor" abstract="false" name="DebtInstrumentVariableRateFloor" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedReductionResultingfromLapseofApplicableStatuteofLimitations" abstract="false" name="UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedReductionResultingfromLapseofApplicableStatuteofLimitations" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_OperatingLossCarryforwardsExpirationInYearTwo" abstract="false" name="OperatingLossCarryforwardsExpirationInYearTwo" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_OutstandingChecks" abstract="false" name="OutstandingChecks" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ContractWithCustomerLiabilityAmortizationPeriodEstimationThresholdPercentageOfTotalDiscountedCashFlowsCaptured" abstract="false" name="ContractWithCustomerLiabilityAmortizationPeriodEstimationThresholdPercentageOfTotalDiscountedCashFlowsCaptured" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_AmendedAndRestatedSeniorSubordinatedTermLoanDueTwoThousandAndEighteenMember" abstract="true" name="AmendedAndRestatedSeniorSubordinatedTermLoanDueTwoThousandAndEighteenMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ElizabethArdenMember" abstract="true" name="ElizabethArdenMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_BasisOfPresentationAndSummaryOfSignificantAccountingPoliciesLineItems" abstract="true" name="BasisOfPresentationAndSummaryOfSignificantAccountingPoliciesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityPrepaymentFeePercentagePeriodOne" abstract="false" name="LineOfCreditFacilityPrepaymentFeePercentagePeriodOne" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtIssuanceExpensesLegalFees" abstract="false" name="DebtIssuanceExpensesLegalFees" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_EquityRightOfferingValue" abstract="false" name="EquityRightOfferingValue" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_FixedIncomeFundsGovernmentMember" abstract="true" name="FixedIncomeFundsGovernmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_SavingsPlanMember" abstract="true" name="SavingsPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantBusinessDaysPriorToMonthEndCashAndCashEquivalentsMinimum" abstract="false" name="DebtInstrumentCovenantBusinessDaysPriorToMonthEndCashAndCashEquivalentsMinimum" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_SpanishGovernmentLoanDue2025Member" abstract="true" name="SpanishGovernmentLoanDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineofCreditFacilityBorrowingBaseCalculationPercentageOfEligibleAccountsReceivable" abstract="false" name="LineofCreditFacilityBorrowingBaseCalculationPercentageOfEligibleAccountsReceivable" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_AwardsGranted2017Member" abstract="true" name="AwardsGranted2017Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_JuniorRollUpBrandCoFacilityDue2025Member" abstract="true" name="JuniorRollUpBrandCoFacilityDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtIssuanceCostsPrepaymentPremiums" abstract="false" name="DebtIssuanceCostsPrepaymentPremiums" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityAdditionalBorrowingCapacity" abstract="false" name="LineOfCreditFacilityAdditionalBorrowingCapacity" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantMaximumCashAndCashEquivalents" abstract="false" name="DebtInstrumentCovenantMaximumCashAndCashEquivalents" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_A2020ABLFILOTermLoansTrancheBMember" abstract="true" name="A2020ABLFILOTermLoansTrancheBMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TermLoanFacilityDue2023Member" abstract="true" name="TermLoanFacilityDue2023Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_EuroInterbankOfferedRateEURIBORMember" abstract="true" name="EuroInterbankOfferedRateEURIBORMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantReserve" abstract="false" name="DebtInstrumentCovenantReserve" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ValuationAllowanceMethodologiesAndAssumptionsPeriodOfCumulativeLosses" abstract="false" name="ValuationAllowanceMethodologiesAndAssumptionsPeriodOfCumulativeLosses" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_A2020ConsultingAgreementMember" abstract="true" name="A2020ConsultingAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization" abstract="false" name="PropertyPlantAndEquipmentAndRightOfUseAssetAccumulatedDepreciationAndAmortization" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RestrictedStockUnitsRSUTimeBasedMember" abstract="true" name="RestrictedStockUnitsRSUTimeBasedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RevolvingCreditFacilityDue2023SISOFacilityMember" abstract="true" name="RevolvingCreditFacilityDue2023SISOFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanNumberOfPlans" abstract="false" name="DefinedBenefitPlanNumberOfPlans" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_DistributionCosts" abstract="false" name="DistributionCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsAvailableAmountBasePercentageOfCumulativeConsolidatedNetIncome" abstract="false" name="LineOfCreditFacilityCovenantTermsAvailableAmountBasePercentageOfCumulativeConsolidatedNetIncome" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanBenefitObligationIncreaseDecreaseForDecreaseInDiscountRate" abstract="false" name="DefinedBenefitPlanBenefitObligationIncreaseDecreaseForDecreaseInDiscountRate" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RevlonReportingUnitMember" abstract="true" name="RevlonReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantCashAndCashEquivalentsMinimum" abstract="false" name="DebtInstrumentCovenantCashAndCashEquivalentsMinimum" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedContributionPlanEmployerDiscretionaryContributionPercentage" abstract="false" name="DefinedContributionPlanEmployerDiscretionaryContributionPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsConsolidatedFixedChargeCoverageRatio" abstract="false" name="LineOfCreditFacilityCovenantTermsConsolidatedFixedChargeCoverageRatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_TwoThousandSixMember" abstract="true" name="TwoThousandSixMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineofCreditFacilityMaximumBorrowingCapacityPotentialIncreasePercentage" abstract="false" name="LineofCreditFacilityMaximumBorrowingCapacityPotentialIncreasePercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_OperatingLossCarryforwardsNotSubjectToExpiration" abstract="false" name="OperatingLossCarryforwardsNotSubjectToExpiration" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityMaximumBorrowingCapacityBaseForCalculationOfPotentialIncrease" abstract="false" name="LineOfCreditFacilityMaximumBorrowingCapacityBaseForCalculationOfPotentialIncrease" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ConversionRatioOutstandingPrincipalAmountPerShareofCommonStockIssued" abstract="false" name="ConversionRatioOutstandingPrincipalAmountPerShareofCommonStockIssued" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:perShareItemType"/>
+  <xs:element id="rev_OtherFundsMember" abstract="true" name="OtherFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesUSLargeCapMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesUSLargeCapMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PropertyPlantAndEquipmentAndFinanceLeaseAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization" abstract="false" name="PropertyPlantAndEquipmentAndFinanceLeaseAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_EquityFundsUSLargeCapMember" abstract="true" name="EquityFundsUSLargeCapMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedContributionPlanDiscretionaryContributionPaid" abstract="false" name="DefinedContributionPlanDiscretionaryContributionPaid" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_TroubledDebtRestructuringDebtorFutureInterestPaymentsCapitalized" abstract="false" name="TroubledDebtRestructuringDebtorFutureInterestPaymentsCapitalized" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanNetPeriodicBenefitCostBeforePortionAllocatedToAffiliate" abstract="false" name="DefinedBenefitPlanNetPeriodicBenefitCostBeforePortionAllocatedToAffiliate" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtIssuanceCostsandExpenses" abstract="false" name="DebtIssuanceCostsandExpenses" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ClassificationOfNetPeriodicBenefitIncomeCostTableTextBlock" abstract="false" name="ClassificationOfNetPeriodicBenefitIncomeCostTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_AccumulatedOtherComprehensiveIncomeLossOtherAttributabletoParentMember" abstract="true" name="AccumulatedOtherComprehensiveIncomeLossOtherAttributabletoParentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantExcessAvailability" abstract="false" name="DebtInstrumentCovenantExcessAvailability" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_WallDisplayMember" abstract="true" name="WallDisplayMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FinancialControlRemediationEffect" abstract="false" name="FinancialControlRemediationEffect" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_MassPortfolioElizabethArdenFragrancesAndElizabethArdenSkinAndColorReportingUnitsMember" abstract="true" name="MassPortfolioElizabethArdenFragrancesAndElizabethArdenSkinAndColorReportingUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IncreaseDecreaseInIncomeTaxExpenseBenefit" abstract="false" name="IncreaseDecreaseInIncomeTaxExpenseBenefit" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtSecurityGovernmentMember" abstract="true" name="DebtSecurityGovernmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RevolvingCreditFacilityDue2021TrancheBMember" abstract="true" name="RevolvingCreditFacilityDue2021TrancheBMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ExtendedTermLoansDue2025Member" abstract="true" name="ExtendedTermLoansDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TwoThousandThreeMember" abstract="true" name="TwoThousandThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FiniteLivedIntangibleAssetNumberOfRenewalPeriods" abstract="false" name="FiniteLivedIntangibleAssetNumberOfRenewalPeriods" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_PaymentsToProceedsFromRelatedParties" abstract="false" name="PaymentsToProceedsFromRelatedParties" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustGovernmentDebtSecuritiesMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustGovernmentDebtSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ContractWithCustomerLiabilityAmortizationPeriod" abstract="false" name="ContractWithCustomerLiabilityAmortizationPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_LineofCreditFacilityBorrowingBaseCalculationPercentageOfEligibleInventory" abstract="false" name="LineofCreditFacilityBorrowingBaseCalculationPercentageOfEligibleInventory" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustCorporateDebtSecuritiesMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustCorporateDebtSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TwoThousandNineteenSeniorUnsecuredLineofCreditAgreementMember" abstract="true" name="TwoThousandNineteenSeniorUnsecuredLineofCreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FormerPresidentAndChiefExecutiveOfficerMember" abstract="true" name="FormerPresidentAndChiefExecutiveOfficerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PurchasesOfPermanentDisplays" abstract="false" name="PurchasesOfPermanentDisplays" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_FinanceLeaseCost1Abstract" abstract="true" name="FinanceLeaseCost1Abstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanExpectedFutureEmployerContributionsCurrentFiscalYearDeferralCARESAct" abstract="false" name="DefinedBenefitPlanExpectedFutureEmployerContributionsCurrentFiscalYearDeferralCARESAct" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_EmployeeSeveranceRetentionAndOtherContractualTerminationBenefitsMember" abstract="true" name="EmployeeSeveranceRetentionAndOtherContractualTerminationBenefitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ScheduleofAccruedLiabilitiesTable" abstract="true" name="ScheduleofAccruedLiabilitiesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="rev_DebtInstrumentBasisSpreadOnVariableRateIncreaseDecrease" abstract="false" name="DebtInstrumentBasisSpreadOnVariableRateIncreaseDecrease" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanAccumulatedOtherComprehensiveIncomeLossAfterTaxPortionAttributableToRelatedParty" abstract="false" name="DefinedBenefitPlanAccumulatedOtherComprehensiveIncomeLossAfterTaxPortionAttributableToRelatedParty" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_PrepaidExpensesAndOtherTextBlock" abstract="false" name="PrepaidExpensesAndOtherTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_FixedIncomeFundsCorporateMember" abstract="true" name="FixedIncomeFundsCorporateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsAvailableAmountAddition" abstract="false" name="LineOfCreditFacilityCovenantTermsAvailableAmountAddition" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_A2021ForeignAssetBasedTermFacilityDue2024Member" abstract="true" name="A2021ForeignAssetBasedTermFacilityDue2024Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentRedemptionPricePer1000PrincipalCash" abstract="false" name="DebtInstrumentRedemptionPricePer1000PrincipalCash" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtInstrumentRepaymentFeesAmount" abstract="false" name="DebtInstrumentRepaymentFeesAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_TwoThousandSevenMember" abstract="true" name="TwoThousandSevenMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentRedemptionPricePer1000PrincipalEarlyTenderAndConsentFeeCash" abstract="false" name="DebtInstrumentRedemptionPricePer1000PrincipalEarlyTenderAndConsentFeeCash" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_MassPortfolioReportingUnitMember" abstract="true" name="MassPortfolioReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TIPPlanMember" abstract="true" name="TIPPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TotalLTIPandTIPRSUsMember" abstract="true" name="TotalLTIPandTIPRSUsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_OtherImmaterialRestructuringPlansMember" abstract="true" name="OtherImmaterialRestructuringPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_OperatingLeaseRightOfUseAssetAccumulatedAmortization" abstract="false" name="OperatingLeaseRightOfUseAssetAccumulatedAmortization" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_COVID19Member" abstract="true" name="COVID19Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PercentageOfVotingCapitalStock" abstract="false" name="PercentageOfVotingCapitalStock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_PercentageOfNetSalesByBusiness" abstract="false" name="PercentageOfNetSalesByBusiness" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_GoingConcernEvaluationLiquidityPosition" abstract="false" name="GoingConcernEvaluationLiquidityPosition" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsTaxPortionIncreaseResultingfromCurrentPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsTaxPortionIncreaseResultingfromCurrentPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ElizabethArdenIntegrationRestructuringActionsMember" abstract="true" name="ElizabethArdenIntegrationRestructuringActionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PublicCompanyHoldingExpenses" abstract="false" name="PublicCompanyHoldingExpenses" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_AccruedSoftwareExpensesCurrent" abstract="false" name="AccruedSoftwareExpensesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ShareBasedPaymentArrangementPercentEquitySettled" abstract="false" name="ShareBasedPaymentArrangementPercentEquitySettled" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantSpringingMaturityNumberOfDaysPriorToTheMaturityDate" abstract="false" name="DebtInstrumentCovenantSpringingMaturityNumberOfDaysPriorToTheMaturityDate" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_DebtInstrumentExtensionTerm" abstract="false" name="DebtInstrumentExtensionTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_DebtIssuanceCostsLendersFees" abstract="false" name="DebtIssuanceCostsLendersFees" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsLiquidityThresholdConsecutiveBusinessDays" abstract="false" name="LineOfCreditFacilityCovenantTermsLiquidityThresholdConsecutiveBusinessDays" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_RevlonConsumerProductsCorporationMember" abstract="true" name="RevlonConsumerProductsCorporationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TwoThousandEighteenOptimizationProgramMember" abstract="true" name="TwoThousandEighteenOptimizationProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FourthAmendedandRestatedRevlonInc.StockPlanMember" abstract="true" name="FourthAmendedandRestatedRevlonInc.StockPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_OtherRestructuringPlansMember" abstract="true" name="OtherRestructuringPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantMinimumAsAdjustedLiquidity" abstract="false" name="DebtInstrumentCovenantMinimumAsAdjustedLiquidity" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsNetDebtToConsolidatedEBITDARatio" abstract="false" name="LineOfCreditFacilityCovenantTermsNetDebtToConsolidatedEBITDARatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="rev_RestructuringAndRelatedCostNumberOfOpenPositionsEliminated" abstract="false" name="RestructuringAndRelatedCostNumberOfOpenPositionsEliminated" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_PortfolioSegmentMember" abstract="true" name="PortfolioSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_AcquisitionIntegrationAndDivestitureCostsMember" abstract="true" name="AcquisitionIntegrationAndDivestitureCostsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_CapitalStructureAndRelatedCharges" abstract="false" name="CapitalStructureAndRelatedCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RestructuringOtherRelatedChargesMember" abstract="true" name="RestructuringOtherRelatedChargesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ShareBasedCompensationArrangementByShareBasedPaymentAwardMaximumVestingPeriodRemainingAfterTerminationDateForAcceleratedVestingToApply" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardMaximumVestingPeriodRemainingAfterTerminationDateForAcceleratedVestingToApply" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_AllBrandCoLendersMember" abstract="true" name="AllBrandCoLendersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_WalmartMember" abstract="true" name="WalmartMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PaidInKindInterestCapitalizedNoncashOrPartialNoncashTransaction" abstract="false" name="PaidInKindInterestCapitalizedNoncashOrPartialNoncashTransaction" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_OperatingLossCarryforwardsExpirationInYearOne" abstract="false" name="OperatingLossCarryforwardsExpirationInYearOne" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ElizabethArdenSegmentMember" abstract="true" name="ElizabethArdenSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_GoodwillMeasurementInput" abstract="false" name="GoodwillMeasurementInput" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_MacAndrewsForbesMember" abstract="true" name="MacAndrewsForbesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_HighlyCompensatedParticipantsMember" abstract="true" name="HighlyCompensatedParticipantsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_Revlon2019TransactionincentiveprogramMember" abstract="true" name="Revlon2019TransactionincentiveprogramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_CountersandTradeFixturesMember" abstract="true" name="CountersandTradeFixturesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsLiquidity" abstract="false" name="LineOfCreditFacilityCovenantTermsLiquidity" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RevolvingCreditFacilityDue2023TrancheAMember" abstract="true" name="RevolvingCreditFacilityDue2023TrancheAMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ProfessionalPortfolioReportingUnitMember" abstract="true" name="ProfessionalPortfolioReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_MiscellaneousNetMember" abstract="true" name="MiscellaneousNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_AwardsGranted2018Member" abstract="true" name="AwardsGranted2018Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanNetPeriodicBenefitCostPortionAllocatedToAffiliate" abstract="false" name="DefinedBenefitPlanNetPeriodicBenefitCostPortionAllocatedToAffiliate" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_EquityFundsCashandCashEquivalentsMember" abstract="true" name="EquityFundsCashandCashEquivalentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_BasisOfPresentationAndSummaryOfSignificantAccountingPoliciesTable" abstract="true" name="BasisOfPresentationAndSummaryOfSignificantAccountingPoliciesTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="rev_NumberOfInstallments" abstract="false" name="NumberOfInstallments" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_COVID19Charges" abstract="false" name="COVID19Charges" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_CondensedIncomeStatementAndStatementOfComprehensiveIncomeTableTextBlock" abstract="false" name="CondensedIncomeStatementAndStatementOfComprehensiveIncomeTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_NonHighlyCompensatedParticipantsMember" abstract="true" name="NonHighlyCompensatedParticipantsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_A2020NewBrandCoSecondLienTermLoansMember" abstract="true" name="A2020NewBrandCoSecondLienTermLoansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentPeriodicPaymentFrequencyInterest" abstract="false" name="DebtInstrumentPeriodicPaymentFrequencyInterest" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_TaxPaymentMember" abstract="true" name="TaxPaymentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_HelenOfTroyLimitedMember" abstract="true" name="HelenOfTroyLimitedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IntercompanyReceivables" abstract="false" name="IntercompanyReceivables" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_AccumulatedOtherComprehensiveIncomeLossDefinedBenefitPensionAndOtherPostretirementPlansTax" abstract="false" name="AccumulatedOtherComprehensiveIncomeLossDefinedBenefitPensionAndOtherPostretirementPlansTax" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RelatedPartyTransactionAgreementRenewalTerm" abstract="false" name="RelatedPartyTransactionAgreementRenewalTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityMaximumBorrowingCapacityAdditionalPotentialIncreaseIfOtherDebtRepaidAndTerminated" abstract="false" name="LineOfCreditFacilityMaximumBorrowingCapacityAdditionalPotentialIncreaseIfOtherDebtRepaidAndTerminated" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsTaxPortion" abstract="false" name="UnrecognizedTaxBenefitsTaxPortion" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityCovenantTermsLiquidityPercentageOfMaximumAvailability" abstract="false" name="LineOfCreditFacilityCovenantTermsLiquidityPercentageOfMaximumAvailability" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_PercentageOwnershipOfOutstandingCommonStockByAffiliate" abstract="false" name="PercentageOwnershipOfOutstandingCommonStockByAffiliate" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesUSSmallandMidCapMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesUSSmallandMidCapMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantSpringingMaturityThresholdAmountMinimumOne" abstract="false" name="DebtInstrumentCovenantSpringingMaturityThresholdAmountMinimumOne" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DeferredTaxAssetLeasingArrangements" abstract="false" name="DeferredTaxAssetLeasingArrangements" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_EquityFundsNonUSEmergingMarketsMember" abstract="true" name="EquityFundsNonUSEmergingMarketsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_NumberofDaysDemandRegistrationMayBePostponed" abstract="false" name="NumberofDaysDemandRegistrationMayBePostponed" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_IncomeTaxReconciliationForeignDividendsAndEarningsTaxableInUnitedStates" abstract="false" name="IncomeTaxReconciliationForeignDividendsAndEarningsTaxableInUnitedStates" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtInstrumentCovenantSpringingMaturityThresholdAmountMinimumTwo" abstract="false" name="DebtInstrumentCovenantSpringingMaturityThresholdAmountMinimumTwo" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_FairValueMeasurementsOfFinancialInstrumentsLineItems" abstract="true" name="FairValueMeasurementsOfFinancialInstrumentsLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_BusinessCombinationAcquisitionAndIntegrationRelatedCosts" abstract="false" name="BusinessCombinationAcquisitionAndIntegrationRelatedCosts" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedContributionsPlanEmployerMatchingCashContributions" abstract="false" name="DefinedContributionsPlanEmployerMatchingCashContributions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_AwardsGranted2020Member" abstract="true" name="AwardsGranted2020Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_SalesReturnsAndAllowance" abstract="false" name="SalesReturnsAndAllowance" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ReimbursementsDOInsuranceProgramMember" abstract="true" name="ReimbursementsDOInsuranceProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RelatedPartyExpenseOtherAdvertisingCouponRedemptionAndRawMaterialSupplyServicesMember" abstract="true" name="RelatedPartyExpenseOtherAdvertisingCouponRedemptionAndRawMaterialSupplyServicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RelatedPartyTransactionAnnualConsultingFee" abstract="false" name="RelatedPartyTransactionAnnualConsultingFee" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RestructuringChargesExcludingOtherRelatedCharges" abstract="false" name="RestructuringChargesExcludingOtherRelatedCharges" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ScheduleofAccruedLiabilitiesLineItems" abstract="true" name="ScheduleofAccruedLiabilitiesLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_StandbyLettersOfCreditWhichSupportProductsCorporationsWorkersCompensationGeneralLiabilityAndAutomobileInsuranceProgramsMember" abstract="true" name="StandbyLettersOfCreditWhichSupportProductsCorporationsWorkersCompensationGeneralLiabilityAndAutomobileInsuranceProgramsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_MeasurementInputPerpetualGrowthRateMember" abstract="true" name="MeasurementInputPerpetualGrowthRateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityMaximumBorrowingCapacityAdditionForCalculationOfPotentialIncreasePercentageOfProFormaConsolidatedEBITDA" abstract="false" name="LineOfCreditFacilityMaximumBorrowingCapacityAdditionForCalculationOfPotentialIncreasePercentageOfProFormaConsolidatedEBITDA" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtInstrumentRedemptionPricePercentageChangeofControl" abstract="false" name="DebtInstrumentRedemptionPricePercentageChangeofControl" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_RevlonSegmentMember" abstract="true" name="RevlonSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IncomeTaxDisclosureLineItems" abstract="true" name="IncomeTaxDisclosureLineItems" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityPrepaymentFeePercentagePeriodThree" abstract="false" name="LineOfCreditFacilityPrepaymentFeePercentagePeriodThree" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_IntercompanyPayables" abstract="false" name="IntercompanyPayables" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_AccruedExpensesAndOtherDisclosureTextBlock" abstract="false" name="AccruedExpensesAndOtherDisclosureTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_IntangibleAssetsExcludingGoodwillAccumulatedAmortizationAndImpairment" abstract="false" name="IntangibleAssetsExcludingGoodwillAccumulatedAmortizationAndImpairment" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_A2020BrandCoFacilityDue2025Member" abstract="true" name="A2020BrandCoFacilityDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_OperatingLeaseAndFinanceLeaseRightOfUseAsset" abstract="false" name="OperatingLeaseAndFinanceLeaseRightOfUseAsset" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_BeautyCareMember" abstract="true" name="BeautyCareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_SkinCareMember" abstract="true" name="SkinCareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitTaxPortionRollForward" abstract="true" name="UnrecognizedTaxBenefitTaxPortionRollForward" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedIncreaseResultingfromCurrentPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedIncreaseResultingfromCurrentPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DebtInstrumentBasisSpreadOnVariableRatePaymentInKind" abstract="false" name="DebtInstrumentBasisSpreadOnVariableRatePaymentInKind" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DeferredCompensationArrangementsCashBasedAwardsGrantedNetOfForfeitures" abstract="false" name="DeferredCompensationArrangementsCashBasedAwardsGrantedNetOfForfeitures" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_CashFlowLesseeAbstract" abstract="true" name="CashFlowLesseeAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityAccordionFeatureHigherBorrowingCapacityOption" abstract="false" name="LineOfCreditFacilityAccordionFeatureHigherBorrowingCapacityOption" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_TermLoanFacilityDue2023And2025Member" abstract="true" name="TermLoanFacilityDue2023And2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FiniteLivedIntangibleAssetRenewalPeriodTerm" abstract="false" name="FiniteLivedIntangibleAssetRenewalPeriodTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_DeferredTaxAssetsDisallowedInterestCarryforwards" abstract="false" name="DeferredTaxAssetsDisallowedInterestCarryforwards" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsTaxPortionDecreaseResultingfromPriorPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsTaxPortionDecreaseResultingfromPriorPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DeferredCompensationArrangementsCashBasedAwardsGrantedAmortizationExpense" abstract="false" name="DeferredCompensationArrangementsCashBasedAwardsGrantedAmortizationExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_FivePointSevenFivePercentSeniorNotesDueTwoThousandTwentyOneMember" abstract="true" name="FivePointSevenFivePercentSeniorNotesDueTwoThousandTwentyOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ReimbursementsMember" abstract="true" name="ReimbursementsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RollUpBrandCoFacilityDue2025Member" abstract="true" name="RollUpBrandCoFacilityDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PercentageOfNetSalesByClassesOfSimilarProducts" abstract="false" name="PercentageOfNetSalesByClassesOfSimilarProducts" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_AwardsGranted2019Member" abstract="true" name="AwardsGranted2019Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ReimbursementAgreementsTerminationPeriod" abstract="false" name="ReimbursementAgreementsTerminationPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_ThreeLargestCustomersMember" abstract="true" name="ThreeLargestCustomersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IndefiniteLivedIntangibleAssetsExcludingGoodwillGross" abstract="false" name="IndefiniteLivedIntangibleAssetsExcludingGoodwillGross" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_TwoThousandNineteenTermLoanFacilityMember" abstract="true" name="TwoThousandNineteenTermLoanFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityOriginalIssueDiscountPercentage" abstract="false" name="LineOfCreditFacilityOriginalIssueDiscountPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_PrepaidExpenseAndOtherAssetsAndDueFromRelatedPartiesCurrent" abstract="false" name="PrepaidExpenseAndOtherAssetsAndDueFromRelatedPartiesCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesNonUSNonEmergingMarketsMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesNonUSNonEmergingMarketsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_SupportingBrandCoLendersMember" abstract="true" name="SupportingBrandCoLendersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_SenorNotesDue2024Member" abstract="true" name="SenorNotesDue2024Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RestructuringInventoryAdjustmentsMember" abstract="true" name="RestructuringInventoryAdjustmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ShareBasedPaymentArrangementPercentCashSettled" abstract="false" name="ShareBasedPaymentArrangementPercentCashSettled" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtInstrumentRedemptionPricePer1000PrincipalAggregateCash" abstract="false" name="DebtInstrumentRedemptionPricePer1000PrincipalAggregateCash" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RollUpAndJuniorRollUpBrandCoFacilitiesDue2025Member" abstract="true" name="RollUpAndJuniorRollUpBrandCoFacilitiesDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FragrancesReportingUnitMember" abstract="true" name="FragrancesReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IntangibleAssetsExcludingGoodwillMember" abstract="true" name="IntangibleAssetsExcludingGoodwillMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RevolvingCreditFacilityDue2021Member" abstract="true" name="RevolvingCreditFacilityDue2021Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RevolvingCreditFacilityDue2021TrancheAMember" abstract="true" name="RevolvingCreditFacilityDue2021TrancheAMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_OtherInformationLesseeAbstract" abstract="true" name="OtherInformationLesseeAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_DisposalOfLeaseholdImprovementsAndOtherEquipmentAbandonedLeasesMember" abstract="true" name="DisposalOfLeaseholdImprovementsAndOtherEquipmentAbandonedLeasesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RelatedPartyExpenseCouponRedemptionServicesMember" abstract="true" name="RelatedPartyExpenseCouponRedemptionServicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PacificMember" abstract="true" name="PacificMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_EquityFundsUSSmallMidCapMember" abstract="true" name="EquityFundsUSSmallMidCapMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LongTermDebtPercentageOutstanding" abstract="false" name="LongTermDebtPercentageOutstanding" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DisposalOfLeaseholdImprovementsAndOtherEquipmentOtherMember" abstract="true" name="DisposalOfLeaseholdImprovementsAndOtherEquipmentOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LTIPPlanMember" abstract="true" name="LTIPPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_IncomeTaxDisclosureTable" abstract="true" name="IncomeTaxDisclosureTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="rev_RestrictedStockUnitsRSUPerformanceBasedMember" abstract="true" name="RestrictedStockUnitsRSUPerformanceBasedMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineofCreditFacilityPercentageofCashDepositsThatMayNotExceedBorrowingBase" abstract="false" name="LineofCreditFacilityPercentageofCashDepositsThatMayNotExceedBorrowingBase" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_NewEuropeanABLFILOFacilityMember" abstract="true" name="NewEuropeanABLFILOFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_A2020IncrementalFacilityDue2021Member" abstract="true" name="A2020IncrementalFacilityDue2021Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PropertyPlantAndEquipmentIncludingLeasesTextBlock" abstract="false" name="PropertyPlantAndEquipmentIncludingLeasesTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_ValuationAllowanceMethodologiesAndAssumptionsPeriodOfCumulativeTaxableLoss" abstract="false" name="ValuationAllowanceMethodologiesAndAssumptionsPeriodOfCumulativeTaxableLoss" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_RelatedPartyTransactionPensionPlanLiabilitiesMember" abstract="true" name="RelatedPartyTransactionPensionPlanLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityPrepaymentFeePercentagePeriodTwo" abstract="false" name="LineOfCreditFacilityPrepaymentFeePercentagePeriodTwo" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_A2020BrandCoTermLoanFacilityDue2025Member" abstract="true" name="A2020BrandCoTermLoanFacilityDue2025Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustCashandCashEquivalentsMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustCashandCashEquivalentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityBorrowingBaseCalculationPercentageOfEligibleRealProperty" abstract="false" name="LineOfCreditFacilityBorrowingBaseCalculationPercentageOfEligibleRealProperty" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_ElizabethArdenFragrancesAndElizabethArdenSkinAndColorReportingUnitsMember" abstract="true" name="ElizabethArdenFragrancesAndElizabethArdenSkinAndColorReportingUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_RestructuringRelatedRentExpenseMember" abstract="true" name="RestructuringRelatedRentExpenseMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LeaseRelatedRestructuringMember" abstract="true" name="LeaseRelatedRestructuringMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LeaseLiabilityCurrent" abstract="false" name="LeaseLiabilityCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RestrictedStockandRestrictedStockUnitsMember" abstract="true" name="RestrictedStockandRestrictedStockUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityFirstLienLeverageRatio" abstract="false" name="LineOfCreditFacilityFirstLienLeverageRatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="rev_Revlon2019TransactionIncentiveProgramTier1Member" abstract="true" name="Revlon2019TransactionIncentiveProgramTier1Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_AcceleratedRentExpenseAbandonedLeasesMember" abstract="true" name="AcceleratedRentExpenseAbandonedLeasesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FragrancesSegmentMember" abstract="true" name="FragrancesSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedIncreaseResultingfromPriorPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedIncreaseResultingfromPriorPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_A2020RestatedLineOfCreditFacilityMember" abstract="true" name="A2020RestatedLineOfCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedContributionPlanEmployerMatchingContributionPerDollarofEmployeeContribution" abstract="false" name="DefinedContributionPlanEmployerMatchingContributionPerDollarofEmployeeContribution" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_ElizabethArdenFragrancesReportingUnitMember" abstract="true" name="ElizabethArdenFragrancesReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_ElizabethArdenSkinAndColorReportingUnitMember" abstract="true" name="ElizabethArdenSkinAndColorReportingUnitMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_CommonStockNotSubjectToVestingRequirements" abstract="false" name="CommonStockNotSubjectToVestingRequirements" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="rev_PensionAndOtherPostretirementDefinedBenefitPlansLiabilitiesAndOtherLiabilitiesNoncurrent" abstract="false" name="PensionAndOtherPostretirementDefinedBenefitPlansLiabilitiesAndOtherLiabilitiesNoncurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_Revlon2019TransactionIncentiveProgramTier2Member" abstract="true" name="Revlon2019TransactionIncentiveProgramTier2Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_Revlon2020RestructuringPlanMember" abstract="true" name="Revlon2020RestructuringPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_PercentageOfLongLivedAssetsByGeographicLocation" abstract="false" name="PercentageOfLongLivedAssetsByGeographicLocation" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtInstrumentMandatoryPrepaymentAmount" abstract="false" name="DebtInstrumentMandatoryPrepaymentAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_IntercompanyInterestNet" abstract="false" name="IntercompanyInterestNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RestructuringAndRelatedCostExpectedNumberOfCurrentEmployeePositionsEliminated" abstract="false" name="RestructuringAndRelatedCostExpectedNumberOfCurrentEmployeePositionsEliminated" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="rev_OtherAssetsPolicyPolicyTextBlock" abstract="false" name="OtherAssetsPolicyPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:textBlockItemType"/>
+  <xs:element id="rev_ForeignSubsidiariesMember" abstract="true" name="ForeignSubsidiariesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_MeasurementInputWeightedAverageCostOfCapitalMember" abstract="true" name="MeasurementInputWeightedAverageCostOfCapitalMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitInterestAndPenaltiesRollForward" abstract="true" name="UnrecognizedTaxBenefitInterestAndPenaltiesRollForward" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="rev_EquityFundsNonUSNonEmergingMarketsMember" abstract="true" name="EquityFundsNonUSNonEmergingMarketsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedDecreaseResultingfromPriorPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsIncomeTaxPenaltiesandInterestAccruedDecreaseResultingfromPriorPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_AccruedProfessionalFeesAndInsuranceCurrent" abstract="false" name="AccruedProfessionalFeesAndInsuranceCurrent" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_BorrowingBaseEligibleCollateralPercent" abstract="false" name="BorrowingBaseEligibleCollateralPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_DebtIssuanceExpensesOtherThirdPartyFees" abstract="false" name="DebtIssuanceExpensesOtherThirdPartyFees" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesNonUSEmergingMarketsMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustEquitySecuritiesNonUSEmergingMarketsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsTaxPortionReductionResultingfromLapseofApplicableStatuteofLimitations" abstract="false" name="UnrecognizedTaxBenefitsTaxPortionReductionResultingfromLapseofApplicableStatuteofLimitations" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanPlanAssetsSettlementGainLoss" abstract="false" name="DefinedBenefitPlanPlanAssetsSettlementGainLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_RegistrationRightsAgreementMember" abstract="true" name="RegistrationRightsAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_FinancialInstrumentsAndFairValueMeasurementsTable" abstract="true" name="FinancialInstrumentsAndFairValueMeasurementsTable" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:hypercubeItem" type="xbrli:stringItemType"/>
+  <xs:element id="rev_DefinedBenefitPlansCommonCollectiveTrustOtherMember" abstract="true" name="DefinedBenefitPlansCommonCollectiveTrustOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilityEquityOfFirstTierForeignSubsidiariesInExcessOfVotingEquityInterests" abstract="false" name="LineOfCreditFacilityEquityOfFirstTierForeignSubsidiariesInExcessOfVotingEquityInterests" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="num:percentItemType"/>
+  <xs:element id="rev_IncomeTaxReconciliationForeignAndUnitedStatesTaxEffectsAttributableToOperationsOutsideUnitedStates" abstract="false" name="IncomeTaxReconciliationForeignAndUnitedStatesTaxEffectsAttributableToOperationsOutsideUnitedStates" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_FutureRefinancedEuropeanABLFacilityMember" abstract="true" name="FutureRefinancedEuropeanABLFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_LineOfCreditFacilitySecuredLeverageRatio" abstract="false" name="LineOfCreditFacilitySecuredLeverageRatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="rev_ColorCosmeticsMember" abstract="true" name="ColorCosmeticsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_TravelRetailSalesBusinessMember" abstract="true" name="TravelRetailSalesBusinessMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_StockCompensationPlanRenewalTerm" abstract="false" name="StockCompensationPlanRenewalTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="rev_OperatingLossCarryforwardsExpirationInYearThreeAndThereafter" abstract="false" name="OperatingLossCarryforwardsExpirationInYearThreeAndThereafter" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_HaircareMember" abstract="true" name="HaircareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+  <xs:element id="rev_DefinedBenefitPlanBenefitObligationIncreaseDecreaseForRemeasurementDueToSettlementAndCurtailment" abstract="false" name="DefinedBenefitPlanBenefitObligationIncreaseDecreaseForRemeasurementDueToSettlementAndCurtailment" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_UnrecognizedTaxBenefitsTaxPortionIncreaseResultingfromPriorPeriodTaxPositions" abstract="false" name="UnrecognizedTaxBenefitsTaxPortionIncreaseResultingfromPriorPeriodTaxPositions" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="rev_A2020TroubledDebtRestructuringFutureInterestMember" abstract="true" name="A2020TroubledDebtRestructuringFutureInterestMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="nonnum:domainItemType"/>
+</xs:schema>

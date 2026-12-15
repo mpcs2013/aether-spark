@@ -1,0 +1,1049 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:met="http://www.metlife.com/20260930" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.metlife.com/20260930">
+  <xs:import namespace="http://fasb.org/srt/2026" schemaLocation="https://xbrl.fasb.org/srt/2026/elts/srt-2026.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2026" schemaLocation="https://xbrl.fasb.org/us-gaap/2026/elts/us-gaap-2026.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2026" schemaLocation="https://xbrl.sec.gov/country/2026/country-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2026" schemaLocation="https://xbrl.sec.gov/dei/2026/dei-2026.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2026" schemaLocation="https://xbrl.sec.gov/ecd/2026/ecd-2026.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="DocumentandEntityInformation" roleURI="http://www.metlife.com/role/DocumentandEntityInformation">
+        <link:definition>0000001 - Document - Document and Entity Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsUnaudited" roleURI="http://www.metlife.com/role/ConsolidatedBalanceSheetsUnaudited">
+        <link:definition>9952151 - Statement - Consolidated Balance Sheets (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedBalanceSheetsUnauditedParenthetical" roleURI="http://www.metlife.com/role/ConsolidatedBalanceSheetsUnauditedParenthetical">
+        <link:definition>9952152 - Statement - Consolidated Balance Sheets (Unaudited) (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofOperationsandComprehensiveIncomeUnaudited" roleURI="http://www.metlife.com/role/ConsolidatedStatementsofOperationsandComprehensiveIncomeUnaudited">
+        <link:definition>9952153 - Statement - Consolidated Statements of Operations and Comprehensive Income (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofEquityUnaudited" roleURI="http://www.metlife.com/role/ConsolidatedStatementsofEquityUnaudited">
+        <link:definition>9952154 - Statement - Consolidated Statements of Equity (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofEquityUnauditedParenthetical" roleURI="http://www.metlife.com/role/ConsolidatedStatementsofEquityUnauditedParenthetical">
+        <link:definition>9952155 - Statement - Consolidated Statements of Equity (Unaudited) (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ConsolidatedStatementsofCashFlowsUnaudited" roleURI="http://www.metlife.com/role/ConsolidatedStatementsofCashFlowsUnaudited">
+        <link:definition>9952156 - Statement - Consolidated Statements of Cash Flows (Unaudited)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPolicies" roleURI="http://www.metlife.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPolicies">
+        <link:definition>9952157 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformation" roleURI="http://www.metlife.com/role/SegmentInformation">
+        <link:definition>9952158 - Disclosure - Segment Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionandDispositions" roleURI="http://www.metlife.com/role/AcquisitionandDispositions">
+        <link:definition>9952159 - Disclosure - Acquisition and Dispositions</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefits" roleURI="http://www.metlife.com/role/FuturePolicyBenefits">
+        <link:definition>9952160 - Disclosure - Future Policy Benefits</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PolicyholderAccountBalances" roleURI="http://www.metlife.com/role/PolicyholderAccountBalances">
+        <link:definition>9952161 - Disclosure - Policyholder Account Balances</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefits" roleURI="http://www.metlife.com/role/MarketRiskBenefits">
+        <link:definition>9952162 - Disclosure - Market Risk Benefits</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccount" roleURI="http://www.metlife.com/role/SeparateAccount">
+        <link:definition>9952163 - Disclosure - Separate Account</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenue" roleURI="http://www.metlife.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenue">
+        <link:definition>9952164 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Unearned Revenue</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Investments" roleURI="http://www.metlife.com/role/Investments">
+        <link:definition>9952165 - Disclosure - Investments</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Derivatives" roleURI="http://www.metlife.com/role/Derivatives">
+        <link:definition>9952166 - Disclosure - Derivatives</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValue" roleURI="http://www.metlife.com/role/FairValue">
+        <link:definition>9952167 - Disclosure - Fair Value</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubordinatedDebtSecurities" roleURI="http://www.metlife.com/role/SubordinatedDebtSecurities">
+        <link:definition>9952168 - Disclosure - Subordinated Debt Securities</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="Equity" roleURI="http://www.metlife.com/role/Equity">
+        <link:definition>9952169 - Disclosure - Equity</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpenses" roleURI="http://www.metlife.com/role/OtherRevenuesandOtherExpenses">
+        <link:definition>9952170 - Disclosure - Other Revenues and Other Expenses</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EmployeeBenefitPlans" roleURI="http://www.metlife.com/role/EmployeeBenefitPlans">
+        <link:definition>9952171 - Disclosure - Employee Benefit Plans</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTax" roleURI="http://www.metlife.com/role/IncomeTax">
+        <link:definition>9952172 - Disclosure - Income Tax</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShare" roleURI="http://www.metlife.com/role/EarningsPerCommonShare">
+        <link:definition>9952173 - Disclosure - Earnings Per Common Share</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ContingenciesCommitmentsandGuarantees" roleURI="http://www.metlife.com/role/ContingenciesCommitmentsandGuarantees">
+        <link:definition>9952174 - Disclosure - Contingencies, Commitments and Guarantees</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyDisclosures" roleURI="http://www.metlife.com/role/RelatedPartyDisclosures">
+        <link:definition>9952175 - Disclosure - Related Party Disclosures</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesPolicies" roleURI="http://www.metlife.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesPolicies">
+        <link:definition>9955511 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationTables" roleURI="http://www.metlife.com/role/SegmentInformationTables">
+        <link:definition>9955512 - Disclosure - Segment Information (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsTables" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsTables">
+        <link:definition>9955513 - Disclosure - Future Policy Benefits (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PolicyholderAccountBalancesTables" roleURI="http://www.metlife.com/role/PolicyholderAccountBalancesTables">
+        <link:definition>9955514 - Disclosure - Policyholder Account Balances (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefitsTables" roleURI="http://www.metlife.com/role/MarketRiskBenefitsTables">
+        <link:definition>9955515 - Disclosure - Market Risk Benefits (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountTables" roleURI="http://www.metlife.com/role/SeparateAccountTables">
+        <link:definition>9955516 - Disclosure - Separate Account (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueTables" roleURI="http://www.metlife.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueTables">
+        <link:definition>9955517 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Unearned Revenue (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsTables" roleURI="http://www.metlife.com/role/InvestmentsTables">
+        <link:definition>9955518 - Disclosure - Investments (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesTables" roleURI="http://www.metlife.com/role/DerivativesTables">
+        <link:definition>9955519 - Disclosure - Derivatives (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueTables" roleURI="http://www.metlife.com/role/FairValueTables">
+        <link:definition>9955520 - Disclosure - Fair Value (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityTables" roleURI="http://www.metlife.com/role/EquityTables">
+        <link:definition>9955521 - Disclosure - Equity (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesTables" roleURI="http://www.metlife.com/role/OtherRevenuesandOtherExpensesTables">
+        <link:definition>9955522 - Disclosure - Other Revenues and Other Expenses (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EmployeeBenefitPlansTables" roleURI="http://www.metlife.com/role/EmployeeBenefitPlansTables">
+        <link:definition>9955523 - Disclosure - Employee Benefit Plans (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShareTables" roleURI="http://www.metlife.com/role/EarningsPerCommonShareTables">
+        <link:definition>9955524 - Disclosure - Earnings Per Common Share (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesNarrativeDetails" roleURI="http://www.metlife.com/role/BusinessBasisofPresentationandSummaryofSignificantAccountingPoliciesNarrativeDetails">
+        <link:definition>9955525 - Disclosure - Business, Basis of Presentation and Summary of Significant Accounting Policies (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationEarningsDetails" roleURI="http://www.metlife.com/role/SegmentInformationEarningsDetails">
+        <link:definition>9955526 - Disclosure - Segment Information (Earnings) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationSegmentReconciliationToNetIncomeLossDetails" roleURI="http://www.metlife.com/role/SegmentInformationSegmentReconciliationToNetIncomeLossDetails">
+        <link:definition>9955527 - Disclosure - Segment Information (Segment Reconciliation To Net Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationSegmentReconciliationtoConsolidatedRevenueDetails" roleURI="http://www.metlife.com/role/SegmentInformationSegmentReconciliationtoConsolidatedRevenueDetails">
+        <link:definition>9955528 - Disclosure - Segment Information (Segment Reconciliation to Consolidated Revenue) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SegmentInformationNarrativeDetails" roleURI="http://www.metlife.com/role/SegmentInformationNarrativeDetails">
+        <link:definition>9955529 - Disclosure - Segment Information (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AcquisitionofPineBridgeDetails" roleURI="http://www.metlife.com/role/AcquisitionofPineBridgeDetails">
+        <link:definition>9955530 - Disclosure - Acquisition of PineBridge (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DispositionofMetLifeUkraineNarrativeDetails" roleURI="http://www.metlife.com/role/DispositionofMetLifeUkraineNarrativeDetails">
+        <link:definition>9955531 - Disclosure - Disposition of MetLife Ukraine - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsFPBonBalanceSheetDetails" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsFPBonBalanceSheetDetails">
+        <link:definition>9955532 - Disclosure - Future Policy Benefits - FPB on Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsDisaggregateRollforwardsDetails" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsDisaggregateRollforwardsDetails">
+        <link:definition>9955533 - Disclosure - Future Policy Benefits - Disaggregate Rollforwards (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsFPBAdditionalInsuranceLiabilitiesDetails" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsFPBAdditionalInsuranceLiabilitiesDetails">
+        <link:definition>9955534 - Disclosure - Future Policy Benefits - FPB - Additional Insurance Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsFPBIncomeStatementDetails" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsFPBIncomeStatementDetails">
+        <link:definition>9955535 - Disclosure - Future Policy Benefits - FPB Income Statement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FuturePolicyBenefitsRollforwardofUnpaidClaimsDetails" roleURI="http://www.metlife.com/role/FuturePolicyBenefitsRollforwardofUnpaidClaimsDetails">
+        <link:definition>9955536 - Disclosure - Future Policy Benefits (Rollforward of Unpaid Claims) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PolicyholderAccountBalancesAmountsonBalanceSheetDetails" roleURI="http://www.metlife.com/role/PolicyholderAccountBalancesAmountsonBalanceSheetDetails">
+        <link:definition>9955537 - Disclosure - Policyholder Account Balances - Amounts on Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PolicyholderAccountBalancesLDTIRollforwardDetails" roleURI="http://www.metlife.com/role/PolicyholderAccountBalancesLDTIRollforwardDetails">
+        <link:definition>9955538 - Disclosure - Policyholder Account Balances - LDTI Rollforward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PolicyholderAccountBalancesRangeofGuaranteedMinimumCreditingRateDetails" roleURI="http://www.metlife.com/role/PolicyholderAccountBalancesRangeofGuaranteedMinimumCreditingRateDetails">
+        <link:definition>9955539 - Disclosure - Policyholder Account Balances - Range of Guaranteed Minimum Crediting Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefitsBalanceSheetDetails" roleURI="http://www.metlife.com/role/MarketRiskBenefitsBalanceSheetDetails">
+        <link:definition>9955540 - Disclosure - Market Risk Benefits Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="MarketRiskBenefitsRollforwardDetails" roleURI="http://www.metlife.com/role/MarketRiskBenefitsRollforwardDetails">
+        <link:definition>9955541 - Disclosure - Market Risk Benefits Rollforward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountLiabilitiesBalanceSheetDetails" roleURI="http://www.metlife.com/role/SeparateAccountLiabilitiesBalanceSheetDetails">
+        <link:definition>9955542 - Disclosure - Separate Account Liabilities Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountLiabilitiesRollforwardDetails" roleURI="http://www.metlife.com/role/SeparateAccountLiabilitiesRollforwardDetails">
+        <link:definition>9955543 - Disclosure - Separate Account Liabilities Rollforward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SeparateAccountAssetsFairValueDetails" roleURI="http://www.metlife.com/role/SeparateAccountAssetsFairValueDetails">
+        <link:definition>9955544 - Disclosure - Separate Account Assets Fair Value (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueDACVOBAbySegmentDetails" roleURI="http://www.metlife.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueDACVOBAbySegmentDetails">
+        <link:definition>9955545 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Unearned Revenue - DAC VOBA by Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueUnearnedRevenueDetails" roleURI="http://www.metlife.com/role/DeferredPolicyAcquisitionCostsValueofBusinessAcquiredandUnearnedRevenueUnearnedRevenueDetails">
+        <link:definition>9955546 - Disclosure - Deferred Policy Acquisition Costs, Value of Business Acquired and Unearned Revenue - Unearned Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesAvailableForSalebySectorDetails" roleURI="http://www.metlife.com/role/InvestmentsFixedMaturitySecuritiesAvailableForSalebySectorDetails">
+        <link:definition>9955547 - Disclosure - Investments (Fixed Maturity Securities Available-For-Sale by Sector) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMaturitiesofFixedMaturitySecuritiesDetails" roleURI="http://www.metlife.com/role/InvestmentsMaturitiesofFixedMaturitySecuritiesDetails">
+        <link:definition>9955548 - Disclosure - Investments (Maturities of Fixed Maturity Securities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsContinuousGrossUnrealizedLossesforFixedMaturitySecuritiesAvailableForSaleDetails" roleURI="http://www.metlife.com/role/InvestmentsContinuousGrossUnrealizedLossesforFixedMaturitySecuritiesAvailableForSaleDetails">
+        <link:definition>9955549 - Disclosure - Investments (Continuous Gross Unrealized Losses for Fixed Maturity Securities Available-For-Sale) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsACLforFixedMaturitySecuritiesAFSBySectorDetails" roleURI="http://www.metlife.com/role/InvestmentsACLforFixedMaturitySecuritiesAFSBySectorDetails">
+        <link:definition>9955550 - Disclosure - Investments (ACL for Fixed Maturity Securities AFS By Sector) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsEquitySecuritiesDetails" roleURI="http://www.metlife.com/role/InvestmentsEquitySecuritiesDetails">
+        <link:definition>9955551 - Disclosure - Investments (Equity Securities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsContractholderDirectedEquitySecuritiesandFVOSecuritiesDetails" roleURI="http://www.metlife.com/role/InvestmentsContractholderDirectedEquitySecuritiesandFVOSecuritiesDetails">
+        <link:definition>9955552 - Disclosure - Investments (Contractholder-Directed Equity Securities and FVO Securities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansbyPortfolioSegmentDetails" roleURI="http://www.metlife.com/role/InvestmentsMortgageLoansbyPortfolioSegmentDetails">
+        <link:definition>9955553 - Disclosure - Investments (Mortgage Loans by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansAllowanceforCreditLossRollforwardbyPortfolioSegmentDetails" roleURI="http://www.metlife.com/role/InvestmentsMortgageLoansAllowanceforCreditLossRollforwardbyPortfolioSegmentDetails">
+        <link:definition>9955554 - Disclosure - Investments (Mortgage Loans Allowance for Credit Loss Rollforward by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansAllowancesGrosschargeoffsbyPortfolioSegmentDetails" roleURI="http://www.metlife.com/role/InvestmentsMortgageLoansAllowancesGrosschargeoffsbyPortfolioSegmentDetails">
+        <link:definition>9955555 - Disclosure - Investments (Mortgage Loans Allowances Gross charge-offs by Portfolio Segment) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsModificationstoBorrowersExperiencingFinancialDifficultyDetails" roleURI="http://www.metlife.com/role/InvestmentsModificationstoBorrowersExperiencingFinancialDifficultyDetails">
+        <link:definition>9955556 - Disclosure - Investments (Modifications to Borrowers Experiencing Financial Difficulty) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsCreditQualityofCommercialMortgageLoansDetails" roleURI="http://www.metlife.com/role/InvestmentsCreditQualityofCommercialMortgageLoansDetails">
+        <link:definition>9955557 - Disclosure - Investments (Credit Quality of Commercial Mortgage Loans) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsCreditQualityofAgriculturalandResidentialMortgageLoansDetails" roleURI="http://www.metlife.com/role/InvestmentsCreditQualityofAgriculturalandResidentialMortgageLoansDetails">
+        <link:definition>9955558 - Disclosure - Investments (Credit Quality of Agricultural and Residential Mortgage Loans) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsPastDueandInterestAccrualStatusofMortgageLoansDetails" roleURI="http://www.metlife.com/role/InvestmentsPastDueandInterestAccrualStatusofMortgageLoansDetails">
+        <link:definition>9955559 - Disclosure - Investments (Past Due and Interest Accrual Status of Mortgage Loans) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsRealEstateandRealEstateJointVenturesDetails" roleURI="http://www.metlife.com/role/InvestmentsRealEstateandRealEstateJointVenturesDetails">
+        <link:definition>9955560 - Disclosure - Investments (Real Estate and Real Estate Joint Ventures) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsConcentrationsofCreditRiskDetails" roleURI="http://www.metlife.com/role/InvestmentsConcentrationsofCreditRiskDetails">
+        <link:definition>9955561 - Disclosure - Investments (Concentrations of Credit Risk) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSecuritiesLendingandRepurchaseAgreementsDetails" roleURI="http://www.metlife.com/role/InvestmentsSecuritiesLendingandRepurchaseAgreementsDetails">
+        <link:definition>9955562 - Disclosure - Investments (Securities Lending and Repurchase Agreements) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSecuritiesLendingandRepurchaseAgreementsRemainingTenorDetails" roleURI="http://www.metlife.com/role/InvestmentsSecuritiesLendingandRepurchaseAgreementsRemainingTenorDetails">
+        <link:definition>9955563 - Disclosure - Investments (Securities Lending and Repurchase Agreements Remaining Tenor) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsInvestedAssetsonDepositHeldInTrustandPledgedasCollateralDetails" roleURI="http://www.metlife.com/role/InvestmentsInvestedAssetsonDepositHeldInTrustandPledgedasCollateralDetails">
+        <link:definition>9955564 - Disclosure - Investments (Invested Assets on Deposit, Held In Trust and Pledged as Collateral) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsConsolidatedVariableInterestEntitiesDetails" roleURI="http://www.metlife.com/role/InvestmentsConsolidatedVariableInterestEntitiesDetails">
+        <link:definition>9955565 - Disclosure - Investments (Consolidated Variable Interest Entities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsNetInvestmentIncomeDetails" roleURI="http://www.metlife.com/role/InvestmentsNetInvestmentIncomeDetails">
+        <link:definition>9955566 - Disclosure - Investments (Net Investment Income) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSupplementalNetInvestmentIncomeDetails" roleURI="http://www.metlife.com/role/InvestmentsSupplementalNetInvestmentIncomeDetails">
+        <link:definition>9955567 - Disclosure - Investments (Supplemental Net Investment Income) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSupplementalNetInvestmentIncomeDetails_1" roleURI="http://www.metlife.com/role/InvestmentsSupplementalNetInvestmentIncomeDetails_1">
+        <link:definition>9955567 - Disclosure - Investments (Supplemental Net Investment Income) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsComponentsofNetInvestmentGainsLossesAssetTypeDetails" roleURI="http://www.metlife.com/role/InvestmentsComponentsofNetInvestmentGainsLossesAssetTypeDetails">
+        <link:definition>9955568 - Disclosure - Investments (Components of Net Investment Gains Losses - Asset Type) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsComponentsofNetInvestmentGainsLossesTransactionTypeDetails" roleURI="http://www.metlife.com/role/InvestmentsComponentsofNetInvestmentGainsLossesTransactionTypeDetails">
+        <link:definition>9955569 - Disclosure - Investments (Components of Net Investment Gains Losses - Transaction Type) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsSupplementalNetInvestmentGainsLossesDetails" roleURI="http://www.metlife.com/role/InvestmentsSupplementalNetInvestmentGainsLossesDetails">
+        <link:definition>9955570 - Disclosure - Investments (Supplemental Net Investment Gains (Losses)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesAFSSalesandDisposalsandCreditLossDetails" roleURI="http://www.metlife.com/role/InvestmentsFixedMaturitySecuritiesAFSSalesandDisposalsandCreditLossDetails">
+        <link:definition>9955571 - Disclosure - Investments (Fixed Maturity Securities AFS - Sales and Disposals and Credit Loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsFixedMaturitySecuritiesAFSNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsFixedMaturitySecuritiesAFSNarrativeDetails">
+        <link:definition>9955572 - Disclosure - Investments (Fixed Maturity Securities AFS - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsEvaluationofFixedMaturitySecuritiesAFSinanUnrealizedLossPositionNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsEvaluationofFixedMaturitySecuritiesAFSinanUnrealizedLossPositionNarrativeDetails">
+        <link:definition>9955573 - Disclosure - Investments (Evaluation of Fixed Maturity Securities AFS in an Unrealized Loss Position- Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsMortgageLoansNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsMortgageLoansNarrativeDetails">
+        <link:definition>9955574 - Disclosure - Investments (Mortgage Loans - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsRealEstateandRealEstateJointventuresNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsRealEstateandRealEstateJointventuresNarrativeDetails">
+        <link:definition>9955575 - Disclosure - Investments (Real Estate and Real Estate Joint ventures - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsCashEquivalentsNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsCashEquivalentsNarrativeDetails">
+        <link:definition>9955576 - Disclosure - Investments (Cash Equivalents - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsTaxEquityInvestmentsNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsTaxEquityInvestmentsNarrativeDetails">
+        <link:definition>9955577 - Disclosure - Investments (Tax Equity Investments - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsInvestedAssetsonDepositHeldinTrustandPledgedasCollateralNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsInvestedAssetsonDepositHeldinTrustandPledgedasCollateralNarrativeDetails">
+        <link:definition>9955578 - Disclosure - Investments (Invested Assets on Deposit, Held in Trust and Pledged as Collateral - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="InvestmentsUnconsolidatedVariableInterestEntitiesNarrativeDetails" roleURI="http://www.metlife.com/role/InvestmentsUnconsolidatedVariableInterestEntitiesNarrativeDetails">
+        <link:definition>9955579 - Disclosure - Investments (Unconsolidated Variable Interest Entities - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesPrimaryRisksDetails" roleURI="http://www.metlife.com/role/DerivativesPrimaryRisksDetails">
+        <link:definition>9955580 - Disclosure - Derivatives (Primary Risks) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesHedgesofNetInvestmentsinForeignOperationsDetails" roleURI="http://www.metlife.com/role/DerivativesHedgesofNetInvestmentsinForeignOperationsDetails">
+        <link:definition>9955581 - Disclosure - Derivatives (Hedges of Net Investments in Foreign Operations) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEffectsontheConsolidatedStatementofOperationsandComprehensiveIncomeLossDetails" roleURI="http://www.metlife.com/role/DerivativesEffectsontheConsolidatedStatementofOperationsandComprehensiveIncomeLossDetails">
+        <link:definition>9955582 - Disclosure - Derivatives (Effects on the Consolidated Statement of Operations and Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEffectsontheConsolidatedStatementofOperationsandComprehensiveIncomeLossDetails_1" roleURI="http://www.metlife.com/role/DerivativesEffectsontheConsolidatedStatementofOperationsandComprehensiveIncomeLossDetails_1">
+        <link:definition>9955582 - Disclosure - Derivatives (Effects on the Consolidated Statement of Operations and Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesFairValueHedgesDetails" roleURI="http://www.metlife.com/role/DerivativesFairValueHedgesDetails">
+        <link:definition>9955583 - Disclosure - Derivatives (Fair Value Hedges) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCashFlowHedgesDetails" roleURI="http://www.metlife.com/role/DerivativesCashFlowHedgesDetails">
+        <link:definition>9955584 - Disclosure - Derivatives (Cash Flow Hedges) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditDerivativesDetails" roleURI="http://www.metlife.com/role/DerivativesCreditDerivativesDetails">
+        <link:definition>9955585 - Disclosure - Derivatives (Credit Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEstimatedFairValueofDerivativeAssetsandLiabilitiesafterMasterNettingAgreementsandCashCollateralDetails" roleURI="http://www.metlife.com/role/DerivativesEstimatedFairValueofDerivativeAssetsandLiabilitiesafterMasterNettingAgreementsandCashCollateralDetails">
+        <link:definition>9955586 - Disclosure - Derivatives (Estimated Fair Value of Derivative Assets and Liabilities after Master Netting Agreements and Cash Collateral) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditRiskonFreestandingDerivativesDetails" roleURI="http://www.metlife.com/role/DerivativesCreditRiskonFreestandingDerivativesDetails">
+        <link:definition>9955587 - Disclosure - Derivatives (Credit Risk on Freestanding Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditRiskonFreestandingDerivativesDetails_1" roleURI="http://www.metlife.com/role/DerivativesCreditRiskonFreestandingDerivativesDetails_1">
+        <link:definition>9955587 - Disclosure - Derivatives (Credit Risk on Freestanding Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditRiskonFreestandingDerivativesDetails_2" roleURI="http://www.metlife.com/role/DerivativesCreditRiskonFreestandingDerivativesDetails_2">
+        <link:definition>9955587 - Disclosure - Derivatives (Credit Risk on Freestanding Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesCreditRiskonFreestandingDerivativesDetails_3" roleURI="http://www.metlife.com/role/DerivativesCreditRiskonFreestandingDerivativesDetails_3">
+        <link:definition>9955587 - Disclosure - Derivatives (Credit Risk on Freestanding Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEmbeddedDerivativesDetails" roleURI="http://www.metlife.com/role/DerivativesEmbeddedDerivativesDetails">
+        <link:definition>9955588 - Disclosure - Derivatives (Embedded Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesEmbeddedDerivativesDetails_1" roleURI="http://www.metlife.com/role/DerivativesEmbeddedDerivativesDetails_1">
+        <link:definition>9955588 - Disclosure - Derivatives (Embedded Derivatives) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesNarrativeDetails" roleURI="http://www.metlife.com/role/DerivativesNarrativeDetails">
+        <link:definition>9955589 - Disclosure - Derivatives (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DerivativesNarrativeDetails_1" roleURI="http://www.metlife.com/role/DerivativesNarrativeDetails_1">
+        <link:definition>9955589 - Disclosure - Derivatives (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueRecurringFairValueMeasurementsDetails" roleURI="http://www.metlife.com/role/FairValueRecurringFairValueMeasurementsDetails">
+        <link:definition>9955590 - Disclosure - Fair Value (Recurring Fair Value Measurements) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueQuantitativeInformationDetails" roleURI="http://www.metlife.com/role/FairValueQuantitativeInformationDetails">
+        <link:definition>9955591 - Disclosure - Fair Value (Quantitative Information) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueUnobservableInputReconciliationDetails" roleURI="http://www.metlife.com/role/FairValueUnobservableInputReconciliationDetails">
+        <link:definition>9955592 - Disclosure - Fair Value (Unobservable Input Reconciliation) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueFairValueOptionDetails" roleURI="http://www.metlife.com/role/FairValueFairValueOptionDetails">
+        <link:definition>9955593 - Disclosure - Fair Value (Fair Value Option) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueNonrecurringFairValueMeasurementsDetails" roleURI="http://www.metlife.com/role/FairValueNonrecurringFairValueMeasurementsDetails">
+        <link:definition>9955594 - Disclosure - Fair Value (Nonrecurring Fair Value Measurements) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FairValueFinancialInstrumentsCarriedatOtherThanFairValueDetails" roleURI="http://www.metlife.com/role/FairValueFinancialInstrumentsCarriedatOtherThanFairValueDetails">
+        <link:definition>9955595 - Disclosure - Fair Value (Financial Instruments Carried at Other Than Fair Value) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SubordinatedDebtSecuritiesDetails" roleURI="http://www.metlife.com/role/SubordinatedDebtSecuritiesDetails">
+        <link:definition>9955596 - Disclosure - Subordinated Debt Securities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityEquityPreferredStockClassificationDetails" roleURI="http://www.metlife.com/role/EquityEquityPreferredStockClassificationDetails">
+        <link:definition>9955597 - Disclosure - Equity Equity (Preferred Stock Classification) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityEquityPreferredStockDividendsDetails" roleURI="http://www.metlife.com/role/EquityEquityPreferredStockDividendsDetails">
+        <link:definition>9955598 - Disclosure - Equity Equity (Preferred Stock Dividends) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityCommonStockRepurchaseAuthorizationDetails" roleURI="http://www.metlife.com/role/EquityCommonStockRepurchaseAuthorizationDetails">
+        <link:definition>9955599 - Disclosure - Equity (Common Stock Repurchase Authorization) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityCommonStockNarrativeDetails" roleURI="http://www.metlife.com/role/EquityCommonStockNarrativeDetails">
+        <link:definition>9955600 - Disclosure - Equity (Common Stock - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityStockBasedCompensationPlansNarrativeDetails" roleURI="http://www.metlife.com/role/EquityStockBasedCompensationPlansNarrativeDetails">
+        <link:definition>9955601 - Disclosure - Equity (Stock-Based Compensation Plans - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityComponentsofAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.metlife.com/role/EquityComponentsofAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9955602 - Disclosure - Equity (Components of Accumulated Other Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EquityReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossDetails" roleURI="http://www.metlife.com/role/EquityReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossDetails">
+        <link:definition>9955603 - Disclosure - Equity (Reclassifications Out of Accumulated Other Comprehensive Income (Loss)) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesOtherRevenuesDetails" roleURI="http://www.metlife.com/role/OtherRevenuesandOtherExpensesOtherRevenuesDetails">
+        <link:definition>9955604 - Disclosure - Other Revenues and Other Expenses Other Revenues (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherRevenuesandOtherExpensesOtherRevenuesNarrativeDetails" roleURI="http://www.metlife.com/role/OtherRevenuesandOtherExpensesOtherRevenuesNarrativeDetails">
+        <link:definition>9955605 - Disclosure - Other Revenues and Other Expenses Other Revenues (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OtherExpensesOtherExpensesDetails" roleURI="http://www.metlife.com/role/OtherExpensesOtherExpensesDetails">
+        <link:definition>9955606 - Disclosure - Other Expenses (Other Expenses) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EmployeeBenefitPlansNetPeriodicBenefitCostsDetails" roleURI="http://www.metlife.com/role/EmployeeBenefitPlansNetPeriodicBenefitCostsDetails">
+        <link:definition>9955607 - Disclosure - Employee Benefit Plans (Net Periodic Benefit Costs) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="IncomeTaxNarrativeDetails" roleURI="http://www.metlife.com/role/IncomeTaxNarrativeDetails">
+        <link:definition>9955608 - Disclosure - Income Tax (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EarningsPerCommonShareEarningsPerCommonShareDetails" roleURI="http://www.metlife.com/role/EarningsPerCommonShareEarningsPerCommonShareDetails">
+        <link:definition>9955609 - Disclosure - Earnings Per Common Share (Earnings Per Common Share) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ContingenciesCommitmentsandGuaranteesContingenciesNarrativeDetails" roleURI="http://www.metlife.com/role/ContingenciesCommitmentsandGuaranteesContingenciesNarrativeDetails">
+        <link:definition>9955610 - Disclosure - Contingencies, Commitments and Guarantees (Contingencies - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ContingenciesCommitmentsandGuaranteesCommitmentsandGuaranteesNarrativeDetails" roleURI="http://www.metlife.com/role/ContingenciesCommitmentsandGuaranteesCommitmentsandGuaranteesNarrativeDetails">
+        <link:definition>9955611 - Disclosure - Contingencies, Commitments and Guarantees (Commitments and Guarantees - Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyDisclosuresDetails" roleURI="http://www.metlife.com/role/RelatedPartyDisclosuresDetails">
+        <link:definition>9955612 - Disclosure - Related Party Disclosures (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RelatedPartyDisclosuresReinsuranceDetailsDetails" roleURI="http://www.metlife.com/role/RelatedPartyDisclosuresReinsuranceDetailsDetails">
+        <link:definition>9955613 - Disclosure - Related Party Disclosures (Reinsurance Details) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="met_ContractholderDirectedEquitySecuritiesAndFairValueOptionSecuritiesAtEstimatedFairValue" abstract="false" name="ContractholderDirectedEquitySecuritiesAndFairValueOptionSecuritiesAtEstimatedFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_OtherLimitedPartnershipInterests" abstract="false" name="OtherLimitedPartnershipInterests" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_OtherPolicyRelatedBalances" abstract="false" name="OtherPolicyRelatedBalances" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" abstract="false" name="PayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NotesIssuedByCollateralizedFinancingEntities" abstract="false" name="NotesIssuedByCollateralizedFinancingEntities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ResidentialLoansHeldForInvestmentMember" abstract="true" name="ResidentialLoansHeldForInvestmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NetIncomeLossIncludingPortionAttributableToNoncontrollingInterestAndOtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent" abstract="false" name="NetIncomeLossIncludingPortionAttributableToNoncontrollingInterestAndOtherComprehensiveIncomeLossNetOfTaxPortionAttributableToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ProceedsFromSaleOfFairValueOptionSecurities" abstract="false" name="ProceedsFromSaleOfFairValueOptionSecurities" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PaymentsToAcquireFairValueOptionSecurities" abstract="false" name="PaymentsToAcquireFairValueOptionSecurities" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_Cashreceivedinconnectionwithfreestandingderivatives" abstract="false" name="Cashreceivedinconnectionwithfreestandingderivatives" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_CashPaidInConnectionWithFreestandingDerivatives" abstract="false" name="CashPaidInConnectionWithFreestandingDerivatives" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NetChangeInOtherInvestedAssets" abstract="false" name="NetChangeInOtherInvestedAssets" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NetChangeInPayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" abstract="false" name="NetChangeInPayablesForCollateralUnderSecuritiesLoanedAndOtherTransactions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ProceedsFromMortgageLoanSecuredFinancing" abstract="false" name="ProceedsFromMortgageLoanSecuredFinancing" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_RepaymentsOfMortgageLoanSecuredFinancing" abstract="false" name="RepaymentsOfMortgageLoanSecuredFinancing" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ProceedsFromNotesIssuedByCollateralizedFinancingEntities" abstract="false" name="ProceedsFromNotesIssuedByCollateralizedFinancingEntities" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_RepaymentsOfNotesIssuedByCollateralizedFinancingEntities" abstract="false" name="RepaymentsOfNotesIssuedByCollateralizedFinancingEntities" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PreferredStockRedemptionPremiumCashPaid" abstract="false" name="PreferredStockRedemptionPremiumCashPaid" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NoncashRealEstateAndRealEstateJointVenturesAcquiredInSatisfactionOfDebt" abstract="false" name="NoncashRealEstateAndRealEstateJointVenturesAcquiredInSatisfactionOfDebt" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NoncashOtherInvestedAssetsReceivedInConnectionWithTheSaleOfOtherLimitedPartnershipInterests" abstract="false" name="NoncashOtherInvestedAssetsReceivedInConnectionWithTheSaleOfOtherLimitedPartnershipInterests" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PolicyholderAccountBalancesTableTextBlock" abstract="false" name="PolicyholderAccountBalancesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="met_MarketRiskBenefitTableTextBlock" abstract="false" name="MarketRiskBenefitTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="met_SeparateAccountLiabilitiesTableTextBlock" abstract="false" name="SeparateAccountLiabilitiesTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="met_GroupBenefitsSegmentMember" abstract="true" name="GroupBenefitsSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_RetirementAndIncomeSolutionsSegmentMember" abstract="true" name="RetirementAndIncomeSolutionsSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_AsiaSegmentMember" abstract="true" name="AsiaSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LatinAmericaSegmentMember" abstract="true" name="LatinAmericaSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EMEASegmentMember" abstract="true" name="EMEASegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MetLifeInvestmentManagementSegmentMember" abstract="true" name="MetLifeInvestmentManagementSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PolicyholderBenefitsAndClaimsIncurredNetAndPolicyholderDividends" abstract="false" name="PolicyholderBenefitsAndClaimsIncurredNetAndPolicyholderDividends" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AmortizationOfDACVOBAAndNegativeVOBA" abstract="false" name="AmortizationOfDACVOBAAndNegativeVOBA" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DirectAndAllocatedExpenses" abstract="false" name="DirectAndAllocatedExpenses" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NetInvestmentIncomeFromEquityMethodInvestments" abstract="false" name="NetInvestmentIncomeFromEquityMethodInvestments" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_IntersegmentNonEliminationMember" abstract="true" name="IntersegmentNonEliminationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_CorporateAndOther1Member" abstract="true" name="CorporateAndOther1Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_InvestmentHedgeAdjustments" abstract="false" name="InvestmentHedgeAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DepreciationOfWhollyOwnedRealEstateAndREJVs" abstract="false" name="DepreciationOfWhollyOwnedRealEstateAndREJVs" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_OtherAdjustmentsRevenue" abstract="false" name="OtherAdjustmentsRevenue" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_UnitLinkedInvestmentIncome" abstract="false" name="UnitLinkedInvestmentIncome" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ReinsuranceAdjustments" abstract="false" name="ReinsuranceAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PineBridgeInvestmentsMember" abstract="true" name="PineBridgeInvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MetLifeUkraineMember" abstract="true" name="MetLifeUkraineMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FixedImmediateAnnuitiesMember" abstract="true" name="FixedImmediateAnnuitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_WholeAndTermLifeEndowmentsMember" abstract="true" name="WholeAndTermLifeEndowmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LongTermCareMember" abstract="true" name="LongTermCareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FixedImmediateAnnuitiesForDeferredProfitLiabilitiesMember" abstract="true" name="FixedImmediateAnnuitiesForDeferredProfitLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_WholeAndTermLifeEndowmentsForDeferredProfitLiabilitiesMember" abstract="true" name="WholeAndTermLifeEndowmentsForDeferredProfitLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_AccidentAndHealthInsuranceProductLineForDeferredProfitLiabilitiesMember" abstract="true" name="AccidentAndHealthInsuranceProductLineForDeferredProfitLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FixedAnnuityForDeferredProfitLiabilitiesMember" abstract="true" name="FixedAnnuityForDeferredProfitLiabilitiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_UniversalAndVariableLifeContractsMember" abstract="true" name="UniversalAndVariableLifeContractsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EffectOfForeignCurrencyTranslationOnTheEffectOfChangesInDiscountRateAssumptionsOnPresentValueOfExpectedNetPremiumsOnPresentValueOfExpectedNetPremiums" abstract="false" name="EffectOfForeignCurrencyTranslationOnTheEffectOfChangesInDiscountRateAssumptionsOnPresentValueOfExpectedNetPremiumsOnPresentValueOfExpectedNetPremiums" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitInflationAdjustment" abstract="false" name="LiabilityForFuturePolicyBenefitExpectedFuturePolicyBenefitInflationAdjustment" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_EffectOfForeignCurrencyTranslationOnTheEffectOfChangesInDiscountRateAssumptionsOnPresentValueOfExpectedNetPremiumsOnPresentValueOfExpectedFuturePolicyBenefits" abstract="false" name="EffectOfForeignCurrencyTranslationOnTheEffectOfChangesInDiscountRateAssumptionsOnPresentValueOfExpectedNetPremiumsOnPresentValueOfExpectedFuturePolicyBenefits" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_LiabilityForFuturePolicyBenefitsCumulativeAmountOfFairValueHedgingAdjustments" abstract="false" name="LiabilityForFuturePolicyBenefitsCumulativeAmountOfFairValueHedgingAdjustments" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_LiabilityForFuturePolicyBenefitsCumulativeImpactOfFlooringTheFuturePolicyholderBenefitsReserve" abstract="false" name="LiabilityForFuturePolicyBenefitsCumulativeImpactOfFlooringTheFuturePolicyholderBenefitsReserve" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DeferredProfitLiabilityOffsetToActualVersusExpected" abstract="false" name="DeferredProfitLiabilityOffsetToActualVersusExpected" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DeferredProfitLiabilityOffsetToChangesInCashFlowAssumptions" abstract="false" name="DeferredProfitLiabilityOffsetToChangesInCashFlowAssumptions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AdditionalLiabilityLongDurationInsuranceOriginalDiscountRateAOCIAdjustmentBeforeCashFlowAndReinsurance" abstract="false" name="AdditionalLiabilityLongDurationInsuranceOriginalDiscountRateAOCIAdjustmentBeforeCashFlowAndReinsurance" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AdditionalLiabilityLongDurationInsuranceBalanceBeforeAOCIAdjustment" abstract="false" name="AdditionalLiabilityLongDurationInsuranceBalanceBeforeAOCIAdjustment" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AdditionalLiabilityLongDurationInsuranceAssessmentAccrual" abstract="false" name="AdditionalLiabilityLongDurationInsuranceAssessmentAccrual" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AdditionalLiabilityLongDurationInsuranceEffectOfForeignCurrencyTranslation" abstract="false" name="AdditionalLiabilityLongDurationInsuranceEffectOfForeignCurrencyTranslation" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_CapitalMarketsInvestmentProductsAndStableValueGICsMember" abstract="true" name="CapitalMarketsInvestmentProductsAndStableValueGICsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_AnnuitiesAndRiskSolutionsMember" abstract="true" name="AnnuitiesAndRiskSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LifeAndOtherMember" abstract="true" name="LifeAndOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OtherProductsMember" abstract="true" name="OtherProductsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PolicyholderAccountBalancesEffectOfForeignCurrencyTranslationAndOtherNet" abstract="false" name="PolicyholderAccountBalancesEffectOfForeignCurrencyTranslationAndOtherNet" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NetAmountAtRiskPercentageAfterTakingReinsuranceIntoConsideration" abstract="false" name="NetAmountAtRiskPercentageAfterTakingReinsuranceIntoConsideration" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0001To0199Member" abstract="true" name="PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0001To0199Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0200To0399Member" abstract="true" name="PolicyholderAccountBalanceGuaranteedMinimumCreditingRateRangeFrom0200To0399Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PolicyholderAccountBalanceProductsWithEitherAFixedRateOrNoGuaranteedMinimumCreditingRateMember" abstract="true" name="PolicyholderAccountBalanceProductsWithEitherAFixedRateOrNoGuaranteedMinimumCreditingRateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MarketRiskBenefitIncreaseDecreaseFromRiskMargin" abstract="false" name="MarketRiskBenefitIncreaseDecreaseFromRiskMargin" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AOCIMarketRiskBenefitForeignCurrencyTranslationInstrumentSpecificCreditRiskBeforeTax" abstract="false" name="AOCIMarketRiskBenefitForeignCurrencyTranslationInstrumentSpecificCreditRiskBeforeTax" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_StableValueAndRiskSolutionsMember" abstract="true" name="StableValueAndRiskSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EffectOfForeignCurrencyTranslationAndOtherNetOnSeparateAccountLiabilities" abstract="false" name="EffectOfForeignCurrencyTranslationAndOtherNetOnSeparateAccountLiabilities" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_BondFundsMember" abstract="true" name="BondFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OtherMutualFundsMember" abstract="true" name="OtherMutualFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OtherInvestedAssetsMember" abstract="true" name="OtherInvestedAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SACashCollateralMember" abstract="true" name="SACashCollateralMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PresentValueOfFutureInsuranceProfitsForeignCurrencyTranslationAndOther" abstract="false" name="PresentValueOfFutureInsuranceProfitsForeignCurrencyTranslationAndOther" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_UREVEffectOfForeignCurrencyTranslationAndOtherNet" abstract="false" name="UREVEffectOfForeignCurrencyTranslationAndOtherNet" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_EquityAndTradingSecuritiesFVNIUnrealizedGainsLosses" abstract="false" name="EquityAndTradingSecuritiesFVNIUnrealizedGainsLosses" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ContractHolderDirectedEquitySecuritiesMember" abstract="true" name="ContractHolderDirectedEquitySecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SeriesMutualFundsAndOtherMember" abstract="true" name="SeriesMutualFundsAndOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FVOSecuritiesMember" abstract="true" name="FVOSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SecuritiesRelatedToCSEsMember" abstract="true" name="SecuritiesRelatedToCSEsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_GeneralAccountAndOtherSecuritiesMember" abstract="true" name="GeneralAccountAndOtherSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LoansOriginatedForThirdPartyMember" abstract="true" name="LoansOriginatedForThirdPartyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PercentageOfFinancingReceivableGross" abstract="false" name="PercentageOfFinancingReceivableGross" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_PercentageOfMortgageLoansHeldForInvestmentToMortgageLoansOnRealEstateCommercialAndConsumerNet" abstract="false" name="PercentageOfMortgageLoansHeldForInvestmentToMortgageLoansOnRealEstateCommercialAndConsumerNet" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_PercentageofAllowanceforCreditLossesforFinancingReceivables" abstract="false" name="PercentageofAllowanceforCreditLossesforFinancingReceivables" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_PercentageOfTotalMortgageLoansHeldForInvestments" abstract="false" name="PercentageOfTotalMortgageLoansHeldForInvestments" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_PercentageOfMortgageLoansOnRealEstateToMortgageLoansOnRealEstateCommercialAndConsumerNet" abstract="false" name="PercentageOfMortgageLoansOnRealEstateToMortgageLoansOnRealEstateCommercialAndConsumerNet" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_MortgageLoansExchangedForRealEstateJointVenture" abstract="false" name="MortgageLoansExchangedForRealEstateJointVenture" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_RealEstateAcquiredThroughForeclosureOfMortgageLoans" abstract="false" name="RealEstateAcquiredThroughForeclosureOfMortgageLoans" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_OriginationYearAxisAxis" abstract="true" name="OriginationYearAxisAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="met_OriginationYearAxisDomain" abstract="true" name="OriginationYearAxisDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedInCurrentFiscalYearMember" abstract="true" name="OriginatedInCurrentFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedInFiscalYearBeforeLatestFiscalYearMember" abstract="true" name="OriginatedInFiscalYearBeforeLatestFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedTwoYearsBeforeLatestFiscalYearMember" abstract="true" name="OriginatedTwoYearsBeforeLatestFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedThreeYearsBeforeLatestFiscalYearMember" abstract="true" name="OriginatedThreeYearsBeforeLatestFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedFourYearsBeforeLatestFiscalYearMember" abstract="true" name="OriginatedFourYearsBeforeLatestFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OriginatedFiveOrMoreYearsBeforeLatestFiscalYearMember" abstract="true" name="OriginatedFiveOrMoreYearsBeforeLatestFiscalYearMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FinancingReceivableModifiedWeightedAverageTermIncrease" abstract="false" name="FinancingReceivableModifiedWeightedAverageTermIncrease" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="met_FinancingReceivableModificationPaymentDeferralPeriodModified" abstract="false" name="FinancingReceivableModificationPaymentDeferralPeriodModified" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="met_MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioOfLessThanSixtyFivePercentMember" abstract="true" name="MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioOfLessThanSixtyFivePercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioBetweenSixtyFivePercentToSeventyFivePercentMember" abstract="true" name="MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioBetweenSixtyFivePercentToSeventyFivePercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioBetweenSeventySixPercentToEightyPercentMember" abstract="true" name="MortgageLoansByCreditQualityIndicatorWithLoanToValueRatioBetweenSeventySixPercentToEightyPercentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtServiceCoverageRatioByRangeAxis" abstract="true" name="DebtServiceCoverageRatioByRangeAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="met_DebtServiceCoverageRatioByRangeDomain" abstract="true" name="DebtServiceCoverageRatioByRangeDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtServiceCoverageRatioOfMoreThanOnePointTwoTimesMember" abstract="true" name="DebtServiceCoverageRatioOfMoreThanOnePointTwoTimesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtServiceCoverageRatioBetweenOnePointZeroTimesToOnePointTwoTimesMember" abstract="true" name="DebtServiceCoverageRatioBetweenOnePointZeroTimesToOnePointTwoTimesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtServiceCoverageRatioOfLessThanOnePointZeroTimesMember" abstract="true" name="DebtServiceCoverageRatioOfLessThanOnePointZeroTimesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LoansReceivableCommercialMortgagePercentage" abstract="false" name="LoansReceivableCommercialMortgagePercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_LoansReceivableCommercialAgriculturalMortgagePercentage" abstract="false" name="LoansReceivableCommercialAgriculturalMortgagePercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_LoansAndLeasesReceivableConsumerMortgagePercentage" abstract="false" name="LoansAndLeasesReceivableConsumerMortgagePercentage" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_LeasedrealestateinvestmentsMember" abstract="true" name="LeasedrealestateinvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_HotelandotherrealestateinvestmentsMember" abstract="true" name="HotelandotherrealestateinvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_RealEstateJointVenturesMember" abstract="true" name="RealEstateJointVenturesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SecuritiesLendingReinvestmentPortfolioEstimatedFairValue" abstract="false" name="SecuritiesLendingReinvestmentPortfolioEstimatedFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_Maturity30to180DaysMember" abstract="true" name="Maturity30to180DaysMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_Maturity180to360DaysMemberDomain" abstract="true" name="Maturity180to360DaysMemberDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_AgencyRMBSMember" abstract="true" name="AgencyRMBSMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_AssetsOnDepositHeldInTrustAndPledgedAsCollateral" abstract="false" name="AssetsOnDepositHeldInTrustAndPledgedAsCollateral" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_InvestmentFundsMember" abstract="true" name="InvestmentFundsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NotesMember" abstract="true" name="NotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_VariableInterestEntityPrimaryBeneficiaryAndAssetManagerMember" abstract="true" name="VariableInterestEntityPrimaryBeneficiaryAndAssetManagerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_VariableInterestEntityOtherBeneficiariesMember" abstract="true" name="VariableInterestEntityOtherBeneficiariesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_InternationalJointVentureMember" abstract="true" name="InternationalJointVentureMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FairValueOptionContractholderDirectedUnitLinkedInvestmentsMember" abstract="true" name="FairValueOptionContractholderDirectedUnitLinkedInvestmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_GainsLossesOnSalesOfOtherLimitedPartnerships" abstract="false" name="GainsLossesOnSalesOfOtherLimitedPartnerships" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_InvestmentPortfolioGainsLosses" abstract="false" name="InvestmentPortfolioGainsLosses" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ChangeInEstimatedFairValueOfOtherLimitedPartnershipInterestsAndRealEstateJointVentures" abstract="false" name="ChangeInEstimatedFairValueOfOtherLimitedPartnershipInterestsAndRealEstateJointVentures" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_GainsLossesOnAssetsAndLiabilitiesHeldByConsolidatedSecuritizationsEntitiesUnderFairValueOptionAndAllOtherGainsLosses" abstract="false" name="GainsLossesOnAssetsAndLiabilitiesHeldByConsolidatedSecuritizationsEntitiesUnderFairValueOptionAndAllOtherGainsLosses" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_InvestmentsImpairment" abstract="false" name="InvestmentsImpairment" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ChangeInAllowanceForCreditLossRecognizedInEarnings" abstract="false" name="ChangeInAllowanceForCreditLossRecognizedInEarnings" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_GainLossRecognizedInEarnings" abstract="false" name="GainLossRecognizedInEarnings" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_NotesIssuedByCFEsMember" abstract="true" name="NotesIssuedByCFEsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_RealizedInvestmentGainsLossesNetMember" abstract="true" name="RealizedInvestmentGainsLossesNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_ImpairmentLossDebtSecuritiesAvailableForSale" abstract="false" name="ImpairmentLossDebtSecuritiesAvailableForSale" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_FixedmaturitysecuritieswithoutanallowanceforcreditlossMember" abstract="true" name="FixedmaturitysecuritieswithoutanallowanceforcreditlossMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PercentageOfMortgageLoansClassifiedAsPerforming" abstract="false" name="PercentageOfMortgageLoansClassifiedAsPerforming" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_CarryingValueOfTaxEquityInvestments" abstract="false" name="CarryingValueOfTaxEquityInvestments" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_IncomeTaxCreditsAndOtherIncomeTaxBenefits" abstract="false" name="IncomeTaxCreditsAndOtherIncomeTaxBenefits" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_TaxEquityInvestmentsAmortizationExpense" abstract="false" name="TaxEquityInvestmentsAmortizationExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_FuturesMember" abstract="true" name="FuturesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SyntheticGICsMember" abstract="true" name="SyntheticGICsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EquityFuturesMember" abstract="true" name="EquityFuturesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EquityTotalReturnSwapsMember" abstract="true" name="EquityTotalReturnSwapsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LongevitySwapsMember" abstract="true" name="LongevitySwapsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DerivativesHedgingMRBsMember" abstract="true" name="DerivativesHedgingMRBsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtDesignatedasNonderivativeHedgingInstrument" abstract="false" name="DebtDesignatedasNonderivativeHedgingInstrument" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ASU201712AccountingPronouncementAxis" abstract="true" name="ASU201712AccountingPronouncementAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="met_ASU201712AccountingGuidanceDomain" abstract="true" name="ASU201712AccountingGuidanceDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EffectsofDerivativesonConsolidatedStatementsofOperationsandComprehensiveIncomeLossMember" abstract="true" name="EffectsofDerivativesonConsolidatedStatementsofOperationsandComprehensiveIncomeLossMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EquityMarketRiskMember" abstract="true" name="EquityMarketRiskMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_ForeignCurrencyHedgedItemMember" abstract="true" name="ForeignCurrencyHedgedItemMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_CreditForwardsMember" abstract="true" name="CreditForwardsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NonderivativeDomainMember" abstract="true" name="NonderivativeDomainMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EmbeddedDerivativesOtherMemberMember" abstract="true" name="EmbeddedDerivativesOtherMemberMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FuturepolicybenefitsMember" abstract="true" name="FuturepolicybenefitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PolicyholderAccountBalancesMember" abstract="true" name="PolicyholderAccountBalancesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DebtInstrumentsCarryingAmount" abstract="false" name="DebtInstrumentsCarryingAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AccumulatedOtherComprehensiveIncomeLoss" abstract="false" name="AccumulatedOtherComprehensiveIncomeLoss" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_AaaAaMember" abstract="true" name="AaaAaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_BaaMember" abstract="true" name="BaaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_BMember" abstract="true" name="BMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_CaaMember" abstract="true" name="CaaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_BaMember" abstract="true" name="BaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DerivativeAssetFairValueGrossAssetExcludingAccruals" abstract="false" name="DerivativeAssetFairValueGrossAssetExcludingAccruals" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DerivativeLiabilityFairValueGrossLiabilityExcludingAccruals" abstract="false" name="DerivativeLiabilityFairValueGrossLiabilityExcludingAccruals" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DerivativeAssetCollateralObligationToReturnSecuritiesOffset" abstract="false" name="DerivativeAssetCollateralObligationToReturnSecuritiesOffset" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DerivativeLiabilityCollateralRightToReclaimSecuritiesOffset" abstract="false" name="DerivativeLiabilityCollateralRightToReclaimSecuritiesOffset" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_DerivativesSubjectToCreditContingentProvisionsMember" abstract="true" name="DerivativesSubjectToCreditContingentProvisionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_DerivativesNotSubjectToCreditContingentProvisionsMember" abstract="true" name="DerivativesNotSubjectToCreditContingentProvisionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_CollateralAmountNotProvidedDuetoDowngradeThreshold" abstract="false" name="CollateralAmountNotProvidedDuetoDowngradeThreshold" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_FundsWithheldAndGuaranteesOnReinsuranceMember" abstract="true" name="FundsWithheldAndGuaranteesOnReinsuranceMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FixedannuitieswithequityindexedreturnsMember" abstract="true" name="FixedannuitieswithequityindexedreturnsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FundsWithheldOnCededReinsuranceChariotRe.Member" abstract="true" name="FundsWithheldOnCededReinsuranceChariotRe.Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_InvestmentFunds" abstract="false" name="InvestmentFunds" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ContractholderDirectedEquitySecuritiesAtEstimatedFairValue" abstract="false" name="ContractholderDirectedEquitySecuritiesAtEstimatedFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_FairValueOptionSecuritiesAtEstimatedFairValue" abstract="false" name="FairValueOptionSecuritiesAtEstimatedFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_MarketRiskBenefitFinancialInstrumentsMember" abstract="true" name="MarketRiskBenefitFinancialInstrumentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MeasurementInputSwapYieldMember" abstract="true" name="MeasurementInputSwapYieldMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MortalityRatesRangeOneMember" abstract="true" name="MortalityRatesRangeOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MortalityRatesRangeTwoMember" abstract="true" name="MortalityRatesRangeTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MortalityRatesRangeThreeMember" abstract="true" name="MortalityRatesRangeThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LapseRatesDurationRangeOneMember" abstract="true" name="LapseRatesDurationRangeOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LapseRatesDurationRangeTwoMember" abstract="true" name="LapseRatesDurationRangeTwoMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_LapseRatesDurationRangeThreeMember" abstract="true" name="LapseRatesDurationRangeThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_MeasurementInputLongTermEquityVolatilityMember" abstract="true" name="MeasurementInputLongTermEquityVolatilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_StructuredSecuritiesMember" abstract="true" name="StructuredSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FVOAndTradingSecuritiesMember" abstract="true" name="FVOAndTradingSecuritiesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_SeparateAccountAssetsMember" abstract="true" name="SeparateAccountAssetsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NotesIssuedByConsolidatedVIEMember" abstract="true" name="NotesIssuedByConsolidatedVIEMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NetDerivativesMember" abstract="true" name="NetDerivativesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_InvestedAssetsHeldByCFEsMember" abstract="true" name="InvestedAssetsHeldByCFEsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FairValueMortgageLoansNetNotOnRecurringBasis" abstract="false" name="FairValueMortgageLoansNetNotOnRecurringBasis" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_OtherInvestmentsFairValueDisclosure" abstract="false" name="OtherInvestmentsFairValueDisclosure" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PolicyholderContractDepositsFairValueDisclosure" abstract="false" name="PolicyholderContractDepositsFairValueDisclosure" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_SeriesAJuniorPreferredStockMember" abstract="true" name="SeriesAJuniorPreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_NotDesignatedPreferredStockMember" abstract="true" name="NotDesignatedPreferredStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_EquityCommonStockRepurchaseAuthorizationAbstract" abstract="true" name="EquityCommonStockRepurchaseAuthorizationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="met_August052026AuthorizationMember" abstract="true" name="August052026AuthorizationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_April302025AuthorizationMember" abstract="true" name="April302025AuthorizationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_May12024AuthorizationMember" abstract="true" name="May12024AuthorizationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_TreasuryStockValueAcquiredCostMethodNetOfExciseTax" abstract="false" name="TreasuryStockValueAcquiredCostMethodNetOfExciseTax" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_PerformanceFactor" abstract="false" name="PerformanceFactor" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_FuturePerformanceFactor" abstract="false" name="FuturePerformanceFactor" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="met_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPaidInPeriod" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsPaidInPeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="met_VisionFeeForServiceArrangementsMember" abstract="true" name="VisionFeeForServiceArrangementsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_PrepaidlegalplansandadministrativeonlycontractsMember" abstract="true" name="PrepaidlegalplansandadministrativeonlycontractsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_FeebasedinvestmentmanagementservicesMember" abstract="true" name="FeebasedinvestmentmanagementservicesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_OtherrevenuefromservicecontractsfromcustomersMember" abstract="true" name="OtherrevenuefromservicecontractsfromcustomersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_ContingenciesCommitmentsandGuaranteesAbstract" abstract="true" name="ContingenciesCommitmentsandGuaranteesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="met_IndemnitiesAndGuaranteesContractualLimitationRange" abstract="false" name="IndemnitiesAndGuaranteesContractualLimitationRange" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="met_ReinsuranceAgreementMember" abstract="true" name="ReinsuranceAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="met_ChariotReMember" abstract="true" name="ChariotReMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+</xs:schema>

@@ -8,7 +8,7 @@
 No **stack container**, and on the Spark no host process, sends anything to the internet or the LAN except the flows named below. Refusals at the proxies and at the host firewall leave a log line; a connection that has no route leaves none (see Logging).
 
 - **In scope:** the containers of the Compose stack (`just up`: the hand-written stack file `deploy/compose/stack/compose.yaml`, from P4a with the services built here in it, and the egress overlay; [compose-base.md](compose-base.md), [data-plane.md](data-plane.md) decision 4) on the desktop, in CI and on the Spark; on the Spark, the host itself.
-- **Out of scope:** `aspire run` (its host processes and the containers it starts; development data only) and dev tooling: the dev container (WP2.4), Claude Code sessions (ADR-0015), CI build jobs (ADR-0004).
+- **Out of scope:** `aspire run` (its host processes and the containers it starts; development data only) and dev tooling: the dev container (WP2.4), Claude Code sessions (ADR-0015), CI build jobs (ADR-0004), including the golden set's taxonomy fetch on the CI runner (data-plane.md 5c), which never uses `taxonomy-job`, the ops proxy or an SEC host.
 
 ## Flows
 

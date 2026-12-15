@@ -1,0 +1,62 @@
+{
+  "case": "c06-msft-june-q1",
+  "why": "Microsoft's first quarter: a June year-end, so the first quarter ends in September of the year before the fiscal year it states (offset -1).",
+  "accession_no": "0001193125-26-436133",
+  "cik": 789019,
+  "form": "10-Q",
+  "known_at": "2026-10-28T20:07:39Z",
+  "filed_date": "2026-10-28",
+  "filers": [
+    789019
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "msft-20260930.htm",
+      "kind": "primary",
+      "size": 5482965,
+      "sha256": "8ebb8adcd41423ddafea1327d329d8dbb6884b1f0abd688e99838a42a4ea4e25"
+    },
+    {
+      "name": "msft-20260930_htm.xml",
+      "kind": "instance",
+      "size": 7251916,
+      "sha256": "12c4dc9e8b1f6859dba65b3d0c4610dfdad224f249f2fd152505380b87bac761"
+    },
+    {
+      "name": "msft-20260930.xsd",
+      "kind": "schema",
+      "size": 1500127,
+      "sha256": "8e0e9c9c97cc16d4f0fd225d5e8b6a20b39b3090b626d7bcd728814d2364215a"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "msft-20260930.xsd",
+      "size": 71038,
+      "sha256": "7d2fd14264ea71ecdb28536a1d11136de772416ed5cfbc304e6133df9fa86307"
+    },
+    {
+      "name": "msft-20260930_htm.xml",
+      "size": 4006,
+      "sha256": "b172883ae88a32a80d6f8349d012ae8418546bff6abff64497ef9eaf08329bcc"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (12 of 12)"
+    ],
+    "linkbases_removed": [
+      "an embedded linkbase"
+    ],
+    "dei_text_dropped": 30,
+    "facts_kept": 18,
+    "facts_total": 1218,
+    "contexts_kept": 3,
+    "contexts_total": 298,
+    "units_kept": 3,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

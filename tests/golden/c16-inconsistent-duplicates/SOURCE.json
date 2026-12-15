@@ -1,0 +1,90 @@
+{
+  "case": "c16-inconsistent-duplicates",
+  "why": "Duplicates whose values disagree beyond their rounding: kept out as an inconsistent-duplicates record (5a).",
+  "accession_no": "0001666700-20-000017",
+  "cik": 1666700,
+  "form": "10-Q",
+  "known_at": "2020-05-05T16:30:26Z",
+  "filed_date": "2020-05-05",
+  "filers": [
+    1666700
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "dupont1q2033120.htm",
+      "kind": "primary",
+      "size": 2310051,
+      "sha256": "c15e4e54a83990153ea0d3c5330a1febd87782acf16403fbb311893921be185b"
+    },
+    {
+      "name": "dupont1q2033120_htm.xml",
+      "kind": "instance",
+      "size": 2553126,
+      "sha256": "dc89d1829f2c3d903343affdc311d885840a23b88f06f0f57050e015bbee48be"
+    },
+    {
+      "name": "dd-20200331.xsd",
+      "kind": "schema",
+      "size": 90518,
+      "sha256": "9125c71224d6bfb2f5f9832adf949cb2834f44008ff326982d295bb32af32b9e"
+    },
+    {
+      "name": "dd-20200331_cal.xml",
+      "kind": "linkbase",
+      "size": 98871,
+      "sha256": "2a208fcbff499c1708c2d96da8d941c0fb3322c3041b8ff06fd8af8e5a2dd721"
+    },
+    {
+      "name": "dd-20200331_def.xml",
+      "kind": "linkbase",
+      "size": 641443,
+      "sha256": "9c924fc3627186384dddbba9b5a648bb582fa31fbe4e7505165d6dca388e6617"
+    },
+    {
+      "name": "dd-20200331_lab.xml",
+      "kind": "linkbase",
+      "size": 1073618,
+      "sha256": "3ec54caedb5cc3354b338efde07708d91c26c1fd48522a1cfab210040e0a6e08"
+    },
+    {
+      "name": "dd-20200331_pre.xml",
+      "kind": "linkbase",
+      "size": 765906,
+      "sha256": "c5f0e3e7bc7aa2cb81159f4952d38f9bd1b645d566757981086862a70fc6ba9c"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "dd-20200331.xsd",
+      "size": 89425,
+      "sha256": "cb7bb4c0dcc878a402324570ec7ce937a7b9b021d3eca2ec7bba96f42f761820"
+    },
+    {
+      "name": "dupont1q2033120_htm.xml",
+      "size": 3479,
+      "sha256": "8cfa2c559680358e332225e2d1d290ca97bdea3bc8472c26d399f5f98a2614da"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "inconsistent-duplicates (2 of 2)",
+      "anchors (8 of 8)"
+    ],
+    "linkbases_removed": [
+      "dd-20200331_cal.xml",
+      "dd-20200331_def.xml",
+      "dd-20200331_lab.xml",
+      "dd-20200331_pre.xml"
+    ],
+    "dei_text_dropped": 27,
+    "facts_kept": 15,
+    "facts_total": 1203,
+    "contexts_kept": 4,
+    "contexts_total": 317,
+    "units_kept": 2,
+    "units_total": 6,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

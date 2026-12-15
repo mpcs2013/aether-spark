@@ -145,6 +145,19 @@ deploy/ansible/run.sh --check --diff
 
 Go on over SSH only if it ends with `failed=0` and every change it shows is one the release notes name as harmless to defer (on 2026-12-08, `v0.2.2`: the one line `AETHERSPARK_BACKUP_MARKER=…` in `stack.env`). Anything else waits for the console. Then `build.sh` and the restart as above. The deferred change stays until the next run of the role at the console.
 
+**Does the pipeline's image hold the release's code?** On 2026-12-12 the Spark's first reload ran with the image of four days before, after a build whose output was not kept ([data-plane.md](../architecture/data-plane.md), the full reload under 5a's rules). So after every `build.sh`, before the restart, compare the Python files inside the image with the checkout, in the same root shell:
+
+```bash
+diff <(docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+        --pids-limit 64 --memory 512m --user 65534:65534 --entrypoint sh aetherspark/pipeline:local \
+        -c 'cd /usr/local/lib/python3.12/site-packages && find aetherspark_common aetherspark_pipeline -name "*.py" | sort | xargs sha256sum') \
+     <(cd src/python/aetherspark-common/src && find aetherspark_common -name '*.py' | LC_ALL=C sort | xargs sha256sum
+       cd ../../aetherspark-pipeline/src && find aetherspark_pipeline -name '*.py' | LC_ALL=C sort | xargs sha256sum) \
+  && echo "the pipeline image holds the checked-out code"
+```
+
+It must end with `the pipeline image holds the checked-out code`. Anything else lists each file that differs: do not restart; run `bash deploy/compose/stack/build.sh pipeline 2>&1 | tee /root/build-pipeline.log; echo "build exit ${PIPESTATUS[0]}"` (it starts and removes the ops proxy itself; it must end with `build exit 0`), and compare again. If it still differs: stop, no restart (the stack keeps running its old images), and keep the log for the diagnosis. The image runs with no network, read-only, without capabilities and as `nobody`; it only lists and hashes its own files.
+
 **The Spark has no `just`.** In the root shell above, the desktop's commands are:
 
 | Desktop | Spark |
@@ -156,6 +169,8 @@ Go on over SSH only if it ends with `failed=0` and every change it shows is one 
 | `just taxonomies` | `bash deploy/compose/stack/taxonomies.sh` ([taxonomies.md](taxonomies.md)) |
 | `just retry-failed` | `bash deploy/compose/stack/retry-failed.sh` |
 | `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
+| `just check-consistency` | `bash deploy/compose/stack/check-consistency.sh` (data-plane.md, 5b; read-only, exit 0 when every fact matches its filing) |
+| `just golden [case]` | `bash tools/golden_check.sh [case]` (data-plane.md, 5c1b; the container runs as the stack's account from `stack.env`, never as root; reads `/srv/taxonomies` and the repository only, no network; exit 0 when every case matches) |
 
 Any other Compose call names the Spark's settings file too: `docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml …` (the `$dc` above).
 

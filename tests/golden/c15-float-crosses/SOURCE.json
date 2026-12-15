@@ -1,0 +1,89 @@
+{
+  "case": "c15-float-crosses",
+  "why": "A 10-K/A stating a float on the other side of USD 700 M from its 10-K's (D14).",
+  "accession_no": "0000895126-21-000090",
+  "cik": 895126,
+  "form": "10-K/A",
+  "known_at": "2021-04-30T20:59:41Z",
+  "filed_date": "2021-04-30",
+  "filers": [
+    895126
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "chk-20201231.htm",
+      "kind": "primary",
+      "size": 536196,
+      "sha256": "6572d1010000b911b044010f95ac464e5cba96fa380079939078473368e2f305"
+    },
+    {
+      "name": "chk-20201231_htm.xml",
+      "kind": "instance",
+      "size": 23376,
+      "sha256": "1da05e44276379e866fe49d90b3be326a411bd7f83d43ae6bc9b7a53ec9961b6"
+    },
+    {
+      "name": "chk-20201231.xsd",
+      "kind": "schema",
+      "size": 3383,
+      "sha256": "fe7b791a0f3b4b199c88834653c3f55bc02799e2362cf4a03475967d3413d643"
+    },
+    {
+      "name": "chk-20201231_cal.xml",
+      "kind": "linkbase",
+      "size": 711,
+      "sha256": "3f6cbfaa4f736aa43f09bdcaf0dca8c0514a20478c8f7ed3c5bcfb90f3a9d3bd"
+    },
+    {
+      "name": "chk-20201231_def.xml",
+      "kind": "linkbase",
+      "size": 21847,
+      "sha256": "187ec494eaf2bee9ad47f96bb5d7290a38278416c0cf60346603b601e440d991"
+    },
+    {
+      "name": "chk-20201231_lab.xml",
+      "kind": "linkbase",
+      "size": 43903,
+      "sha256": "5bd6515331dc9600598c6a879dd87791ec1d0e430d55ac782252abb949370b57"
+    },
+    {
+      "name": "chk-20201231_pre.xml",
+      "kind": "linkbase",
+      "size": 23246,
+      "sha256": "3bdbb1b24da99b48d90f98baf288f11d6020d1e8547e9d5bb1ae9ad2884aab6a"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "chk-20201231.xsd",
+      "size": 2203,
+      "sha256": "25ad369d30e299b2a524a6c03e0f655c692b6d1ea2b0d8124f32b9d473ff26e8"
+    },
+    {
+      "name": "chk-20201231_htm.xml",
+      "size": 1872,
+      "sha256": "cdecce9f7a687e776e9402f1942a106095268ab9cbce4adae583d0a313dd5155"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (0 of 0)"
+    ],
+    "linkbases_removed": [
+      "chk-20201231_lab.xml",
+      "chk-20201231_cal.xml",
+      "chk-20201231_def.xml",
+      "chk-20201231_pre.xml"
+    ],
+    "dei_text_dropped": 36,
+    "facts_kept": 6,
+    "facts_total": 42,
+    "contexts_kept": 3,
+    "contexts_total": 7,
+    "units_kept": 2,
+    "units_total": 2,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

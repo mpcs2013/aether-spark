@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:dei="http://xbrl.sec.gov/dei/2024" xmlns:ebay="http://www.ebay.com/20241231" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en-US"><link:schemaRef xlink:href="ebay-20241231.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001065088</identifier>
+        </entity>
+        <period>
+            <startDate>2024-01-01</startDate>
+            <endDate>2024-12-31</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001065088</identifier>
+        </entity>
+        <period>
+            <instant>2024-06-30</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001065088</identifier>
+        </entity>
+        <period>
+            <instant>2025-05-26</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:EntityCentralIndexKey contextRef="c1">0001065088</dei:EntityCentralIndexKey><dei:DocumentFiscalYearFocus contextRef="c1">2024</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentType contextRef="c1">10-K/A</dei:DocumentType><dei:EntityPublicFloat contextRef="c2" decimals="0" unitRef="u2">26462543018</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c3" decimals="-6" unitRef="u1">461000000</dei:EntityCommonStockSharesOutstanding></xbrl>

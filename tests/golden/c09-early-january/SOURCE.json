@@ -1,0 +1,89 @@
+{
+  "case": "c09-early-january",
+  "why": "A 10-K whose 52/53-week year ends in the first days of January: it counts as December for its offset (5b).",
+  "accession_no": "0000200406-23-000016",
+  "cik": 200406,
+  "form": "10-K",
+  "known_at": "2023-02-16T21:01:53Z",
+  "filed_date": "2023-02-16",
+  "filers": [
+    200406
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "jnj-20230101.htm",
+      "kind": "primary",
+      "size": 5351223,
+      "sha256": "fc98f9f9411eb663e30bdec759990ff8521d9857acf15839e0a1015b8dc7d5d5"
+    },
+    {
+      "name": "jnj-20230101_htm.xml",
+      "kind": "instance",
+      "size": 5907809,
+      "sha256": "f64e43839b3217d97474ad1e10841ce2718c8272ccf6d797e8eba7d6b2b78195"
+    },
+    {
+      "name": "jnj-20230101.xsd",
+      "kind": "schema",
+      "size": 113092,
+      "sha256": "e79ad5b64d13b4739abf4501a4700003786b35f23c1c6584fc42ea19d909dcbd"
+    },
+    {
+      "name": "jnj-20230101_cal.xml",
+      "kind": "linkbase",
+      "size": 115858,
+      "sha256": "3d63a778855a074c0057b359943c162165bb3a9ea9530b8c1a98a3cd6affa71d"
+    },
+    {
+      "name": "jnj-20230101_def.xml",
+      "kind": "linkbase",
+      "size": 635437,
+      "sha256": "787bd459adc09617952b25eb2e9b7152714f14e44f29d8c41c096d78f9236230"
+    },
+    {
+      "name": "jnj-20230101_lab.xml",
+      "kind": "linkbase",
+      "size": 1396675,
+      "sha256": "722f9d364b77a35b8a1a24899d13a674da2ca6b11ce6b3bd7d6df895325361c9"
+    },
+    {
+      "name": "jnj-20230101_pre.xml",
+      "kind": "linkbase",
+      "size": 929057,
+      "sha256": "3cbe3f8f72c11f7451cbd336a5d8e06f117027d0fbedf37669ca1515bb52cc35"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "jnj-20230101.xsd",
+      "size": 111912,
+      "sha256": "2948072f9a42dbcdad34bbb791780de3f1e0d2464a083328a40894a6686d7777"
+    },
+    {
+      "name": "jnj-20230101_htm.xml",
+      "size": 3865,
+      "sha256": "79e1f448cf99633f4d2a837d633258d5a86148aa03f256dd56059e5e0edfdc05"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (13 of 13)"
+    ],
+    "linkbases_removed": [
+      "jnj-20230101_lab.xml",
+      "jnj-20230101_pre.xml",
+      "jnj-20230101_cal.xml",
+      "jnj-20230101_def.xml"
+    ],
+    "dei_text_dropped": 42,
+    "facts_kept": 19,
+    "facts_total": 3031,
+    "contexts_kept": 4,
+    "contexts_total": 1040,
+    "units_kept": 2,
+    "units_total": 13,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

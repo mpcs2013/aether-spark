@@ -1,0 +1,10 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1735707,dei:EntityCommonStockSharesOutstanding,xbrli:shares,64842997,INF,2023-02-08,2023-02-08,,2022,FY,not in the statement tables (cover page; a dei/....q4 namespace)
+1735707,dei:EntityPublicFloat,iso4217:USD,501000000,-6,2022-06-30,2022-06-30,,2022,FY,not in the statement tables (cover page)
+1735707,us-gaap:Assets,iso4217:USD,2637000000,-6,2022-12-31,2022-12-31,,2022,FY,t32 balance sheet: Total assets / 2022 (2637 in millions)
+1735707,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,246000000,-6,2022-12-31,2022-12-31,,2022,FY,t32 balance sheet: Cash and cash equivalents / 2022 (246)
+1735707,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,2637000000,-6,2022-12-31,2022-12-31,,2022,FY,t32 balance sheet: Total liabilities and deficit / 2022 (2637)
+1735707,us-gaap:NetIncomeLoss,iso4217:USD,390000000,-6,2022-01-01,2022-12-31,,2022,FY,t30 income statement: Net income / 2022 (390)
+1735707,us-gaap:NetIncomeLoss,iso4217:USD,112000000,-6,2022-10-01,2022-12-31,,2022,FY,t91 quarterly results: Net Income / December 31 2022 quarter (112)
+1735707,us-gaap:Revenues,iso4217:USD,3603000000,-6,2022-01-01,2022-12-31,,2022,FY,t30 income statement: Net sales (Note 4) / 2022 (3603)
+1735707,us-gaap:Revenues,iso4217:USD,898000000,-6,2022-10-01,2022-12-31,,2022,FY,t91 quarterly results: Net Sales / December 31 2022 quarter (898)

@@ -1,0 +1,29 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1735707,dei:EntityCommonStockSharesOutstanding,xbrli:shares,74830133,INF,2020-02-25,2020-02-25,,2019,FY,not in the statement tables (cover page)
+1735707,dei:EntityPublicFloat,iso4217:USD,1141000000,-6,2019-06-28,2019-06-28,,2019,FY,not in the statement tables (cover page)
+1735707,us-gaap:Assets,iso4217:USD,2275000000,-6,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Total assets / 2019 (2275 in millions)
+1735707,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,187000000,-6,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Cash and cash equivalents / 2019 (187)
+1735707,us-gaap:CommonStockParOrStatedValuePerShare,iso4217:USD/xbrli:shares,0.001,INF,2018-12-31,2018-12-31,,2019,FY,t132 balance sheet: Common stock caption / par value $0.001
+1735707,us-gaap:CommonStockParOrStatedValuePerShare,iso4217:USD/xbrli:shares,0.001,INF,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Common stock caption / par value $0.001
+1735707,us-gaap:CommonStockSharesAuthorized,xbrli:shares,400000000,INF,2018-12-31,2018-12-31,,2019,FY,t132 balance sheet: Common stock caption / 400000000 shares authorized
+1735707,us-gaap:CommonStockSharesAuthorized,xbrli:shares,400000000,INF,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Common stock caption / 400000000 shares authorized
+1735707,us-gaap:CommonStockSharesIssued,xbrli:shares,74070852,INF,2018-12-31,2018-12-31,,2019,FY,t132 balance sheet: Common stock caption / 74070852 issued (2018)
+1735707,us-gaap:CommonStockSharesIssued,xbrli:shares,74911139,INF,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Common stock caption / 74911139 issued (2019)
+1735707,us-gaap:CommonStockSharesOutstanding,xbrli:shares,74826329,INF,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Common stock caption / 74826329 outstanding (2019)
+1735707,us-gaap:EarningsPerShareBasic,iso4217:USD/xbrli:shares,-13.27,2,2017-01-01,2017-12-31,,2019,FY,t130 income statement: Basic earnings per share / 2017 ((13.27))
+1735707,us-gaap:EarningsPerShareBasic,iso4217:USD/xbrli:shares,16.28,INF,2018-01-01,2018-12-31,,2019,FY,t130 income statement: Basic earnings per share / 2018 (16.28)
+1735707,us-gaap:EarningsPerShareBasic,iso4217:USD/xbrli:shares,4.20,INF,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Basic earnings per share / 2019 (4.20)
+1735707,us-gaap:EarningsPerShareDiluted,iso4217:USD/xbrli:shares,-13.27,2,2017-01-01,2017-12-31,,2019,FY,t130 income statement: Diluted earnings per share / 2017 ((13.27))
+1735707,us-gaap:EarningsPerShareDiluted,iso4217:USD/xbrli:shares,16.21,INF,2018-01-01,2018-12-31,,2019,FY,t130 income statement: Diluted earnings per share / 2018 (16.21)
+1735707,us-gaap:EarningsPerShareDiluted,iso4217:USD/xbrli:shares,4.12,INF,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Diluted earnings per share / 2019 (4.12)
+1735707,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,2275000000,-6,2019-12-31,2019-12-31,,2019,FY,t132 balance sheet: Total liabilities and equity (deficit) / 2019 (2275)
+1735707,us-gaap:NetIncomeLoss,iso4217:USD,313000000,-6,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Net income (loss) / 2019 (313)
+1735707,us-gaap:NetIncomeLoss,iso4217:USD,136000000,-6,2019-10-01,2019-12-31,,2019,FY,t223 quarterly results: Net Income (Loss) / December 31 2019 quarter (136)
+1735707,us-gaap:Revenues,iso4217:USD,3248000000,-6,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Net sales (Note 4) / 2019 (3248)
+1735707,us-gaap:Revenues,iso4217:USD,830000000,-6,2019-10-01,2019-12-31,,2019,FY,t223 quarterly results: Net Sales / December 31 2019 quarter (830)
+1735707,us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding,xbrli:shares,74070852,0,2017-01-01,2017-12-31,,2019,FY,t130 income statement: Diluted weighted average shares / 2017 (74070852)
+1735707,us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding,xbrli:shares,74402148,0,2018-01-01,2018-12-31,,2019,FY,t130 income statement: Diluted weighted average shares / 2018 (74402148)
+1735707,us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding,xbrli:shares,75934373,0,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Diluted weighted average shares / 2019 (75934373)
+1735707,us-gaap:WeightedAverageNumberOfSharesOutstandingBasic,xbrli:shares,74070852,0,2017-01-01,2017-12-31,,2019,FY,t130 income statement: Basic weighted average shares / 2017 (74070852)
+1735707,us-gaap:WeightedAverageNumberOfSharesOutstandingBasic,xbrli:shares,74059240,0,2018-01-01,2018-12-31,,2019,FY,t130 income statement: Basic weighted average shares / 2018 (74059240)
+1735707,us-gaap:WeightedAverageNumberOfSharesOutstandingBasic,xbrli:shares,74602868,0,2019-01-01,2019-12-31,,2019,FY,t130 income statement: Basic weighted average shares / 2019 (74602868)

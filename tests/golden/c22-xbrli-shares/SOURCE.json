@@ -1,0 +1,90 @@
+{
+  "case": "c22-xbrli-shares",
+  "why": "Shares written xbrli:shares, the spelling of filings before 2020-02: one canonical name (5a).",
+  "accession_no": "0001564590-20-007405",
+  "cik": 1735707,
+  "form": "10-K",
+  "known_at": "2020-02-27T21:32:52Z",
+  "filed_date": "2020-02-27",
+  "filers": [
+    1735707
+  ],
+  "selection": "survey 2026-12-13",
+  "source_files": [
+    {
+      "name": "gtx-10k_20191231.htm",
+      "kind": "primary",
+      "size": 6187352,
+      "sha256": "84cfd1c89298642c24f23ef2d8e2bc9a28d9f7e348a972bb12a796d52484d082"
+    },
+    {
+      "name": "gtx-20191231.xml",
+      "kind": "instance",
+      "size": 7929431,
+      "sha256": "1ffd25b14dfd9fb28050d8867773dfc9a80d6e55b5d2e722b9ae1825f9cb721e"
+    },
+    {
+      "name": "gtx-20191231.xsd",
+      "kind": "schema",
+      "size": 131322,
+      "sha256": "b48d36c15850ab828ba133bb214473c807c44a03ff010d2fe311bb5ac0df9072"
+    },
+    {
+      "name": "gtx-20191231_cal.xml",
+      "kind": "linkbase",
+      "size": 129744,
+      "sha256": "c526e2b7c115f2edbcdbfd4e30f02b2a5c426c2b4f71138c25bf3a2d5e37a5f1"
+    },
+    {
+      "name": "gtx-20191231_def.xml",
+      "kind": "linkbase",
+      "size": 524193,
+      "sha256": "ec2a3ee5c2f186afb6ee0b68bb87661f7c97b0cffdcdd8f9389b24454f3830ff"
+    },
+    {
+      "name": "gtx-20191231_lab.xml",
+      "kind": "linkbase",
+      "size": 890240,
+      "sha256": "68868ec5256f71dea11865444969b7c949baab58d94cec14f4f74d614b7975a9"
+    },
+    {
+      "name": "gtx-20191231_pre.xml",
+      "kind": "linkbase",
+      "size": 885569,
+      "sha256": "ae3e4263ebf24988106f8b1ef99eba6b7192e3ed7be245558b21232f46f23575"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "gtx-20191231.xml",
+      "size": 7760,
+      "sha256": "9b6ed5502dbb438143221a4ea6ff6e09bf2cad43a030db9d40311c854d272757"
+    },
+    {
+      "name": "gtx-20191231.xsd",
+      "size": 129706,
+      "sha256": "037793731c9bfaea46284da694a1784b90b9edd0386d518888590d9cf78cccab"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "unit-prefix:xbrli (20 of 220)",
+      "anchors (7 of 7)"
+    ],
+    "linkbases_removed": [
+      "gtx-20191231_cal.xml",
+      "gtx-20191231_def.xml",
+      "gtx-20191231_lab.xml",
+      "gtx-20191231_pre.xml"
+    ],
+    "dei_text_dropped": 27,
+    "facts_kept": 32,
+    "facts_total": 1550,
+    "contexts_kept": 8,
+    "contexts_total": 429,
+    "units_kept": 3,
+    "units_total": 9,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

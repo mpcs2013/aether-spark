@@ -1,0 +1,90 @@
+{
+  "case": "c31-largest-instance",
+  "why": "The largest stored instance: many contexts and dimensions (its size stays with the hostile-file tests, D6).",
+  "accession_no": "0001104659-20-023889",
+  "cik": 5272,
+  "form": "10-K",
+  "known_at": "2020-02-21T21:26:31Z",
+  "filed_date": "2020-02-21",
+  "filers": [
+    5272
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "aig-20191231.htm",
+      "kind": "primary",
+      "size": 27965209,
+      "sha256": "2bc9947f550794b5510bfec4114ab5f1cf26196025be8714713214f40d0b4c66"
+    },
+    {
+      "name": "aig-20191231_htm.xml",
+      "kind": "instance",
+      "size": 35768084,
+      "sha256": "506fcb0a232d2b7e9b9bf4a37c817b38635e15b69703185d6f6f923fed3fb727"
+    },
+    {
+      "name": "aig-20191231.xsd",
+      "kind": "schema",
+      "size": 362286,
+      "sha256": "50b1cf30255b5a8f1d99abbd3961b05a33e58b5c143a9313bfe96b15b509b951"
+    },
+    {
+      "name": "aig-20191231_cal.xml",
+      "kind": "linkbase",
+      "size": 364997,
+      "sha256": "54ce0c4cb4e9db07e8991f7d63193e5fec64f69c080f5b70e5b5451d5af6a834"
+    },
+    {
+      "name": "aig-20191231_def.xml",
+      "kind": "linkbase",
+      "size": 2708383,
+      "sha256": "2af765d9e777ac2ed34db4d5b76fa39b977b92434709f5d0a9dc1075ffc1ef2b"
+    },
+    {
+      "name": "aig-20191231_lab.xml",
+      "kind": "linkbase",
+      "size": 3588363,
+      "sha256": "9ae105feb3ff78fea9b893662357a2441b13b3d04e0a2cce79ed191a7da25eb8"
+    },
+    {
+      "name": "aig-20191231_pre.xml",
+      "kind": "linkbase",
+      "size": 3253353,
+      "sha256": "998c1f907ad0930f5e855ac3e4930df6ae0fb340fa4d9934dadba168a6bf7e03"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "aig-20191231.xsd",
+      "size": 360253,
+      "sha256": "69b4dfae9fbd8bc219f05ba25fbc61c0d26a3267076cee04890c8830e9f784e2"
+    },
+    {
+      "name": "aig-20191231_htm.xml",
+      "size": 22399,
+      "sha256": "e963ec15fe307422e10917c5d805b77153e977f70ae11540ef099157bee69e92"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (13 of 13)",
+      "concept:us-gaap:Assets (37 of 37)"
+    ],
+    "linkbases_removed": [
+      "aig-20191231_pre.xml",
+      "aig-20191231_cal.xml",
+      "aig-20191231_def.xml",
+      "aig-20191231_lab.xml"
+    ],
+    "dei_text_dropped": 42,
+    "facts_kept": 54,
+    "facts_total": 11418,
+    "contexts_kept": 36,
+    "contexts_total": 3128,
+    "units_kept": 3,
+    "units_total": 7,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

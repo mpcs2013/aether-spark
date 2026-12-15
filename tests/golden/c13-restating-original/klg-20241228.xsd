@@ -1,0 +1,618 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:klg="http://www.wkkellogg.com/20241228" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2022-03-31" xmlns:dtr-types1="http://www.xbrl.org/dtr/type/2020-01-21" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.wkkellogg.com/20241228">
+  <xs:import namespace="http://fasb.org/srt/2024" schemaLocation="https://xbrl.fasb.org/srt/2024/elts/srt-2024.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2024" schemaLocation="https://xbrl.fasb.org/us-gaap/2024/elts/us-gaap-2024.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2020-01-21" schemaLocation="https://www.xbrl.org/dtr/type/2020-01-21/types.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2022-03-31" schemaLocation="https://www.xbrl.org/dtr/type/2022-03-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2024" schemaLocation="https://xbrl.sec.gov/country/2024/country-2024.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/cyd-af-sub/2024" schemaLocation="https://xbrl.sec.gov/cyd/2024/cyd-af-sub-2024.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2024" schemaLocation="https://xbrl.sec.gov/dei/2024/dei-2024.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2024" schemaLocation="https://xbrl.sec.gov/ecd/2024/ecd-2024.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="CoverPage" roleURI="http://www.wkkellogg.com/role/CoverPage">
+        <link:definition>0000001 - Document - Cover Page</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AuditInformation" roleURI="http://www.wkkellogg.com/role/AuditInformation">
+        <link:definition>0000002 - Document - Audit Information</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFINCOMELOSS" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFINCOMELOSS">
+        <link:definition>9952151 - Statement - CONSOLIDATED STATEMENTS OF INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFINCOMELOSSParenthetical" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFINCOMELOSSParenthetical">
+        <link:definition>9952152 - Statement - CONSOLIDATED STATEMENTS OF INCOME (LOSS) (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS">
+        <link:definition>9952153 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS_1" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMELOSS_1">
+        <link:definition>9952153 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETS" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDBALANCESHEETS">
+        <link:definition>9952154 - Statement - CONSOLIDATED BALANCE SHEETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDBALANCESHEETSParenthetical" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDBALANCESHEETSParenthetical">
+        <link:definition>9952155 - Statement - CONSOLIDATED BALANCE SHEETS (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFEQUITY" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFEQUITY">
+        <link:definition>9952156 - Statement - CONSOLIDATED STATEMENTS OF EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFEQUITYParenthetical" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFEQUITYParenthetical">
+        <link:definition>9952157 - Statement - CONSOLIDATED STATEMENTS OF EQUITY (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.wkkellogg.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>9952158 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATION" roleURI="http://www.wkkellogg.com/role/DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATION">
+        <link:definition>9952159 - Disclosure - DESCRIPTION OF THE COMPANY AND BASIS OF PRESENTATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES" roleURI="http://www.wkkellogg.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES">
+        <link:definition>9952160 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SALEOFACCOUNTSRECEIVABLE" roleURI="http://www.wkkellogg.com/role/SALEOFACCOUNTSRECEIVABLE">
+        <link:definition>9952161 - Disclosure - SALE OF ACCOUNTS RECEIVABLE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETS" roleURI="http://www.wkkellogg.com/role/GOODWILLANDOTHERINTANGIBLEASSETS">
+        <link:definition>9952162 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURING" roleURI="http://www.wkkellogg.com/role/RESTRUCTURING">
+        <link:definition>9952163 - Disclosure - RESTRUCTURING</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITY" roleURI="http://www.wkkellogg.com/role/EQUITY">
+        <link:definition>9952164 - Disclosure - EQUITY</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTS" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTS">
+        <link:definition>9952165 - Disclosure - LEASES AND OTHER COMMITMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT" roleURI="http://www.wkkellogg.com/role/DEBT">
+        <link:definition>9952166 - Disclosure - DEBT</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATION" roleURI="http://www.wkkellogg.com/role/STOCKCOMPENSATION">
+        <link:definition>9952167 - Disclosure - STOCK COMPENSATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITS" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITS">
+        <link:definition>9952168 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTEMPLOYMENTBENEFITS" roleURI="http://www.wkkellogg.com/role/POSTEMPLOYMENTBENEFITS">
+        <link:definition>9952169 - Disclosure - POSTEMPLOYMENT BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXES" roleURI="http://www.wkkellogg.com/role/INCOMETAXES">
+        <link:definition>9952170 - Disclosure - INCOME TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTS" roleURI="http://www.wkkellogg.com/role/DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTS">
+        <link:definition>9952171 - Disclosure - DERIVATIVE INSTRUMENTS AND FAIR VALUE MEASUREMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTINGENCIES" roleURI="http://www.wkkellogg.com/role/CONTINGENCIES">
+        <link:definition>9952172 - Disclosure - CONTINGENCIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTREPORTING" roleURI="http://www.wkkellogg.com/role/SEGMENTREPORTING">
+        <link:definition>9952173 - Disclosure - SEGMENT REPORTING</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALFINANCIALSTATEMENTDATA" roleURI="http://www.wkkellogg.com/role/SUPPLEMENTALFINANCIALSTATEMENTDATA">
+        <link:definition>9952174 - Disclosure - SUPPLEMENTAL FINANCIAL STATEMENT DATA</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies" roleURI="http://www.wkkellogg.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies">
+        <link:definition>9955511 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONTables" roleURI="http://www.wkkellogg.com/role/DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONTables">
+        <link:definition>9955512 - Disclosure - DESCRIPTION OF THE COMPANY AND BASIS OF PRESENTATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables" roleURI="http://www.wkkellogg.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables">
+        <link:definition>9955513 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSTables" roleURI="http://www.wkkellogg.com/role/GOODWILLANDOTHERINTANGIBLEASSETSTables">
+        <link:definition>9955514 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGTables" roleURI="http://www.wkkellogg.com/role/RESTRUCTURINGTables">
+        <link:definition>9955515 - Disclosure - RESTRUCTURING (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYTables" roleURI="http://www.wkkellogg.com/role/EQUITYTables">
+        <link:definition>9955516 - Disclosure - EQUITY (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTSTables" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTSTables">
+        <link:definition>9955517 - Disclosure - LEASES AND OTHER COMMITMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONTables" roleURI="http://www.wkkellogg.com/role/STOCKCOMPENSATIONTables">
+        <link:definition>9955518 - Disclosure - STOCK COMPENSATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSTables" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSTables">
+        <link:definition>9955519 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTEMPLOYMENTBENEFITSTables" roleURI="http://www.wkkellogg.com/role/POSTEMPLOYMENTBENEFITSTables">
+        <link:definition>9955520 - Disclosure - POSTEMPLOYMENT BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESTables" roleURI="http://www.wkkellogg.com/role/INCOMETAXESTables">
+        <link:definition>9955521 - Disclosure - INCOME TAXES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSTables" roleURI="http://www.wkkellogg.com/role/DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSTables">
+        <link:definition>9955522 - Disclosure - DERIVATIVE INSTRUMENTS AND FAIR VALUE MEASUREMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTREPORTINGTables" roleURI="http://www.wkkellogg.com/role/SEGMENTREPORTINGTables">
+        <link:definition>9955523 - Disclosure - SEGMENT REPORTING (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALFINANCIALSTATEMENTDATATables" roleURI="http://www.wkkellogg.com/role/SUPPLEMENTALFINANCIALSTATEMENTDATATables">
+        <link:definition>9955524 - Disclosure - SUPPLEMENTAL FINANCIAL STATEMENT DATA (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONAllocationofExpensesfromKellanovaDetails" roleURI="http://www.wkkellogg.com/role/DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONAllocationofExpensesfromKellanovaDetails">
+        <link:definition>9955525 - Disclosure - DESCRIPTION OF THE COMPANY AND BASIS OF PRESENTATION - Allocation of Expenses from Kellanova (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONNarrativeDetails" roleURI="http://www.wkkellogg.com/role/DESCRIPTIONOFTHECOMPANYANDBASISOFPRESENTATIONNarrativeDetails">
+        <link:definition>9955526 - Disclosure - DESCRIPTION OF THE COMPANY AND BASIS OF PRESENTATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails" roleURI="http://www.wkkellogg.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails">
+        <link:definition>9955527 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESSupplierFinancingProgramDetails" roleURI="http://www.wkkellogg.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESSupplierFinancingProgramDetails">
+        <link:definition>9955528 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Supplier Financing Program (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SALEOFACCOUNTSRECEIVABLEDetails" roleURI="http://www.wkkellogg.com/role/SALEOFACCOUNTSRECEIVABLEDetails">
+        <link:definition>9955529 - Disclosure - SALE OF ACCOUNTS RECEIVABLE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDOTHERINTANGIBLEASSETSCarryingAmountOfGoodwillAndOtherIntangibleAssetsDetails" roleURI="http://www.wkkellogg.com/role/GOODWILLANDOTHERINTANGIBLEASSETSCarryingAmountOfGoodwillAndOtherIntangibleAssetsDetails">
+        <link:definition>9955530 - Disclosure - GOODWILL AND OTHER INTANGIBLE ASSETS - Carrying Amount Of Goodwill And Other Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGNarrativeDetails" roleURI="http://www.wkkellogg.com/role/RESTRUCTURINGNarrativeDetails">
+        <link:definition>9955531 - Disclosure - RESTRUCTURING - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGRestructuringChargesDetails" roleURI="http://www.wkkellogg.com/role/RESTRUCTURINGRestructuringChargesDetails">
+        <link:definition>9955532 - Disclosure - RESTRUCTURING - Restructuring Charges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RESTRUCTURINGRestructuringLiabilityRollforwardDetails" roleURI="http://www.wkkellogg.com/role/RESTRUCTURINGRestructuringLiabilityRollforwardDetails">
+        <link:definition>9955533 - Disclosure - RESTRUCTURING - Restructuring Liability Rollforward (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYNarrativeDetails" roleURI="http://www.wkkellogg.com/role/EQUITYNarrativeDetails">
+        <link:definition>9955534 - Disclosure - EQUITY - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EQUITYSummaryofAccumulatedOtherComprehensiveIncomelossDetails" roleURI="http://www.wkkellogg.com/role/EQUITYSummaryofAccumulatedOtherComprehensiveIncomelossDetails">
+        <link:definition>9955535 - Disclosure - EQUITY - Summary of Accumulated Other Comprehensive Income (loss) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTSNarrativeDetails" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTSNarrativeDetails">
+        <link:definition>9955536 - Disclosure - LEASES AND OTHER COMMITMENTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTSSupplementalOperatingLeasesInformationTableDetails" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTSSupplementalOperatingLeasesInformationTableDetails">
+        <link:definition>9955537 - Disclosure - LEASES AND OTHER COMMITMENTS - Supplemental Operating Leases Information Table (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTSOperatingLeasesFutureMaturitiesTableDetails" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTSOperatingLeasesFutureMaturitiesTableDetails">
+        <link:definition>9955538 - Disclosure - LEASES AND OTHER COMMITMENTS - Operating Leases Future Maturities Table (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESANDOTHERCOMMITMENTSOperatingLeasesFutureMaturitiesTableDetails_1" roleURI="http://www.wkkellogg.com/role/LEASESANDOTHERCOMMITMENTSOperatingLeasesFutureMaturitiesTableDetails_1">
+        <link:definition>9955538 - Disclosure - LEASES AND OTHER COMMITMENTS - Operating Leases Future Maturities Table (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTDetails" roleURI="http://www.wkkellogg.com/role/DEBTDetails">
+        <link:definition>9955539 - Disclosure - DEBT (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONNarrativeDetails" roleURI="http://www.wkkellogg.com/role/STOCKCOMPENSATIONNarrativeDetails">
+        <link:definition>9955540 - Disclosure - STOCK COMPENSATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONScheduleofCompensationExpenseforEquityProgramsandRelatedTaxBenefitsDetails" roleURI="http://www.wkkellogg.com/role/STOCKCOMPENSATIONScheduleofCompensationExpenseforEquityProgramsandRelatedTaxBenefitsDetails">
+        <link:definition>9955541 - Disclosure - STOCK COMPENSATION - Schedule of Compensation Expense for Equity Programs and Related Tax Benefits (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKCOMPENSATIONSummaryofRestrictedStockActivityDetails" roleURI="http://www.wkkellogg.com/role/STOCKCOMPENSATIONSummaryofRestrictedStockActivityDetails">
+        <link:definition>9955542 - Disclosure - STOCK COMPENSATION - Summary of Restricted Stock Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSNarrativeDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSNarrativeDetails">
+        <link:definition>9955543 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSComponentsofPlanBenefitExpenseDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSComponentsofPlanBenefitExpenseDetails">
+        <link:definition>9955544 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Components of Plan Benefit Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSComponentsofPensionExpenseDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSComponentsofPensionExpenseDetails">
+        <link:definition>9955545 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Components of Pension Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSChangeinProjectedBenefitObligationsPlanAssetsandFundingStatusDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSChangeinProjectedBenefitObligationsPlanAssetsandFundingStatusDetails">
+        <link:definition>9955546 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Change in Projected Benefit Obligations, Plan Assets, and Funding Status (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSAmountsRecognizedInTheConsolidatedBalanceSheetDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSAmountsRecognizedInTheConsolidatedBalanceSheetDetails">
+        <link:definition>9955547 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Amounts Recognized In The Consolidated Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSAmountsRecognizedInAccumulatedOtherComprehensiveIncomeDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSAmountsRecognizedInAccumulatedOtherComprehensiveIncomeDetails">
+        <link:definition>9955548 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Amounts Recognized In Accumulated Other Comprehensive Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSAccumulatedBenefitObligationsDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSAccumulatedBenefitObligationsDetails">
+        <link:definition>9955549 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Accumulated Benefit Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSBenefitAssumptionsDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSBenefitAssumptionsDetails">
+        <link:definition>9955550 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Benefit Assumptions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSFairValueofPlanAssetsDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSFairValueofPlanAssetsDetails">
+        <link:definition>9955551 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Fair Value of Plan Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSScheduleofCurrentWeightedAverageTargetAssetAllocationDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSScheduleofCurrentWeightedAverageTargetAssetAllocationDetails">
+        <link:definition>9955552 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Schedule of Current Weighted-Average Target Asset Allocation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="PENSIONANDPOSTRETIREMENTBENEFITSBenefitPaymentsDetails" roleURI="http://www.wkkellogg.com/role/PENSIONANDPOSTRETIREMENTBENEFITSBenefitPaymentsDetails">
+        <link:definition>9955553 - Disclosure - PENSION AND POSTRETIREMENT BENEFITS - Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTEMPLOYMENTBENEFITSChangeinProjectedBenefitObligationsPlanAssetsandFundedStatusPostretirementDetails" roleURI="http://www.wkkellogg.com/role/POSTEMPLOYMENTBENEFITSChangeinProjectedBenefitObligationsPlanAssetsandFundedStatusPostretirementDetails">
+        <link:definition>9955554 - Disclosure - POSTEMPLOYMENT BENEFITS - Change in Projected Benefit Obligations, Plan Assets, and Funded Status, Postretirement (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="POSTEMPLOYMENTBENEFITSBenefitPaymentsDetails" roleURI="http://www.wkkellogg.com/role/POSTEMPLOYMENTBENEFITSBenefitPaymentsDetails">
+        <link:definition>9955555 - Disclosure - POSTEMPLOYMENT BENEFITS - Benefit Payments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESComponentsofIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails" roleURI="http://www.wkkellogg.com/role/INCOMETAXESComponentsofIncomeBeforeIncomeTaxesandProvisionforIncomeTaxesDetails">
+        <link:definition>9955556 - Disclosure - INCOME TAXES - Components of Income Before Income Taxes and Provision for Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESDifferenceBetweenUSFederalStatutoryTaxRateandtheCompanysEffectiveIncomeTaxRateDetails" roleURI="http://www.wkkellogg.com/role/INCOMETAXESDifferenceBetweenUSFederalStatutoryTaxRateandtheCompanysEffectiveIncomeTaxRateDetails">
+        <link:definition>9955557 - Disclosure - INCOME TAXES - Difference Between U.S. Federal Statutory Tax Rate and the Company's Effective Income Tax Rate (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESNarrativeDetails" roleURI="http://www.wkkellogg.com/role/INCOMETAXESNarrativeDetails">
+        <link:definition>9955558 - Disclosure - INCOME TAXES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESDeferredTaxAssetsandDeferredTaxLiabilitiesDetails" roleURI="http://www.wkkellogg.com/role/INCOMETAXESDeferredTaxAssetsandDeferredTaxLiabilitiesDetails">
+        <link:definition>9955559 - Disclosure - INCOME TAXES - Deferred Tax Assets and Deferred Tax Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMETAXESUnrecognizedTaxBenefitReconciliationDetails" roleURI="http://www.wkkellogg.com/role/INCOMETAXESUnrecognizedTaxBenefitReconciliationDetails">
+        <link:definition>9955560 - Disclosure - INCOME TAXES - Unrecognized Tax Benefit Reconciliation (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSTotalNotionalAmountsOfDerivativeInstrumentsDetails" roleURI="http://www.wkkellogg.com/role/DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSTotalNotionalAmountsOfDerivativeInstrumentsDetails">
+        <link:definition>9955561 - Disclosure - DERIVATIVE INSTRUMENTS AND FAIR VALUE MEASUREMENTS - Total Notional Amounts Of Derivative Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSFairValueAssetsandLiabilitiesDetails" roleURI="http://www.wkkellogg.com/role/DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSFairValueAssetsandLiabilitiesDetails">
+        <link:definition>9955562 - Disclosure - DERIVATIVE INSTRUMENTS AND FAIR VALUE MEASUREMENTS - Fair Value, Assets and Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSEffectofDerivativeInstrumentsonStatementofIncomeDetails" roleURI="http://www.wkkellogg.com/role/DERIVATIVEINSTRUMENTSANDFAIRVALUEMEASUREMENTSEffectofDerivativeInstrumentsonStatementofIncomeDetails">
+        <link:definition>9955563 - Disclosure - DERIVATIVE INSTRUMENTS AND FAIR VALUE MEASUREMENTS - Effect of Derivative Instruments on Statement of Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONTINGENCIESDetails" roleURI="http://www.wkkellogg.com/role/CONTINGENCIESDetails">
+        <link:definition>9955564 - Disclosure - CONTINGENCIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTREPORTINGNarrativeDetails" roleURI="http://www.wkkellogg.com/role/SEGMENTREPORTINGNarrativeDetails">
+        <link:definition>9955565 - Disclosure - SEGMENT REPORTING - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTREPORTINGSegmentsNetSalestoExternalCustomersandLonglivedAssetsDetails" roleURI="http://www.wkkellogg.com/role/SEGMENTREPORTINGSegmentsNetSalestoExternalCustomersandLonglivedAssetsDetails">
+        <link:definition>9955566 - Disclosure - SEGMENT REPORTING - Segments Net Sales to External Customers and Long-lived Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALFINANCIALSTATEMENTDATAConsolidatedStatementofIncomeDetails" roleURI="http://www.wkkellogg.com/role/SUPPLEMENTALFINANCIALSTATEMENTDATAConsolidatedStatementofIncomeDetails">
+        <link:definition>9955567 - Disclosure - SUPPLEMENTAL FINANCIAL STATEMENT DATA - Consolidated Statement of Income (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALFINANCIALSTATEMENTDATAConsolidatedBalanceSheetDetails" roleURI="http://www.wkkellogg.com/role/SUPPLEMENTALFINANCIALSTATEMENTDATAConsolidatedBalanceSheetDetails">
+        <link:definition>9955568 - Disclosure - SUPPLEMENTAL FINANCIAL STATEMENT DATA - Consolidated Balance Sheet (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="klg_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="klg_KellenovaMember" abstract="true" name="KellenovaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_ComprehensiveIncomeLossBeforeTaxAttributableToParent" abstract="false" name="ComprehensiveIncomeLossBeforeTaxAttributableToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_ComprehensiveIncomeLossTaxAttributableToParent" abstract="false" name="ComprehensiveIncomeLossTaxAttributableToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_NetParentInvestmentMember" abstract="true" name="NetParentInvestmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_AdjustmentsToAdditionalPaidInCapitalSpinOffRelatedAdjustments" abstract="false" name="AdjustmentsToAdditionalPaidInCapitalSpinOffRelatedAdjustments" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_AdjustmentsToNetParentInvestmentDividendPaidToFormerParent" abstract="false" name="AdjustmentsToNetParentInvestmentDividendPaidToFormerParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_NetParentInvestmentNetTransfersToParent" abstract="false" name="NetParentInvestmentNetTransfersToParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_ReclassificationOfNetParentInvestment" abstract="false" name="ReclassificationOfNetParentInvestment" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_ReclassificationOfNetParentInvestmentShares" abstract="false" name="ReclassificationOfNetParentInvestmentShares" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="klg_RestructuringCostsCashFlowImpact" abstract="false" name="RestructuringCostsCashFlowImpact" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_PaymentsForProceedsFromObligationsUnderTransitionServicesAgreement" abstract="false" name="PaymentsForProceedsFromObligationsUnderTransitionServicesAgreement" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_NetParentInvestmentNonCashContributionsOfAssetsAndLiabilitiesFromParent" abstract="false" name="NetParentInvestmentNonCashContributionsOfAssetsAndLiabilitiesFromParent" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_SupplierFinancingProgramsPolicyTextBlock" abstract="false" name="SupplierFinancingProgramsPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="klg_PensionBenefitsNonpensionPostretirementAndPostemployementBenefitsPolicyTextBlock" abstract="false" name="PensionBenefitsNonpensionPostretirementAndPostemployementBenefitsPolicyTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="klg_ScheduleOfAllocatedExpenseFromFormerParentTableTextBlock" abstract="false" name="ScheduleOfAllocatedExpenseFromFormerParentTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="klg_ScheduleOfSupplementalOperatingLeaseInformationTableTextBlock" abstract="false" name="ScheduleOfSupplementalOperatingLeaseInformationTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="klg_ScheduleOfCompensationExpenseForEquityProgramsAndRelatedTaxBenefitsTextBlockTableTextBlock" abstract="false" name="ScheduleOfCompensationExpenseForEquityProgramsAndRelatedTaxBenefitsTextBlockTableTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:textBlockItemType"/>
+  <xs:element id="klg_KellanovaMember" abstract="true" name="KellanovaMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_StockholdersEquityNoteSpinoffStockSplitConversionRatio" abstract="false" name="StockholdersEquityNoteSpinoffStockSplitConversionRatio" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="klg_BusinessAcquisitionSpinOffTransactionCosts" abstract="false" name="BusinessAcquisitionSpinOffTransactionCosts" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_SupplyCommitmentDuration" abstract="false" name="SupplyCommitmentDuration" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="klg_IncomeTaxExaminationPercentageLikelihoodOfUnfavorableSettlement" abstract="false" name="IncomeTaxExaminationPercentageLikelihoodOfUnfavorableSettlement" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="klg_SupplierFinanceProgramForeignCurrencyGainLoss" abstract="false" name="SupplierFinanceProgramForeignCurrencyGainLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_AccountsReceivableSoldAndOutstandingMember" abstract="true" name="AccountsReceivableSoldAndOutstandingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_OtherIncomeExpenseNetMember" abstract="true" name="OtherIncomeExpenseNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_TransfersOfAccountsReceivableAgreements" abstract="false" name="TransfersOfAccountsReceivableAgreements" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_AcceleratedDepreciationAndAssetWriteOffNonCashMember" abstract="true" name="AcceleratedDepreciationAndAssetWriteOffNonCashMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_AcceleratedDepreciationMember" abstract="true" name="AcceleratedDepreciationMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_AssetWriteOffsAndImpairmentsMember" abstract="true" name="AssetWriteOffsAndImpairmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_EmployeeRelatedCostsMember" abstract="true" name="EmployeeRelatedCostsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_PensionCurtailmentGainLossNetMember" abstract="true" name="PensionCurtailmentGainLossNetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_AssetRelatedCostsMember" abstract="true" name="AssetRelatedCostsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_LesseeOperatingLeaseNumberOfRenewalOptions" abstract="false" name="LesseeOperatingLeaseNumberOfRenewalOptions" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="klg_NewLeasesMember" abstract="true" name="NewLeasesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_ModifiedLeasesMember" abstract="true" name="ModifiedLeasesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_RightOfUseAssetsObtainedInExchangeForOperatingLeaseLiabilitiesAbstract" abstract="true" name="RightOfUseAssetsObtainedInExchangeForOperatingLeaseLiabilitiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="klg_TermLoanMember" abstract="true" name="TermLoanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_CreditAgreementMember" abstract="true" name="CreditAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_AlternateBaseRateMember" abstract="true" name="AlternateBaseRateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_SecuredOvernightFinancingRateMember" abstract="true" name="SecuredOvernightFinancingRateMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationPeriodAxis" abstract="true" name="DebtInstrumentAmortizationPeriodAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationPeriodDomain" abstract="true" name="DebtInstrumentAmortizationPeriodDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationYearOneMember" abstract="true" name="DebtInstrumentAmortizationYearOneMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationYearsTwoAndThreeMember" abstract="true" name="DebtInstrumentAmortizationYearsTwoAndThreeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationYearFourMember" abstract="true" name="DebtInstrumentAmortizationYearFourMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DebtInstrumentAmortizationYearFiveMember" abstract="true" name="DebtInstrumentAmortizationYearFiveMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_LineOfCreditFacilityAccordionFeatureIncreaseLimit" abstract="false" name="LineOfCreditFacilityAccordionFeatureIncreaseLimit" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_LineOfCreditFacilityAccordionFeatureConsolidatedEBITDAIncreaseLimit" abstract="false" name="LineOfCreditFacilityAccordionFeatureConsolidatedEBITDAIncreaseLimit" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_LineOfCreditFacilityAdditionalBorrowingCapacity" abstract="false" name="LineOfCreditFacilityAdditionalBorrowingCapacity" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_A2023TermIncentivePlanMember" abstract="true" name="A2023TermIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_ThePlansMember" abstract="true" name="ThePlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_VoluntaryEmployeeBenefitsAssociationVEBAMember" abstract="true" name="VoluntaryEmployeeBenefitsAssociationVEBAMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanEffectOfOnePercentagePointIncreaseDecreaseInRateOfReturnOnBenefitExpense" abstract="false" name="DefinedBenefitPlanEffectOfOnePercentagePointIncreaseDecreaseInRateOfReturnOnBenefitExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanActualReturnInExcessOfAssumedRateOfReturn" abstract="false" name="DefinedBenefitPlanActualReturnInExcessOfAssumedRateOfReturn" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanUltimateHealthCareCostTrendRateFutureDecline" abstract="false" name="DefinedBenefitPlanUltimateHealthCareCostTrendRateFutureDecline" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanExperienceGainLossFromRecognitionOfClaims" abstract="false" name="DefinedBenefitPlanExperienceGainLossFromRecognitionOfClaims" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_YieldCurvePercentileOfU.S.HighQualityBonds" abstract="false" name="YieldCurvePercentileOfU.S.HighQualityBonds" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanEffectOfA25BasisPointDeclineInYieldCurveOnFutureBenefitExpense" abstract="false" name="DefinedBenefitPlanEffectOfA25BasisPointDeclineInYieldCurveOnFutureBenefitExpense" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanEffectOfA25BasisPointDeclineInYieldCurveInFutureRecognizedLoss" abstract="false" name="DefinedBenefitPlanEffectOfA25BasisPointDeclineInYieldCurveInFutureRecognizedLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanBenefitObligationActuarialGainLossChangeInReturn" abstract="false" name="DefinedBenefitPlanBenefitObligationActuarialGainLossChangeInReturn" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanBenefitObligationActuarialGainLossChangesInAssumptions" abstract="false" name="DefinedBenefitPlanBenefitObligationActuarialGainLossChangesInAssumptions" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_CostOfGoodsAndServicesSoldMember" abstract="true" name="CostOfGoodsAndServicesSoldMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DirectPlanMember" abstract="true" name="DirectPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_SharedPlanMember" abstract="true" name="SharedPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_MultiemployerPlanEmployerContributionCostCredit" abstract="false" name="MultiemployerPlanEmployerContributionCostCredit" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanPlanAssetsSpecialAndContractualTerminationBenefits" abstract="false" name="DefinedBenefitPlanPlanAssetsSpecialAndContractualTerminationBenefits" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" abstract="false" name="DefinedBenefitPlanAssumptionsUsedCalculatingNetPeriodicBenefitCostDiscountRateInterestCost" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:percentItemType"/>
+  <xs:element id="klg_FairValueInputsLevel1AndLevel2Member" abstract="true" name="FairValueInputsLevel1AndLevel2Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_KellenovaPostemploymentBenefitsMember" abstract="true" name="KellenovaPostemploymentBenefitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanChangeInAccumulatedBenefitObligationRollForward" abstract="true" name="DefinedBenefitPlanChangeInAccumulatedBenefitObligationRollForward" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="klg_DefinedBenefitPlanBenefitObligationSpinOffImpacts" abstract="false" name="DefinedBenefitPlanBenefitObligationSpinOffImpacts" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_EffectiveIncomeTaxRateReconciliationNondeductibleExpensePermanentItemsPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpensePermanentItemsPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_EffectiveIncomeTaxRateReconciliationNondeductibleExpenseSpinCostsPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationNondeductibleExpenseSpinCostsPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_EffectiveIncomeTaxRateReconciliationInventoryDonationsPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationInventoryDonationsPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_EffectiveIncomeTaxRateReconciliationAPB23Percent" abstract="false" name="EffectiveIncomeTaxRateReconciliationAPB23Percent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="klg_DeferredTaxAssetsAdvertisingAndPromotionRelated" abstract="false" name="DeferredTaxAssetsAdvertisingAndPromotionRelated" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DeferredTaxAssetOperatingLeaseLiabilities" abstract="false" name="DeferredTaxAssetOperatingLeaseLiabilities" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DeferredTaxLiabilitiesTaxDeferredExpenseCompensationAndBenefits" abstract="false" name="DeferredTaxLiabilitiesTaxDeferredExpenseCompensationAndBenefits" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_DeferredTaxLiabilitiesDepreciationAnsAssetDisposal" abstract="false" name="DeferredTaxLiabilitiesDepreciationAnsAssetDisposal" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="klg_WalmartStoresIncMember" abstract="true" name="WalmartStoresIncMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_AllOtherCountriesMember" abstract="true" name="AllOtherCountriesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types1:domainItemType"/>
+  <xs:element id="klg_OtherCounterpartyMember" abstract="true" name="OtherCounterpartyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="klg_ObligationsResultingFromSpinoffTransaction" abstract="false" name="ObligationsResultingFromSpinoffTransaction" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+</xs:schema>

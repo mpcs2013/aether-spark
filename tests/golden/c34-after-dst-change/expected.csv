@@ -1,0 +1,6 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+19617,dei:EntityCommonStockSharesOutstanding,xbrli:shares,2655609509,INF,2026-09-30,2026-09-30,,2026,Q3,not in the statement tables (cover page)
+19617,us-gaap:Assets,iso4217:USD,5091545000000,-6,2026-09-30,2026-09-30,,2026,Q3,t129 balance sheet: Total assets(a) / September 30 2026 (5091545 in millions)
+19617,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,5091545000000,-6,2026-09-30,2026-09-30,,2026,Q3,t129 balance sheet: Total liabilities and stockholders' equity / September 30 2026 (5091545)
+19617,us-gaap:NetIncomeLoss,iso4217:USD,15305000000,-6,2026-07-01,2026-09-30,,2026,Q3,t127 income statement: Net income / three months 2026 (15305)
+19617,us-gaap:NetIncomeLoss,iso4217:USD,52954000000,-6,2026-01-01,2026-09-30,,2026,Q3,t127 income statement: Net income / nine months 2026 (52954)

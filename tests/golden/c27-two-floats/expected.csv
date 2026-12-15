@@ -1,0 +1,11 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+66740,dei:EntityCommonStockSharesOutstanding,xbrli:shares,579100000,-5,2021-01-31,2021-01-31,,2020,FY,not in the statement tables (cover page)
+66740,dei:EntityPublicFloat,iso4217:USD,89900000000,-8,2020-06-30,2020-06-30,,2020,FY,not in the statement tables (cover page; the first of two floats)
+66740,dei:EntityPublicFloat,iso4217:USD,101700000000,-8,2021-01-31,2021-01-31,,2020,FY,not in the statement tables (cover page; the second float)
+66740,us-gaap:Assets,iso4217:USD,47344000000,-6,2020-12-31,2020-12-31,,2020,FY,t156 balance sheet: Total assets / 2020 (47344 in millions)
+66740,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,47344000000,-6,2020-12-31,2020-12-31,,2020,FY,t156 balance sheet: Total liabilities and equity / 2020 (47344)
+66740,us-gaap:NetIncomeLoss,iso4217:USD,5384000000,-6,2020-01-01,2020-12-31,,2020,FY,t154 income statement: Net income attributable to 3M / 2020 (5384)
+66740,us-gaap:NetIncomeLoss,iso4217:USD,1389000000,-6,2020-10-01,2020-12-31,,2020,FY,t257 quarterly results: Net income attributable to 3M / fourth quarter 2020 (1389)
+66740,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,32184000000,-6,2020-01-01,2020-12-31,,2020,FY,t154 income statement: Net sales / 2020 (32184)
+66740,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,8583000000,-6,2020-10-01,2020-12-31,,2020,FY,t257 quarterly results: Net sales / fourth quarter 2020 (8583)
+66740,us-gaap:Revenues,iso4217:USD,32184000000,-6,2020-01-01,2020-12-31,,2020,FY,t154 income statement: Net sales / 2020 (32184; tagged as Revenues too)

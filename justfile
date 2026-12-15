@@ -104,6 +104,30 @@ filers-backfill:
 reload list:
     bash deploy/compose/stack/reload.sh {{ quote(list) }}
 
+# Every fact checked against its filing and its company, read-only (data-plane.md, 5b; after
+# `just up`, and after a reload or retry once the queue is empty): exit 0 matches, 1 mismatches
+[unix]
+check-consistency:
+    bash deploy/compose/stack/check-consistency.sh
+
+# The golden set's excerpt tool in the hardened pipeline image (data-plane.md, 5c): `survey`, or
+# `excerpt <contracts file> [case ...]`; it parses untrusted filings, never outside that image
+[unix]
+golden-excerpt +args:
+    bash tools/golden_excerpt.sh {{ args }}
+
+# The golden set's taxonomy closure from the store, in the pipeline image; writes
+# tests/golden/taxonomy/ with the SEC-hosted files (data-plane.md, 5c)
+[unix]
+golden-closure:
+    bash tools/golden_closure.sh
+
+# The golden check: every golden excerpt through the pipeline, compared with its expected rows, in
+# the pipeline image (data-plane.md, 5c; test D7); one case, or all
+[unix]
+golden *case:
+    bash tools/golden_check.sh {{ if case == "" { "" } else { quote(case) } }}
+
 # The stack end to end: tests C3, C3b, C5, C9a, C9b, C10 so far, C11 (tests/stack/run.sh; ~20 minutes)
 [unix]
 stack-test:
@@ -194,6 +218,27 @@ filers-backfill:
 [windows]
 reload list:
     {{ wsl }} reload {{ quote(list) }}
+
+# Every fact checked against its filing and its company, in WSL2 (data-plane.md, 5b; after `just up`)
+[windows]
+check-consistency:
+    {{ wsl }} check-consistency
+
+# The golden set's excerpt tool, in WSL2 (data-plane.md, 5c; a contracts file path relative to the
+# repository, with forward slashes)
+[windows]
+golden-excerpt +args:
+    {{ wsl }} golden-excerpt {{ args }}
+
+# The golden set's taxonomy closure, in WSL2 (data-plane.md, 5c)
+[windows]
+golden-closure:
+    {{ wsl }} golden-closure
+
+# The golden check, in WSL2 (data-plane.md, 5c; test D7)
+[windows]
+golden *case:
+    {{ wsl }} golden {{ if case == "" { "" } else { quote(case) } }}
 
 # The stack end to end, in WSL2 (tests/stack/run.sh; ~20 minutes)
 [windows]

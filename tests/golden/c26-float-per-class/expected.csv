@@ -1,0 +1,8 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1754301,dei:EntityCommonStockSharesOutstanding,xbrli:shares,199401385,INF,2026-08-04,2026-08-04,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassAMember,2026,FY,not in the statement tables (cover page; Class A)
+1754301,dei:EntityCommonStockSharesOutstanding,xbrli:shares,220248764,INF,2026-08-04,2026-08-04,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassBMember,2026,FY,not in the statement tables (cover page; Class B)
+1754301,dei:EntityPublicFloat,iso4217:USD,14500000000,-8,2025-12-31,2025-12-31,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassAMember,2026,FY,not in the statement tables (cover page; Class A float)
+1754301,dei:EntityPublicFloat,iso4217:USD,9000000000.0,-8,2025-12-31,2025-12-31,us-gaap:StatementClassOfStockAxis=us-gaap:CommonClassBMember,2026,FY,not in the statement tables (cover page; Class B float)
+1754301,us-gaap:Assets,iso4217:USD,22482000000,-6,2026-06-30,2026-06-30,,2026,FY,t54 balance sheet: Total assets / 2026 (22482 in millions)
+1754301,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,22482000000,-6,2026-06-30,2026-06-30,,2026,FY,t54 balance sheet: Total liabilities and equity / 2026 (22482)
+1754301,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,17126000000,-6,2025-07-01,2026-06-30,,2026,FY,t144 revenues for the years ended June 30: Total revenues / 2026 (17126)

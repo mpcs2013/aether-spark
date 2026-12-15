@@ -4,3 +4,8 @@
 *.parquet binary
 *.safetensors binary
 *.gguf binary
+# The golden set's excerpts are compared by their SHA-256 (data-plane.md, 5c): git never changes
+# their line endings
+tests/golden/** -text
+# The taxonomy store's manifest, the golden set's trusted baseline: compared byte for byte
+deploy/taxonomies/** -text

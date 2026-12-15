@@ -1,0 +1,91 @@
+{
+  "case": "c23-utreg",
+  "why": "The unit registry under the prefix utreg instead of utr: one canonical name (5a).",
+  "accession_no": "0001751788-20-000007",
+  "cik": 29915,
+  "form": "10-K",
+  "known_at": "2020-02-07T14:13:19Z",
+  "filed_date": "2020-02-07",
+  "filers": [
+    1751788,
+    29915
+  ],
+  "selection": "survey 2026-12-13",
+  "source_files": [
+    {
+      "name": "dowinc201910k.htm",
+      "kind": "primary",
+      "size": 7620992,
+      "sha256": "4728ce473b0b970c7f2548b05eed76910ec5f09f7b082110fcad5215f00c348d"
+    },
+    {
+      "name": "dowinc201910k_htm.xml",
+      "kind": "instance",
+      "size": 8836588,
+      "sha256": "ece9f4257b13260ce6bd912ce3f956002f7c7adb5328e1410dc9c5ad90f2e50a"
+    },
+    {
+      "name": "dow-20191231.xsd",
+      "kind": "schema",
+      "size": 171810,
+      "sha256": "25feaf6e20349107fc7839abffde7803fefbd6ba1efcc737b5f7e3737c3276a2"
+    },
+    {
+      "name": "dow-20191231_cal.xml",
+      "kind": "linkbase",
+      "size": 139357,
+      "sha256": "5ff5b57c44f91efa315b53cf537c6e973b56688933fde72e8c8997e327ff0d94"
+    },
+    {
+      "name": "dow-20191231_def.xml",
+      "kind": "linkbase",
+      "size": 1446280,
+      "sha256": "bc5216d7fac05b6b709a8f5fb3d6f537aabb5b4146994e98ad733952c865ea23"
+    },
+    {
+      "name": "dow-20191231_lab.xml",
+      "kind": "linkbase",
+      "size": 2200604,
+      "sha256": "0d071dc33d0ac96308ab8ebf28e1aa7b8bee7119aa9e4574549553db531ff047"
+    },
+    {
+      "name": "dow-20191231_pre.xml",
+      "kind": "linkbase",
+      "size": 1739350,
+      "sha256": "cc9e6ac4cae981354e2873cc47995a718da2f969adf16cd24d866a42e8d0f399"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "dow-20191231.xsd",
+      "size": 170534,
+      "sha256": "1dd4e6fe165ff11d9d0732910b2ccca6828a265bf3a125ef406f9a116d41da0e"
+    },
+    {
+      "name": "dowinc201910k_htm.xml",
+      "size": 9629,
+      "sha256": "9a0d268dd7a44d5b683f1a2a5e36ca94cc80272aae5c816230de36d311b6e71e"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "unit-prefix:utreg (6 of 6)",
+      "anchors (7 of 7)"
+    ],
+    "linkbases_removed": [
+      "dow-20191231_cal.xml",
+      "dow-20191231_def.xml",
+      "dow-20191231_lab.xml",
+      "dow-20191231_pre.xml"
+    ],
+    "dei_text_dropped": 50,
+    "facts_kept": 26,
+    "facts_total": 4490,
+    "contexts_kept": 13,
+    "contexts_total": 1218,
+    "units_kept": 5,
+    "units_total": 15,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

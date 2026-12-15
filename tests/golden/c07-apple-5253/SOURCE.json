@@ -1,0 +1,89 @@
+{
+  "case": "c07-apple-5253",
+  "why": "Apple's 10-K: a 52/53-week year ending on the last Saturday of September.",
+  "accession_no": "0000320193-26-000026",
+  "cik": 320193,
+  "form": "10-K",
+  "known_at": "2026-11-03T13:05:15Z",
+  "filed_date": "2026-11-03",
+  "filers": [
+    320193
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "aapl-20260926.htm",
+      "kind": "primary",
+      "size": 1650108,
+      "sha256": "f8dca7d520bc670b4451e8105d0cca23fc76f756893dccaee63dc2fb928f6b26"
+    },
+    {
+      "name": "aapl-20260926_htm.xml",
+      "kind": "instance",
+      "size": 1629539,
+      "sha256": "3d931657ceef0a307119d576e020723181dc166b5321b7abd6125ad09ca790ea"
+    },
+    {
+      "name": "aapl-20260926.xsd",
+      "kind": "schema",
+      "size": 63153,
+      "sha256": "7908337f58846aaddd841fa0991b14006760ad41e668fe936e5b0d1b6bd16b1f"
+    },
+    {
+      "name": "aapl-20260926_cal.xml",
+      "kind": "linkbase",
+      "size": 180513,
+      "sha256": "6e8be4c9457c6597dd6a6aea6f344984c7130c53c3cd13aa1c2b01e746b6bbfb"
+    },
+    {
+      "name": "aapl-20260926_def.xml",
+      "kind": "linkbase",
+      "size": 248834,
+      "sha256": "4e0a1ad65dd28101e4fa15ba85c5b929bc9eff327404c0391f5dbbd5834f528a"
+    },
+    {
+      "name": "aapl-20260926_lab.xml",
+      "kind": "linkbase",
+      "size": 825459,
+      "sha256": "0a17891af24144cbb881bfb8919f97dc78b5f97f6092a4d4b7383fc2a1627a33"
+    },
+    {
+      "name": "aapl-20260926_pre.xml",
+      "kind": "linkbase",
+      "size": 540356,
+      "sha256": "e55f3cc755468ccee8b1c201794cce2f085dfedda6e890cda1c9f10422bbc74e"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "aapl-20260926.xsd",
+      "size": 61967,
+      "sha256": "980a4a895a6781af8716844a8efba34e0735c7a5714dd5b4010e108db9691ef1"
+    },
+    {
+      "name": "aapl-20260926_htm.xml",
+      "size": 3961,
+      "sha256": "4b828db8633f27df081bbb111eb7f069dfb85f86b85287b021e7709ede59e5d9"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (12 of 12)"
+    ],
+    "linkbases_removed": [
+      "aapl-20260926_pre.xml",
+      "aapl-20260926_def.xml",
+      "aapl-20260926_lab.xml",
+      "aapl-20260926_cal.xml"
+    ],
+    "dei_text_dropped": 51,
+    "facts_kept": 18,
+    "facts_total": 1242,
+    "contexts_kept": 4,
+    "contexts_total": 181,
+    "units_kept": 2,
+    "units_total": 7,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

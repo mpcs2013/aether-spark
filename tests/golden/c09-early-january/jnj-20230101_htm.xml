@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:country="http://xbrl.sec.gov/country/2022" xmlns:dei="http://xbrl.sec.gov/dei/2022" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:jnj="http://www.jnj.com/20230101" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2022" xmlns:us-gaap="http://fasb.org/us-gaap/2022" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="en-US"><link:schemaRef xlink:href="jnj-20230101.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000200406</identifier>
+        </entity>
+        <period>
+            <startDate>2022-01-03</startDate>
+            <endDate>2023-01-01</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000200406</identifier>
+        </entity>
+        <period>
+            <instant>2022-07-03</instant>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000200406</identifier>
+        </entity>
+        <period>
+            <instant>2023-01-01</instant>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0000200406</identifier>
+        </entity>
+        <period>
+            <instant>2023-02-10</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:EntityCentralIndexKey contextRef="c1">0000200406</dei:EntityCentralIndexKey><dei:DocumentFiscalYearFocus contextRef="c1">2022</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:DocumentType contextRef="c1">10-K</dei:DocumentType><dei:EntityPublicFloat contextRef="c2" decimals="-9" unitRef="u2">472000000000</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c4" decimals="INF" unitRef="u1">2604286303</dei:EntityCommonStockSharesOutstanding><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-6" unitRef="u2">14127000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u2">187378000000</us-gaap:Assets><us-gaap:LiabilitiesAndStockholdersEquity contextRef="c3" decimals="-6" unitRef="u2">187378000000</us-gaap:LiabilitiesAndStockholdersEquity><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">94943000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">17941000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">17941000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">17941000000</us-gaap:NetIncomeLoss><us-gaap:NetIncomeLoss contextRef="c1" decimals="-6" unitRef="u2">17941000000</us-gaap:NetIncomeLoss><us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c3" decimals="-6" unitRef="u2">14127000000</us-gaap:CashAndCashEquivalentsAtCarryingValue><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">94943000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u2">187378000000</us-gaap:Assets><us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c1" decimals="-6" unitRef="u2">94943000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax><us-gaap:Assets contextRef="c3" decimals="-6" unitRef="u2">187378000000</us-gaap:Assets></xbrl>

@@ -5,8 +5,10 @@
      - data_owner: the migration owner, the only user that creates, alters or drops; it signs in
        only from this container's loopback (run.sh and migrate.sh), never over the network.
      - pipeline: rows only, and only from the ingest network: it reads and inserts facts (the
-       hashes of a filing's stored facts, then its new rows; PR 4b2). No right on the as-of view
-       (migration 0002): that is for the readers to come.
+       hashes of a filing's stored facts, then its new rows; PR 4b2). No right on the views
+       (migrations 0002 facts_as_of, 0003 membership_as_of, 0004 anomalies_as_of): they are for the
+       readers to come. They are SQL SECURITY INVOKER, so such a reader needs SELECT on
+       research.facts and on each view by name, never a grant on research.* (data-plane.md, 5b).
      - No `default` user, no ingester (it never reads ClickHouse), and nobody holds a source right
        (URL, FILE, REMOTE, S3, …), so table functions that reach outside are refused for everyone.
      The rights live here, not in SQL: users from this file cannot be changed through SQL. -->

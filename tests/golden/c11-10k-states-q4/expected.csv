@@ -1,0 +1,11 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+909832,dei:EntityCommonStockSharesOutstanding,xbrli:shares,439656950,INF,2019-10-03,2019-10-03,,2019,Q4,not in the statement tables (cover page; a 10-K whose dei states Q4)
+909832,dei:EntityPublicFloat,iso4217:USD,95005703244,0,2019-02-17,2019-02-17,,2019,Q4,not in the statement tables (cover page)
+909832,us-gaap:Assets,iso4217:USD,45400000000,-6,2019-09-01,2019-09-01,,2019,Q4,t56 balance sheet: TOTAL ASSETS / September 1 2019 (45400 in millions)
+909832,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,8384000000,-6,2019-09-01,2019-09-01,,2019,Q4,t56 balance sheet: Cash and cash equivalents / September 1 2019 (8384)
+909832,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,45400000000,-6,2019-09-01,2019-09-01,,2019,Q4,t56 balance sheet: TOTAL LIABILITIES AND EQUITY / September 1 2019 (45400)
+909832,us-gaap:NetIncomeLoss,iso4217:USD,1097000000,-6,2019-05-13,2019-09-01,,2019,Q4,t91 quarterly results: NET INCOME ATTRIBUTABLE TO COSTCO / fourth quarter (16 weeks) (1097)
+909832,us-gaap:NetIncomeLoss,iso4217:USD,3659000000,-6,2018-09-03,2019-09-01,,2019,Q4,t57 income statement: NET INCOME ATTRIBUTABLE TO COSTCO / 52 weeks ended September 1 2019 (3659)
+909832,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,47498000000,-6,2019-05-13,2019-09-01,,2019,Q4,t91 quarterly results: Total revenue / fourth quarter (16 weeks) (47498)
+909832,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,iso4217:USD,152703000000,-6,2018-09-03,2019-09-01,,2019,Q4,t89 revenue by segment: Total revenue / 2019 total column (152703)
+909832,us-gaap:Revenues,iso4217:USD,152703000000,-6,2018-09-03,2019-09-01,,2019,Q4,t57 income statement: Total revenue / 52 weeks ended September 1 2019 (152703)

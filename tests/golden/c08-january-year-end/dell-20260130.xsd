@@ -1,0 +1,949 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:dell="http://www.dell.com/20260130" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:dtr-types="http://www.xbrl.org/dtr/type/2024-01-31" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.dell.com/20260130">
+  <xs:import namespace="http://fasb.org/srt/2025" schemaLocation="https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd"/>
+  <xs:import namespace="http://fasb.org/us-gaap/2025" schemaLocation="https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/2003/linkbase" schemaLocation="http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31" schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/country/2025" schemaLocation="https://xbrl.sec.gov/country/2025/country-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/cyd-af-sub/2025" schemaLocation="https://xbrl.sec.gov/cyd/2025/cyd-af-sub-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/dei/2025" schemaLocation="https://xbrl.sec.gov/dei/2025/dei-2025.xsd"/>
+  <xs:import namespace="http://xbrl.sec.gov/ecd/2025" schemaLocation="https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <link:roleType id="COVER" roleURI="http://www.dell.com/role/COVER">
+        <link:definition>0000001 - Document - COVER</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="AUDITINFORMATION" roleURI="http://www.dell.com/role/AUDITINFORMATION">
+        <link:definition>0000002 - Document - AUDIT INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFFINANCIALPOSITION" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFFINANCIALPOSITION">
+        <link:definition>9952151 - Statement - CONSOLIDATED STATEMENTS OF FINANCIAL POSITION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFFINANCIALPOSITIONParenthetical" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFFINANCIALPOSITIONParenthetical">
+        <link:definition>9952152 - Statement - CONSOLIDATED STATEMENTS OF FINANCIAL POSITION (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFINCOME" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFINCOME">
+        <link:definition>9952153 - Statement - CONSOLIDATED STATEMENTS OF INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFINCOMEParenthetical" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFINCOMEParenthetical">
+        <link:definition>9952154 - Statement - CONSOLIDATED STATEMENTS OF INCOME (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOME">
+        <link:definition>9952155 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMEParenthetical" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFCOMPREHENSIVEINCOMEParenthetical">
+        <link:definition>9952156 - Statement - CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFCASHFLOWS" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFCASHFLOWS">
+        <link:definition>9952157 - Statement - CONSOLIDATED STATEMENTS OF CASH FLOWS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITYDEFICIT" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITYDEFICIT">
+        <link:definition>9952158 - Statement - CONSOLIDATED STATEMENTS OF STOCKHOLDERS' EQUITY (DEFICIT)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITYDEFICITParenthetical" roleURI="http://www.dell.com/role/CONSOLIDATEDSTATEMENTSOFSTOCKHOLDERSEQUITYDEFICITParenthetical">
+        <link:definition>9952159 - Statement - CONSOLIDATED STATEMENTS OF STOCKHOLDERS' EQUITY (DEFICIT) (Parenthetical)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OVERVIEWANDBASISOFPRESENTATION" roleURI="http://www.dell.com/role/OVERVIEWANDBASISOFPRESENTATION">
+        <link:definition>9952160 - Disclosure - OVERVIEW AND BASIS OF PRESENTATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES" roleURI="http://www.dell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIES">
+        <link:definition>9952161 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTS" roleURI="http://www.dell.com/role/FAIRVALUEMEASUREMENTS">
+        <link:definition>9952162 - Disclosure - FAIR VALUE MEASUREMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVESTMENTS" roleURI="http://www.dell.com/role/INVESTMENTS">
+        <link:definition>9952163 - Disclosure - INVESTMENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICES" roleURI="http://www.dell.com/role/FINANCIALSERVICES">
+        <link:definition>9952164 - Disclosure - FINANCIAL SERVICES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASES" roleURI="http://www.dell.com/role/LEASES">
+        <link:definition>9952165 - Disclosure - LEASES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBT" roleURI="http://www.dell.com/role/DEBT">
+        <link:definition>9952166 - Disclosure - DEBT</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIES" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIES">
+        <link:definition>9952167 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETS" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETS">
+        <link:definition>9952168 - Disclosure - GOODWILL AND INTANGIBLE ASSETS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEFERREDREVENUE" roleURI="http://www.dell.com/role/DEFERREDREVENUE">
+        <link:definition>9952169 - Disclosure - DEFERRED REVENUE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIES" roleURI="http://www.dell.com/role/COMMITMENTSANDCONTINGENCIES">
+        <link:definition>9952170 - Disclosure - COMMITMENTS AND CONTINGENCIES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXES" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXES">
+        <link:definition>9952171 - Disclosure - INCOME AND OTHER TAXES</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS" roleURI="http://www.dell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS">
+        <link:definition>9952172 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALIZATION" roleURI="http://www.dell.com/role/CAPITALIZATION">
+        <link:definition>9952173 - Disclosure - CAPITALIZATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHARE" roleURI="http://www.dell.com/role/EARNINGSPERSHARE">
+        <link:definition>9952174 - Disclosure - EARNINGS PER SHARE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATION" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATION">
+        <link:definition>9952175 - Disclosure - STOCK-BASED COMPENSATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RETIREMENTPLANBENEFITS" roleURI="http://www.dell.com/role/RETIREMENTPLANBENEFITS">
+        <link:definition>9952176 - Disclosure - RETIREMENT PLAN BENEFITS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATION" roleURI="http://www.dell.com/role/SEGMENTINFORMATION">
+        <link:definition>9952177 - Disclosure - SEGMENT INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONS" roleURI="http://www.dell.com/role/RELATEDPARTYTRANSACTIONS">
+        <link:definition>9952178 - Disclosure - RELATED PARTY TRANSACTIONS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATION" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATION">
+        <link:definition>9952179 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOVERNMENTASSISTANCE" roleURI="http://www.dell.com/role/GOVERNMENTASSISTANCE">
+        <link:definition>9952180 - Disclosure - GOVERNMENT ASSISTANCE</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUBSEQUENTEVENTS" roleURI="http://www.dell.com/role/SUBSEQUENTEVENTS">
+        <link:definition>9952181 - Disclosure - SUBSEQUENT EVENTS</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies" roleURI="http://www.dell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESPolicies">
+        <link:definition>9955511 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Policies)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables" roleURI="http://www.dell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESTables">
+        <link:definition>9955512 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSTables" roleURI="http://www.dell.com/role/FAIRVALUEMEASUREMENTSTables">
+        <link:definition>9955513 - Disclosure - FAIR VALUE MEASUREMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVESTMENTSTables" roleURI="http://www.dell.com/role/INVESTMENTSTables">
+        <link:definition>9955514 - Disclosure - INVESTMENTS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESTables" roleURI="http://www.dell.com/role/FINANCIALSERVICESTables">
+        <link:definition>9955515 - Disclosure - FINANCIAL SERVICES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESTables" roleURI="http://www.dell.com/role/LEASESTables">
+        <link:definition>9955516 - Disclosure - LEASES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTTables" roleURI="http://www.dell.com/role/DEBTTables">
+        <link:definition>9955517 - Disclosure - DEBT (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESTables" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESTables">
+        <link:definition>9955518 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSTables" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETSTables">
+        <link:definition>9955519 - Disclosure - GOODWILL AND INTANGIBLE ASSETS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEFERREDREVENUETables" roleURI="http://www.dell.com/role/DEFERREDREVENUETables">
+        <link:definition>9955520 - Disclosure - DEFERRED REVENUE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESTables" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESTables">
+        <link:definition>9955521 - Disclosure - INCOME AND OTHER TAXES (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSTables" roleURI="http://www.dell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSTables">
+        <link:definition>9955522 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALIZATIONTables" roleURI="http://www.dell.com/role/CAPITALIZATIONTables">
+        <link:definition>9955523 - Disclosure - CAPITALIZATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHARETables" roleURI="http://www.dell.com/role/EARNINGSPERSHARETables">
+        <link:definition>9955524 - Disclosure - EARNINGS PER SHARE (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONTables" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATIONTables">
+        <link:definition>9955525 - Disclosure - STOCK-BASED COMPENSATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RETIREMENTPLANBENEFITSTables" roleURI="http://www.dell.com/role/RETIREMENTPLANBENEFITSTables">
+        <link:definition>9955526 - Disclosure - RETIREMENT PLAN BENEFITS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATIONTables" roleURI="http://www.dell.com/role/SEGMENTINFORMATIONTables">
+        <link:definition>9955527 - Disclosure - SEGMENT INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONSTables" roleURI="http://www.dell.com/role/RELATEDPARTYTRANSACTIONSTables">
+        <link:definition>9955528 - Disclosure - RELATED PARTY TRANSACTIONS (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONTables" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONTables">
+        <link:definition>9955529 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION (Tables)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="OVERVIEWANDBASISOFPRESENTATIONDetails" roleURI="http://www.dell.com/role/OVERVIEWANDBASISOFPRESENTATIONDetails">
+        <link:definition>9955530 - Disclosure - OVERVIEW AND BASIS OF PRESENTATION (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails" roleURI="http://www.dell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESNarrativeDetails">
+        <link:definition>9955531 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESScheduleofEstimatedUsefulLivesofPropertyPlantandEquipmentDetails" roleURI="http://www.dell.com/role/SUMMARYOFSIGNIFICANTACCOUNTINGPOLICIESScheduleofEstimatedUsefulLivesofPropertyPlantandEquipmentDetails">
+        <link:definition>9955532 - Disclosure - SUMMARY OF SIGNIFICANT ACCOUNTING POLICIES - Schedule of Estimated Useful Lives of Property, Plant, and Equipment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSScheduleofHierarchyforAssetsandLiabilitiesMeasuredatFairValueonaRecurringBasisDetails" roleURI="http://www.dell.com/role/FAIRVALUEMEASUREMENTSScheduleofHierarchyforAssetsandLiabilitiesMeasuredatFairValueonaRecurringBasisDetails">
+        <link:definition>9955533 - Disclosure - FAIR VALUE MEASUREMENTS - Schedule of Hierarchy for Assets and Liabilities Measured at Fair Value on a Recurring Basis (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSNarrativeDetails" roleURI="http://www.dell.com/role/FAIRVALUEMEASUREMENTSNarrativeDetails">
+        <link:definition>9955534 - Disclosure - FAIR VALUE MEASUREMENTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FAIRVALUEMEASUREMENTSScheduleofCarryingValueandEstimatedFairValueofOutstandingDebtDetails" roleURI="http://www.dell.com/role/FAIRVALUEMEASUREMENTSScheduleofCarryingValueandEstimatedFairValueofOutstandingDebtDetails">
+        <link:definition>9955535 - Disclosure - FAIR VALUE MEASUREMENTS - Schedule of Carrying Value and Estimated Fair Value of Outstanding Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVESTMENTSNarrativeDetails" roleURI="http://www.dell.com/role/INVESTMENTSNarrativeDetails">
+        <link:definition>9955536 - Disclosure - INVESTMENTS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVESTMENTSScheduleofCarryingValueofEquityandOtherSecuritiesDetails" roleURI="http://www.dell.com/role/INVESTMENTSScheduleofCarryingValueofEquityandOtherSecuritiesDetails">
+        <link:definition>9955537 - Disclosure - INVESTMENTS - Schedule of Carrying Value of Equity and Other Securities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INVESTMENTSScheduleofGainsandLossesonEquityandOtherSecuritiesDetails" roleURI="http://www.dell.com/role/INVESTMENTSScheduleofGainsandLossesonEquityandOtherSecuritiesDetails">
+        <link:definition>9955538 - Disclosure - INVESTMENTS - Schedule of Gains and Losses on Equity and Other Securities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESNarrativeDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESNarrativeDetails">
+        <link:definition>9955539 - Disclosure - FINANCIAL SERVICES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofComponentsofFinancingReceivablesSegregatedbyPortfolioSegmentDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofComponentsofFinancingReceivablesSegregatedbyPortfolioSegmentDetails">
+        <link:definition>9955540 - Disclosure - FINANCIAL SERVICES - Schedule of Components of Financing Receivables Segregated by Portfolio Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofComponentsofFinancingReceivablesSegregatedbyPortfolioSegmentDetails_1" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofComponentsofFinancingReceivablesSegregatedbyPortfolioSegmentDetails_1">
+        <link:definition>9955540 - Disclosure - FINANCIAL SERVICES - Schedule of Components of Financing Receivables Segregated by Portfolio Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofChangesintheAllowanceforFinancingReceivablesLossesDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofChangesintheAllowanceforFinancingReceivablesLossesDetails">
+        <link:definition>9955541 - Disclosure - FINANCIAL SERVICES - Schedule of Changes in the Allowance for Financing Receivables Losses (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofAgingofCustomersFinancingReceivablesDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofAgingofCustomersFinancingReceivablesDetails">
+        <link:definition>9955542 - Disclosure - FINANCIAL SERVICES - Schedule of Aging of Customer's Financing Receivables (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofCustomerReceivablesGrossIncludingAccruedInterestbyCreditQualityIndicatorSegregatedbyClassDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofCustomerReceivablesGrossIncludingAccruedInterestbyCreditQualityIndicatorSegregatedbyClassDetails">
+        <link:definition>9955543 - Disclosure - FINANCIAL SERVICES - Schedule of Customer Receivables, Gross, Including Accrued Interest, by Credit Quality Indicator, Segregated by Class (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofNetRevenueCostofNetRevenueandGrossMarginRecognizedDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofNetRevenueCostofNetRevenueandGrossMarginRecognizedDetails">
+        <link:definition>9955544 - Disclosure - FINANCIAL SERVICES - Schedule of Net Revenue, Cost of Net Revenue, and Gross Margin Recognized (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofFutureMaturityofFixedTermCustomerLeasesDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofFutureMaturityofFixedTermCustomerLeasesDetails">
+        <link:definition>9955545 - Disclosure - FINANCIAL SERVICES - Schedule of Future Maturity of Fixed-Term Customer Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofComponentsofOperatingLeasePortfolioIncludedinPropertyPlantandEquipmentNetDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofComponentsofOperatingLeasePortfolioIncludedinPropertyPlantandEquipmentNetDetails">
+        <link:definition>9955546 - Disclosure - FINANCIAL SERVICES - Schedule of Components of Operating Lease Portfolio Included in Property, Plant, and Equipment, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofOperatingLeaseIncomeRelatedtoLeasePaymentsandDepreciationExpenseDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofOperatingLeaseIncomeRelatedtoLeasePaymentsandDepreciationExpenseDetails">
+        <link:definition>9955547 - Disclosure - FINANCIAL SERVICES - Schedule of Operating Lease Income Related to Lease Payments and Depreciation Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofFuturePaymentstobeReceivedinOperatingLeaseContractsDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofFuturePaymentstobeReceivedinOperatingLeaseContractsDetails">
+        <link:definition>9955548 - Disclosure - FINANCIAL SERVICES - Schedule of Future Payments to be Received in Operating Lease Contracts (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofDFSDebtDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofDFSDebtDetails">
+        <link:definition>9955549 - Disclosure - FINANCIAL SERVICES - Schedule of DFS Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESDFSDebtNarrativeDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESDFSDebtNarrativeDetails">
+        <link:definition>9955550 - Disclosure - FINANCIAL SERVICES - DFS Debt (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESScheduleofAssetsandLiabilitiesHeldbytheConsolidatedVIEsDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESScheduleofAssetsandLiabilitiesHeldbytheConsolidatedVIEsDetails">
+        <link:definition>9955551 - Disclosure - FINANCIAL SERVICES - Schedule of Assets and Liabilities Held by the Consolidated VIEs (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="FINANCIALSERVICESVariableInterestEntitiesNarrativeDetails" roleURI="http://www.dell.com/role/FINANCIALSERVICESVariableInterestEntitiesNarrativeDetails">
+        <link:definition>9955552 - Disclosure - FINANCIAL SERVICES - Variable Interest Entities (Narrative) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESNarrativeDetails" roleURI="http://www.dell.com/role/LEASESNarrativeDetails">
+        <link:definition>9955553 - Disclosure - LEASES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofComponentsofLeaseCostsDetails" roleURI="http://www.dell.com/role/LEASESScheduleofComponentsofLeaseCostsDetails">
+        <link:definition>9955554 - Disclosure - LEASES - Schedule of Components of Lease Costs (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofSupplementalInformationRelatedtoOperatingLeasesDetails" roleURI="http://www.dell.com/role/LEASESScheduleofSupplementalInformationRelatedtoOperatingLeasesDetails">
+        <link:definition>9955555 - Disclosure - LEASES - Schedule of Supplemental Information Related to Operating Leases (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofSupplementalCashFlowInformationDetails" roleURI="http://www.dell.com/role/LEASESScheduleofSupplementalCashFlowInformationDetails">
+        <link:definition>9955556 - Disclosure - LEASES - Schedule of Supplemental Cash Flow Information (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="LEASESScheduleofMaturityofOperatingLeaseLiabilitiesDetails" roleURI="http://www.dell.com/role/LEASESScheduleofMaturityofOperatingLeaseLiabilitiesDetails">
+        <link:definition>9955557 - Disclosure - LEASES - Schedule of Maturity of Operating Lease Liabilities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTScheduleofOutstandingDebtDetails" roleURI="http://www.dell.com/role/DEBTScheduleofOutstandingDebtDetails">
+        <link:definition>9955558 - Disclosure - DEBT - Schedule of Outstanding Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTScheduleofOutstandingDebtDetails_1" roleURI="http://www.dell.com/role/DEBTScheduleofOutstandingDebtDetails_1">
+        <link:definition>9955558 - Disclosure - DEBT - Schedule of Outstanding Debt (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTNarrativeDetails" roleURI="http://www.dell.com/role/DEBTNarrativeDetails">
+        <link:definition>9955559 - Disclosure - DEBT - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEBTScheduleofAggregateFutureMaturitiesDetails" roleURI="http://www.dell.com/role/DEBTScheduleofAggregateFutureMaturitiesDetails">
+        <link:definition>9955560 - Disclosure - DEBT - Schedule of Aggregate Future Maturities (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESNarrativeDetails" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESNarrativeDetails">
+        <link:definition>9955561 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofNotionalAmountsofOutstandingDerivativeInstrumentsDetails" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofNotionalAmountsofOutstandingDerivativeInstrumentsDetails">
+        <link:definition>9955562 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Schedule of Notional Amounts of Outstanding Derivative Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofDerivativeInstrumentsDesignatedasCashFlowHedgingInstrumentsandDerivativeInstrumentsNotDesignatedasHedgingInstrumentsDetails" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofDerivativeInstrumentsDesignatedasCashFlowHedgingInstrumentsandDerivativeInstrumentsNotDesignatedasHedgingInstrumentsDetails">
+        <link:definition>9955563 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Schedule of Derivative Instruments Designated as Cash Flow Hedging Instruments and Derivative Instruments Not Designated as Hedging Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofFairValueofDerivativeInstrumentsDetails" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofFairValueofDerivativeInstrumentsDetails">
+        <link:definition>9955564 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Schedule of Fair Value of Derivative Instruments (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofGrossAmountsofDerivativeInstrumentsandAmountsOffsetDuetoMasterNettingAgreementsDetails" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofGrossAmountsofDerivativeInstrumentsandAmountsOffsetDuetoMasterNettingAgreementsDetails">
+        <link:definition>9955565 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Schedule of Gross Amounts of Derivative Instruments and Amounts Offset Due to Master Netting Agreements (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofGrossAmountsofDerivativeInstrumentsandAmountsOffsetDuetoMasterNettingAgreementsDetails_1" roleURI="http://www.dell.com/role/DERIVATIVEINSTRUMENTSANDHEDGINGACTIVITIESScheduleofGrossAmountsofDerivativeInstrumentsandAmountsOffsetDuetoMasterNettingAgreementsDetails_1">
+        <link:definition>9955565 - Disclosure - DERIVATIVE INSTRUMENTS AND HEDGING ACTIVITIES - Schedule of Gross Amounts of Derivative Instruments and Amounts Offset Due to Master Netting Agreements (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSScheduleofGoodwillDetails" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETSScheduleofGoodwillDetails">
+        <link:definition>9955566 - Disclosure - GOODWILL AND INTANGIBLE ASSETS - Schedule of Goodwill (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSScheduleofFiniteLivedandIndefiniteLivedIntangibleAssetsDetails" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETSScheduleofFiniteLivedandIndefiniteLivedIntangibleAssetsDetails">
+        <link:definition>9955567 - Disclosure - GOODWILL AND INTANGIBLE ASSETS - Schedule of Finite-Lived and Indefinite-Lived Intangible Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSNarrativeDetails" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETSNarrativeDetails">
+        <link:definition>9955568 - Disclosure - GOODWILL AND INTANGIBLE ASSETS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOODWILLANDINTANGIBLEASSETSScheduleofEstimatedFutureAnnualPreTaxAmortizationExpenseDetails" roleURI="http://www.dell.com/role/GOODWILLANDINTANGIBLEASSETSScheduleofEstimatedFutureAnnualPreTaxAmortizationExpenseDetails">
+        <link:definition>9955569 - Disclosure - GOODWILL AND INTANGIBLE ASSETS - Schedule of Estimated Future Annual Pre-Tax Amortization Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEFERREDREVENUEScheduleofChangesinDeferredRevenueDetails" roleURI="http://www.dell.com/role/DEFERREDREVENUEScheduleofChangesinDeferredRevenueDetails">
+        <link:definition>9955570 - Disclosure - DEFERRED REVENUE - Schedule of Changes in Deferred Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEFERREDREVENUENarrativeDetails" roleURI="http://www.dell.com/role/DEFERREDREVENUENarrativeDetails">
+        <link:definition>9955571 - Disclosure - DEFERRED REVENUE - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="DEFERREDREVENUENarrativeDetails_1" roleURI="http://www.dell.com/role/DEFERREDREVENUENarrativeDetails_1">
+        <link:definition>9955571 - Disclosure - DEFERRED REVENUE - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="COMMITMENTSANDCONTINGENCIESDetails" roleURI="http://www.dell.com/role/COMMITMENTSANDCONTINGENCIESDetails">
+        <link:definition>9955572 - Disclosure - COMMITMENTS AND CONTINGENCIES (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofComponentsofIncomeLossBeforeIncomeTaxesDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofComponentsofIncomeLossBeforeIncomeTaxesDetails">
+        <link:definition>9955573 - Disclosure - INCOME AND OTHER TAXES - Schedule of Components of Income (Loss) Before Income Taxes (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofComponentsoftheIncomeTaxExpenseBenefitforContinuingOperationsDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofComponentsoftheIncomeTaxExpenseBenefitforContinuingOperationsDetails">
+        <link:definition>9955574 - Disclosure - INCOME AND OTHER TAXES - Schedule of Components of the Income Tax Expense (Benefit) for Continuing Operations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofReconciliationofEffectiveTaxRatefromContinuingOperationsDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofReconciliationofEffectiveTaxRatefromContinuingOperationsDetails">
+        <link:definition>9955575 - Disclosure - INCOME AND OTHER TAXES - Schedule of Reconciliation of Effective Tax Rate from Continuing Operations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofPriorYearReconciliationofEffectiveTaxRatefromContinuingOperationsDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofPriorYearReconciliationofEffectiveTaxRatefromContinuingOperationsDetails">
+        <link:definition>9955576 - Disclosure - INCOME AND OTHER TAXES - Schedule of Prior Year Reconciliation of Effective Tax Rate from Continuing Operations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESNarrativeDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESNarrativeDetails">
+        <link:definition>9955577 - Disclosure - INCOME AND OTHER TAXES - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofComponentsofNetDeferredTaxAssetsLiabilitiesDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofComponentsofNetDeferredTaxAssetsLiabilitiesDetails">
+        <link:definition>9955578 - Disclosure - INCOME AND OTHER TAXES - Schedule of Components of Net Deferred Tax Assets (Liabilities) (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofNetOperatingLossCarryforwardsTaxCreditCarryforwardsandOtherDeferredTaxAssetswithRelatedValuationAllowancesDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofNetOperatingLossCarryforwardsTaxCreditCarryforwardsandOtherDeferredTaxAssetswithRelatedValuationAllowancesDetails">
+        <link:definition>9955579 - Disclosure - INCOME AND OTHER TAXES - Schedule of Net Operating Loss Carryforwards, Tax Credit Carryforwards, and Other Deferred Tax Assets with Related Valuation Allowances (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofChangesintheValuationAllowanceforDeferredTaxAssetsDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofChangesintheValuationAllowanceforDeferredTaxAssetsDetails">
+        <link:definition>9955580 - Disclosure - INCOME AND OTHER TAXES - Schedule of Changes in the Valuation Allowance for Deferred Tax Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="INCOMEANDOTHERTAXESScheduleofReconciliationofUnrecognizedTaxBenefitsDetails" roleURI="http://www.dell.com/role/INCOMEANDOTHERTAXESScheduleofReconciliationofUnrecognizedTaxBenefitsDetails">
+        <link:definition>9955581 - Disclosure - INCOME AND OTHER TAXES - Schedule of Reconciliation of Unrecognized Tax Benefits (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSScheduleofChangesinAccumulatedOtherComprehensiveIncomeLossNetofTaxDetails" roleURI="http://www.dell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSScheduleofChangesinAccumulatedOtherComprehensiveIncomeLossNetofTaxDetails">
+        <link:definition>9955582 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) - Schedule of Changes in Accumulated Other Comprehensive Income (Loss), Net of Tax (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSScheduleofReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossNetofTaxDetails" roleURI="http://www.dell.com/role/ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSScheduleofReclassificationsOutofAccumulatedOtherComprehensiveIncomeLossNetofTaxDetails">
+        <link:definition>9955583 - Disclosure - ACCUMULATED OTHER COMPREHENSIVE INCOME (LOSS) - Schedule of Reclassifications Out of Accumulated Other Comprehensive Income (Loss), Net of Tax (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALIZATIONScheduleofAuthorizedIssuedandOutstandingCommonStockbyClassDetails" roleURI="http://www.dell.com/role/CAPITALIZATIONScheduleofAuthorizedIssuedandOutstandingCommonStockbyClassDetails">
+        <link:definition>9955584 - Disclosure - CAPITALIZATION - Schedule of Authorized, Issued, and Outstanding Common Stock by Class (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALIZATIONNarrativeDetails" roleURI="http://www.dell.com/role/CAPITALIZATIONNarrativeDetails">
+        <link:definition>9955585 - Disclosure - CAPITALIZATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="CAPITALIZATIONScheduleofDividendsPaidDetails" roleURI="http://www.dell.com/role/CAPITALIZATIONScheduleofDividendsPaidDetails">
+        <link:definition>9955586 - Disclosure - CAPITALIZATION - Schedule of Dividends Paid (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="EARNINGSPERSHAREDetails" roleURI="http://www.dell.com/role/EARNINGSPERSHAREDetails">
+        <link:definition>9955587 - Disclosure - EARNINGS PER SHARE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONScheduleofStockBasedCompensationExpenseDetails" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATIONScheduleofStockBasedCompensationExpenseDetails">
+        <link:definition>9955588 - Disclosure - STOCK-BASED COMPENSATION - Schedule of Stock-Based Compensation Expense (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONNarrativeDetails" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATIONNarrativeDetails">
+        <link:definition>9955589 - Disclosure - STOCK-BASED COMPENSATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONScheduleofValuationAssumptionsUtilizedinMonteCarloValuationModelDetails" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATIONScheduleofValuationAssumptionsUtilizedinMonteCarloValuationModelDetails">
+        <link:definition>9955590 - Disclosure - STOCK-BASED COMPENSATION - Schedule of Valuation Assumptions Utilized in Monte Carlo Valuation Model (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="STOCKBASEDCOMPENSATIONScheduleofRSUActivityDetails" roleURI="http://www.dell.com/role/STOCKBASEDCOMPENSATIONScheduleofRSUActivityDetails">
+        <link:definition>9955591 - Disclosure - STOCK-BASED COMPENSATION - Schedule of RSU Activity (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RETIREMENTPLANBENEFITSNarrativeDetails" roleURI="http://www.dell.com/role/RETIREMENTPLANBENEFITSNarrativeDetails">
+        <link:definition>9955592 - Disclosure - RETIREMENT PLAN BENEFITS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RETIREMENTPLANBENEFITSScheduleofAttributesofUSandInternationalPensionPlanDetails" roleURI="http://www.dell.com/role/RETIREMENTPLANBENEFITSScheduleofAttributesofUSandInternationalPensionPlanDetails">
+        <link:definition>9955593 - Disclosure - RETIREMENT PLAN BENEFITS - Schedule of Attributes of U.S. and International Pension Plan (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATIONNarrativeDetails" roleURI="http://www.dell.com/role/SEGMENTINFORMATIONNarrativeDetails">
+        <link:definition>9955594 - Disclosure - SEGMENT INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATIONScheduleofReconciliationofRevenuebyReportableSegmentstoConsolidatedNetRevenueDetails" roleURI="http://www.dell.com/role/SEGMENTINFORMATIONScheduleofReconciliationofRevenuebyReportableSegmentstoConsolidatedNetRevenueDetails">
+        <link:definition>9955595 - Disclosure - SEGMENT INFORMATION - Schedule of Reconciliation of Revenue by Reportable Segments to Consolidated Net Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATIONScheduleofSignificantExpenseCategoriesbyReportableSegmentDetails" roleURI="http://www.dell.com/role/SEGMENTINFORMATIONScheduleofSignificantExpenseCategoriesbyReportableSegmentDetails">
+        <link:definition>9955596 - Disclosure - SEGMENT INFORMATION - Schedule of Significant Expense Categories by Reportable Segment (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SEGMENTINFORMATIONScheduleofDisaggregationofNetRevenueDetails" roleURI="http://www.dell.com/role/SEGMENTINFORMATIONScheduleofDisaggregationofNetRevenueDetails">
+        <link:definition>9955597 - Disclosure - SEGMENT INFORMATION - Schedule of Disaggregation of Net Revenue (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONSScheduleofRelatedPartyTransactionsDetails" roleURI="http://www.dell.com/role/RELATEDPARTYTRANSACTIONSScheduleofRelatedPartyTransactionsDetails">
+        <link:definition>9955598 - Disclosure - RELATED PARTY TRANSACTIONS - Schedule of Related Party Transactions (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="RELATEDPARTYTRANSACTIONSNarrativeDetails" roleURI="http://www.dell.com/role/RELATEDPARTYTRANSACTIONSNarrativeDetails">
+        <link:definition>9955599 - Disclosure - RELATED PARTY TRANSACTIONS - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofInformationonSelectedAssetsDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofInformationonSelectedAssetsDetails">
+        <link:definition>9955600 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Information on Selected Assets (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofChangesinLiabilityforStandardLimitedWarrantiesDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofChangesinLiabilityforStandardLimitedWarrantiesDetails">
+        <link:definition>9955601 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Changes in Liability for Standard Limited Warranties (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofActivityRelatedtoSeveranceLiabilityDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofActivityRelatedtoSeveranceLiabilityDetails">
+        <link:definition>9955602 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Activity Related to Severance Liability (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofSeveranceChargesDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofSeveranceChargesDetails">
+        <link:definition>9955603 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Severance Charges (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONNarrativeDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONNarrativeDetails">
+        <link:definition>9955604 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Narrative (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofSupplierFinanceProgramObligationsDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofSupplierFinanceProgramObligationsDetails">
+        <link:definition>9955605 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Supplier Finance Program Obligations (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofInterestandOtherNetDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofInterestandOtherNetDetails">
+        <link:definition>9955606 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Interest and Other, Net (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofIncomeTaxesPaidDetails" roleURI="http://www.dell.com/role/SUPPLEMENTALCONSOLIDATEDFINANCIALINFORMATIONScheduleofIncomeTaxesPaidDetails">
+        <link:definition>9955607 - Disclosure - SUPPLEMENTAL CONSOLIDATED FINANCIAL INFORMATION - Schedule of Income Taxes Paid (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:roleType id="GOVERNMENTASSISTANCEDetails" roleURI="http://www.dell.com/role/GOVERNMENTASSISTANCEDetails">
+        <link:definition>9955608 - Disclosure - GOVERNMENT ASSISTANCE (Details)</link:definition>
+        <link:usedOn>link:presentationLink</link:usedOn>
+        <link:usedOn>link:calculationLink</link:usedOn>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element id="dell_AuditInformationAbstract" abstract="true" name="AuditInformationAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="dell_IncreaseDecreaseInDueToFromRelatedParties" abstract="false" name="IncreaseDecreaseInDueToFromRelatedParties" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_CreditLossFinancialInstrumentLeasesDebtVariableInterestEntitiesAndCustomerReceivablesSalesTextBlock" abstract="false" name="CreditLossFinancialInstrumentLeasesDebtVariableInterestEntitiesAndCustomerReceivablesSalesTextBlock" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:textBlockItemType"/>
+  <xs:element id="dell_SecureWorksCorp.Member" abstract="true" name="SecureWorksCorp.Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_RevolvingLoanPortfolioSegmentMember" abstract="true" name="RevolvingLoanPortfolioSegmentMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DisposalGroupIncludingDiscontinuedOperationConsiderationEquityInterest" abstract="false" name="DisposalGroupIncludingDiscontinuedOperationConsiderationEquityInterest" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_FulfillRevenueGeneratingContractsMember" abstract="true" name="FulfillRevenueGeneratingContractsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DirectCostsToObtainAContractMember" abstract="true" name="DirectCostsToObtainAContractMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_PerformanceBasedRestrictedStockUnitsMember" abstract="true" name="PerformanceBasedRestrictedStockUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_MarketBasedRestrictedStockUnitsMember" abstract="true" name="MarketBasedRestrictedStockUnitsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_StandardProductWarrantyTerm" abstract="false" name="StandardProductWarrantyTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="dell_StandardProductWarrantyAverageRemainingAggregatePeriod" abstract="false" name="StandardProductWarrantyAverageRemainingAggregatePeriod" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="dell_InternalUseSoftwareMember" abstract="true" name="InternalUseSoftwareMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_LegacyNotesMember" abstract="true" name="LegacyNotesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_StructuredFinancingDebtMember" abstract="true" name="StructuredFinancingDebtMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_MarketableSecuritiesUnrealizedGain" abstract="false" name="MarketableSecuritiesUnrealizedGain" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_MarketableSecuritiesUnrealizedLoss" abstract="false" name="MarketableSecuritiesUnrealizedLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_NonMarketableSecuritiesAbstract" abstract="true" name="NonMarketableSecuritiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="dell_NonMarketableSecuritiesUnrealizedGain" abstract="false" name="NonMarketableSecuritiesUnrealizedGain" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_NonMarketableSecuritiesUnrealizedLoss" abstract="false" name="NonMarketableSecuritiesUnrealizedLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_NonMarketableSecuritiesUnrealizedGainLoss" abstract="false" name="NonMarketableSecuritiesUnrealizedGainLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_OtherBorrowerMember" abstract="true" name="OtherBorrowerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FinancingReceivablesRepaymentTerm" abstract="false" name="FinancingReceivablesRepaymentTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="dell_ResidualValuesOfLeasedPropertyMember" abstract="true" name="ResidualValuesOfLeasedPropertyMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FinancingReceivableOtherExpenseReversal" abstract="false" name="FinancingReceivableOtherExpenseReversal" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_FinancialAsset0To30DaysPastDueMember" abstract="true" name="FinancialAsset0To30DaysPastDueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FinancialAsset31To90DaysPastDueMember" abstract="true" name="FinancialAsset31To90DaysPastDueMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FICOScoreGreaterthan720Member" abstract="true" name="FICOScoreGreaterthan720Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FICOScore660to719Member" abstract="true" name="FICOScore660to719Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FICOScoreLessThan660Member" abstract="true" name="FICOScoreLessThan660Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_LeaseReceivableLoansMember" abstract="true" name="LeaseReceivableLoansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_SalesTypeAndDirectFinancingLeasesPaymentToBeReceivedYearFiveAndThereafter" abstract="false" name="SalesTypeAndDirectFinancingLeasesPaymentToBeReceivedYearFiveAndThereafter" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_LessorOperatingLeasePaymentsToBeReceivedYearFiveAndThereafter" abstract="false" name="LessorOperatingLeasePaymentsToBeReceivedYearFiveAndThereafter" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_AssetBasedFinancingFacilityMember" abstract="true" name="AssetBasedFinancingFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FixedTermSecuritizationProgramsMember" abstract="true" name="FixedTermSecuritizationProgramsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_SecuritizationFacilityMember" abstract="true" name="SecuritizationFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_OtherStructuredFinancingProgramsMember" abstract="true" name="OtherStructuredFinancingProgramsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DellBankBondsMember" abstract="true" name="DellBankBondsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FinanceLeasesandRevolvingLoanPortfolioSegmentsMember" abstract="true" name="FinanceLeasesandRevolvingLoanPortfolioSegmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_AUSTRALIAAndNEWZEALANDMember" abstract="true" name="AUSTRALIAAndNEWZEALANDMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DebtInstrumentNumberOfTranches" abstract="false" name="DebtInstrumentNumberOfTranches" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="dell_LineOfCreditFacilityNumberOfCreditAgreements" abstract="false" name="LineOfCreditFacilityNumberOfCreditAgreements" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="dell_LoansandLeasesReceivableCollateralforSecuredBorrowingsPledgedinPeriod" abstract="false" name="LoansandLeasesReceivableCollateralforSecuredBorrowingsPledgedinPeriod" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_A4.75DueApril2028Member" abstract="true" name="A4.75DueApril2028Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A5.00DueApril2030Member" abstract="true" name="A5.00DueApril2030Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A5.30DueApril2032Member" abstract="true" name="A5.30DueApril2032Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A5.50DueApril2035Member" abstract="true" name="A5.50DueApril2035Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A4.15DueFebruary2029Member" abstract="true" name="A4.15DueFebruary2029Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A4.50DueFebruary2031Member" abstract="true" name="A4.50DueFebruary2031Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A4.75DueOctober2032Member" abstract="true" name="A4.75DueOctober2032Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A5.10DueFebruary2036Member" abstract="true" name="A5.10DueFebruary2036Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A602DueJune152026Member" abstract="true" name="A602DueJune152026Member" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_CommercialPaperProgramMember" abstract="true" name="CommercialPaperProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A2021RevolvingCreditFacilityMember" abstract="true" name="A2021RevolvingCreditFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A2021RevolvingCreditFacilityLetterOfCreditSubFacilityMember" abstract="true" name="A2021RevolvingCreditFacilityLetterOfCreditSubFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A2021RevolvingCreditFacilitySwingLineSubFacilityMember" abstract="true" name="A2021RevolvingCreditFacilitySwingLineSubFacilityMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_A2021RevolvingCreditFacilityIncrementalCommitmentsMember" abstract="true" name="A2021RevolvingCreditFacilityIncrementalCommitmentsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ForeignExchangeForwardandOptionMember" abstract="true" name="ForeignExchangeForwardandOptionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_FinancingReceivablesMember" abstract="true" name="FinancingReceivablesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_OffsettingDerivativeAssetsLiabilitiesAbstract" abstract="true" name="OffsettingDerivativeAssetsLiabilitiesAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="dell_DerivativeAssetLiabilityFairValueGrossAsset" abstract="false" name="DerivativeAssetLiabilityFairValueGrossAsset" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DerivativeAssetLiabilityFairValueGrossLiability" abstract="false" name="DerivativeAssetLiabilityFairValueGrossLiability" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DerivativeCollateralObligationToReturnRightToReclaimSecurities" abstract="false" name="DerivativeCollateralObligationToReturnRightToReclaimSecurities" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DerivativeCollateralObligationToReturnRightToReclaimCash" abstract="false" name="DerivativeCollateralObligationToReturnRightToReclaimCash" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_InfrastructureSolutionsGroupMember" abstract="true" name="InfrastructureSolutionsGroupMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ClientSolutionsMember" abstract="true" name="ClientSolutionsMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_GoodwillReclassifiedToHeldForSale" abstract="false" name="GoodwillReclassifiedToHeldForSale" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ContractwithCustomerLiabilityIncreaseForCashReceiptsAndCumulativeCatchUpAdjustmentToRevenueChangeInEstimateOfTransactionPrice" abstract="false" name="ContractwithCustomerLiabilityIncreaseForCashReceiptsAndCumulativeCatchUpAdjustmentToRevenueChangeInEstimateOfTransactionPrice" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ContractWithCustomerLiabilityOther" abstract="false" name="ContractWithCustomerLiabilityOther" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ThreeLargestContractManufacturersMember" abstract="true" name="ThreeLargestContractManufacturersMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_OneCustomerMember" abstract="true" name="OneCustomerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_PurchaseObligationToBePaidYearFiveAndAfter" abstract="false" name="PurchaseObligationToBePaidYearFiveAndAfter" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_FinancingReceivableGrossAmountOffsetAgainstPayables" abstract="false" name="FinancingReceivableGrossAmountOffsetAgainstPayables" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsPercent" abstract="false" name="EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsPercent" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="dell_EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsStockBasedCompensationAmount" abstract="false" name="EffectiveIncomeTaxRateReconciliationLapseOfApplicableStatuteOfLimitationsStockBasedCompensationAmount" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_UnrecognizedTaxBenefitsInterestDeductions" abstract="false" name="UnrecognizedTaxBenefitsInterestDeductions" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_UnrecognizedTaxBenefitsandIncomeTaxPenaltiesandInterestAccrued" abstract="false" name="UnrecognizedTaxBenefitsandIncomeTaxPenaltiesandInterestAccrued" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DeferredTaxAssetsDeferredRevenueandWarrantyProvisions" abstract="false" name="DeferredTaxAssetsDeferredRevenueandWarrantyProvisions" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DeferredTaxAssetsTaxDeferredExpenseOperatingandCompensationRelatedAccruals" abstract="false" name="DeferredTaxAssetsTaxDeferredExpenseOperatingandCompensationRelatedAccruals" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DeferredTaxLiabilitiesLeasesandFinancing" abstract="false" name="DeferredTaxLiabilitiesLeasesandFinancing" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ValuationAllowanceDeferredTaxAssetOtherMember" abstract="true" name="ValuationAllowanceDeferredTaxAssetOtherMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_OtherComprehensiveIncomeLossDisposalGroupNetOfTax" abstract="false" name="OtherComprehensiveIncomeLossDisposalGroupNetOfTax" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_CommonClassDMember" abstract="true" name="CommonClassDMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ClassACommonStockIntoClassCCommonStockMember" abstract="true" name="ClassACommonStockIntoClassCCommonStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ClassBCommonStockIntoClassCCommonStockMember" abstract="true" name="ClassBCommonStockIntoClassCCommonStockMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_CommonStockNumberOfVotingRights" abstract="false" name="CommonStockNumberOfVotingRights" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:integerItemType"/>
+  <xs:element id="dell_CommonStockConversionRatio" abstract="false" name="CommonStockConversionRatio" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="dell_CommonStockDividendRateIncreasePercentage" abstract="false" name="CommonStockDividendRateIncreasePercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="dell_StockRepurchaseProgramAdditionalAuthorizedAmount" abstract="false" name="StockRepurchaseProgramAdditionalAuthorizedAmount" nillable="true" xbrli:periodType="instant" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_DellTechnologiesInc.2023StockIncentivePlanMember" abstract="true" name="DellTechnologiesInc.2023StockIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DellTechnologiesInc.2023StockIncentivePlanExcludingPriorPlansMember" abstract="true" name="DellTechnologiesInc.2023StockIncentivePlanExcludingPriorPlansMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DellTechnologiesInc.2013StockIncentivePlanAddedTo2023StockIncentivePlanMember" abstract="true" name="DellTechnologiesInc.2013StockIncentivePlanAddedTo2023StockIncentivePlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_DellTechnologiesInc.2013StockIncentivePlanAddedTo2023StockIncentivePlanSubsequentlyExpireOrTerminatePriorToExerciseOrSettlementMember" abstract="true" name="DellTechnologiesInc.2013StockIncentivePlanAddedTo2023StockIncentivePlanSubsequentlyExpireOrTerminatePriorToExerciseOrSettlementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ShareBasedCompensationArrangementByShareBasedPaymentAwardConversionRatio" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardConversionRatio" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:pureItemType"/>
+  <xs:element id="dell_SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPerformanceTargetPercentage" abstract="false" name="SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPerformanceTargetPercentage" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:percentItemType"/>
+  <xs:element id="dell_SharesPaidforTaxWithholdingforShareBasedCompensationValue" abstract="false" name="SharesPaidforTaxWithholdingforShareBasedCompensationValue" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodGrantDateFairValue" abstract="false" name="ShareBasedCompensationArrangementsByShareBasedPaymentAwardOptionsGrantsInPeriodGrantDateFairValue" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_RestrictedStockUnitsAndPerformanceSharesMember" abstract="true" name="RestrictedStockUnitsAndPerformanceSharesMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToBeVestedOutstandingNumber" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToBeVestedOutstandingNumber" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="xbrli:sharesItemType"/>
+  <xs:element id="dell_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToBeVestedWeightedAverageGrantDateFairValue" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedAndExpectedToBeVestedWeightedAverageGrantDateFairValue" nillable="true" xbrli:periodType="instant" substitutionGroup="xbrli:item" type="dtr-types:perShareItemType"/>
+  <xs:element id="dell_RestrictedStockExpectedToVestAbstract" abstract="true" name="RestrictedStockExpectedToVestAbstract" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:stringItemType"/>
+  <xs:element id="dell_ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsAggregateIntrinsicValueVestedAndExpectedToBeVested" abstract="false" name="ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsAggregateIntrinsicValueVestedAndExpectedToBeVested" nillable="true" xbrli:periodType="instant" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_Dell401kPlanMember" abstract="true" name="Dell401kPlanMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_AIOptimizedServersAndNetworkingMember" abstract="true" name="AIOptimizedServersAndNetworkingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_TraditionalServersAndNetworkingMember" abstract="true" name="TraditionalServersAndNetworkingMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_StorageMember" abstract="true" name="StorageMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_CommercialMember" abstract="true" name="CommercialMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ConsumerMember" abstract="true" name="ConsumerMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_TaxAgreementMember" abstract="true" name="TaxAgreementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_PaymentReceivedFromRelatedParties" abstract="false" name="PaymentReceivedFromRelatedParties" nillable="true" xbrli:periodType="duration" xbrli:balance="debit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_CustomerContractMember" abstract="true" name="CustomerContractMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_StandardProductWarrantyAccrualIncreaseForWarrantiesIssuedIncreaseDecreaseforPreexistingWarrantiesAndForeignCurrencyTranslationGainLoss" abstract="false" name="StandardProductWarrantyAccrualIncreaseForWarrantiesIssuedIncreaseDecreaseforPreexistingWarrantiesAndForeignCurrencyTranslationGainLoss" nillable="true" xbrli:periodType="duration" xbrli:balance="credit" substitutionGroup="xbrli:item" type="xbrli:monetaryItemType"/>
+  <xs:element id="dell_ProgramNameAxis" abstract="true" name="ProgramNameAxis" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType"/>
+  <xs:element id="dell_ProgramNameDomain" abstract="true" name="ProgramNameDomain" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_SupplyChainFinanceProgramMember" abstract="true" name="SupplyChainFinanceProgramMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ThirdPartyFinancialInstitutionMember" abstract="true" name="ThirdPartyFinancialInstitutionMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_SupplierFinanceProgramPaymentTerm" abstract="false" name="SupplierFinanceProgramPaymentTerm" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="xbrli:durationItemType"/>
+  <xs:element id="dell_LocalSalesTaxOffsetMember" abstract="true" name="LocalSalesTaxOffsetMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_ProductionOrDeliveryCostReimbursementMember" abstract="true" name="ProductionOrDeliveryCostReimbursementMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_RichardTroySharpMember" abstract="true" name="RichardTroySharpMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+  <xs:element id="dell_JeffreyW.ClarkeMember" abstract="true" name="JeffreyW.ClarkeMember" nillable="true" xbrli:periodType="duration" substitutionGroup="xbrli:item" type="dtr-types:domainItemType"/>
+</xs:schema>

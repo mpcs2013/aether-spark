@@ -1,0 +1,89 @@
+{
+  "case": "c27-two-floats",
+  "why": "Two floats at different dates in one 10-K: the earliest counts (4c, D14).",
+  "accession_no": "0001558370-21-000737",
+  "cik": 66740,
+  "form": "10-K",
+  "known_at": "2021-02-04T18:53:11Z",
+  "filed_date": "2021-02-04",
+  "filers": [
+    66740
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "mmm-20201231x10k.htm",
+      "kind": "primary",
+      "size": 9544188,
+      "sha256": "21a4fcf4c7e4c7e06bf2005652970b3058ff9ca5eabcc22224474778c37ab065"
+    },
+    {
+      "name": "mmm-20201231x10k_htm.xml",
+      "kind": "instance",
+      "size": 11908256,
+      "sha256": "ce16eeb991a8a2f68f46a22368adae121bbc3b093b2d43a6ac8e9479f738e12d"
+    },
+    {
+      "name": "mmm-20201231.xsd",
+      "kind": "schema",
+      "size": 175825,
+      "sha256": "6727b7e7ab9fe4823f3e93bb72d1c8528006fa2d59a5726b1ef606d94721561d"
+    },
+    {
+      "name": "mmm-20201231_cal.xml",
+      "kind": "linkbase",
+      "size": 166355,
+      "sha256": "6973c18525868a2bba237b94c84f6bf2513d363e2916d994003bba2e964967eb"
+    },
+    {
+      "name": "mmm-20201231_def.xml",
+      "kind": "linkbase",
+      "size": 811938,
+      "sha256": "904c4d5f7e5ba0e783d298e23b8853c64da735928f2ac49d6eadb7acd9bcf20e"
+    },
+    {
+      "name": "mmm-20201231_lab.xml",
+      "kind": "linkbase",
+      "size": 1366269,
+      "sha256": "74b3839efe6cf5810d868d0cb8b05e66c4ed2603c1760ac14a866e11e22d9024"
+    },
+    {
+      "name": "mmm-20201231_pre.xml",
+      "kind": "linkbase",
+      "size": 1337281,
+      "sha256": "ffe46e71ffe43370777053c03dd5465989eb03030e0a473e266329c9efd5f8c7"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "mmm-20201231.xsd",
+      "size": 174388,
+      "sha256": "527d6f6779cfe4908ed81cdda9e0470cea168bd7a338017c0c521da02f77cc56"
+    },
+    {
+      "name": "mmm-20201231x10k_htm.xml",
+      "size": 4304,
+      "sha256": "27ce60e613c12a769a47ac26c9de924174561c82e8403a0095bf493449396c81"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (13 of 13)"
+    ],
+    "linkbases_removed": [
+      "mmm-20201231_pre.xml",
+      "mmm-20201231_cal.xml",
+      "mmm-20201231_def.xml",
+      "mmm-20201231_lab.xml"
+    ],
+    "dei_text_dropped": 45,
+    "facts_kept": 20,
+    "facts_total": 3459,
+    "contexts_kept": 5,
+    "contexts_total": 1312,
+    "units_kept": 2,
+    "units_total": 21,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

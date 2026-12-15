@@ -1,0 +1,7 @@
+cik,concept,unit,value,decimals,period_start,period_end,dimensions,fiscal_year,fiscal_period,checked_against
+1666700,dei:EntityCommonStockSharesOutstanding,xbrli:shares,733797258,0,2020-05-01,2020-05-01,,2020,Q1,not in the statement tables (cover page)
+1666700,us-gaap:Assets,iso4217:USD,67987000000,-6,2020-03-31,2020-03-31,,2020,Q1,t10 balance sheet: Total Assets / March 31 2020 (67987 in millions)
+1666700,us-gaap:CashAndCashEquivalentsAtCarryingValue,iso4217:USD,1748000000,-6,2020-03-31,2020-03-31,,2020,Q1,t10 balance sheet: Cash and cash equivalents / March 31 2020 (1748)
+1666700,us-gaap:LiabilitiesAndStockholdersEquity,iso4217:USD,67987000000,-6,2020-03-31,2020-03-31,,2020,Q1,t10 balance sheet: Total Liabilities and Equity / March 31 2020 (67987)
+1666700,us-gaap:NetIncomeLoss,iso4217:USD,-616000000,-6,2020-01-01,2020-03-31,,2020,Q1,t8 income statement: Net (loss) income available for DuPont common stockholders / three months 2020 ((616))
+1666700,us-gaap:Revenues,iso4217:USD,5221000000,-6,2020-01-01,2020-03-31,,2020,Q1,t8 income statement: Net sales / three months 2020 (5221)

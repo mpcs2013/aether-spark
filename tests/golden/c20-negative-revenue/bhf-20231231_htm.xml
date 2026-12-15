@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:bhf="http://www.brighthousefinancial.com/20231231" xmlns:dei="http://xbrl.sec.gov/dei/2023" xmlns:ecd="http://xbrl.sec.gov/ecd/2023" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:srt="http://fasb.org/srt/2023" xmlns:us-gaap="http://fasb.org/us-gaap/2023" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="en-US"><link:schemaRef xlink:href="bhf-20231231.xsd" xlink:type="simple"/><context id="c1">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2023-01-01</startDate>
+            <endDate>2023-12-31</endDate>
+        </period>
+    </context><context id="c2">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2023-01-01</startDate>
+            <endDate>2023-03-31</endDate>
+        </period>
+    </context><context id="c3">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2023-04-01</startDate>
+            <endDate>2023-06-30</endDate>
+        </period>
+    </context><context id="c4">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2023-07-01</startDate>
+            <endDate>2023-09-30</endDate>
+        </period>
+    </context><context id="c5">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2023-10-01</startDate>
+            <endDate>2023-12-31</endDate>
+        </period>
+    </context><context id="c6">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2022-01-01</startDate>
+            <endDate>2022-03-31</endDate>
+        </period>
+    </context><context id="c7">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2022-04-01</startDate>
+            <endDate>2022-06-30</endDate>
+        </period>
+    </context><context id="c8">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2022-07-01</startDate>
+            <endDate>2022-09-30</endDate>
+        </period>
+    </context><context id="c9">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2022-10-01</startDate>
+            <endDate>2022-12-31</endDate>
+        </period>
+    </context><context id="c10">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2022-01-01</startDate>
+            <endDate>2022-12-31</endDate>
+        </period>
+    </context><context id="c11">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <startDate>2021-01-01</startDate>
+            <endDate>2021-12-31</endDate>
+        </period>
+    </context><context id="c12">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <instant>2023-06-30</instant>
+        </period>
+    </context><context id="c13">
+        <entity>
+            <identifier scheme="http://www.sec.gov/CIK">0001685040</identifier>
+        </entity>
+        <period>
+            <instant>2024-02-16</instant>
+        </period>
+    </context><unit id="u1">
+        <measure>shares</measure>
+    </unit><unit id="u2">
+        <measure>iso4217:USD</measure>
+    </unit><dei:DocumentFiscalYearFocus contextRef="c1">2023</dei:DocumentFiscalYearFocus><dei:DocumentFiscalPeriodFocus contextRef="c1">FY</dei:DocumentFiscalPeriodFocus><dei:EntityCentralIndexKey contextRef="c1">0001685040</dei:EntityCentralIndexKey><dei:DocumentType contextRef="c1">10-K</dei:DocumentType><dei:EntityPublicFloat contextRef="c12" decimals="-6" unitRef="u2">3100000000</dei:EntityPublicFloat><dei:EntityCommonStockSharesOutstanding contextRef="c13" decimals="0" unitRef="u1">62882143</dei:EntityCommonStockSharesOutstanding><us-gaap:Revenues contextRef="c1" decimals="-6" unitRef="u2">4117000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c10" decimals="-6" unitRef="u2">6873000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c11" decimals="-6" unitRef="u2">4976000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c10" decimals="-6" unitRef="u2">6873000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c11" decimals="-6" unitRef="u2">4976000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c1" decimals="-6" unitRef="u2">4117000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c10" decimals="-6" unitRef="u2">6873000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c11" decimals="-6" unitRef="u2">4976000000</us-gaap:Revenues><dei:DocumentFiscalYearFocus contextRef="c1">2023</dei:DocumentFiscalYearFocus><dei:DocumentFiscalYearFocus contextRef="c1">2023</dei:DocumentFiscalYearFocus><us-gaap:Revenues contextRef="c2" decimals="-6" unitRef="u2">1284000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c3" decimals="-6" unitRef="u2">263000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c4" decimals="-6" unitRef="u2">1170000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c5" decimals="-6" unitRef="u2">1400000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c6" decimals="-6" unitRef="u2">2013000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c7" decimals="-6" unitRef="u2">3866000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c8" decimals="-6" unitRef="u2">1121000000</us-gaap:Revenues><us-gaap:Revenues contextRef="c9" decimals="-6" unitRef="u2">-127000000</us-gaap:Revenues></xbrl>

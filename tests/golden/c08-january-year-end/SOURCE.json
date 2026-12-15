@@ -1,0 +1,89 @@
+{
+  "case": "c08-january-year-end",
+  "why": "A 10-K whose year ends in late January, named by the calendar year before (offset +1).",
+  "accession_no": "0001571996-26-000008",
+  "cik": 1571996,
+  "form": "10-K",
+  "known_at": "2026-03-16T20:12:39Z",
+  "filed_date": "2026-03-16",
+  "filers": [
+    1571996
+  ],
+  "selection": "clickhouse.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "dell-20260130.htm",
+      "kind": "primary",
+      "size": 3552739,
+      "sha256": "d48ecec8d2a1842db7891e4e08989b27a23f17d96d60814c69af17930e4f701a"
+    },
+    {
+      "name": "dell-20260130_htm.xml",
+      "kind": "instance",
+      "size": 3485537,
+      "sha256": "d3adc881dd5f368e28b15e73c55ba1941f9a610c4cf14ba18e4fe38a3c1e3bdc"
+    },
+    {
+      "name": "dell-20260130.xsd",
+      "kind": "schema",
+      "size": 100748,
+      "sha256": "9540013a4307824701b8040a8736e136adc922aaa415caaed097d6f9eb2bfbc8"
+    },
+    {
+      "name": "dell-20260130_cal.xml",
+      "kind": "linkbase",
+      "size": 198232,
+      "sha256": "7bc9daa24e25c493770e049693c411e647e5242fdf6837bc305db8aec496cc23"
+    },
+    {
+      "name": "dell-20260130_def.xml",
+      "kind": "linkbase",
+      "size": 586393,
+      "sha256": "00353510c3b243675eea5edcc4e8712218a32ab2efd13760b855dcdd268deb28"
+    },
+    {
+      "name": "dell-20260130_lab.xml",
+      "kind": "linkbase",
+      "size": 1295582,
+      "sha256": "43d9782e1bac2b4c598f02fc9a5d217f0654df6373ddd3ebefdfc43e8793f6b7"
+    },
+    {
+      "name": "dell-20260130_pre.xml",
+      "kind": "linkbase",
+      "size": 983003,
+      "sha256": "e42e3472055e9b32bc4bf7097481be6dc95e9ea0f4da08228834d5af1c072f36"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "dell-20260130.xsd",
+      "size": 99562,
+      "sha256": "e6a99c7bfac2b807f8eb1c49228b0b61b01dfb6701a9fff9f0cf29c4924a94c5"
+    },
+    {
+      "name": "dell-20260130_htm.xml",
+      "size": 4514,
+      "sha256": "54b57e112be08dba3aa192d861c0c1681a091228f541004c7ac454fd1b2e5863"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (8 of 8)"
+    ],
+    "linkbases_removed": [
+      "dell-20260130_pre.xml",
+      "dell-20260130_def.xml",
+      "dell-20260130_lab.xml",
+      "dell-20260130_cal.xml"
+    ],
+    "dei_text_dropped": 32,
+    "facts_kept": 16,
+    "facts_total": 2069,
+    "contexts_kept": 6,
+    "contexts_total": 518,
+    "units_kept": 2,
+    "units_total": 9,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}

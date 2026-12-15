@@ -1,0 +1,89 @@
+{
+  "case": "c34-after-dst-change",
+  "why": "Accepted within three days after a daylight-saving change in New York: the header's Eastern time converted with the right offset (D3).",
+  "accession_no": "0001628280-26-069523",
+  "cik": 19617,
+  "form": "10-Q",
+  "known_at": "2026-11-03T21:17:12Z",
+  "filed_date": "2026-11-03",
+  "filers": [
+    19617
+  ],
+  "selection": "postgres.sql 2026-12-13",
+  "source_files": [
+    {
+      "name": "jpm-20260930.htm",
+      "kind": "primary",
+      "size": 11540724,
+      "sha256": "e079d6487259fdd23584108e06772633e6238b7886736675c39c7e42550c7047"
+    },
+    {
+      "name": "jpm-20260930_htm.xml",
+      "kind": "instance",
+      "size": 13186185,
+      "sha256": "23ad06f804861529d45e47c6f0166949fc84679708348e5a825203cb642f8b74"
+    },
+    {
+      "name": "jpm-20260930.xsd",
+      "kind": "schema",
+      "size": 221080,
+      "sha256": "ac202f08106231c8ad1dd0653f7671649b343db3b2cbcf6143a4ace26df91d89"
+    },
+    {
+      "name": "jpm-20260930_cal.xml",
+      "kind": "linkbase",
+      "size": 267393,
+      "sha256": "000fa17af611fb9e0cf971e755b02604b76978c8063a8695261956e715601c39"
+    },
+    {
+      "name": "jpm-20260930_def.xml",
+      "kind": "linkbase",
+      "size": 1353055,
+      "sha256": "1cbe0b107675eeb3f016c86ce50f46fb5ecb46078b184626b57a212f0dcdad9e"
+    },
+    {
+      "name": "jpm-20260930_lab.xml",
+      "kind": "linkbase",
+      "size": 2051229,
+      "sha256": "1aa54a9a32cb8a996d406cad427e9591fb117ff23f1db74b8a7b874d230afb9a"
+    },
+    {
+      "name": "jpm-20260930_pre.xml",
+      "kind": "linkbase",
+      "size": 1708078,
+      "sha256": "c52085e4ae6307789f70ff9b439de0e1003c691412b4e3c9420d4b9c045d1177"
+    }
+  ],
+  "excerpt_files": [
+    {
+      "name": "jpm-20260930.xsd",
+      "size": 219898,
+      "sha256": "cf2a70e9d6e9f2487aa6850ec2bbebe2087634d8befe1c54b7b5b14542dac5e9"
+    },
+    {
+      "name": "jpm-20260930_htm.xml",
+      "size": 3443,
+      "sha256": "8a0f59b320d6b333c5354e4e92ead5469c2dc458860535c897be792a85f95c85"
+    }
+  ],
+  "cut": {
+    "selectors": [
+      "anchors (13 of 13)"
+    ],
+    "linkbases_removed": [
+      "jpm-20260930_pre.xml",
+      "jpm-20260930_def.xml",
+      "jpm-20260930_lab.xml",
+      "jpm-20260930_cal.xml"
+    ],
+    "dei_text_dropped": 51,
+    "facts_kept": 18,
+    "facts_total": 7657,
+    "contexts_kept": 3,
+    "contexts_total": 2062,
+    "units_kept": 2,
+    "units_total": 10,
+    "renamed": "contexts c1.., units u1.. by their sorted names; fact ids dropped"
+  },
+  "table_exceptions": []
+}
