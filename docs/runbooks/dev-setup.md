@@ -5,7 +5,7 @@ Once per machine, before the first `just ci`. The Windows 11 host runs the dev l
 ## Tools
 | Tool | Version | Install (Windows) | Check |
 |---|---|---|---|
-| .NET SDK | 10.0.401 or a later 10.0 patch or feature band, the minimum in `global.json` (no prereleases; the dev container uses a newer patch) | Visual Studio installer or `winget install Microsoft.DotNet.SDK.10` | `dotnet --version` in the repo prints `10.0.4xx` |
+| .NET SDK | 10.0.405 or a later 10.0 patch or feature band, the minimum in `global.json` (no prereleases; the minimum carries the 10.0.16 runtime, which fixes CVE-2026-128145; the dev container uses the same SDK) | Visual Studio installer or `winget install Microsoft.DotNet.SDK.10` | `dotnet --version` in the repo prints `10.0.4xx` |
 | uv | current | `winget install astral-sh.uv` | `uv --version` |
 | just | current | `winget install Casey.Just` | `just --version` |
 | gitleaks | 8.30.1, the version the dev container builds and CI runs (`.devcontainer/Dockerfile`) | `winget install Gitleaks.Gitleaks --version 8.30.1` | `gitleaks version` prints `8.30.1` |

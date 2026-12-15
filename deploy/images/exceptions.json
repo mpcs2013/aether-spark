@@ -127,6 +127,33 @@
       "expires": "2027-01-07"
     },
     {
+      "id": "CVE-2026-136270",
+      "target": "keycloak",
+      "package": "glibc",
+      "reason": "glibc passes an unchecked OUTPUT_CHARSET to setuid programs, so a user who can already run commands and set the environment could gain privileges through one. Keycloak's container runs with no-new-privileges and every capability dropped, so a setuid program gains nothing there. Red Hat's fix (2.34-290.el9_9.2, 2026-12-08) is in no Keycloak image: the 26.8.2-4 rebuild of 2026-12-07 still has 2.34-290.el9_9, and the image has no package manager to update it. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-136270",
+      "target": "keycloak",
+      "package": "glibc-common",
+      "reason": "The same glibc flaw as the glibc entry (setuid programs and OUTPUT_CHARSET), in the package with glibc's shared tools and data. Keycloak's container runs with no-new-privileges and every capability dropped. No Keycloak image has Red Hat's fix (2.34-290.el9_9.2) yet. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-136270",
+      "target": "keycloak",
+      "package": "glibc-langpack-en",
+      "reason": "The same glibc flaw as the glibc entry (setuid programs and OUTPUT_CHARSET); this package holds only the English locale data. Keycloak's container runs with no-new-privileges and every capability dropped. No Keycloak image has Red Hat's fix (2.34-290.el9_9.2) yet. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "CVE-2026-107778",
       "target": "curlimages/curl",
       "package": "krb5",
@@ -1241,6 +1268,33 @@
       "issue": 31,
       "approved": "2026-12-02",
       "expires": "2027-01-07"
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "target": "dev-container",
+      "package": "Microsoft.Bcl.Cryptography",
+      "reason": "Microsoft's own SDK 10.0.405 (the newest, 2026-12-08) ships version 10.0.2 inside its dotnet-user-jwts tool (DotnetTools/dotnet-user-jwts), which makes test tokens for local development. AetherSpark never calls that tool, and the dev container is a development image: nothing in it is deployed or receives traffic. The repository's own packages carry no Microsoft.Bcl.Cryptography (all five lock files checked 2026-12-12). No SDK carries the fix yet; the next .NET update is expected 2027-01-12, and a rebuild on it shows whether the tool is fixed.",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-21"
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "target": "dev-container",
+      "package": "System.Text.Json",
+      "reason": "Microsoft's own SDK 10.0.405 (the newest, 2026-12-08) ships version 10.0.1 only in dotnet-format's BuildHost-net472 folder, the build host for the Windows-only .NET Framework, which cannot run on Linux; everything else in the image uses the 10.0.16 runtime's own copy. AetherSpark never calls dotnet format, and the dev container is a development image: nothing in it is deployed or receives traffic. No SDK carries the fix yet; the next .NET update is expected 2027-01-12, and a rebuild on it shows whether the folder is fixed.",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-21"
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "target": "dev-container",
+      "package": "System.Text.Json",
+      "reason": "Microsoft's own SDK 10.0.405 (the newest, 2026-12-08) ships version 10.0.1 only in dotnet-format's BuildHost-net472 folder, the build host for the Windows-only .NET Framework, which cannot run on Linux; everything else in the image uses the 10.0.16 runtime's own copy. AetherSpark never calls dotnet format, and the dev container is a development image: nothing in it is deployed or receives traffic. No SDK carries the fix yet; the next .NET update is expected 2027-01-12, and a rebuild on it shows whether the folder is fixed.",
+      "issue": 31,
+      "approved": "2026-12-12",
+      "expires": "2027-01-21"
     }
   ]
 }
