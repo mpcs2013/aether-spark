@@ -33,18 +33,21 @@ FROM scratch AS gitleaks-bin
 COPY --from=gitleaks-build /gitleaks /gitleaks
 
 # .NET SDK on Ubuntu 24.04 (noble); global.json names the minimum (latestFeature roll-forward)
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
 
 ARG TARGETARCH
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
 ARG APT_VERSION=2.8.4ubuntu0.1
+# glibc, fixed for CVE-2026-136270 (noble-security, 2026-12-08); the base was built hours before it
+ARG LIBC_VERSION=2.39-0ubuntu8.13
 ARG JUST_VERSION=1.59.0
 ARG JUST_SHA256_AMD64=409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
 ARG JUST_SHA256_ARM64=23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d
 
 RUN set -eu; \
     apt-get update -qq; \
-    apt-get install -y -qq --no-install-recommends "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}"; \
+    apt-get install -y -qq --no-install-recommends "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     case "${TARGETARCH}" in \
         amd64) triple=x86_64-unknown-linux-musl; sum="${JUST_SHA256_AMD64}" ;; \

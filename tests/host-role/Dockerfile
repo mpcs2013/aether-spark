@@ -21,6 +21,8 @@ ARG IPROUTE2_VERSION=6.1.0-1ubuntu6.4
 ARG GIT_VERSION=1:2.43.0-1ubuntu7.5
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
 ARG APT_VERSION=2.8.4ubuntu0.1
+# glibc, fixed for CVE-2026-136270 (2026-12-08); the base image still ships 2.39-0ubuntu8.9
+ARG LIBC_VERSION=2.39-0ubuntu8.13
 
 RUN set -eu; \
     apt-get update -qq; \
@@ -30,7 +32,8 @@ RUN set -eu; \
         "openssh-server=${OPENSSH_VERSION}" "python3=${PYTHON3_VERSION}" \
         "python3-apt=${PYTHON3_APT_VERSION}" "sudo=${SUDO_VERSION}" "kmod=${KMOD_VERSION}" \
         "ca-certificates=${CA_CERTIFICATES_VERSION}" "iproute2=${IPROUTE2_VERSION}" "git=${GIT_VERSION}" \
-        "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}"; \
+        "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     useradd --create-home --shell /bin/bash --groups sudo spark-admin; \
     echo "spark-admin:$(head -c 18 /dev/urandom | base64)" | chpasswd

@@ -14,13 +14,16 @@ ARG SOCAT_VERSION=1.8.0.0-4ubuntu0.1
 ARG NFTABLES_VERSION=1.0.9-1ubuntu0.2
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
 ARG APT_VERSION=2.8.4ubuntu0.1
+# glibc, fixed for CVE-2026-136270 (2026-12-08); the base image still ships 2.39-0ubuntu8.9
+ARG LIBC_VERSION=2.39-0ubuntu8.13
 
 RUN set -eu; \
     apt-get update -qq; \
     apt-get install -y -qq --no-install-recommends \
         "iptables=${IPTABLES_VERSION}" "iproute2=${IPROUTE2_VERSION}" \
         "python3=${PYTHON3_VERSION}" "socat=${SOCAT_VERSION}" "nftables=${NFTABLES_VERSION}" \
-        "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}"; \
+        "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     iptables -V | grep -q nf_tables; \
     for u in systemd-resolve systemd-timesync nut otelcol; do useradd --system --no-create-home "$u"; done
