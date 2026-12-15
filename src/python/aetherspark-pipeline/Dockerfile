@@ -14,9 +14,11 @@ FROM python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40
 # file's once the base carries 3.5.10-r0 or newer. And the base's krb5-libs
 # (nine High findings) and zlib (CVE-2026-4738, Critical) raised to Alpine's fixed releases, as
 # postgres-auth's base and step-ca carry them (the scan of 2026-11-21); drop each once the base
-# carries it
+# carries it. krb5-libs 1.22.4-r0 since 2026-12-15: Alpine replaced 1.22.3-r0 with it that day and
+# keeps only the newest build, so the old pin could no longer be installed (the owner's cooldown
+# exception of 2026-12-15)
 ARG OPENSSL_VERSION=3.5.10-r0
-ARG KRB5_VERSION=1.22.3-r0
+ARG KRB5_VERSION=1.22.4-r0
 ARG ZLIB_VERSION=1.4-r0
 # psycopg's libpq from Alpine, linked to the OpenSSL above, so the database TLS is scanned and
 # pinned like the rest (psycopg-binary bundles its own libpq and an older OpenSSL; the owner's
