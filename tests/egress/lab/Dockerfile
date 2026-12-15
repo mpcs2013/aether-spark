@@ -2,7 +2,7 @@
 # tools the tests use. Pinned like the proxy image (ADR-0005): the base by digest, packages by exact
 # version; a newer Ubuntu update makes the build fail until the pin is bumped. Runs privileged, with
 # no network of its own: it builds a small LAN out of network namespaces inside itself.
-FROM ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
 ARG IPTABLES_VERSION=1.8.10-3ubuntu2
 ARG IPROUTE2_VERSION=6.1.0-1ubuntu6.4
