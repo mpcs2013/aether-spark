@@ -53,10 +53,11 @@ dc="docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/
 6. **The flagged rules on the Spark,** at 2026-12-10 00:00 UTC (read-only, counts only). The desktop's table was counted after every filing it held, the latest accepted on 2026-12-08, and the Spark's walk at 04:00 UTC on 12-10 found nothing new; so at that moment both machines hold the same filings. (Midnight of 12-09 in UTC would be too early: a filing accepted on the evening of 12-08 in New York is already 12-09 in UTC.)
    ```bash
    docker exec "$($dc ps -q clickhouse)" clickhouse-client --config-file /tmp/clickhouse/owner-client.xml \
-       --readonly 1 --max_execution_time 900 --max_memory_usage 4000000000 --time \
+       --readonly 1 --max_execution_time 900 --max_memory_usage 8000000000 \
+       --max_bytes_before_external_group_by 4000000000 --time \
        --query "SELECT rule, count() AS n, uniqExact(accession_no) AS filings, uniqExact(cik) AS companies FROM research.anomalies_as_of(as_of = '2026-12-10 00:00:00.000') GROUP BY rule ORDER BY rule FORMAT PrettyCompactMonoBlock"
    ```
-   Expected: the desktop's table in data-plane.md (5b, "On the desktop's real data"): 3, 6, 1,230, 17, 25 and 35 rows. Both machines hold the same 7,367,034 facts since the full reload, so a difference is a finding. The last line is the query's time in seconds (5b left the Spark's time open).
+   Expected: the desktop's table in data-plane.md (5b, "On the desktop's real data"): 3, 6, 1,230, 17, 25 and 35 rows. Both machines hold the same 7,367,034 facts since the full reload, so a difference is a finding. The query's time in seconds comes first (5b left the Spark's time open). The whole view needs more memory than the consistency check's 4 GB: with that limit it stopped at 3.73 GiB on 2026-12-15 (`MEMORY_LIMIT_EXCEEDED`, nothing changed). ClickHouse may use 12 GB on the Spark (`spark.yaml`) and stops itself at 80 % of that, so the query gets 8 GB and spills its grouping to disk past 4 GB.
 7. **The golden check, three times, timed:**
    ```bash
    for run in 1 2 3; do time bash tools/golden_check.sh; done
@@ -67,15 +68,25 @@ dc="docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/
 ## 2. The checklist
 Tick each line in the record pull request, with its evidence filled in.
 
-- [ ] **CI green:** every job of the last pull request merged before the record, on amd64 and arm64 (`ci-result`). *Evidence:* the run's link and date.
-- [ ] **D7, the golden set:** all 36 cases give exactly their expected rows and kept-out records. *Evidence:* the `golden-check` job on both architectures; `just golden` on the desktop (5c1b); the Spark's three runs (section 1, step 7).
-- [ ] **D1, no look-ahead:** the stack test's point-in-time cases (made-up filings and a restatement) and its golden phase (34 filings, each asked at 70 moments) give exactly the expected answers. *Evidence:* `stack-test` on both architectures; the desktop stack test of 2026-12-13 (415 passed, 0 failed).
-- [ ] **D2, run twice:** the stack test runs every job again and nothing changes (facts, kept-out records, D1's answers, the flagged rows). *Evidence:* `stack-test` on both architectures; the full reload of 2026-12-12 gave the same 7,367,034 facts on the desktop and the Spark.
-- [ ] **Units, scale and sign:** the stored names of units (`xbrli:shares`, `iso4217:USD`, …), the scale and sign rules, and the flagged cases. *Evidence:* D9 in the stack test; the five rows of `expected-flagged.csv` (c11, c19-scale, c20, c21), reviewed by you before #214's merge; the Spark's flagged table equal to the desktop's (section 1, step 6).
-- [ ] **The consistency check:** every fact matches its filing and its company. *Evidence:* the desktop on 2026-12-12 (0 mismatches, 5b); the Spark (section 1, step 5).
-- [ ] **D11, the baseline, recorded:** in data-plane.md's D11 row: the Spark's full reload of 2026-12-12 (3,881 filings, 7,367,034 facts, 1 h 21 min of load, about 1,500 facts a second end to end) and the golden check's time on the Spark (the median of the three runs). *Evidence:* the record pull request's change to the row.
-- [ ] **Your G5v sample:** at least one expected row from every case, checked by you against the filing (5c1b, data-plane.md decision 11). *Evidence:* the date and the number of cases you checked.
+*Gate G4's record (2026-12-15/16):* the evidence below is filled in; the last line is the owner's own check.
+
+- [x] **CI green:** every job that ran, on amd64 and arm64 (`ci-result`). *Evidence:* #202's run of 2026-12-15 (run 49636579177), on the code of the record's base: #216 and #202 merged, #218 changed documents only. Both stack tests (25 min 47 s, 26 min 13 s), both image scans, the egress tests, the host-role test, the dev container and `just ci` passed; the golden check, outside that change's filter, ran in #216's run of the same day.
+- [x] **D7, the golden set:** all 36 cases give exactly their expected rows and kept-out records. *Evidence:* the `golden-check` job on both architectures (#216's run of 2026-12-15, run 49629064963); `just golden` on the desktop (5c1b, 2026-12-13); the Spark's three runs on 2026-12-15 (`36 ok, 0 failed` each, `v0.2.4`).
+- [x] **D1, no look-ahead:** the stack test's point-in-time cases (made-up filings and a restatement) and its golden phase (34 filings, each asked at 70 moments) give exactly the expected answers. *Evidence:* `stack-test` on both architectures (#202's run); the desktop stack test of 2026-12-13 (415 passed, 0 failed).
+- [x] **D2, run twice:** the stack test runs every job again and nothing changes (facts, kept-out records, D1's answers, the flagged rows). *Evidence:* `stack-test` on both architectures (#202's run); the full reload of 2026-12-12 gave the same 7,367,034 facts on the desktop and the Spark.
+- [x] **Units, scale and sign:** the stored names of units (`xbrli:shares`, `iso4217:USD`, …), the scale and sign rules, and the flagged cases. *Evidence:* D9 in the stack test (#202's run); the five rows of `expected-flagged.csv` (c11, c19-scale, c20, c21), reviewed by the owner before #214's merge; the Spark's flagged table at 2026-12-10 equal to the desktop's in every rule and column (2026-12-15).
+- [x] **The consistency check:** every fact matches its filing and its company. *Evidence:* the desktop on 2026-12-12 (4,098 rows, 7,367,034 facts, 0 mismatches); the Spark on 2026-12-15 (4,099 rows, 7,369,632 facts, exit 0).
+- [x] **D11, the baseline, recorded:** in data-plane.md's D11 row: the Spark's full reload of 2026-12-12 (3,881 filings, 7,367,034 facts, 1 h 21 min of load, about 1,500 facts a second end to end) and the golden check's time on the Spark, 24.3 s (the median of 24.265, 24.292 and 24.414 s). *Evidence:* this record's change to the row.
+- [x] **Your G5v sample:** at least one expected row from every case, checked by you against the filing (5c1b, data-plane.md decision 11). *Evidence:* the owner's check on 2026-12-16: one row from each of the 35 cases with rows (c32 has none), each found in the filing itself, **35 of 35 matched** in value, period, unit and sign; in c19-scale, c20 and c21 the row the flag is about.
+
+**Signed:** the owner, 2026-12-16, by approving and merging this record. **Gate G4 is met.**
 
 ## Record
 | Date | Item | Result |
 |---|---|---|
+| 2026-12-15 | The Spark session (section 1), `v0.2.4` over SSH, 20:10–20:24 CET, intake 25.1 → 25.2 °C | **Passed.** The tag's signature good; check mode `failed=0`, only the deferred backup marker line; `build exit 0` (the build reused its cached layers); the image check matched; 17 services healthy |
+| 2026-12-15 | Consistency check on the Spark | `exit 0`: 4,099 filing and company rows, 7,369,632 facts, no job queued or running. 2,598 facts and one row more than on 2026-12-12: the Spark's daily walks since |
+| 2026-12-15 | Flagged rules on the Spark at 2026-12-10 00:00 UTC | Equal to the desktop's 5b table in every rule and column (3, 25, 17, 6, 35 and 1,230 rows); **3.2 s** (the desktop: 65 s, shared). The first try with a 4 GB limit stopped (`MEMORY_LIMIT_EXCEEDED`, nothing changed); step 6 now gives 8 GB |
+| 2026-12-15 | Golden check on the Spark, three times | `36 ok, 0 failed` each; 24.265, 24.292 and 24.414 s: **D11's golden time 24.3 s** (median) |
+| 2026-12-16 | The owner's G5v sample | **35 of 35 matched**: one expected row per case, found in the filing itself (value, period, unit, sign) |
+| 2026-12-16 | **Gate G4** | **Met:** every line of the checklist ticked with its evidence |
