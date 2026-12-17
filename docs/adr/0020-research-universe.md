@@ -31,6 +31,8 @@ The universe is defined by a rule applied at each point in time, not by today's 
 ### Identity
 Companies are keyed by **CIK** everywhere; tickers are time-ranged attributes (ticker changes and reuse handled by validity dates), never keys.
 
+*Note (2026-12-17, with the company brief's design, [research-brief.md](../architecture/research-brief.md)):* ticker validity dates start when the ingester first sees a ticker in the SEC's list, which names current tickers only; they are not the dates a company got or lost it. Until a dated ticker history exists, a ticker names today's company only, and history is read by CIK.
+
 ### Dev universe (desktop)
 ~100 companies × 10 years, chosen to be **hard**: restatements, spin-offs and mergers, bankruptcies/delistings, non-calendar fiscal years (e.g. Apple Sep, Microsoft Jun), banks and REITs, ticker changes. Also the source of the golden test set (WP4.4).
 
