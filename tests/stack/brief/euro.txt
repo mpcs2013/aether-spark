@@ -1,0 +1,5 @@
+revenue FY ending 2024-12-31 [not reported (unit iso4217:EUR)]
+operating income FY ending 2024-12-31 (from 2024-01-01) 9,000,000 USD OperatingIncomeLoss 10-K 0007654378-25-000001, accepted 2025-03-06 21:00:00 UTC
+cash at 2024-12-31 [not reported]
+long-term debt at 2024-12-31 [not reported]
+flags: none

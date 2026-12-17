@@ -110,6 +110,14 @@ reload list:
 check-consistency:
     bash deploy/compose/stack/check-consistency.sh
 
+# The arguments' characters are checked here too, before any shell sees them (brief.sh checks their
+# exact form). A CIK or today's ticker, and YYYY-MM-DD (the end of that day in New York) or nothing
+# (now); read-only, no log of its own; its output is the owner's only (ADR-0015).
+# One company's figures as known on a date, each with its source (research-brief.md)
+[unix]
+brief who when="":
+    bash deploy/compose/stack/brief.sh {{ if who =~ '^[A-Za-z0-9.-]{1,10}$' { quote(who) } else { error("brief: not a CIK or a ticker") } }} {{ if when == "" { "" } else if when =~ '^[0-9TZ:.-]{1,30}$' { quote(when) } else { error("brief: not a date or a moment") } }}
+
 # The golden set's excerpt tool in the hardened pipeline image (data-plane.md, 5c): `survey`, or
 # `excerpt <contracts file> [case ...]`; it parses untrusted filings, never outside that image
 [unix]
@@ -223,6 +231,12 @@ reload list:
 [windows]
 check-consistency:
     {{ wsl }} check-consistency
+
+# The arguments' characters are checked here, before PowerShell and WSL's shell see the line.
+# One company's figures as known on a date, in WSL2 (research-brief.md; the owner's only, ADR-0015)
+[windows]
+brief who when="":
+    {{ wsl }} brief {{ if who =~ '^[A-Za-z0-9.-]{1,10}$' { quote(who) } else { error("brief: not a CIK or a ticker") } }} {{ if when == "" { "" } else if when =~ '^[0-9TZ:.-]{1,30}$' { quote(when) } else { error("brief: not a date or a moment") } }}
 
 # The golden set's excerpt tool, in WSL2 (data-plane.md, 5c; a contracts file path relative to the
 # repository, with forward slashes)

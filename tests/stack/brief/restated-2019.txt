@@ -1,0 +1,7 @@
+revenue FY ending 2018-12-31 (from 2018-01-01) 600,000,000 USD RevenueFromContractWithCustomerExcludingAssessedTax 10-K 0007654372-19-000001, accepted 2019-02-11 21:00:00 UTC
+revenue FY ending 2017-12-31 (from 2017-01-01) 520,000,000 USD RevenueFromContractWithCustomerExcludingAssessedTax 10-K 0007654372-19-000001, accepted 2019-02-11 21:00:00 UTC
+operating income FY ending 2018-12-31 [not reported]
+operating income FY ending 2017-12-31 [not reported]
+cash at 2018-12-31 [not reported]
+long-term debt at 2018-12-31 [not reported]
+flags: none

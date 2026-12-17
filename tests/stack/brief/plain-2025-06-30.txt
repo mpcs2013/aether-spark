@@ -1,0 +1,9 @@
+revenue FY ending 2024-12-31 (from 2024-01-01) 1,000,000,000 USD Revenues 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+revenue FY ending 2023-12-31 (from 2023-01-01) 900,000,000 USD Revenues 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+operating income FY ending 2024-12-31 (from 2024-01-01) 100,000,000 USD OperatingIncomeLoss 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+operating income FY ending 2023-12-31 (from 2023-01-01) 90,000,000 USD OperatingIncomeLoss 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+cash at 2025-03-31 60,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-Q 0007654370-25-000002, accepted 2025-05-05 20:00:00 UTC
+cash at 2024-12-31 50,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+long-term debt at 2025-03-31 310,000,000 USD LongTermDebt 10-Q 0007654370-25-000002, accepted 2025-05-05 20:00:00 UTC
+long-term debt at 2024-12-31 300,000,000 USD LongTermDebt 10-K 0007654370-25-000001, accepted 2025-02-10 21:00:00 UTC
+flags: none

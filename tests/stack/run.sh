@@ -657,7 +657,7 @@ users_match() { # users.xml admits the pipeline from exactly the ingest network'
 }
 check "users.xml admits the pipeline from the ingest network's subnet, nothing wider" users_match
 check "the migrations are applied and recorded with their SHA-256" \
-    owner_ch "SELECT throwIf(count() != 4) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql') AND length(sha256) = 64"
+    owner_ch "SELECT throwIf(count() != 5) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql', '0005_company_anomalies_as_of.sql') AND length(sha256) = 64"
 check "the as-of view exists (migration 0002) and the owner reads it" \
     owner_ch "SELECT count() FROM research.facts_as_of(as_of = '2000-01-01 00:00:00.000')"
 # D14 (4c2b): membership as known on a moment, through the view (migration 0003), on made-up float
@@ -755,11 +755,102 @@ check "D9b: an original corrected by a 10-K/A stays flagged" \
     flags "$d9_later" 7654369 "negative-value 7654369 0007654369-25-000001"
 refuse "the pipeline cannot read the anomalies view (for the readers to come)" chc pipeline pipeline \
     "SELECT count() FROM research.anomalies_as_of(as_of = '2000-01-01 00:00:00.000')"
+# The flags for one company (migration 0005, research-brief.md): the same rows as 0004's view for
+# that company, for every D9b case, at a moment before the later filings and after them all
+check "the company flags view is SQL SECURITY INVOKER, written out" \
+    owner_ch "SELECT throwIf(count() != 1) FROM system.tables WHERE database = 'research' AND name = 'company_anomalies_as_of' AND create_table_query LIKE '%SQL SECURITY INVOKER%'"
+company_flags_same() {
+    local cik at rows whole one
+    rows="rule, cik, accession_no, known_at, fact_hash, concept, unit, period_start, period_end, dimensions, value, other_accession_no, other_fact_hash, other_value, detail"
+    for at in "2025-02-03 20:59:59.999" "2026-02-02 20:59:59.999" "$d9_later"; do
+        for cik in $(seq 7654350 7654369); do
+            whole="$(owner_ch "SELECT $rows FROM research.anomalies_as_of(as_of = '$at') WHERE cik = $cik ORDER BY ALL FORMAT TSV")" || return 1
+            one="$(owner_ch "SELECT $rows FROM research.company_anomalies_as_of(cik = $cik, as_of = '$at') ORDER BY ALL FORMAT TSV")" || return 1
+            [ "$whole" = "$one" ] || { echo "$cik as of $at: the company view differs"; return 1; }
+        done
+    done
+}
+check "D9b through the company flags view: each case's rows equal the whole view's, at three moments" company_flags_same
+refuse "the pipeline cannot read the company flags view" chc pipeline pipeline \
+    "SELECT count() FROM research.company_anomalies_as_of(cik = 1, as_of = '2000-01-01 00:00:00.000')"
 d9b_removed() {
     owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654350 AND 7654369 SETTINGS lightweight_deletes_sync = 2" &&
         owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654350 AND 7654369"
 }
 check "D9b: the cases' facts are removed" d9b_removed
+# The company brief (WP4b.1, research-brief.md) on made-up companies 7654370 to 7654381
+# (brief_cases.sql, brief_cases_pg.sql), inserted by the owner and removed after. Each expected
+# brief (tests/stack/brief/) was written by hand from the case, never from the command's output;
+# the comparison keeps the figure and flag lines, spaces squeezed (brief_norm).
+brief_() { bash "$repo/deploy/compose/stack/brief.sh" "$@"; }
+brief_norm() { awk '/^brief: / || /^as known on: / || /jobs queued or running/ || /^$/ {next} {gsub(/ +/, " "); sub(/^ /, ""); print}'; }
+brief_is() { # the expected brief's name, then the brief's arguments
+    local name=$1 out
+    shift
+    out="$(brief_ "$@" 2>&1)" || { echo "exit $?: $out"; return 1; }
+    [ "$(printf '%s\n' "$out" | brief_norm)" = "$(cat "$repo/tests/stack/brief/$name.txt")" ] ||
+        { diff <(printf '%s\n' "$out" | brief_norm) "$repo/tests/stack/brief/$name.txt"; return 1; }
+}
+brief_says() { # expected exit status, a text its output must hold, then the brief's arguments
+    local want=$1 text=$2 out status=0
+    shift 2
+    out="$(brief_ "$@" 2>&1)" || status=$?
+    [ "$status" = "$want" ] || { echo "exit $status, not $want: $out"; return 1; }
+    [[ "$out" == *"$text"* ]] || { echo "no '$text' in: $out"; return 1; }
+}
+check "brief: the owner inserts the cases' facts" owner_ch "$(cat "$repo/tests/stack/brief_cases.sql")"
+check "brief: the owner inserts the cases' companies and tickers" owner_sql "$(cat "$repo/tests/stack/brief_cases_pg.sql")"
+check "brief: two fiscal years, cash and long-term debt at the 10-Q's date and the year end, each with its filing and acceptance time" \
+    brief_is plain-2025-06-30 7654370 2025-06-30
+check "brief: before the 10-Q, one balance-sheet date" brief_is plain-2025-03-01 7654370 2025-03-01
+check "brief: a date in winter is the end of that day in New York, 05:00 UTC the next day" \
+    brief_says 0 "as known on: 2025-03-01 23:59:59 New York (2025-03-02 04:59:59 UTC)" 7654370 2025-03-01
+check "brief: ... in summer, 04:00 UTC the next day" \
+    brief_says 0 "as known on: 2025-06-30 23:59:59 New York (2025-07-01 03:59:59 UTC)" 7654370 2025-06-30
+check "brief: a moment is taken as given" \
+    brief_says 0 "as known on: 2025-06-30 17:00:00 New York (2025-06-30 21:00:00 UTC)" 7654370 2025-06-30T21:00:00Z
+check "brief: the day before the 10-K (accepted 16:00 in New York the next day): nothing known, no error" \
+    brief_is nothing-known 7654370 2025-02-09
+check "brief: the fallback items in their order, restricted cash named, non-current debt labelled, the two dates' items differing said" \
+    brief_is fallbacks 7654371 2025-06-30
+check "brief: a year as first stated (Revenues)" brief_is restated-2018 7654372 2018-06-30
+check "brief: the same year restated under another item by a later 10-K replaces it (ASC 606)" brief_is restated-2019 7654372 2019-06-30
+check "brief: a 52/53-week year; a 10-Q's trailing twelve months are no fiscal year" brief_is weeks-2025 7654373 2025-06-30
+check "brief: a year end stated with another start by a later 10-K: the later filing's" brief_is weeks-2026 7654373 2026-06-30
+check "brief: a change of fiscal year: the older year does not overlap the newer; both 10-Ks state 2024 (repeated-period beside each)" \
+    brief_is year-change 7654374 2025-06-30
+check "brief: a footnote's later date does not move the balance-sheet date" brief_is footnote 7654375 2025-06-30
+check "brief: a negative revenue with its negative-value flag" brief_is negative 7654376 2025-06-30
+check "brief: a filing-level flag (form-period) beside its filing's figure" brief_is form-period 7654377 2025-06-30
+check "brief: revenue in euros only: not reported, its unit named" brief_is euro 7654378 2025-06-30
+check "brief: a company outside the universe with facts: its brief, so labelled" brief_is outside 7654381 2025-06-30
+check "brief: ... its header" brief_says 0 "brief: (no name recorded) (CIK 7654381, not in the universe)" 7654381 2025-06-30
+check "brief: a ticker, lower case, one company on two exchanges: found once, today's" \
+    brief_says 0 "brief: Brief Plain Co (CIK 7654370, ticker BRFA (today's))" brfa 2025-06-30
+check "brief: a ticker that ended is no company's today (exit 1)" brief_says 1 "no company has the ticker BRFB today" BRFB
+check "brief: a ticker open for two companies is refused, naming both (exit 1)" \
+    brief_says 1 "names several companies today; use one CIK: 7654372 7654373" BRFC
+check "brief: an unknown ticker is refused (exit 1)" brief_says 1 "no company has the ticker ZZZZQ today" ZZZZQ
+check "brief: an unknown CIK is refused (exit 1)" brief_says 1 "no company with CIK 7654389 is known" 7654389
+check "brief: a wrong call is exit 2" brief_says 2 "usage: just brief"
+check "brief: an impossible date is exit 2" brief_says 2 "not a real date" 7654370 2026-02-30
+brief_hostile() { # filer text: the name, the unit and the flag's detail cleaned and cut
+    local out c b a
+    out="$(brief_ 7654379 2025-06-30 2>&1)" || { echo "$out"; return 1; }
+    c="$(printf 'C%.0s' $(seq 62))" a="$(printf 'A%.0s' $(seq 13))" b="$(printf 'B%.0s' $(seq 99))"
+    [[ "$out" == *"brief: Hostile?[31m Corp?$c (CIK 7654379)"* ]] || { echo "the name: $out"; return 1; }
+    [[ "$out" == *"[not reported (unit iso4217:?[31mEUR???$a)]"* ]] || { echo "the unit: $out"; return 1; }
+    [[ "$out" == *"form-period 0007654379-25-000001 (10-K states Q4?[31m???$b)"* ]] || { echo "the detail: $out"; return 1; }
+    ! printf '%s' "$out" | LC_ALL=C grep "$(printf '[^[:print:]\t]')" >/dev/null || { echo "an unprintable byte (a carriage return included)"; return 1; }
+    ! printf '%s' "$out" | grep "$(printf '\033')" >/dev/null || { echo "an escape"; return 1; }
+}
+check "brief: filer text with an escape, a carriage return, a NUL, an invalid byte and 10,000 characters: printed as '?', cut" brief_hostile
+brief_removed() {
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381" &&
+        owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
+}
+check "brief: the cases' facts, companies and tickers are removed" brief_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
 check "the pipeline inserts and reads a fact" chc_is 1 pipeline pipeline \
     "INSERT INTO research.facts (cik, value, period_start, period_end, known_at, filed_date, fiscal_year, fact_hash) VALUES (4294967295, 1.5, '2024-01-01', '2024-12-31', now64(3), today(), 2024, repeat('0', 64)); SELECT count() FROM research.facts WHERE cik = 4294967295"
@@ -1526,6 +1617,25 @@ check "D1 on real filings: at every moment, each context's latest version accept
     golden_jobs as-of "$golden" "$work/golden/as-of"
 check "the flagged rules on real filings: at every moment exactly the rows of expected-flagged.csv then in force (a 10-K stating Q4; two counts 1,000,000 times the 10-K's; a negative revenue; assets apart from liabilities and equity)" \
     golden_jobs flagged "$golden" "$work/golden/flagged"
+# The company brief on real filings (WP4b.1, research-brief.md): each expected brief written by hand
+# from the cases' expected.csv (tests/stack/brief/golden-*.txt), dates as the end of that day in
+# New York
+check "brief, c13: before the 10-K/A's acceptance, the original's operating income and cash" \
+    brief_is golden-c13-before 1959348 2025-08-06
+check "brief, c13: from the 10-K/A's acceptance, its restated values, each naming the 10-K/A (Done when)" \
+    brief_is golden-c13-after 1959348 2025-08-07
+check "brief, c01: The Dow Chemical Company holds only cover-page facts: nothing of Dow Inc. leaks into it" \
+    brief_is nothing-known 29915 2026-02-03
+check "brief, c01 and c23: Dow Inc.'s own figures; its older year is 2019, the latest before 2025 in the set" \
+    brief_is golden-c01-dow 1751788 2026-02-03
+check "brief, c11: Revenues before RevenueFromContract... at the same value; the 16-week quarter is no year; form-period beside both figures" \
+    brief_is golden-c11 909832 2019-10-10
+check "brief, c20: the full years; the negative quarter's flag is not beside them" brief_is golden-c20 1685040 2024-02-22
+check "brief, c20: the day before its acceptance, nothing known" brief_is nothing-known 1685040 2024-02-21
+check "brief, c33: the day before the 10-Q (accepted 21:14 in New York), the 10-K's balance sheet" \
+    brief_is golden-c33-before 1099219 2026-11-04
+check "brief, c33: on its acceptance day in New York (02:14 UTC the next day), the 10-Q's balance sheet too" \
+    brief_is golden-c33-day 1099219 2026-11-05
 golden_again() { # D2: every golden job processed again; facts, kept-out records and views unchanged
     local before after nothing
     before="$(owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE accession_no IN ($golden_accs)")" || return 1

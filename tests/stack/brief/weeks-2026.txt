@@ -1,0 +1,7 @@
+revenue FY ending 2026-01-03 (from 2024-12-29) 850,000,000 USD Revenues 10-K 0007654373-26-000001, accepted 2026-02-19 21:00:00 UTC
+revenue FY ending 2024-12-28 (from 2024-01-01) 801,000,000 USD Revenues 10-K 0007654373-26-000001, accepted 2026-02-19 21:00:00 UTC
+operating income FY ending 2026-01-03 [not reported]
+operating income FY ending 2024-12-28 [not reported]
+cash at 2026-01-03 [not reported]
+long-term debt at 2026-01-03 [not reported]
+flags: none
