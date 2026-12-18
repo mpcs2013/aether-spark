@@ -148,7 +148,9 @@ systemctl status aetherspark-stack --no-pager
 deploy/ansible/run.sh --check --diff
 ```
 
-Go on over SSH only if it ends with `failed=0` and every change it shows is one the release notes name as harmless to defer (on 2026-12-08, `v0.2.2`: the one line `AETHERSPARK_BACKUP_MARKER=…` in `stack.env`). Anything else waits for the console. Then `build.sh` and the restart as above. The deferred change stays until the next run of the role at the console.
+Go on over SSH only if it ends with `changed=0 failed=0`, or with `failed=0` and only changes that the release notes name as harmless to defer. Anything else waits for the console. Then `build.sh` and the restart as above. A deferred change stays until the next run of the role at the console. Check mode prints each change as a diff (`--- before` / `+++ after`); the real run prints only `changed:` under the task, so the two outputs are easy to tell apart.
+
+*Nothing is deferred since 2026-12-18 (`v0.2.5`).* The one line `AETHERSPARK_BACKUP_MARKER=…` in `stack.env`, deferred since `v0.2.2` (2026-12-08), was applied that evening over SSH, the only exception to the console rule so far: check mode showed that line alone, the owner ran the role once (`changed=1`, that task only), and check mode then gave `changed=0 failed=0`. So check mode on the next tag must end with `changed=0 failed=0`. The rest of that session (20:45–21:00 CET, announced in exchange A-012): `build exit 0`, the image check matched, 17 services healthy, the consistency check `exit 0` (4,106 filing and company rows, 7,377,201 facts), the golden check `36 ok, 0 failed` in 24.4 s; intake 26.0 → 25.5 °C.
 
 **Does the pipeline's image hold the release's code?** On 2026-12-12 the Spark's first reload ran with the image of four days before, after a build whose output was not kept ([data-plane.md](../architecture/data-plane.md), the full reload under 5a's rules). So after every `build.sh`, before the restart, compare the Python files inside the image with the checkout, in the same root shell:
 

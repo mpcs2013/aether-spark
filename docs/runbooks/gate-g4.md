@@ -31,7 +31,7 @@ dc="docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/
    git -c gpg.ssh.allowedSignersFile=/etc/aetherspark/allowed_signers verify-tag v0.2.4
    deploy/ansible/run.sh --check --diff
    ```
-   `verify-tag` must print `Good "git" signature …`. Check mode must end with `failed=0` and show only the `AETHERSPARK_BACKUP_MARKER=…` line in `stack.env` (deferred since `v0.2.2`). Anything else: stop early, as in step 0.
+   `verify-tag` must print `Good "git" signature …`. Check mode must end with `failed=0` and show only the `AETHERSPARK_BACKUP_MARKER=…` line in `stack.env` (deferred since `v0.2.2`). Anything else: stop early, as in step 0. *From `v0.2.5` (2026-12-18) on, that line is applied (spark-host.md, "A new release tag over SSH"): check mode must then end with `changed=0 failed=0`.*
 2. **The build, with its output kept:**
    ```bash
    bash deploy/compose/stack/build.sh 2>&1 | tee /root/build-v0.2.4.log; echo "build exit ${PIPESTATUS[0]}"
