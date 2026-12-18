@@ -2,7 +2,7 @@
 
 How to chat with Qwen3-30B-A3B on the Spark. The design and its reasons: [llm-chat.md](../architecture/llm-chat.md). Everything runs over SSH from the admin desktop; nothing here changes SSH or the host firewall, so nothing needs the console.
 
-**Before every session,** until exchange A-012 answers otherwise: the session is announced there first, as a heavy job (door open, the intake read at the start and the end, stop at 28 °C). The first announcement asks whether later chat sessions count as heavy jobs; see llm-chat.md, "Next to the stack".
+**Heat (exchange A-012):** chatting is not a heavy job. The trial's server ran loaded for the owner's occasional chats from 2026-11-09, recorded in A-012 as no heavy job (entry of 2026-11-11; the home infrastructure let it run, and its readings of 2026-11-25 cover the loaded, idle server). The first session is announced there anyway, because the server comes back after the trial. A session that runs `build.sh`, or long full load such as a benchmark, is a heavy job: at night, door open, announced first, stopped at 28 °C.
 
 **Before the first session:** the release tag with this runbook is signed and pushed, and the image scan's findings have the owner's exceptions (in the pull request).
 
@@ -20,10 +20,14 @@ unset HISTFILE   # this shell's commands stay out of root's history on disk
 
 ## 1. The first session
 1. **The ops proxy:** `$dc --profile egress-ops up -d --wait egress-ops`. Stopping early at any step before 4: `$dc --profile egress-ops rm -sf egress-ops`, then `exit`.
-2. **The release,** exactly as in spark-host.md ("A new release tag over SSH"): `fetch`, `checkout`, `verify-tag`, check mode (it must end with `changed=0 failed=0`), then `build.sh`, the pipeline image's check and the restart, with their own checks. The stack's images may have changed with the tag; the stack would start the new tag at the next boot anyway. Anything that does not pass: stop early.
-3. **The engine image** (about 11 GB compressed, pulled by Docker through the ops proxy). `build.sh` removed the proxy, so it starts again first:
+2. **The release,** as in spark-host.md ("A new release tag over SSH"): `fetch`, `checkout`, `verify-tag`, check mode (it must end with `changed=0 failed=0`). Then whether the stack changed since the tag it runs (`git describe --tags` before the checkout names it, say `v0.2.5`):
    ```bash
-   $dc --profile egress-ops up -d --wait egress-ops
+   git diff --quiet v0.2.5 <tag> -- deploy/compose/stack src && echo "the stack is unchanged"
+   ```
+   `the stack is unchanged`: no build and no restart; the stack keeps running and starts the same images at the next boot. Otherwise `build.sh`, the pipeline image's check and the restart follow, with their own checks, as in spark-host.md: that is a heavy job (see "Heat" above). Anything that does not pass: stop early.
+3. **The engine image** (about 11 GB compressed, pulled by Docker through the ops proxy). After a build the proxy is gone (`build.sh` removes it), so it starts again first:
+   ```bash
+   $dc --profile egress-ops up -d --wait egress-ops   # only after a build; otherwise it still runs
    $llm pull
    ```
 4. **The ops proxy goes:** `$dc --profile egress-ops rm -sf egress-ops`. From here nothing needs the internet.
@@ -93,7 +97,7 @@ $llm down
 It removes the container and its log; the model and the image stay. Stop it before a reload or another heavy job, before a session at the console, and whenever you are done for the day. It never starts at boot.
 
 ## Later sessions
-The announcement in A-012 (until its answer says otherwise), the root shell, then section 2 (start), section 3 (chat), section 4 (stop). No ops proxy, no internet.
+The root shell, then section 2 (start), section 3 (chat), section 4 (stop). No ops proxy, no internet, no announcement (see "Heat" above).
 
 ## Once, after the first session: the trial's image
 The trial's image (`26.10-py3`, 39 GB unpacked) may still be on the Spark. Once the new one has answered, remove the old one:
@@ -104,4 +108,4 @@ docker image rm nvcr.io/nvidia/vllm@sha256:0a0de9362545e3e062750bec4ad4f722422a0
 ```
 
 ## What to send back after the first session
-Only these: whether `verify-tag` was good; check mode's last line; the `build exit` line and the image check's line; whether every stack service was healthy; the model check's line; the driver and toolkit versions; the `available` number; the start's `real` time; the speed check's speed line; whether `/think` labelled the reasoning; the log check's count; the two cache folders' `Used`; the intake temperature at the start and the end. Not the server's log, and not your own questions or the answers.
+Only these: whether `verify-tag` was good; check mode's last line; `the stack is unchanged`, or the `build exit` line, the image check's line and whether every stack service was healthy; the model check's line; the driver and toolkit versions; the `available` number; the start's `real` time; the speed check's speed line; whether `/think` labelled the reasoning; the log check's count; the two cache folders' `Used`; the intake temperature at the start and the end. Not the server's log, and not your own questions or the answers.
