@@ -837,7 +837,9 @@ check "brief: an impossible date is exit 2" brief_says 2 "not a real date" 76543
 brief_hostile() { # filer text: the name, the unit and the flag's detail cleaned and cut
     local out c b a
     out="$(brief_ 7654379 2025-06-30 2>&1)" || { echo "$out"; return 1; }
-    c="$(printf 'C%.0s' $(seq 62))" a="$(printf 'A%.0s' $(seq 13))" b="$(printf 'B%.0s' $(seq 99))"
+    # Each cut at its cap: the name at 80 ('Hostile?[31m Corp?' is 18), the unit at 32
+    # ('iso4217:?[31mEUR???' is 19), the detail at 120 ('10-K states Q4?[31m???' is 22)
+    c="$(printf 'C%.0s' $(seq 62))" a="$(printf 'A%.0s' $(seq 13))" b="$(printf 'B%.0s' $(seq 98))"
     [[ "$out" == *"brief: Hostile?[31m Corp?$c (CIK 7654379)"* ]] || { echo "the name: $out"; return 1; }
     [[ "$out" == *"[not reported (unit iso4217:?[31mEUR???$a)]"* ]] || { echo "the unit: $out"; return 1; }
     [[ "$out" == *"form-period 0007654379-25-000001 (10-K states Q4?[31m???$b)"* ]] || { echo "the detail: $out"; return 1; }
