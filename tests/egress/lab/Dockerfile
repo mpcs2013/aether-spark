@@ -16,6 +16,9 @@ ARG NFTABLES_VERSION=1.0.9-1ubuntu0.2
 ARG APT_VERSION=2.8.4ubuntu0.1
 # glibc, fixed for CVE-2026-136270 (2026-12-08); the base image still ships 2.39-0ubuntu8.9
 ARG LIBC_VERSION=2.39-0ubuntu8.13
+# shadow's login and passwd, fixed for CVE-2026-150246 (noble-security; the owner's cooldown exception
+# of 2026-12-18); the base still ships 1:4.13+dfsg1-4ubuntu3.2
+ARG SHADOW_VERSION=1:4.13+dfsg1-4ubuntu3.4
 
 RUN set -eu; \
     apt-get update -qq; \
@@ -23,7 +26,8 @@ RUN set -eu; \
         "iptables=${IPTABLES_VERSION}" "iproute2=${IPROUTE2_VERSION}" \
         "python3=${PYTHON3_VERSION}" "socat=${SOCAT_VERSION}" "nftables=${NFTABLES_VERSION}" \
         "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
-        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}" \
+        "login=${SHADOW_VERSION}" "passwd=${SHADOW_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     iptables -V | grep -q nf_tables; \
     for u in systemd-resolve systemd-timesync nut otelcol; do useradd --system --no-create-home "$u"; done

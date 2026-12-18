@@ -24,8 +24,13 @@ ARG ZLIB_VERSION=1.4-r0
 # pinned like the rest (psycopg-binary bundles its own libpq and an older OpenSSL; the owner's
 # choice of 2026-11-21); the release of the data Postgres itself
 ARG LIBPQ_VERSION=18.7-r0
+# busybox, busybox-binsh and ssl_client 1.37.0-r35 for CVE-2026-124747 and CVE-2026-38753/-38754/
+# -38755 (High; Alpine, 2026-12-17; the owner's cooldown exception of 2026-12-18); drop once the
+# base carries it
+ARG BUSYBOX_VERSION=1.37.0-r35
 RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
         "krb5-libs=${KRB5_VERSION}" "zlib=${ZLIB_VERSION}" "libpq=${LIBPQ_VERSION}" \
+        "busybox=${BUSYBOX_VERSION}" "busybox-binsh=${BUSYBOX_VERSION}" "ssl_client=${BUSYBOX_VERSION}" \
     # The worker never installs anything: no pip in the running image
     && python -m pip uninstall --yes --root-user-action=ignore pip \
     && rm -rf /root/.cache

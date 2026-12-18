@@ -3,12 +3,12 @@
 # Go 1.26 and old Alpine libraries with 10 Critical and 60 High fixed findings (scan of 2026-11-11).
 # The static binary goes onto the stack's pinned Alpine (zlib fixed), whose busybox gives the job its
 # shell, `cp`, `sed` and `nc`. Builds for amd64 and arm64.
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS build
 ARG RESTIC_VERSION=0.19.1
 ARG RESTIC_SHA256=bb9b1a19040744d26d8a79be029d4e6b189c45ccc9d8831d7fe367d3c33df725
 # Modules with fixed advisories, raised to the scan's fix versions, only upwards; the build fails if
 # one stays below its target
-ARG RAISE="golang.org/x/net@v0.62.0 golang.org/x/text@v0.39.0 github.com/klauspost/compress@v1.20.2 google.golang.org/grpc@v1.83.2 github.com/go-jose/go-jose/v4@v4.1.6"
+ARG RAISE="golang.org/x/net@v0.64.0 golang.org/x/text@v0.39.0 github.com/klauspost/compress@v1.20.2 google.golang.org/grpc@v1.83.2 github.com/go-jose/go-jose/v4@v4.1.6"
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 # The source archive, fetched and checked by BuildKit itself: on the Spark builds reach out only
 # through the ops proxy, which takes tunnels only, and BusyBox's wget sends a plain GET to a proxy
@@ -41,6 +41,11 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # carries them
 ARG ZLIB_VERSION=1.4-r0
 ARG OPENSSL_VERSION=3.5.10-r0
-RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}"
+# busybox, busybox-binsh and ssl_client 1.37.0-r35 for CVE-2026-124747 and CVE-2026-38753/-38754/
+# -38755 (High; Alpine, 2026-12-17; the owner's cooldown exception of 2026-12-18); drop once the
+# base carries it
+ARG BUSYBOX_VERSION=1.37.0-r35
+RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
+    "busybox=${BUSYBOX_VERSION}" "busybox-binsh=${BUSYBOX_VERSION}" "ssl_client=${BUSYBOX_VERSION}"
 COPY --from=build /out/restic /usr/bin/restic
 ENTRYPOINT ["/usr/bin/restic"]

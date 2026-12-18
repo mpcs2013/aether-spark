@@ -7,7 +7,7 @@ FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b10886893
 # old Alpine and Go 1.24's standard library, with fixed High/Critical findings (#31). The source
 # archive is checked by SHA-256, its modules by go.sum. CI's gitleaks job runs this same binary
 # (target gitleaks-bin), so the pre-commit hook, the container and CI share one version.
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS gitleaks-build
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS gitleaks-build
 ARG GITLEAKS_VERSION=8.30.1
 ARG GITLEAKS_SHA256=e90fb266d75837e75894c778bf594ab8e2787f12dce5a62651f21b893eaf9abb
 # Downloads are retried three times, 10, 20 and 30 s apart, as in deploy/backup/Dockerfile
@@ -40,6 +40,9 @@ ARG TARGETARCH
 ARG APT_VERSION=2.8.4ubuntu0.1
 # glibc, fixed for CVE-2026-136270 (noble-security, 2026-12-08); the base was built hours before it
 ARG LIBC_VERSION=2.39-0ubuntu8.13
+# shadow's login and passwd, fixed for CVE-2026-150246 (noble-security; the owner's cooldown exception
+# of 2026-12-18); the base still ships 1:4.13+dfsg1-4ubuntu3.2
+ARG SHADOW_VERSION=1:4.13+dfsg1-4ubuntu3.4
 ARG JUST_VERSION=1.59.0
 ARG JUST_SHA256_AMD64=409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
 ARG JUST_SHA256_ARM64=23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d
@@ -47,7 +50,8 @@ ARG JUST_SHA256_ARM64=23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b1
 RUN set -eu; \
     apt-get update -qq; \
     apt-get install -y -qq --no-install-recommends "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
-        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}" \
+        "login=${SHADOW_VERSION}" "passwd=${SHADOW_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     case "${TARGETARCH}" in \
         amd64) triple=x86_64-unknown-linux-musl; sum="${JUST_SHA256_AMD64}" ;; \

@@ -5,7 +5,7 @@
 # the kernel refuses to run with cap_drop: [ALL] and no-new-privileges. This image has neither: two
 # static binaries on Alpine, no curl, no jq, no plugin. Source archives are checked by SHA-256,
 # modules by go.sum and sum.golang.org. Builds for amd64 and arm64.
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS build
 ARG STEP_CA_VERSION=0.30.2
 ARG STEP_CA_SHA256=327391f301b79818f2418302516b4f6b41bdf08e38edc9011cc7f1b351e19452
 ARG STEP_CLI_VERSION=0.31.0
@@ -13,8 +13,8 @@ ARG STEP_CLI_SHA256=cc79207697f733eade1017a2be0da067362bf3bc0c05a6c68eeb7bbd2887
 # Modules with fixed advisories, raised to the scan's fix versions. Only upwards, and only where the
 # module is already a dependency; the build fails if one stays below its target. Two lists: the
 # CLI's own libraries do not compile against every raise step-ca takes (tried 2026-11-06).
-ARG RAISE_CA="golang.org/x/net@v0.62.0 golang.org/x/crypto@v0.52.0 golang.org/x/text@v0.41.0 google.golang.org/grpc@v1.83.2 github.com/go-jose/go-jose/v3@v3.0.5 github.com/go-jose/go-jose/v4@v4.1.6 github.com/jackc/pgx/v5@v5.9.0 github.com/klauspost/compress@v1.20.2 go.opentelemetry.io/otel@v1.41.0"
-ARG RAISE_CLI="golang.org/x/net@v0.62.0 github.com/klauspost/compress@v1.20.2 github.com/go-jose/go-jose/v4@v4.1.6"
+ARG RAISE_CA="golang.org/x/net@v0.64.0 golang.org/x/crypto@v0.52.0 golang.org/x/text@v0.41.0 google.golang.org/grpc@v1.83.2 github.com/go-jose/go-jose/v3@v3.0.5 github.com/go-jose/go-jose/v4@v4.1.6 github.com/jackc/pgx/v5@v5.9.0 github.com/klauspost/compress@v1.20.2 go.opentelemetry.io/otel@v1.41.0"
+ARG RAISE_CLI="golang.org/x/net@v0.64.0 github.com/klauspost/compress@v1.20.2 github.com/go-jose/go-jose/v4@v4.1.6"
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 # The source archives, fetched and checked by BuildKit itself: on the Spark builds reach out only
 # through the ops proxy, which takes tunnels only, and BusyBox's wget sends a plain GET to a proxy
@@ -54,7 +54,12 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # services run as the stack user (`user:` in Compose); the user created here owns nothing they need.
 ARG ZLIB_VERSION=1.4-r0
 ARG OPENSSL_VERSION=3.5.10-r0
+# busybox, busybox-binsh and ssl_client 1.37.0-r35 for CVE-2026-124747 and CVE-2026-38753/-38754/
+# -38755 (High; Alpine, 2026-12-17; the owner's cooldown exception of 2026-12-18); drop once the
+# base carries it
+ARG BUSYBOX_VERSION=1.37.0-r35
 RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
+    "busybox=${BUSYBOX_VERSION}" "busybox-binsh=${BUSYBOX_VERSION}" "ssl_client=${BUSYBOX_VERSION}" \
     && adduser -D -u 1000 step
 COPY --from=build /out/step-ca /out/step /usr/local/bin/
 USER step
