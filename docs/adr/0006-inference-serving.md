@@ -23,6 +23,8 @@ The engine is the kitchen, the gateway is the waiter, the aliases are the menu. 
 
 *Note (2026-10-23):* in dev, Ollama runs **as a container** with the GPU (passthrough verified 2026-10-22), not on Windows, so the stack's egress rules cover it (ADR-0012 amendment 2026-10-23). It joins internal networks only; model downloads go through the ops egress proxy in an owner-started session. The table's "Ollama on Windows" reads accordingly.
 
+*Note 2 (2026-12-18):* until the gateway serves the Spark's models, one exception to "no app or agent calls an engine directly": the owner's terminal chat ([llm-chat.md](../architecture/llm-chat.md)). It calls the engine from inside the engine's own container, is started and stopped by hand in an SSH session (never at boot), and runs on an internal network no other container joins. It has no virtual key, no usage record and no budget, and its API has no sign-in: the owner's SSH key and administrator rights are its only access control. No agent, app or stack service may use it. It ends in the release that first puts the gateway and the `llm` network into the stack on the Spark. Serving a shortlist model under `interactive` for it decides nothing of the pending part.
+
 ## Decision — pending benchmark (WP1.4 protocol, run in WP5b.1)
 - Engine: **vLLM** (default candidate) vs **SGLang** (challenger); TensorRT-LLM only if both miss NFR-PERF-01/02.
 - Models per alias from the shortlist in [c4.md](../architecture/c4.md), incl. scenarios single-resident, two-resident, swap batch.

@@ -35,6 +35,9 @@ stack() {
 }
 l1_stack() { stack --profile '*' config --format json | "${py[@]}" deploy/compose/lint.py compose -; }
 step -s "L1 rendered Compose, stack" l1_stack
+# The owner's terminal chat with the model on the Spark (docs/architecture/llm-chat.md)
+l1_llm() { docker compose -f deploy/compose/llm/compose.yaml config --format json | "${py[@]}" deploy/compose/lint.py compose -; }
+step -s "L1 rendered Compose, LLM chat" l1_llm
 
 # The secrets manifest and the rendered Compose agree (ADR-0010): every secret is in the manifest,
 # read only by its consumers, and every manifest entry is used

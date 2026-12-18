@@ -1,0 +1,74 @@
+# The owner's terminal chat with the model on the Spark (docs/architecture/llm-chat.md), the first
+# part of WP5b.1's serving: the trial's design of 2026-11-07 (llm-trial.md) on a current image. One
+# engine (vLLM, the default candidate of ADR-0006), one shortlist model, served on an internal
+# network only: no port, no way out, the model read-only from /srv/models (pulled on 2026-11-08 by
+# the egress compose's model-pull job). Started and stopped by hand in an SSH session, never at
+# boot; used with `docker compose exec`. The one exception to "no app or agent calls an engine
+# directly" (ADR-0006 note 2): it goes in the release that first puts LiteLLM and the `llm`
+# network into the Spark's stack (P5a; WP5b.2 at the latest).
+name: aetherspark-llm
+
+services:
+  vllm:
+    # NVIDIA's vLLM 26.11 (vLLM 0.33.0, CUDA 13.5), built 2026-11-13; the index digest, arm64 for
+    # the Spark, amd64 for CI's scan
+    image: nvcr.io/nvidia/vllm:26.11-py3@sha256:d773319054eae41f5eea626da6fd72bbdb747b39deaabcae36f62cae9453a0ae
+    labels: { aetherspark.role: llm-serving }
+    command:
+      - vllm
+      - serve
+      - /models/Qwen/Qwen3-30B-A3B-FP8/d206ba732169f29bb77fbf80fc2c4b81d4d30782
+      - --served-model-name=interactive
+      - --host=0.0.0.0
+      - --port=8000
+      # Half of the unified memory: the model (~31 GB) and its KV cache, inside the 70 GB LLM budget;
+      # the stack keeps the other half
+      - --gpu-memory-utilization=0.5
+      - --max-model-len=32768
+      # Qwen3's reasoning in its own field, so the chat can label it and keep it out of the
+      # conversation; without the parser it arrives as ordinary answer text
+      - --reasoning-parser=qwen3
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # If the unified memory runs out, the kernel stops this server first, never the stack's
+    # databases: the GPU's share may not count in the container's own memory, so a limit cannot
+    # be relied on (llm-chat.md, "Next to the stack")
+    oom_score_adj: 1000
+    shm_size: 16gb
+    # Caches the engine writes at start (compiled kernels); gone with the container. Sized, since
+    # a tmpfs is memory and unlimited by default; the first session records what they hold
+    tmpfs:
+      - /tmp:size=4g
+      - /root/.cache:size=8g
+    environment:
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes:
+      - /srv/models:/models:ro
+      # ask.py: a chat, or one question with its speed. The folder, not the file: a new release
+      # tag then reaches the running container without a restart
+      - .:/chat:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - { driver: nvidia, count: all, capabilities: [gpu] }
+    networks: [llm]
+    # Loading 31 GB of weights and compiling takes minutes
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15m
+      start_interval: 10s
+
+networks:
+  # The matrix's llm network: internal, no route out (layer 1). Not the trial's 172.30.70.0/24: the
+  # stack's `ingest` network has held that subnet since P4a, and Docker refuses overlapping networks
+  llm:
+    internal: true
+    enable_ipv6: false
+    driver_opts: { com.docker.network.bridge.name: as-llm }
+    ipam: { config: [{ subnet: 172.30.80.0/24, gateway: 172.30.80.1 }] }
