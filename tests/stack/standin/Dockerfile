@@ -29,11 +29,6 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # stack's images; drop once the base carries them
 ARG ZLIB_VERSION=1.4-r0
 ARG OPENSSL_VERSION=3.5.10-r0
-# busybox, busybox-binsh and ssl_client 1.37.0-r35 for CVE-2026-124747 and CVE-2026-38753/-38754/
-# -38755 (High; Alpine, 2026-12-17; the owner's cooldown exception of 2026-12-18), as in the
-# stack's images; drop once the base carries it
-ARG BUSYBOX_VERSION=1.37.0-r35
-RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
-    "busybox=${BUSYBOX_VERSION}" "busybox-binsh=${BUSYBOX_VERSION}" "ssl_client=${BUSYBOX_VERSION}"
+RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}"
 COPY --from=build /out/rest-server /out/bcrypt-login /usr/bin/
 ENTRYPOINT ["/usr/bin/rest-server"]

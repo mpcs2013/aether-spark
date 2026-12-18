@@ -920,6 +920,87 @@
     },
     {
       "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
       "target": "curlimages/curl",
       "package": "busybox",
       "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
@@ -939,6 +1020,141 @@
     {
       "id": "CVE-2026-140044",
       "target": "curlimages/curl",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "postgres-data",
       "package": "ssl_client",
       "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
       "issue": 31,
@@ -974,6 +1190,33 @@
     },
     {
       "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
       "target": "traefik",
       "package": "busybox",
       "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
@@ -993,6 +1236,33 @@
     {
       "id": "CVE-2026-140044",
       "target": "traefik",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-02",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "whoami",
       "package": "ssl_client",
       "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
       "issue": 31,
@@ -1535,6 +1805,1086 @@
       "target": "forward-auth",
       "package": "golang.org/x/net",
       "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08): GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers, in form parsing and ReverseProxy), GO-2026-7038 (CPU and memory on crafted encoding/json input), GO-2026-7051 (CPU on long invalid hostnames in IDNA conversion) and GO-2026-7052 (many trailers from a backend through ReverseProxy). Each is a denial of service by CPU or memory, with no code execution or data exposure. The image copies oauth2-proxy's own release binary (v7.15.6, the newest, 2026-11-05), built with Go 1.26.10 and x/net 0.62.0; it is not built here, so it cannot take the fixed Go itself. The next oauth2-proxy release with the fixes is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "clickhouse",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "clickhouse",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "clickhouse",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ingester",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ingester",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ingester",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "pipeline",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "pipeline",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "pipeline",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-data",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-data",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "postgres-data",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-18",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts and commands; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. r35 exists for x86_64 only: Alpine's aarch64 mirror still has r32 and no file newer than 2026-12-15 (checked 2026-12-18), and one pin must build on both architectures (#223's arm64 builds failed on it). The pin to r35 follows once aarch64 has it, under the owner's cooldown exception of 2026-12-18, and the scan then reports this entry as stale.",
       "issue": 31,
       "approved": "2026-12-18",
       "expires": "2027-01-07"
