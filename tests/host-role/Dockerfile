@@ -11,7 +11,9 @@ ARG SYSTEMD_VERSION=255.4-1ubuntu8.19
 ARG OPENSSH_VERSION=1:9.6p1-3ubuntu13.20
 ARG PYTHON3_VERSION=3.12.3-0ubuntu2.1
 ARG PYTHON3_APT_VERSION=2.7.7ubuntu5.3
-ARG SUDO_VERSION=1.9.15p5-3ubuntu5.24.04.4
+# sudo: noble-security replaced .4 with .5 (the owner's cooldown exception of 2026-12-18; .4 can no
+# longer be installed)
+ARG SUDO_VERSION=1.9.15p5-3ubuntu5.24.04.5
 ARG KMOD_VERSION=31+20240202-2ubuntu7.2
 # The role switches apt to HTTPS; DGX OS has the CA bundle, the bare base image does not
 ARG CA_CERTIFICATES_VERSION=20261130ubuntu0.24.04.1
@@ -23,6 +25,9 @@ ARG GIT_VERSION=1:2.43.0-1ubuntu7.5
 ARG APT_VERSION=2.8.4ubuntu0.1
 # glibc, fixed for CVE-2026-136270 (2026-12-08); the base image still ships 2.39-0ubuntu8.9
 ARG LIBC_VERSION=2.39-0ubuntu8.13
+# shadow's login and passwd, fixed for CVE-2026-150246 (noble-security; the owner's cooldown exception
+# of 2026-12-18); the base still ships 1:4.13+dfsg1-4ubuntu3.2
+ARG SHADOW_VERSION=1:4.13+dfsg1-4ubuntu3.4
 
 RUN set -eu; \
     apt-get update -qq; \
@@ -33,7 +38,8 @@ RUN set -eu; \
         "python3-apt=${PYTHON3_APT_VERSION}" "sudo=${SUDO_VERSION}" "kmod=${KMOD_VERSION}" \
         "ca-certificates=${CA_CERTIFICATES_VERSION}" "iproute2=${IPROUTE2_VERSION}" "git=${GIT_VERSION}" \
         "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
-        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}"; \
+        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}" \
+        "login=${SHADOW_VERSION}" "passwd=${SHADOW_VERSION}"; \
     rm -rf /var/lib/apt/lists/*; \
     useradd --create-home --shell /bin/bash --groups sudo spark-admin; \
     echo "spark-admin:$(head -c 18 /dev/urandom | base64)" | chpasswd
