@@ -1,0 +1,7 @@
+revenue FY ending 2017-12-31 (from 2017-01-01) 500,000,000 USD Revenues 10-K 0007654372-18-000001, accepted 2018-02-12 21:00:00 UTC
+revenue FY ending 2016-12-31 (from 2016-01-01) 480,000,000 USD Revenues 10-K 0007654372-18-000001, accepted 2018-02-12 21:00:00 UTC
+operating income FY ending 2017-12-31 [not reported]
+operating income FY ending 2016-12-31 [not reported]
+cash at 2017-12-31 [not reported]
+long-term debt at 2017-12-31 [not reported]
+flags: none

@@ -1,0 +1,7 @@
+revenue FY ending 2023-12-31 (from 2023-01-01) 4,117,000,000 USD Revenues 10-K 0001685040-24-000007, accepted 2024-02-22 22:01:52 UTC
+revenue FY ending 2022-12-31 (from 2022-01-01) 6,873,000,000 USD Revenues 10-K 0001685040-24-000007, accepted 2024-02-22 22:01:52 UTC
+operating income FY ending 2023-12-31 [not reported]
+operating income FY ending 2022-12-31 [not reported]
+cash at 2023-12-31 [not reported]
+long-term debt at 2023-12-31 [not reported]
+flags: none

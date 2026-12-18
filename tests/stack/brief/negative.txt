@@ -1,0 +1,6 @@
+revenue FY ending 2024-12-31 (from 2024-01-01) -25,000,000 USD Revenues 10-K 0007654376-25-000001, accepted 2025-03-04 21:00:00 UTC
+operating income FY ending 2024-12-31 [not reported]
+cash at 2024-12-31 [not reported]
+long-term debt at 2024-12-31 [not reported]
+flags:
+revenue FY ending 2024-12-31 (from 2024-01-01): negative-value 0007654376-25-000001
