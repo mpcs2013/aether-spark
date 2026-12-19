@@ -28,9 +28,9 @@ ARG OPENSSL_VERSION=3.5.10-r0
 # libxml2 fixed for CVE-2026-86144 (High), as in postgres-auth/Dockerfile (the owner's choice of
 # 2026-11-21; 2.13.9-r5 since 2026-11-26, as there); drop it together with that file's
 ARG LIBXML2_VERSION=2.13.9-r5
-# krb5-libs 1.22.4-r0, as in postgres-auth/Dockerfile (2026-12-18); drop it together with that
-# file's
-ARG KRB5_VERSION=1.22.4-r0
+# krb5-libs at least 1.22.4-r0, a floor as in postgres-auth/Dockerfile (2026-12-19); change or
+# drop it together with that file's
+ARG KRB5_FLOOR=1.22.4-r0
 RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" "libxml2=${LIBXML2_VERSION}" \
-    "krb5-libs=${KRB5_VERSION}"
+    "krb5-libs>=${KRB5_FLOOR}"
 COPY --from=build /out/usr/local/ /usr/local/

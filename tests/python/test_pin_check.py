@@ -123,7 +123,8 @@ def test_every_tracked_dockerfile_reads_and_names_its_distribution() -> None:
         assert pin.distro in tool.ARCHES, pin
         assert "$" not in pin.version, pin
     pinned = {(p.distro, p.name) for p in pins}
-    for wanted in (("alpine", "krb5-libs"), ("alpine", "libssl3"), ("ubuntu", "login")):
+    # krb5-libs is a floor since 2026-12-19 (>=), not an exact pin, so the check leaves it out
+    for wanted in (("alpine", "libxml2"), ("alpine", "libssl3"), ("ubuntu", "login")):
         assert wanted in pinned, wanted
 
 
