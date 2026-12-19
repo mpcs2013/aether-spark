@@ -19,3 +19,9 @@ spark_host_stack: true
 spark_host_lan_addr: 192.0.2.10
 # Well-formed, held by nobody
 spark_host_recovery_recipient: age1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+# The NAS's address, for the backup's hosts entry (a documentation address); no UPS client here
+spark_host_nas_addr: 192.0.2.30
+# Swap: a container shares the machine's swap, which the test never switches off. The role reads a
+# stand-in for /proc/swaps instead (run.sh writes it), and its fstab and swap-file tasks run as usual
+spark_host_manage_swap: false
+spark_host_swaps_file: /root/swaps

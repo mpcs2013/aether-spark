@@ -17,6 +17,14 @@ if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
     export AETHERSPARK_ADMIN_SOURCE="$AETHERSPARK_ADMIN_SOURCE,172.30.30.1/32"
 fi
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
+# One at a time with the backup job (cutover.md, decision 5; deploy/backup/backup.sh, lock_file): a
+# start waits for a running backup or restore, up to 30 minutes, and holds the lock while it runs
+# the job itself, which then does not take it again
+lock_dir="$(dirname "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets}")"
+mkdir -p "$lock_dir"
+exec 9>"$lock_dir/stack.lock"
+flock -w 1800 9 || { echo "up: a backup or restore still runs after 30 minutes: try again when it ends" >&2; exit 2; }
+export AETHERSPARK_STACK_LOCK_HELD=1
 # shellcheck source=deploy/compose/stack/images.sh
 . "$repo/deploy/compose/stack/images.sh"
 mapfile -t extra < <(stack_overlay "$repo")
@@ -98,8 +106,12 @@ dc up -d --wait --force-recreate "${without[@]}" "${others[@]}"
 python3 -I "$repo/deploy/keycloak/admin.py" apply --if-ready \
     || echo "up: the realm does not match the repository; see docs/runbooks/keycloak-admin.md" >&2
 # Once a day, a snapshot to the backup target (docs/architecture/backup-job.md). A missing login or
-# an unreachable target is a warning: the stack is up either way
-bash "$repo/deploy/backup/backup.sh" run --if-due "$@" \
-    || echo "up: the backup failed; see docs/runbooks/restore-drill.md" >&2
+# an unreachable target is a warning: the stack is up either way. On the Spark its own timer makes
+# the nightly snapshot instead (aetherspark-backup.timer, cutover.md decision 5), so a start never
+# adds one and the NAS's limit of three in 26 hours keeps room for one by hand
+if [ "${AETHERSPARK_PLACE:-localhost}" != home.arpa ]; then
+    bash "$repo/deploy/backup/backup.sh" run --if-due "$@" \
+        || echo "up: the backup failed; see docs/runbooks/restore-drill.md" >&2
+fi
 # The intermediate's expiry is watched, not remembered (exit 1 below 60 days: renew it)
 python3 -I "$repo/deploy/ca/ca.py" status || echo "up: see docs/runbooks/certificates.md" >&2

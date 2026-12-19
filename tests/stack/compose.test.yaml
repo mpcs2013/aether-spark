@@ -29,3 +29,20 @@ services:
       - "${AETHERSPARK_STANDIN_DIR:-/nonexistent}/data:/data"
       - "${AETHERSPARK_STANDIN_DIR:-/nonexistent}/login:/login:ro"
     networks: [backup]
+
+  # The same stand-in over TLS (test B8, cutover.md decision 6): the same repository, a certificate
+  # and key from the test's folder (from the stack's CA, or a foreign one for the refusal)
+  backup-standin-tls:
+    image: aetherspark/rest-server:local
+    profiles: [standin-tls]
+    user: "${AETHERSPARK_UID:-1000}:${AETHERSPARK_GID:-1000}"
+    entrypoint: ["rest-server"]
+    command: ["--path", "/data", "--listen", ":8000", "--append-only", "--private-repos", "--htpasswd-file", "/login/.htpasswd",
+              "--tls", "--tls-cert", "/tls/tls.crt", "--tls-key", "/tls/tls.key"]
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - "${AETHERSPARK_STANDIN_DIR:-/nonexistent}/data:/data"
+      - "${AETHERSPARK_STANDIN_DIR:-/nonexistent}/login:/login:ro"
+      - "${AETHERSPARK_STANDIN_DIR:-/nonexistent}/tls:/tls:ro"
+    networks: [backup]
