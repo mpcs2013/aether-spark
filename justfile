@@ -25,7 +25,7 @@ py-ci:
     {{ uv }} python -I contracts/generate.py --check
     {{ uv }} ruff check
     {{ uv }} ruff format --check
-    {{ uv }} mypy contracts src/python deploy/backup deploy/ca deploy/compose deploy/images deploy/keycloak deploy/packages deploy/secret-store tests/python tests/stack
+    {{ uv }} mypy contracts src/python deploy/backup deploy/ca deploy/compose deploy/images deploy/keycloak deploy/packages deploy/secret-store tests/python tests/stack tools/pin_check.py
     {{ uv }} pytest
 
 # .NET: locked restore, build (warnings are errors), tests
@@ -44,6 +44,12 @@ ostium-feed *args:
 py-fix:
     -{{ uv }} ruff check --fix
     {{ uv }} ruff format
+
+# Every apk/apt version pin in the tracked Dockerfiles, checked against the package indexes for
+# amd64 and arm64 (docs/runbooks/dev-setup.md, "Package pins"). Needs the network; run it before
+# pushing a pin
+pin-check *files:
+    {{ uv }} python -I tools/pin_check.py {{ files }}
 
 # Use the repo's git hooks (gitleaks pre-commit); once per clone
 hooks:
