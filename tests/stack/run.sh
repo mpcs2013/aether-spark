@@ -435,6 +435,105 @@ check "Traefik's ACME client refuses step-ca under a foreign root" foreign_traef
 dc up -d --no-deps --wait traefik >/dev/null 2>&1
 check "the stack's Traefik is back, with all its names" all_names_ready
 
+echo "--- the NAS's certificate: nas-backup and sign-request (cutover.md, stage 2, decision 7)"
+nas="$work/nas"
+mkdir -p "$nas"
+cp "$repo/deploy/ca/tests/requests/rsa-1024.csr" "$repo/deploy/ca/tests/requests/ec-p384.csr" "$nas/"
+# A request as the NAS makes one, its key kept here only for the renewal check below; it asks for
+# another name besides the NAS's, which the certificate must not carry
+on_nas() { docker run --rm --network "$1" --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+    --tmpfs /work -e HOME=/work -e STEPPATH=/work/.step -v "$nas:/nas" \
+    -v "${COMPOSE_PROJECT_NAME}_step-ca:/ca:ro" --entrypoint sh "$(step_image)" -c "$2"; }
+on_nas none 'step certificate create other.aether.localhost /nas/req.csr /nas/req.key --csr \
+    --san other.aether.localhost --san backup.aether.localhost --kty EC --curve P-256 \
+    --no-password --insecure >/dev/null 2>&1'
+sealed_nas="$AETHERSPARK_SECRETS_STORE/step-ca-nas-backup.age"
+check "configure sealed nas-backup's password into the store, beside the root key" test -s "$sealed_nas"
+refuse "its password is not in the in-memory folder (no unseal opens it)" \
+    test -e "$AETHERSPARK_SECRETS_DIR/step-ca-nas-backup"
+sealed_sum="$(sha256sum "$sealed_nas")"
+nas_signed() {
+    ca sign-request nas-backup "$nas/req.csr" >"$nas/out.txt" 2>&1 || { cat "$nas/out.txt"; return 1; }
+    local key
+    key=$(openssl req -in "$nas/req.csr" -noout -pubkey | openssl pkey -pubin -outform DER | sha256sum | cut -c1-64)
+    grep -q "public key's SHA-256 $key" "$nas/out.txt" || { echo "no key hash $key"; cat "$nas/out.txt"; return 1; }
+    grep -q "root fingerprint $(on_pki 'step certificate fingerprint /ca-certs/root_ca.crt')" "$nas/out.txt" \
+        || { echo "not the root's fingerprint"; cat "$nas/out.txt"; return 1; }
+}
+check "sign-request signs the request and prints its key hash and the root's fingerprint" nas_signed
+nas_cert_is() { # openssl's -ext name, then the expected value (spaces removed)
+    [ "$(openssl x509 -in "$nas/req.crt" -noout -ext "$1" 2>/dev/null | tail -1 | tr -d ' ')" = "$2" ]
+}
+check "the certificate names backup.aether.localhost only (the request asked for another too)" \
+    nas_cert_is subjectAltName DNS:backup.aether.localhost
+check "server use only" nas_cert_is extendedKeyUsage TLSWebServerAuthentication
+nas_days() {
+    local end
+    end=$(openssl x509 -in "$nas/req.crt" -noout -enddate | cut -d= -f2)
+    local days=$(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 ))
+    [ "$days" -ge 89 ] && [ "$days" -le 90 ] || { echo "$days days"; return 1; }
+}
+check "90 days" nas_days
+nas_chain() {
+    [ "$(grep -c 'BEGIN CERTIFICATE' "$nas/req.crt")" = 2 ] || { echo "not the certificate and the intermediate"; return 1; }
+    cmp -s "$nas/req.root.crt" "$work/root.crt" || { echo "the written root is not the CA's"; return 1; }
+    openssl verify -CAfile "$nas/req.root.crt" -untrusted "$nas/req.crt" "$nas/req.crt"
+}
+check "the file holds the certificate and the intermediate, and verifies against the CA's root" nas_chain
+refuse "the same request again is refused (its files exist; nothing overwritten)" \
+    ca sign-request nas-backup "$nas/req.csr"
+nas_refused() { ! ca sign-request nas-backup "$nas/$1.csr" >/dev/null 2>&1 && [ ! -e "$nas/$1.crt" ]; }
+check "an RSA-1024 request is refused, nothing written" nas_refused rsa-1024
+check "a P-384 request is refused, nothing written" nas_refused ec-p384
+refuse "the certificate cannot be renewed through the CA" on_nas "${COMPOSE_PROJECT_NAME}_pki" \
+    'step ca renew /nas/req.crt /nas/req.key --ca-url "https://step-ca.svc.aether.localhost:9000" \
+        --root /ca/certs/root_ca.crt --force'
+check "signing left the sealed password as it was" test "$(sha256sum "$sealed_nas")" = "$sealed_sum"
+
+echo "--- Traefik's provisioner: one label under the suffix, never the NAS's name (its template)"
+# step-ca does not apply a provisioner's own policy from ca.json (2026-12-19), so these limits are
+# in the ACME provisioner's template. Checked on a copy of the stack's ca.json in a throw-away
+# step-ca, offline, with HTTP challenges added to the copy: the step client cannot answer the
+# TLS-ALPN ones Traefik answers. The copy's database is in memory; the stack's CA is untouched.
+acme_copy() {
+    docker run --rm --network none --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+        -v "${COMPOSE_PROJECT_NAME}_step-ca:/ca:ro" --entrypoint cat "$(step_image)" /ca/config/ca.json \
+        | python3 -I -c 'import json, sys
+c = json.load(sys.stdin)
+for p in c["authority"]["provisioners"]:
+    if p["type"] == "ACME":
+        p["challenges"] = p["challenges"] + ["http-01"]
+c["db"]["dataSource"] = "/work/db"
+json.dump(c, sys.stdout)' >"$work/acme-ca.json" && chmod 0644 "$work/acme-ca.json"
+}
+acme_try() { # names: one line "NAME issued" or "NAME refused" each, then the template's refusals
+    local hosts=() n
+    for n in step-ca.svc.aether.localhost "$@"; do hosts+=(--add-host "$n:127.0.0.1"); done
+    docker run --rm --network none --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+        --sysctl net.ipv4.ip_unprivileged_port_start=80 "${hosts[@]}" \
+        --tmpfs "/work:mode=0700,uid=$AETHERSPARK_UID,gid=$AETHERSPARK_GID" -e STEPPATH=/work/.step -e HOME=/work \
+        -v "${COMPOSE_PROJECT_NAME}_step-ca:/ca:ro" -v "$work/acme-ca.json:/acme/ca.json:ro" \
+        -v "$AETHERSPARK_SECRETS_DIR/step-ca-password:/s/pw:ro" --entrypoint sh "$(step_image)" -c '
+        step-ca /acme/ca.json --password-file /s/pw >/work/ca.log 2>&1 &
+        for _ in $(seq 1 30); do grep -q "Serving HTTPS" /work/ca.log && break; sleep 1; done
+        for n in "$@"; do
+            if timeout 60 step ca certificate "$n" "/work/$n.crt" "/work/$n.key" --provisioner traefik \
+                --ca-url https://step-ca.svc.aether.localhost:9000 --root /ca/certs/root_ca.crt \
+                --standalone >/dev/null 2>&1; then echo "$n issued"; else echo "$n refused"; fi
+        done
+        echo "template refusals: $(grep -c "the traefik provisioner does not issue" /work/ca.log)"' sh "$@"
+}
+acme_has() { grep -qx "$1" <<<"$acme_out" || { printf '%s\n' "$acme_out"; return 1; }; }
+if acme_copy; then
+    acme_out="$(acme_try whoami.aether.localhost backup.aether.localhost x.svc.aether.localhost 2>&1)"
+    check "it issues a name one label under the suffix (whoami)" acme_has 'whoami.aether.localhost issued'
+    check "it refuses the NAS's name, so only nas-backup issues it" acme_has 'backup.aether.localhost refused'
+    check "it refuses two labels under the suffix (x.svc)" acme_has 'x.svc.aether.localhost refused'
+    check "both refusals are the template's own" acme_has 'template refusals: 2'
+else
+    fail "a copy of the stack's ca.json for the ACME check"
+fi
+
 echo "--- postgres-auth: TLS only, Keycloak's role only (C3, C3b), no secret in its metadata (C5)"
 on_pki "$foreign_root && cat f.crt" >"$work/pg/foreign.crt" 2>/dev/null && chmod 0644 "$work/pg/foreign.crt"
 # Without a foreign root the "foreign root" refusal below would pass on nothing
@@ -2475,6 +2574,9 @@ check "B6: ... every sealed secret of the manifest is there" python3 -I -c 'impo
 m = secret_store.load_manifest(); s = secret_store.store_dir()
 missing = [x.name for x in m if not x.derived and not (s / f"{x.name}.age").is_file()]
 print(missing) if missing else None; sys.exit(1 if missing else 0)' "$repo/deploy/secret-store"
+# Outside the manifest, like the root key: back with the store, the same file as before, so the
+# restored ca.json's nas-backup key and its password still belong together
+check "B6: ... and nas-backup's sealed password, as before" test "$(sha256sum "$sealed_nas")" = "$sealed_sum"
 check "B6: ... and the local feed with its package" grep -qxF 'a stand-in package' "$AETHERSPARK_PACKAGE_FEED/$feed_pkg"
 restore_all() { bk restore --expect-root "$fp_before"; }
 rm -f "$AETHERSPARK_BACKUP_MARKER"
@@ -2482,6 +2584,9 @@ check "B6: just backup restore brings back the CA and Keycloak's database (root 
 check "B6: ... and counts as today's snapshot, so the just up after it adds none" [ "$(cat "$AETHERSPARK_BACKUP_MARKER" 2>/dev/null)" = "$(date -u +%F)" ]
 check "B6: just up after the restore reaches healthy" up
 check "B6: the root CA is the same" [ "$(root_fp)" = "$fp_before" ]
+on_nas none 'step certificate create backup.aether.localhost /nas/again.csr /nas/again.key --csr \
+    --kty EC --curve P-256 --no-password --insecure >/dev/null 2>&1'
+check "B6: nas-backup signs a new request after the restore" ca sign-request nas-backup "$nas/again.csr"
 check "B6: a user made before the backup signs in (password and app code)" oidc "$work/user" stack-test-user
 check "B6: keycloak apply reports the realm as the repository says" python3 -I "$repo/deploy/keycloak/admin.py" apply
 dc stop >/dev/null 2>&1
