@@ -84,6 +84,13 @@ dotnet run --project src/dotnet/AetherSpark.AppHost
 - **Kept apart from the host:** the container's Python environment (`/home/app/.venv`) and .NET build output (`/home/app/artifacts`) live outside the workspace, so the host's `.venv` and `bin/obj` are never touched.
 - **Not yet in the container:** Docker access (needed when the AppHost starts containers, P3a) and the GPU (added with the first GPU job, P4a).
 
+## Package pins (`just pin-check`)
+Some images install packages at an exact version (ADR-0005), for example `apk add "krb5-libs=${KRB5_VERSION}"` or `apt-get install "login=${SHADOW_VERSION}"`. Alpine and Ubuntu keep only the newest build of a package, so a pin breaks the build as soon as a newer build replaces it. And one architecture's mirror can be days behind the other's: in #223, busybox 1.37.0-r35 was on Alpine's x86_64 mirror only, so only CI's arm64 builds failed. A local build or scan shows only this machine's architecture.
+- **Before pushing a new or changed pin:** run `just pin-check`. It reads the pins of every tracked Dockerfile and looks each one up in the indexes that apk and apt use, for amd64 and arm64: Alpine's main and community, and Ubuntu's release, `-updates` and `-security` pockets (main, then universe). It prints one line per pin, with `MISSING` and the architecture where a pin is not offered. Exit 0 means none is missing, 1 means at least one is, and 2 means a file or an index could not be read. `just pin-check path/to/Dockerfile` checks only that file.
+- **A base whose tag names no release** (ClickHouse's `26.8.51.4-alpine`): its release is listed in `UNTAGGED_BASES` in `tools/pin_check.py`. Check it again when that base changes.
+- **Not in `just ci`:** the check needs the network. Its offline tests (`tests/python/test_pin_check.py`) do run in `just ci`.
+- **A pin missing on one architecture:** keep the version both architectures have until the lagging mirror catches up. An exception for the finding in the meantime is the owner's choice (#223).
+
 ## Done when
 - [ ] Tool checks above pass
 - [ ] `git config core.hooksPath` prints `.githooks`
