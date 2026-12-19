@@ -333,6 +333,27 @@
     quiet: true
   when: spark_host_apply_rules | bool
 
+# --- No swap (cutover.md, decision 13) -----------------------------------------------------------
+# While the role's own change is still pending in check mode (swap.yml, before the run at the
+# console that switches swap off), check mode shows that change instead; afterwards the assertion
+# runs on every run and every check
+- name: Read the active swap for the assertion
+  ansible.builtin.slurp:
+    src: "{{ spark_host_swaps_file }}"
+  register: spark_host_assert_swap
+  when: not (spark_host_swap_pending | default(false) | bool)
+
+- name: Assert no swap is active
+  ansible.builtin.assert:
+    that: spark_host_assert_swap_lines | length == 0
+    fail_msg: >-
+      swap is active ({{ spark_host_assert_swap_lines | map('split') | map('first') | join(', ') }}):
+      the backup job's staging folder could reach a disk (cutover.md, decision 13)
+    quiet: true
+  vars:
+    spark_host_assert_swap_lines: "{{ (spark_host_assert_swap.content | b64decode).splitlines()[1:] }}"
+  when: not (spark_host_swap_pending | default(false) | bool)
+
 # --- The stack (cutover.md): its account stays a system account, its folders keep their owners --
 - name: Read the stack's account, its groups and its password state
   ansible.builtin.command: >-
@@ -391,3 +412,23 @@
     fail_msg: "aetherspark-stack.service is {{ spark_host_assert_stack_unit.stdout }}, not enabled"
     quiet: true
   when: spark_host_stack | bool
+
+# Not while the timer itself is still pending in check mode (before the run that installs it)
+- name: Read whether the nightly backup runs on its timer
+  ansible.builtin.command: systemctl is-enabled aetherspark-backup.timer  # noqa: command-instead-of-module
+  register: spark_host_assert_backup_timer
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when:
+    - spark_host_stack | bool
+    - not (ansible_check_mode and spark_host_backup_timer is defined and spark_host_backup_timer is changed)
+
+- name: Assert the nightly backup runs on its timer
+  ansible.builtin.assert:
+    that: spark_host_assert_backup_timer.stdout == 'enabled'
+    fail_msg: "aetherspark-backup.timer is {{ spark_host_assert_backup_timer.stdout }}, not enabled"
+    quiet: true
+  when:
+    - spark_host_stack | bool
+    - not (ansible_check_mode and spark_host_backup_timer is defined and spark_host_backup_timer is changed)

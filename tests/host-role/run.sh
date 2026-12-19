@@ -36,6 +36,10 @@ docker cp deploy/host "$name:/repo/deploy/host" >/dev/null || exit 1
 docker cp src/python "$name:/repo/src/python" >/dev/null || exit 1
 docker cp tests/host-role/host.yml "$name:/root/host.yml" >/dev/null || exit 1
 inside 'chown -R root:root /repo /root/host.yml && chmod -R go-w /repo && chmod 0600 /root/host.yml'
+# Swap as DGX OS has it (2026-12-19): a line in fstab and the file. The role reads the stand-in for
+# /proc/swaps (host.yml), here with only its header line: no swap active
+inside 'printf "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n" >/root/swaps
+    echo "/swap.img none swap sw 0 0" >>/etc/fstab && touch /swap.img'
 
 # ansible-lint (pinned in uv.lock) on the playbook and the role; it prints its findings
 lint=$(inside 'cd /repo/deploy/ansible && uv run --frozen --only-group host ansible-lint --offline spark.yml 2>&1')
@@ -66,8 +70,24 @@ env_ok=$(inside 'f=/etc/aetherspark/stack.env; u=$(id -u aetherspark); g=$(id -g
         && grep -qx AETHERSPARK_PLACE=home.arpa $f && grep -qx AETHERSPARK_ADMIN_SOURCE=192.0.2.50/32 $f \
         && grep -qx AETHERSPARK_PUBLISH_ADDRESS=192.0.2.10 $f \
         && grep -qx AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub $f \
-        && grep -qx AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last $f && echo yes || echo no')
+        && grep -qx AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last $f \
+        && grep -qx AETHERSPARK_BACKUP_TARGET_ADDRESS=192.0.2.30 $f && echo yes || echo no')
 check S "the stack's settings hold the account's ids, the place, host.yml's addresses and the backup marker, root-only" yes "$env_ok"
+# The nightly backup (cutover.md, decision 5): after the boot service and only with it, at 02:00
+# with catch-up, enabled
+# shellcheck disable=SC2016 # expands inside the container
+timer_ok=$(inside 'u=aetherspark-backup
+    [ "$(systemctl show -P Requisite $u.service)" = aetherspark-stack.service ] \
+        && systemctl show -P After $u.service | tr " " "\n" | grep -qx aetherspark-stack.service \
+        && systemctl show -P ExecStart $u.service | grep -q "deploy/backup/backup.sh run " \
+        && systemctl show -P EnvironmentFiles $u.service | grep -q "^/etc/aetherspark/stack.env " \
+        && grep -qx "OnCalendar=\*-\*-\* 02:00:00" /etc/systemd/system/$u.timer \
+        && [ "$(systemctl show -P Persistent $u.timer)" = yes ] \
+        && [ "$(systemctl is-enabled $u.timer)" = enabled ] && [ "$(systemctl is-active $u.timer)" = active ] \
+        && echo yes || echo no')
+check S "the nightly backup runs at 02:00 with catch-up, only after and with the stack's boot service" yes "$timer_ok"
+swap_ok=$(inside 'grep -qE "^[^#]+[[:space:]]swap[[:space:]]" /etc/fstab || [ -e /swap.img ] && echo no || echo yes')
+check S "no swap line in fstab and no swap file" yes "$swap_ok"
 # shellcheck disable=SC2016 # expands inside the container
 pub_ok=$(inside '[ "$(cat /etc/aetherspark/age/recovery.pub)" = "age1$(printf "q%.0s" $(seq 58))" ] \
     && [ "$(stat -c "%U %a" /etc/aetherspark/age/recovery.pub)" = "root 644" ] && echo yes || echo no')
@@ -91,6 +111,8 @@ breaks=(
     "the raw folder given to root|chown root:root /srv/raw|chown aetherspark:aetherspark /srv/raw|/srv/raw is missing or not aetherspark 0750"
     "the in-memory folder readable by all|chmod 0755 /run/aetherspark/secrets|chmod 0700 /run/aetherspark/secrets|/run/aetherspark/secrets is missing or not aetherspark 0700"
     "the stack not started at boot|systemctl disable -q aetherspark-stack.service|systemctl enable -q aetherspark-stack.service|aetherspark-stack.service is disabled"
+    "the nightly backup off its timer|systemctl disable -q aetherspark-backup.timer|systemctl enable -q aetherspark-backup.timer|aetherspark-backup.timer is disabled"
+    "swap switched on|printf '/swap.img file 16777212 88 -2\n' >>/root/swaps|sed -i '\$d' /root/swaps|swap is active (/swap.img)"
     "node-exporter on every address|sed -i 's/127.0.0.1:9100/:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|sed -i 's/=:9100/=127.0.0.1:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|listens beyond loopback"
 )
 for b in "${breaks[@]}"; do
@@ -104,6 +126,14 @@ for b in "${breaks[@]}"; do
 done
 sleep 1
 check A "all breaks undone: the assertions pass" "rc=0 changed=0 failed=0" "$(role --check --tags assert | counts)"
+
+# Swap that comes back after the role's run: a full check-mode run fails on it too (the assertion
+# waits only while the role's own swap change is pending, never for swap that is simply on)
+inside "printf '/swap.img file 16777212 88 -2\n' >>/root/swaps"
+out=$(role --check --diff)
+if [ "${out%% *}" != rc=0 ] && grep -F -- "swap is active (/swap.img)" /tmp/aetherspark-role.log >/dev/null; then r=found; else r=missed; fi
+check D "check mode finds swap that came back after the role's run" found "$r"
+inside "sed -i '\$d' /root/swaps"
 
 # A file the role writes, changed: check mode reports it (no assertion needed)
 inside 'echo "DNSStubListener=no" >>/etc/systemd/resolved.conf.d/90-aetherspark.conf'

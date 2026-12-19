@@ -86,6 +86,9 @@
       AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies
       AETHERSPARK_BACKUP_HOST=aetherspark-spark
       AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last
+      {% if spark_host_nas_addr | length > 0 %}
+      AETHERSPARK_BACKUP_TARGET_ADDRESS={{ spark_host_nas_addr }}
+      {% endif %}
     owner: root
     group: root
     mode: "0600"
@@ -129,3 +132,59 @@
     name: aetherspark-stack.service
     enabled: true
     daemon_reload: "{{ spark_host_stack_unit is changed }}"
+
+# The nightly snapshot (cutover.md, decision 5): one run of the backup job, only once the boot
+# service has brought the stack up (Requisite: never on its own, never racing up.sh), with the
+# Spark's settings. The job and up.sh share one lock, so a run by hand or a restore never overlaps.
+- name: The nightly backup's service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-backup.service
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, decision 5): one snapshot
+      [Unit]
+      Description=AetherSpark backup (one snapshot to the NAS)
+      Documentation=https://github.com/mpcs2013/aether-spark/blob/main/docs/architecture/backup-job.md
+      Requisite=aetherspark-stack.service
+      After=aetherspark-stack.service
+
+      [Service]
+      Type=oneshot
+      EnvironmentFile=/etc/aetherspark/stack.env
+      WorkingDirectory={{ spark_host_checkout }}
+      ExecStart=/usr/bin/bash {{ spark_host_checkout }}/deploy/backup/backup.sh run
+      TimeoutStartSec=2h
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_backup_unit
+
+# 02:00 local time, and after a missed night as soon as the Spark is up again (Persistent)
+- name: The nightly backup's timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-backup.timer
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, decision 5): every night at 02:00
+      [Unit]
+      Description=AetherSpark backup every night at 02:00
+
+      [Timer]
+      OnCalendar=*-*-* 02:00:00
+      Persistent=true
+      Unit=aetherspark-backup.service
+
+      [Install]
+      WantedBy=timers.target
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_backup_timer
+
+# In check mode before the run that writes the timer, systemd does not know it yet; the two files
+# above already show the pending change
+- name: The nightly backup runs on its timer
+  ansible.builtin.systemd_service:
+    name: aetherspark-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ spark_host_backup_unit is changed or spark_host_backup_timer is changed }}"
+  when: not (ansible_check_mode and spark_host_backup_timer is changed)

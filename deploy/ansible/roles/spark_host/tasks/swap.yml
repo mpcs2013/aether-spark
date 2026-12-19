@@ -1,0 +1,40 @@
+---
+# No swap on the Spark (cutover.md, decision 13; the owner's decision of 2026-12-19). DGX OS comes
+# with a 16 GB swap file, /swap.img, of which 88 KB was in use (2026-12-19). With swap, pages of the
+# opened secrets folder and of the backup job's staging folder (both in memory, never meant for a
+# disk) could reach the disk. Swap goes off first, then its line in fstab and its file. Check mode
+# skips the swapoff (a command) and shows the other two as changes; while they are pending, the
+# assertion waits for them (assert.yml). Afterwards swap that comes back fails the assertion.
+- name: Read the active swap
+  ansible.builtin.slurp:
+    src: "{{ spark_host_swaps_file }}"
+  register: spark_host_swap_active
+
+- name: Swap is off
+  ansible.builtin.command: swapoff -a
+  changed_when: true
+  when:
+    - spark_host_manage_swap | bool
+    - (spark_host_swap_active.content | b64decode).splitlines() | length > 1
+
+- name: No swap is switched on at boot
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    regexp: '^\s*[^#\s]+\s+\S+\s+swap\s'
+    state: absent
+  register: spark_host_swap_fstab
+  notify: Reload systemd
+
+- name: The swap files are gone
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop: "{{ spark_host_swap_files }}"
+  register: spark_host_swap_file
+
+# Only the role's own change still to come (check mode before the run at the console): not swap
+# that is simply on, which is the drift the assertion exists for
+- name: Note whether the role's swap change is still pending
+  ansible.builtin.set_fact:
+    spark_host_swap_pending: >-
+      {{ ansible_check_mode and (spark_host_swap_fstab is changed or spark_host_swap_file is changed) }}
