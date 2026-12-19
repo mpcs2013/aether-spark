@@ -24,13 +24,14 @@ RUN set -eu; \
 FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
 # The same fix as postgres-auth/Dockerfile (OpenSSL 3.5.10-r0 since 2026-12-01); drop it together
 # with that file's once the base image carries 3.5.10-r0 or newer
-ARG OPENSSL_VERSION=3.5.10-r0
+ARG OPENSSL_FLOOR=3.5.10-r0
 # libxml2 fixed for CVE-2026-86144 (High), as in postgres-auth/Dockerfile (the owner's choice of
 # 2026-11-21; 2.13.9-r5 since 2026-11-26, as there); drop it together with that file's
-ARG LIBXML2_VERSION=2.13.9-r5
-# krb5-libs at least 1.22.4-r0, a floor as in postgres-auth/Dockerfile (2026-12-19); change or
-# drop it together with that file's
+ARG LIBXML2_FLOOR=2.13.9-r5
+# krb5-libs at least 1.22.4-r0, as in postgres-auth/Dockerfile (2026-12-19); change or drop it
+# together with that file's
 ARG KRB5_FLOOR=1.22.4-r0
-RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" "libxml2=${LIBXML2_VERSION}" \
+# Floors, not exact versions (ADR-0005 amendment 5), as there
+RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" "libxml2>=${LIBXML2_FLOOR}" \
     "krb5-libs>=${KRB5_FLOOR}"
 COPY --from=build /out/usr/local/ /usr/local/

@@ -26,9 +26,9 @@ RUN set -eu; \
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib for CVE-2026-4738 and OpenSSL 3.5.10-r0 for nine CVEs of the base's (issue #31), as in the
-# stack's images; drop once the base carries them
-ARG ZLIB_VERSION=1.4-r0
-ARG OPENSSL_VERSION=3.5.10-r0
-RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}"
+# stack's images, as floors (ADR-0005 amendment 5); drop once the base carries them
+ARG ZLIB_FLOOR=1.4-r0
+ARG OPENSSL_FLOOR=3.5.10-r0
+RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}"
 COPY --from=build /out/rest-server /out/bcrypt-login /usr/bin/
 ENTRYPOINT ["/usr/bin/rest-server"]
