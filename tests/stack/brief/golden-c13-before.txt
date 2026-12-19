@@ -1,0 +1,7 @@
+revenue FY ending 2024-12-28 (from 2023-12-31) 2,708,000,000 USD RevenueFromContractWithCustomerExcludingAssessedTax 10-K 0001628280-25-007817, accepted 2025-02-25 22:03:34 UTC
+revenue FY ending 2023-12-30 [not reported]
+operating income FY ending 2024-12-28 (from 2023-12-31) 109,000,000 USD OperatingIncomeLoss 10-K 0001628280-25-007817, accepted 2025-02-25 22:03:34 UTC
+operating income FY ending 2023-12-30 (from 2023-01-01) 92,000,000 USD OperatingIncomeLoss 10-K 0001628280-25-007817, accepted 2025-02-25 22:03:34 UTC
+cash at 2024-12-28 40,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-K 0001628280-25-007817, accepted 2025-02-25 22:03:34 UTC
+long-term debt at 2024-12-28 [not reported]
+flags: none

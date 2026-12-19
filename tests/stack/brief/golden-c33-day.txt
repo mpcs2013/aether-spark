@@ -1,0 +1,7 @@
+revenue FY ending 2025-12-31 (from 2025-01-01) 77,084,000,000 USD Revenues 10-K 0001099219-26-000013, accepted 2026-02-19 21:34:30 UTC
+operating income FY ending 2025-12-31 [not reported]
+cash at 2026-09-30 19,786,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-Q 0001099219-26-000062, accepted 2026-11-06 02:14:37 UTC
+cash at 2025-12-31 22,032,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-K 0001099219-26-000013, accepted 2026-02-19 21:34:30 UTC
+long-term debt at 2026-09-30 [not reported]
+long-term debt at 2025-12-31 [not reported]
+flags: none

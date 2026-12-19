@@ -5,7 +5,7 @@
 # and 141 High fixed findings (scan of 2026-11-11). bcrypt-login (bcrypt-login.go, built in the same
 # module) makes the test's login line, so the image needs no apache2-utils: an exact pin of an Alpine
 # package breaks as soon as Alpine replaces it (2026-11-12). Builds for amd64 and arm64.
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS build
 ARG REST_SERVER_VERSION=0.14.0
 ARG REST_SERVER_SHA256=8b3f91d561819ba9bce454505958fcca6d61ecd12e10086954ebfc92ba163ba4
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local

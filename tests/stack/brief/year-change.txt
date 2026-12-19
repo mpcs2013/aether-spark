@@ -1,0 +1,9 @@
+revenue FY ending 2024-12-31 (from 2024-01-01) 310,000,000 USD Revenues 10-K 0007654374-25-000001, accepted 2025-02-27 21:00:00 UTC
+revenue FY ending 2023-06-30 (from 2022-07-01) 280,000,000 USD Revenues 10-K 0007654374-24-000001, accepted 2024-08-29 20:00:00 UTC
+operating income FY ending 2024-12-31 [not reported]
+operating income FY ending 2023-06-30 [not reported]
+cash at 2024-12-31 [not reported]
+long-term debt at 2024-12-31 [not reported]
+flags:
+revenue FY ending 2023-06-30 (from 2022-07-01): repeated-period 0007654374-24-000001 (2 filings state 2024 FY)
+revenue FY ending 2024-12-31 (from 2024-01-01): repeated-period 0007654374-25-000001 (2 filings state 2024 FY)

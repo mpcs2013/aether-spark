@@ -1,0 +1,5 @@
+revenue FY ending 2024-12-31 (from 2024-01-01) 100,000,000 USD Revenues 10-K 0007654375-25-000001, accepted 2025-03-03 21:00:00 UTC
+operating income FY ending 2024-12-31 [not reported]
+cash at 2024-12-31 [not reported]
+long-term debt at 2024-12-31 400,000,000 USD LongTermDebt 10-K 0007654375-25-000001, accepted 2025-03-03 21:00:00 UTC
+flags: none
