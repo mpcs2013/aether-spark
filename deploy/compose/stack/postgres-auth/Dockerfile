@@ -16,9 +16,11 @@ ARG OPENSSL_VERSION=3.5.10-r0
 # Alpine keeps only the newest build, and r4 and r5 added only security fixes, so r3 could no
 # longer be installed. Drop this once the base carries 2.13.9-r5 or newer
 ARG LIBXML2_VERSION=2.13.9-r5
-# krb5-libs 1.22.4-r0, as the pipeline image pins it (the base ships 1.22.3-r0 with High findings
-# that 1.22.4-r0 fixes; the owner's cooldown exception of 2026-12-15, extended here 2026-12-18).
-# Drop it once the base carries it
-ARG KRB5_VERSION=1.22.4-r0
+# krb5-libs at least 1.22.4-r0, as in the pipeline image (the base ships 1.22.3-r0 with High
+# findings that 1.22.4-r0 fixes). A floor, not an exact pin, since 2026-12-19 (the owner's choice
+# that day): Alpine's x86_64 mirror replaced 1.22.4-r0 with 1.22.5-r0 while aarch64 still has only
+# 1.22.4-r0, so no exact version builds on both (`just pin-check`). Back to an exact pin once both
+# carry the same; drop it once the base carries a fixed one
+ARG KRB5_FLOOR=1.22.4-r0
 RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" "libxml2=${LIBXML2_VERSION}" \
-    "krb5-libs=${KRB5_VERSION}"
+    "krb5-libs>=${KRB5_FLOOR}"

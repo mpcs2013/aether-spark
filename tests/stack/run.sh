@@ -168,6 +168,7 @@ cleanup() {
     docker rm -f "$COMPOSE_PROJECT_NAME-foreign" >/dev/null 2>&1
     dc --profile '*' down -v >/dev/null 2>&1
     python3 -I "$repo/deploy/secret-store/secret_store.py" clear >/dev/null
+    rm -f "$(dirname "$AETHERSPARK_SECRETS_DIR")/stack.lock"
     rmdir "$(dirname "$AETHERSPARK_SECRETS_DIR")" 2>/dev/null
     rm -rf "$work"
 }
@@ -2454,6 +2455,113 @@ if [ -n "$layer3" ]; then
 else
     printf 'SKIP  B7: the backup network reaches only the target with the host rules (CI and the Spark)\n'
 fi
+
+echo "--- B8: over TLS by name, the Spark's way (cutover.md, decision 6)"
+# The stand-in serves a certificate for backup.aether.localhost that the stack's CA signed with
+# nas-backup, as the NAS will; the job reaches it by that name through its hosts entry, pinned to
+# the stand-in's address, and trusts only the CA's root. The repository is the same as above.
+tls_dir="$standin_dir/tls"
+mkdir -p "$tls_dir"
+on_nas none 'step certificate create backup.aether.localhost /nas/standin.csr /nas/standin.key --csr \
+    --kty EC --curve P-256 --no-password --insecure >/dev/null 2>&1'
+on_nas none 'cd /nas && step certificate create Foreign foreign-root.crt foreign-root.key --profile root-ca \
+    --no-password --insecure >/dev/null 2>&1 && step certificate create backup.aether.localhost foreign.crt foreign.key \
+    --profile leaf --ca foreign-root.crt --ca-key foreign-root.key --no-password --insecure >/dev/null 2>&1'
+if [ -n "${AETHERSPARK_BACKUP_STANDIN:-}" ]; then tls_port="${AETHERSPARK_BACKUP_STANDIN##*:}"; else tls_port=8000; fi
+standin_tls() { # certificate, key: the stand-in stopped, then started with TLS; prints its address
+    standin stop
+    cp "$1" "$tls_dir/tls.crt" && cp "$2" "$tls_dir/tls.key" && chmod 0644 "$tls_dir/tls.crt" && chmod 0600 "$tls_dir/tls.key"
+    if [ -n "${AETHERSPARK_STANDIN_CTL:-}" ]; then
+        "$AETHERSPARK_STANDIN_CTL" start-tls "$tls_dir/tls.crt" "$tls_dir/tls.key" >/dev/null || return 1
+        printf '%s\n' "${AETHERSPARK_BACKUP_STANDIN%:*}"
+    else
+        dc --profile standin-tls up -d --force-recreate backup-standin-tls >/dev/null 2>&1 || return 1
+        docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(dc ps -q backup-standin-tls)"
+    fi
+}
+standin_plain() {
+    if [ -z "${AETHERSPARK_STANDIN_CTL:-}" ]; then dc --profile standin-tls rm -sf backup-standin-tls >/dev/null 2>&1; else standin stop; fi
+    standin start
+}
+# Each TLS run within five minutes: restic retries an unreachable target for many minutes, and a
+# failure here must never hold the job until CI's limit (the first run of B8, 2026-12-19)
+bk_tls() { AETHERSPARK_BACKUP_TLS=1 timeout 300 bash "$repo/deploy/backup/backup.sh" "$@" "${overlay[@]}"; }
+# The target's address is set here, in the test's own shell: `check` runs its function in a
+# subshell, so an export there is lost when the check ends (the first run of B8 resolved the name
+# to the documentation address for that reason)
+ca sign-request nas-backup "$nas/standin.csr" >/dev/null 2>&1
+tls_address="$(standin_tls "$nas/standin.crt" "$nas/standin.key")" || tls_address=""
+export AETHERSPARK_BACKUP_TARGET_ADDRESS="$tls_address"
+tls_setup() {
+    [ -s "$nas/standin.crt" ] || { echo "nas-backup signed no certificate for the stand-in"; return 1; }
+    [ -n "$tls_address" ] || { echo "the stand-in did not start with TLS"; return 1; }
+    # The name instead of the address, as the owner enters it on the Spark; the TLS repository
+    # file is built from it
+    enter backup-address "backup.aether.localhost:$tls_port" \
+        && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null \
+        && grep -q '^rest:https://' "$AETHERSPARK_SECRETS_DIR/backup-repository-tls"
+}
+check "B8: the stand-in serves a certificate from nas-backup; the name is entered instead of the address" tls_setup
+rm -f "$AETHERSPARK_BACKUP_MARKER"
+bk_out="$(bk_tls run 2>&1)" && bk_rc=0 || bk_rc=$?
+check "B8: a snapshot over TLS by name, trusting only the stack CA's root" [ "$bk_rc" -eq 0 ]
+[ "$bk_rc" -eq 0 ] || printf '%s\n' "$bk_out" | tail -15 | sed 's/^/      /'
+tls_snapshots() { bk_tls snapshots 2>/dev/null | grep -c aetherspark-desktop; }
+check "B8: ... the repository now holds the earlier snapshots and this one" [ "$(tls_snapshots)" -gt "$n_before" ]
+foreign_refused() {
+    standin_tls "$nas/foreign.crt" "$nas/foreign.key" >/dev/null || return 1
+    rm -f "$AETHERSPARK_BACKUP_MARKER"
+    local out
+    out="$(bk_tls run 2>&1)" && { echo "the run trusted a foreign root"; return 1; }
+    # The run says only that the repository does not open; restic's own reason is the certificate
+    out="$(bk_tls snapshots 2>&1)" && { echo "snapshots trusted a foreign root"; return 1; }
+    grep -qi 'certificate signed by unknown authority' <<<"$out" || { printf '%s\n' "$out" | tail -5; return 1; }
+}
+check "B8: a certificate from another root fails the run" foreign_refused
+other_name_refused() { # a repository that names another host under the suffix: refused before restic
+    standin_tls "$nas/standin.crt" "$nas/standin.key" >/dev/null || return 1
+    enter backup-address "other.aether.localhost:$tls_port" \
+        && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null || return 1
+    rm -f "$AETHERSPARK_BACKUP_MARKER"
+    local out
+    out="$(bk_tls run 2>&1)" && { echo "the run used another name"; return 1; }
+    grep -q 'the TLS repository does not name backup.aether.localhost' <<<"$out" || { printf '%s\n' "$out" | tail -3; return 1; }
+}
+check "B8: a repository naming another host is refused" other_name_refused
+no_address_refused() { # without the target's address the name points at a documentation address
+    enter backup-address "backup.aether.localhost:$tls_port" \
+        && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null || return 1
+    local out saved=$AETHERSPARK_BACKUP_TARGET_ADDRESS
+    unset AETHERSPARK_BACKUP_TARGET_ADDRESS
+    out="$(bk_tls run 2>&1)" && { export AETHERSPARK_BACKUP_TARGET_ADDRESS=$saved; echo "the run reached a target"; return 1; }
+    export AETHERSPARK_BACKUP_TARGET_ADDRESS=$saved
+    grep -q 'the backup target does not answer' <<<"$out" || { printf '%s\n' "$out" | tail -3; return 1; }
+}
+check "B8: without the target's address the run fails closed" no_address_refused
+tls_back() {
+    standin_plain && unset AETHERSPARK_BACKUP_TARGET_ADDRESS \
+        && enter backup-address "$standin_address" \
+        && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null
+}
+check "B8: the stand-in and the address back as before (plain, for the restore drill below)" tls_back
+unset AETHERSPARK_BACKUP_TARGET_ADDRESS
+rm -rf "$(dirname "$AETHERSPARK_SECRETS_DIR")/backup"  # a timed-out run's staging folder, if any
+
+echo "--- B9: one at a time (cutover.md, decision 5)"
+lock_refuses() { # another run, a restore or a start holds the shared lock: a run is refused at once
+    local lock holder out rc
+    lock="$(dirname "$AETHERSPARK_SECRETS_DIR")/stack.lock"
+    flock "$lock" sleep 30 &
+    holder=$!
+    sleep 1
+    out="$(timeout 20 bash "$repo/deploy/backup/backup.sh" run "${overlay[@]}" 2>&1)" && rc=0 || rc=$?
+    kill "$holder" 2>/dev/null
+    wait "$holder" 2>/dev/null
+    [ "$rc" -ne 0 ] && [ "$rc" -ne 124 ] || { echo "rc $rc"; return 1; }
+    grep -q 'another backup, restore or start of the stack is running' <<<"$out" || { printf '%s\n' "$out" | tail -3; return 1; }
+}
+check "B9: a run while the lock is held is refused at once, not waited for" lock_refuses
+check "B9: ... and it left no staging folder" [ ! -e "$(dirname "$AETHERSPARK_SECRETS_DIR")/backup" ]
 
 echo "--- C6: the egress rules hold for the stack's own services (egress.md, Tests)"
 # Each probe runs inside a service's own network namespace (--network container:), so it has the

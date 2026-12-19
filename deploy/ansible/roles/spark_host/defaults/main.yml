@@ -22,6 +22,13 @@ spark_host_lan_connection: ""
 # --- What the role manages; the container test switches off what a container cannot have ---------
 spark_host_manage_network: true
 spark_host_docker: true
+# No swap (cutover.md, decision 13; the owner's decision of 2026-12-19): the backup job's staging
+# folder holds Keycloak's dump for the seconds of a run and must never reach a disk. The role
+# switches swap off and removes its file; the container test reads a stand-in for /proc/swaps and
+# never switches off the swap of the machine it runs on.
+spark_host_manage_swap: true
+spark_host_swaps_file: /proc/swaps
+spark_host_swap_files: [/swap.img]
 spark_host_apply_rules: true
 spark_host_use_ops_proxy: true
 

@@ -66,7 +66,8 @@ sudo ip -n t3home link set lo up && sudo ip -n t3home link set eth0 up
 sudo ip -n t3home route add default via 192.168.77.1
 cat >"$standin/ctl" <<EOF
 #!/usr/bin/env bash
-# start | stop the stand-in rest-server in its network namespace, as $(id -un)
+# start | start-tls CERT KEY | stop the stand-in rest-server in its network namespace, as $(id -un).
+# start-tls serves TLS with the given certificate and key, as the NAS from cutover stage 2
 case \$1 in
     start)
         sudo ip netns exec t3home sudo -u $(id -un) "$standin/rest-server" --path "$standin/data" \
@@ -74,6 +75,12 @@ case \$1 in
             >>"$standin/log" 2>&1 &
         for _ in \$(seq 1 50); do curl -s -o /dev/null -m 1 http://192.168.77.20:8002/ && exit 0; sleep 0.2; done
         echo "stand-in did not start"; tail -5 "$standin/log"; exit 1 ;;
+    start-tls)
+        sudo ip netns exec t3home sudo -u $(id -un) "$standin/rest-server" --path "$standin/data" \
+            --listen 192.168.77.20:8002 --append-only --private-repos --htpasswd-file "$standin/.htpasswd" \
+            --tls --tls-cert "\$2" --tls-key "\$3" >>"$standin/log" 2>&1 &
+        for _ in \$(seq 1 50); do curl -s -k -o /dev/null -m 1 https://192.168.77.20:8002/ && exit 0; sleep 0.2; done
+        echo "stand-in did not start with TLS"; tail -5 "$standin/log"; exit 1 ;;
     stop) sudo pkill -f "$standin/rest-server" ; sleep 0.5 ;;
 esac
 EOF

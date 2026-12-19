@@ -33,7 +33,11 @@ if_due=0
 replace=0
 snapshot=""
 expect_root=""
-extra=()
+# The Spark's overlay where up.sh adds it (images.sh), so a container the job recreates is the one
+# up.sh starts
+# shellcheck source=deploy/compose/stack/images.sh
+. "$repo/deploy/compose/stack/images.sh"
+mapfile -t extra < <(stack_overlay "$repo")
 while [ $# -gt 0 ]; do
     case $1 in
         --if-due) if_due=1 ;;
@@ -44,14 +48,48 @@ while [ $# -gt 0 ]; do
     esac
     shift
 done
-dc() { docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${extra[@]}" "$@"; }
-
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
 secrets_dir="${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/aetherspark/secrets}"
 export AETHERSPARK_SECRETS_STORE="${AETHERSPARK_SECRETS_STORE:-$HOME/.aetherspark/secrets/dev}"
 # The local folder feed of Ostium's packages (WP3.5; just ostium-feed local-sync fills it)
 export AETHERSPARK_PACKAGE_FEED="${AETHERSPARK_PACKAGE_FEED:-$HOME/.aetherspark/packages}"
 export AETHERSPARK_BACKUP_DIR="${AETHERSPARK_BACKUP_DIR:-$(dirname "$secrets_dir")/backup}"
+# One at a time (cutover.md, decision 5): up.sh and every command here that stages take this lock,
+# so the nightly timer, a snapshot by hand and a restore never overlap; one run's cleanup would
+# empty another's staging folder. A second run is refused; up.sh holds the lock while it calls run,
+# and down.sh waits a minute for it (not longer: a shutdown must not hang).
+lock_file="$(dirname "$secrets_dir")/stack.lock"
+# TLS by name to the target (cutover.md, decision 6): always on the Spark (a setting cannot switch
+# it off there: the plain file would send the login in clear), elsewhere where a test asks for it.
+# restic trusts only the stack CA's root, copied into the staging folder at every run
+tls="${AETHERSPARK_BACKUP_TLS:-0}"
+[ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ] && tls=1
+target_name="backup.aether.${AETHERSPARK_PLACE:-localhost}"
+repository_secret=backup-repository
+restic_tls=()
+if [ "$tls" = 1 ]; then
+    repository_secret=backup-repository-tls
+    restic_tls=(--cacert /backup/tls/root_ca.crt)
+fi
+export AETHERSPARK_BACKUP_REPOSITORY="$repository_secret"
+# Run as root (the Spark's timer and its owner sessions), the job's containers still run as the
+# stack's account (decision 5). They read the sealed store and the package feed, which are root's
+# there, from copies in the staging folder given to that account: the files are sealed, or packages
+# that are not secret (the owner's decision of 2026-12-19). As the stack's own user (the desktop),
+# from the folders. As root the stack's account must be named, and never root itself.
+sealed_source="$AETHERSPARK_SECRETS_STORE"
+feed_source="$AETHERSPARK_PACKAGE_FEED"
+if [ "$(id -u)" = 0 ]; then
+    case "${AETHERSPARK_UID:-}:${AETHERSPARK_GID:-}" in
+        0:* | *:0 | :* | *:) echo "backup: as root, set AETHERSPARK_UID and AETHERSPARK_GID to the stack's account (stack.env)" >&2; exit 2 ;;
+    esac
+    sealed_source="$AETHERSPARK_BACKUP_DIR/sealed"
+    feed_source="$AETHERSPARK_BACKUP_DIR/feed"
+fi
+dc() {
+    AETHERSPARK_SECRETS_STORE="$sealed_source" AETHERSPARK_PACKAGE_FEED="$feed_source" \
+        docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${extra[@]}" "$@"
+}
 host="${AETHERSPARK_BACKUP_HOST:-aetherspark-desktop}"
 tag=aetherspark-stack
 # The day of the last snapshot (--if-due). A service has no HOME: the Spark's boot service gets the
@@ -66,42 +104,114 @@ warn_or_fail() { # message: a warning under --if-due (just up goes on), else an 
     exit 1
 }
 # restic in the job's container: the repository and the key's password from files only
-restic_() { dc --profile backup run --rm --no-deps -T backup "$@"; }
+restic_() { dc --profile backup run --rm --no-deps -T backup "${restic_tls[@]}" "$@"; }
 # restic as the repository's owner: restic asks for the original password on the terminal. The
 # tests give it a file instead (AETHERSPARK_BACKUP_OWNER_PASSWORD_FILE), as they give entered
 # secrets through a file descriptor; nothing else sets it.
 owner_restic() {
     if [ -n "${AETHERSPARK_BACKUP_OWNER_PASSWORD_FILE:-}" ]; then
         dc --profile backup run --rm --no-deps -T -e RESTIC_PASSWORD_FILE=/run/owner-password \
-            -v "$AETHERSPARK_BACKUP_OWNER_PASSWORD_FILE:/run/owner-password:ro" backup-owner "$@"
+            -v "$AETHERSPARK_BACKUP_OWNER_PASSWORD_FILE:/run/owner-password:ro" backup-owner "${restic_tls[@]}" "$@"
     else
-        dc --profile backup run --rm --no-deps backup-owner "$@"
+        dc --profile backup run --rm --no-deps backup-owner "${restic_tls[@]}" "$@"
     fi
 }
 
-ready() { [ -s "$secrets_dir/backup-repository" ] && [ -s "$secrets_dir/backup-key-password" ]; }
+ready() { [ -s "$secrets_dir/$repository_secret" ] && [ -s "$secrets_dir/backup-key-password" ]; }
 
 # The target's port within 5 seconds, from the job's own network: restic itself retries a silent
 # target for many minutes, which would hold `just up`. The address is read inside the container
 # from the repository file and never printed.
 answers() {
     dc --profile backup run --rm --no-deps -T --entrypoint sh backup -c '
-        hp="$(sed -E "s#^rest:https?://[^@/]*@([^/]+).*#\1#" /run/secrets/backup-repository)"
+        hp="$(sed -E "s#^rest:https?://[^@/]*@([^/]+).*#\1#" "$RESTIC_REPOSITORY_FILE")"
         nc -z -w 5 "${hp%:*}" "${hp##*:}"' >/dev/null 2>&1
 }
 
+# Over TLS the repository must name the target, so the certificate the CA issued for that name is
+# the only one restic accepts: another name under the suffix would have its own certificate
+names_target() {
+    [ "$tls" = 1 ] || return 0
+    dc --profile backup run --rm --no-deps -T -e "TARGET_NAME=$target_name" --entrypoint sh backup-owner -c '
+        hp="$(sed -E "s#^rest:https://[^@/]*@([^/]+).*#\1#" "$RESTIC_REPOSITORY_FILE")"
+        [ "${hp%:*}" = "$TARGET_NAME" ]' >/dev/null 2>&1 \
+        || { say "the TLS repository does not name $target_name (just secrets enter backup-address, as $target_name:<port>)" >&2; exit 1; }
+}
+
+# The CA's root for restic (TLS only): from the CA's volume, by the job's file-copy container. A
+# machine without its CA yet (restore-secrets, restore) takes the root certificate the owner keeps
+# from AETHERSPARK_BACKUP_ROOT_FILE instead; its fingerprint is on the recovery sheet
+copy_root() {
+    [ "$tls" = 1 ] || return 0
+    local to="$AETHERSPARK_BACKUP_DIR/tls/root_ca.crt"
+    # The CA's own root first; the owner's file only where the CA has none, with its fingerprint
+    dc --profile backup run --rm --no-deps -T --entrypoint cp backup-files /ca/certs/root_ca.crt /backup/tls/ \
+        >/dev/null 2>&1 || true
+    if [ ! -s "$to" ] && [ -n "${AETHERSPARK_BACKUP_ROOT_FILE:-}" ]; then
+        local fp
+        fp="$(python3 -I -c 'import base64, hashlib, re, sys
+pem = open(sys.argv[1], "rb").read()
+der = base64.b64decode(b"".join(re.findall(rb"-----BEGIN CERTIFICATE-----(.*?)-----END CERTIFICATE-----", pem, re.S)[0].split()))
+print(hashlib.sha256(der).hexdigest())' "$AETHERSPARK_BACKUP_ROOT_FILE" 2>/dev/null)" \
+            || { say "$AETHERSPARK_BACKUP_ROOT_FILE is not a certificate" >&2; exit 1; }
+        cp "$AETHERSPARK_BACKUP_ROOT_FILE" "$to" || { say "cannot read $AETHERSPARK_BACKUP_ROOT_FILE" >&2; exit 1; }
+        [ "$(id -u)" = 0 ] && chown "$AETHERSPARK_UID:$AETHERSPARK_GID" "$to"
+        say "trusting the root in $AETHERSPARK_BACKUP_ROOT_FILE, fingerprint $fp: compare it with your recovery sheet" >&2
+    fi
+    [ -s "$to" ] || {
+        say "no CA root for TLS to the target: on a machine without its CA, set AETHERSPARK_BACKUP_ROOT_FILE to the root certificate you keep (restore-drill.md)" >&2
+        exit 1
+    }
+    names_target
+}
+
 stage() { # the in-memory staging folder, empty, 0700, on a tmpfs
-    # The feed may still be empty (no local-sync yet); it must exist, so Docker never makes it
+    # The feed may still be empty (no local-sync yet); it must exist, so Docker never makes it. On
+    # the Spark it is the host role's, with the role's mode
     mkdir -p "$AETHERSPARK_PACKAGE_FEED"
-    chmod 0700 "$AETHERSPARK_PACKAGE_FEED"
+    [ "$(id -u)" = 0 ] || chmod 0700 "$AETHERSPARK_PACKAGE_FEED"
+    # Nothing is removed or made before the folder is known to sit on a tmpfs
+    local parent
+    parent="$(dirname "$AETHERSPARK_BACKUP_DIR")"
+    mkdir -p "$parent"
+    python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import secret_store, pathlib
+sys.exit(0 if secret_store.is_tmpfs(pathlib.Path(sys.argv[2])) else 1)' "$repo/deploy/secret-store" "$parent" \
+        || { say "$parent is not on a tmpfs: nothing plaintext goes to a disk" >&2; exit 1; }
+    if [ "$(id -u)" = 0 ] && [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
+        # No swap while the folder holds the dump (decision 13): the host role switches it off; if
+        # it came back since, the job stops rather than let the pages reach a disk
+        [ "$(wc -l <"${AETHERSPARK_SWAPS_FILE:-/proc/swaps}")" -le 1 ] \
+            || { say "swap is on: no backup until it is off again (the host role, decision 13)" >&2; exit 1; }
+    fi
     rm -rf "$AETHERSPARK_BACKUP_DIR"
-    # sealed, feed: the mount points inside (made here, so Docker never makes them as root)
+    # sealed, feed: the mount points inside (made here, so Docker never makes them as root); tls:
+    # the CA's root for restic, never in a snapshot (only the four paths are)
     mkdir -p "$AETHERSPARK_BACKUP_DIR"
     chmod 0700 "$AETHERSPARK_BACKUP_DIR"
-    mkdir "$AETHERSPARK_BACKUP_DIR"/{ca,keycloak,sealed,feed,restore}
+    mkdir "$AETHERSPARK_BACKUP_DIR"/{ca,keycloak,sealed,feed,restore,tls}
     python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import secret_store, pathlib
 sys.exit(0 if secret_store.is_tmpfs(pathlib.Path(sys.argv[2])) else 1)' "$repo/deploy/secret-store" "$AETHERSPARK_BACKUP_DIR" \
         || { say "$AETHERSPARK_BACKUP_DIR is not on a tmpfs: nothing plaintext goes to a disk" >&2; exit 1; }
+    if [ "$(id -u)" = 0 ]; then
+        # The sealed files and the packages, copied for the job's containers (see sealed_source).
+        # A store that is not there yet is left out (restore-secrets brings it back); `run` checks
+        # that its copy is not empty, so a snapshot never misses the store
+        if [ -d "$AETHERSPARK_SECRETS_STORE" ]; then
+            cp -pR "$AETHERSPARK_SECRETS_STORE"/. "$AETHERSPARK_BACKUP_DIR/sealed/" \
+                || { say "the sealed store cannot be copied for the job" >&2; exit 1; }
+        fi
+        cp -pR "$AETHERSPARK_PACKAGE_FEED"/. "$AETHERSPARK_BACKUP_DIR/feed/" \
+            || { say "the package feed cannot be copied for the job" >&2; exit 1; }
+        chown -R "$AETHERSPARK_UID:$AETHERSPARK_GID" "$AETHERSPARK_BACKUP_DIR"
+    fi
+}
+
+take_lock() { # the shared lock (see lock_file); up.sh holds it already when it calls run
+    # up.sh's lock is its fd 9, inherited here: the setting alone does not skip the lock
+    if [ "${AETHERSPARK_STACK_LOCK_HELD:-}" = 1 ] && [ /proc/self/fd/9 -ef "$lock_file" ]; then return 0; fi
+    mkdir -p "$(dirname "$lock_file")"
+    exec 8>"$lock_file"
+    flock -n 8 || { say "another backup, restore or start of the stack is running: try again when it ends" >&2; exit 1; }
 }
 
 step_ca_stopped=0
@@ -135,12 +245,17 @@ copy_ca() { # step-ca stopped only for the copy: its database is not safe to cop
 
 # Every container of the job mounts the staging folder, so it exists before any of them starts
 # (Docker would create a missing one as root, compose.yaml: create_host_path false) and is gone after
-staged() { trap cleanup EXIT; stage; }
+staged() { take_lock; trap cleanup EXIT; stage; }
 
 run() {
     if [ "$if_due" = 1 ] && [ "$(cat "$marker" 2>/dev/null)" = "$(date -u +%F)" ]; then exit 0; fi
     ready || warn_or_fail "no backup login yet (just secrets enter; docs/runbooks/restore-drill.md)"
     staged
+    if [ "$(id -u)" = 0 ] && [ -z "$(ls -A "$AETHERSPARK_BACKUP_DIR/sealed")" ]; then
+        say "the sealed store is empty or missing: no snapshot without it" >&2
+        exit 1
+    fi
+    copy_root
     answers || warn_or_fail "the backup target does not answer"
     restic_ cat config >/dev/null 2>&1 \
         || warn_or_fail "the repository does not open with AetherSpark's key (just backup key-add first; a new, empty scratch repository: just backup init)"
@@ -221,9 +336,11 @@ set_aside() { # volume suffix: copied to <volume>-before-restore, then removed
 restore_secrets() {
     # Only the repository's file: the store holds nothing but the login just entered, and
     # `generate` would make new values where the restored ones belong
-    python3 -I "$repo/deploy/secret-store/secret_store.py" unseal --only backup-repository >/dev/null \
+    # Both repository files (the job's services mount both), built from the same entered values
+    python3 -I "$repo/deploy/secret-store/secret_store.py" unseal --only backup-repository --only backup-repository-tls >/dev/null \
         || { say "enter the backup login first (just secrets enter, docs/runbooks/restore-drill.md)" >&2; exit 1; }
     staged
+    copy_root
     local id store=$AETHERSPARK_SECRETS_STORE feed=$AETHERSPARK_PACKAGE_FEED n=0 p=0 f
     # restic's own prompt goes into the output read below, so on the terminal it is a blank line
     # (the owner's drill of 2026-11-17)
@@ -234,17 +351,18 @@ restore_secrets() {
     owner_restic restore "$id" --target /backup/restore --include /backup/sealed --include /backup/feed >/dev/null
     mkdir -p "$store"
     chmod 0700 "$store"
+    # Plain files only: a link in a (forged) snapshot is never followed, as root least of all
     for f in "$AETHERSPARK_BACKUP_DIR/restore/backup/sealed/"*.age; do
-        [ -e "$f" ] || continue
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
         [ -e "$store/$(basename "$f")" ] && continue
-        cp "$f" "$store/" && chmod 0600 "$store/$(basename "$f")" && n=$((n + 1))
+        cp -P "$f" "$store/" && chmod 0600 "$store/$(basename "$f")" && n=$((n + 1))
     done
     say "snapshot ${id:0:8}: $n sealed files restored into the store (files already there kept)"
     # The local folder feed with it: builds restore again without Ostium's private feed (WP3.5)
     for f in "$AETHERSPARK_BACKUP_DIR/restore/backup/feed/"*.nupkg; do
-        [ -e "$f" ] || continue
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
         [ -e "$feed/$(basename "$f")" ] && continue
-        cp "$f" "$feed/" && chmod 0600 "$feed/$(basename "$f")" && p=$((p + 1))
+        cp -P "$f" "$feed/" && chmod 0600 "$feed/$(basename "$f")" && p=$((p + 1))
     done
     say "snapshot ${id:0:8}: $p packages restored into the local feed (files already there kept)"
     say "next: put the dev key's off-line copy in place, then just secrets unseal and just backup restore"
@@ -263,6 +381,7 @@ restore() {
     running="$(dc ps --services 2>/dev/null | grep -vx backup-standin || true)"
     [ -z "$running" ] || { say "the stack is running ($(printf '%s' "$running" | tr '\n' ' ')): just down first" >&2; exit 1; }
     staged
+    copy_root
     local id v
     id="$(choose restic_)"
     for v in step-ca postgres-auth-data; do
@@ -273,7 +392,8 @@ restore() {
         fi
     done
     restic_ restore "$id" --target /backup/restore --include /backup/ca --include /backup/keycloak >/dev/null
-    [ -s "$AETHERSPARK_BACKUP_DIR/restore/backup/keycloak/keycloak.dump" ] || { say "the snapshot has no Keycloak dump" >&2; exit 1; }
+    local dump="$AETHERSPARK_BACKUP_DIR/restore/backup/keycloak/keycloak.dump"
+    [ -f "$dump" ] && [ ! -L "$dump" ] && [ -s "$dump" ] || { say "the snapshot has no Keycloak dump (or it is not a plain file)" >&2; exit 1; }
     # The volumes as `just up` makes them (the stack user's), then the CA's files into its own
     python3 -I "$repo/deploy/ca/ca.py" volumes >/dev/null
     dc --profile backup run --rm --no-deps -T --entrypoint cp backup-files -a /backup/restore/backup/ca/. /ca/
@@ -312,19 +432,22 @@ case $cmd in
     key-add)
         ready || { say "enter the backup login first (just secrets enter)" >&2; exit 1; }
         staged
+        copy_root
         # Interactive: restic asks for the existing password itself; the new one is a file
-        dc --profile backup run --rm --no-deps -e RESTIC_PASSWORD_FILE= backup \
+        dc --profile backup run --rm --no-deps -e RESTIC_PASSWORD_FILE= backup "${restic_tls[@]}" \
             key add --new-password-file /run/secrets/backup-key-password ;;
     init)
         ready || { say "enter the backup login first (just secrets enter)" >&2; exit 1; }
         staged
+        copy_root
         restic_ init ;;
-    keys) staged; restic_ key list ;;
-    snapshots) staged; restic_ snapshots --host "$host" --tag "$tag" ;;
+    keys) staged; copy_root; restic_ key list ;;
+    snapshots) staged; copy_root; restic_ snapshots --host "$host" --tag "$tag" ;;
     prove-append-only)
         # From the host, which the backup target admits in the desktop phase (A-012 requirement 8):
         # restic has no plain delete, and `forget` is never run against the NAS (A-015 condition a)
         ready || { say "enter the backup login first" >&2; exit 1; }
+        [ "$tls" = 1 ] && { say "prove-append-only speaks plain HTTP from the host: on the Spark the home infrastructure proves it on the NAS (cutover.md, the session's step 3)" >&2; exit 1; }
         staged
         latest="$(restic_ snapshots --json --host "$host" --tag "$tag" --latest 1 \
             | python3 -I -c 'import json, sys; s = json.load(sys.stdin); print(s[-1]["id"] if s else "")')"

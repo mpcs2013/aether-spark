@@ -647,6 +647,10 @@ services:
   # restic is built here from its source (deploy/backup/Dockerfile: the release image's libraries are
   # old). The staging folder and the feed must exist (backup.sh makes them): Docker would create
   # them as root.
+  # From cutover stage 2 (cutover.md, decision 6) the Spark's job reaches the target over TLS by
+  # name, backup.aether.<place>: backup.sh names the TLS repository file and the CA's root, and the
+  # name is pinned here to the target's address (the host role writes it into the Spark's settings).
+  # Unset, it points at a documentation address, so a run without it fails closed.
   backup:
     <<: [*no-restart, *hardening]
     build: ../../backup
@@ -655,10 +659,11 @@ services:
     profiles: [backup]
     user: "${AETHERSPARK_UID:-1000}:${AETHERSPARK_GID:-1000}"
     environment:
-      RESTIC_REPOSITORY_FILE: /run/secrets/backup-repository
+      RESTIC_REPOSITORY_FILE: "/run/secrets/${AETHERSPARK_BACKUP_REPOSITORY:-backup-repository}"
       RESTIC_PASSWORD_FILE: /run/secrets/backup-key-password
       RESTIC_CACHE_DIR: /cache
-    secrets: [backup-repository, backup-key-password]
+    extra_hosts: ["backup.aether.${AETHERSPARK_PLACE:-localhost}:${AETHERSPARK_BACKUP_TARGET_ADDRESS:-192.0.2.1}"]
+    secrets: [backup-repository, backup-repository-tls, backup-key-password]
     tmpfs:
       - "/cache:uid=${AETHERSPARK_UID:-1000},gid=${AETHERSPARK_GID:-1000},mode=0700"
       - /tmp
@@ -691,9 +696,10 @@ services:
     profiles: [backup]
     user: "${AETHERSPARK_UID:-1000}:${AETHERSPARK_GID:-1000}"
     environment:
-      RESTIC_REPOSITORY_FILE: /run/secrets/backup-repository
+      RESTIC_REPOSITORY_FILE: "/run/secrets/${AETHERSPARK_BACKUP_REPOSITORY:-backup-repository}"
       RESTIC_CACHE_DIR: /cache
-    secrets: [backup-repository]
+    extra_hosts: ["backup.aether.${AETHERSPARK_PLACE:-localhost}:${AETHERSPARK_BACKUP_TARGET_ADDRESS:-192.0.2.1}"]
+    secrets: [backup-repository, backup-repository-tls]
     tmpfs:
       - "/cache:uid=${AETHERSPARK_UID:-1000},gid=${AETHERSPARK_GID:-1000},mode=0700"
       - /tmp
@@ -745,6 +751,8 @@ secrets:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/forward-auth-cookie-secret"
   backup-repository:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/backup-repository"
+  backup-repository-tls:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/backup-repository-tls"
   backup-key-password:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/backup-key-password"
   step-ca-provisioner-postgres-data:

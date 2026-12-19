@@ -75,6 +75,8 @@
   when: spark_host_ups_port | string | length > 0
 - name: Secrets on the host
   ansible.builtin.import_tasks: secrets.yml
+- name: No swap
+  ansible.builtin.import_tasks: swap.yml
 - name: The stack's account, folders, settings and boot service
   ansible.builtin.import_tasks: stack.yml
   when: spark_host_stack | bool
