@@ -108,6 +108,7 @@ updates:
     directories:
       - /tests/egress
       - /deploy/compose/stack   # Traefik
+      - /deploy/compose/llm     # NVIDIA's vLLM (docs/architecture/llm-chat.md)
     schedule:
       interval: weekly
     cooldown:
