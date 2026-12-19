@@ -10,17 +10,17 @@ FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb715
 # 3.5.10-r0 since 2026-12-01 (the owner's choice), which fixes the five later High findings
 # (CVE-2026-84786, -107493, -107494, -121482, -124709). Alpine keeps only the newest build, so
 # 3.5.9-r1 could no longer be installed. Drop this once the base carries 3.5.10-r0 or newer
-ARG OPENSSL_VERSION=3.5.10-r0
+ARG OPENSSL_FLOOR=3.5.10-r0
 # libxml2 fixed for CVE-2026-86144 (High) in Alpine, not yet in the base image (scan of
 # 2026-11-21, the owner's choice that day). Raised to 2.13.9-r5 on 2026-11-26 (the owner's choice):
 # Alpine keeps only the newest build, and r4 and r5 added only security fixes, so r3 could no
 # longer be installed. Drop this once the base carries 2.13.9-r5 or newer
-ARG LIBXML2_VERSION=2.13.9-r5
+ARG LIBXML2_FLOOR=2.13.9-r5
 # krb5-libs at least 1.22.4-r0, as in the pipeline image (the base ships 1.22.3-r0 with High
-# findings that 1.22.4-r0 fixes). A floor, not an exact pin, since 2026-12-19 (the owner's choice
-# that day): Alpine's x86_64 mirror replaced 1.22.4-r0 with 1.22.5-r0 while aarch64 still has only
-# 1.22.4-r0, so no exact version builds on both (`just pin-check`). Back to an exact pin once both
-# carry the same; drop it once the base carries a fixed one
+# findings that 1.22.4-r0 fixes), since 2026-12-19: Alpine's x86_64 mirror then had only 1.22.5-r0
+# and aarch64 only 1.22.4-r0. Drop it once the base carries a fixed one
 ARG KRB5_FLOOR=1.22.4-r0
-RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" "libxml2=${LIBXML2_VERSION}" \
+# All three are floors, not exact versions (ADR-0005 amendment 5): apk installs Alpine's newest
+# build at or above each, so a newer build no longer breaks this image
+RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" "libxml2>=${LIBXML2_FLOOR}" \
     "krb5-libs>=${KRB5_FLOOR}"

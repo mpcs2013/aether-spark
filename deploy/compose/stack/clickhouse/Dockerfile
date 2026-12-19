@@ -8,7 +8,7 @@ FROM clickhouse/clickhouse-server:26.8.51.4-alpine@sha256:cd0a3a1ada19ccf1b85d9d
 
 # zlib (CVE-2026-4738, Critical) and OpenSSL fixed in Alpine, not yet in the base image (scan of
 # 2026-11-19; OpenSSL 3.5.10-r0 since 2026-12-01), as in postgres-auth/Dockerfile; drop them once
-# the base carries them
-ARG ZLIB_VERSION=1.4-r0
-ARG OPENSSL_VERSION=3.5.10-r0
-RUN apk add --no-cache "zlib=${ZLIB_VERSION}" "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}"
+# the base carries them. Floors, not exact versions (ADR-0005 amendment 5)
+ARG ZLIB_FLOOR=1.4-r0
+ARG OPENSSL_FLOOR=3.5.10-r0
+RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}"

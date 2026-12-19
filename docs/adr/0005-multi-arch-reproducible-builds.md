@@ -1,5 +1,5 @@
 # ADR-0005: Multi-arch, reproducible builds
-- **Status:** Accepted · **Date:** 2026-10-03 · **Amendment** 2026-10-16 (native arm64 runners) · **Amendment 2** Accepted 2026-10-20 (Aspire AppHost without lock file) · **Amendment 3** Accepted 2026-10-31 (image scan policy) · **Amendment 4** Accepted 2026-11-21 (the pull request gate scoped to the images it changes; a daily run on main)
+- **Status:** Accepted · **Date:** 2026-10-03 · **Amendment** 2026-10-16 (native arm64 runners) · **Amendment 2** Accepted 2026-10-20 (Aspire AppHost without lock file) · **Amendment 3** Accepted 2026-10-31 (image scan policy) · **Amendment 4** Accepted 2026-11-21 (the pull request gate scoped to the images it changes; a daily run on main) · **Amendment 5** Accepted 2026-12-19 (distribution packages as floors, not exact versions)
 ## Decision
 - All custom images built with `docker buildx` for `linux/arm64` (primary) and `linux/amd64` (dev). Before Spark arrives, arm64 builds run under QEMU; on Spark they build natively.
 - Base images pinned by digest; .NET central package management with lock files; Python `uv.lock`.
@@ -69,3 +69,20 @@ In plain words: a pull request fails the image scan only for the images it chang
 - **Consequences:**
   - Good: an unrelated pull request is not blocked by a new advisory; new advisories surface within a day, not a week.
   - Bad: for up to a day a new advisory is only a warning on pull requests that do not change the image; seven scheduled runs a week instead of one (free while the repository is public; with the repository's move to private, part of that decision).
+
+## Amendment 5 (2026-12-19, accepted by the owner) — distribution packages as floors, not exact versions
+In plain words: an image asks for "at least this release" of a package from Alpine or Ubuntu, not for one exact release. A build then keeps working when the distribution replaces that release with a newer one, and the scan still checks what was actually installed.
+
+- **Why:** Alpine and Ubuntu keep only the newest build of a package, and their amd64 and arm64 mirrors can differ for days. An exact pin breaks the build the day a newer build replaces it, on one architecture or both. From 2026-11-19 to 2026-12-19 this failed eight pull requests for reasons outside their change: #145 (libxml2), #149 (OpenSSL, Ubuntu ca-certificates and git), #168 (Ubuntu OpenSSL), #171 (nftables), #202 (krb5), #222 (sudo), #223 (busybox, on arm64 only) and #232 (krb5, the two mirrors differing). An exact pin never held back a release either: the old one was no longer offered.
+- **The rule:**
+  - A package installed from the distribution's own repositories, on top of a base image pinned by digest, is asked for as a **floor**: the lowest release that fixes the findings it was added for, or, for a package installed for its function, the release current when the line was written.
+  - Alpine: `apk add "name>=FLOOR"`. Ubuntu: `apt-get install name`, then the build stops unless `dpkg --compare-versions` finds the installed release at or above the floor (`deploy/compose/egress/Dockerfile` shows the form).
+  - A floor must be offered on both architectures. `just pin-check` checks floors as well as exact versions, and reports the release each architecture would install. It refuses an apt floor without the dpkg check, and `just ci` (`tests/python/test_pin_check.py`) fails if a tracked Dockerfile asks for a distribution package exactly.
+  - Exact versions stay for everything else: base images (digest), tools downloaded from their project (version and SHA-256), NuGet and Python packages (lock files), and the Ostium packages (ADR-0009).
+- **The cooldown** (7 days for a new version) applies to the versions we choose: a floor's value, a downloaded tool, a base image, a locked package. A newer distribution build that satisfies a floor is taken without a cooldown, because the distribution offers no older build to wait on.
+- **Raising a floor** is a version choice, so the owner approves it, as before. The floors set on 2026-12-19 are the exact versions they replaced, so no version changed that day.
+- **Replaces:** the exact package versions in the images' Dockerfiles. The decision's "reproducible builds" now means: the same inputs except the distribution's newest builds at or above each floor.
+- **Rejected:** Ubuntu's dated snapshot archive, which gives exact reproducibility for Ubuntu only (Alpine has none, and `snapshot.ubuntu.com` does not serve the arm64 ports archive) and adds a host to the build's egress list.
+- **Consequences:**
+  - Good: the drift failures above no longer happen; a security update from the distribution reaches the next build without a pull request.
+  - Bad: two builds of the same commit can carry different package builds. The image scan still checks every build, and the build log is the record of what was installed: apk prints each package it adds or upgrades with its release, and the Ubuntu images print each package against its floor. A distribution update that breaks something arrives without a cooldown; the stack test is the check.

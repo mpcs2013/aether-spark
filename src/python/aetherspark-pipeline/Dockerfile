@@ -16,17 +16,18 @@ FROM python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40
 # postgres-auth's base and step-ca carry them (the scan of 2026-11-21); drop each once the base
 # carries it. krb5-libs 1.22.4-r0 since 2026-12-15: Alpine replaced 1.22.3-r0 with it that day and
 # keeps only the newest build, so the old pin could no longer be installed (the owner's cooldown
-# exception of 2026-12-15). A floor, at least 1.22.4-r0, since 2026-12-19 (the owner's choice that
-# day): x86_64 then had only 1.22.5-r0 and aarch64 only 1.22.4-r0, as in postgres-auth/Dockerfile
-ARG OPENSSL_VERSION=3.5.10-r0
+# exception of 2026-12-15). At least 1.22.4-r0 since 2026-12-19: x86_64 then had only 1.22.5-r0
+# and aarch64 only 1.22.4-r0, as in postgres-auth/Dockerfile
+ARG OPENSSL_FLOOR=3.5.10-r0
 ARG KRB5_FLOOR=1.22.4-r0
-ARG ZLIB_VERSION=1.4-r0
+ARG ZLIB_FLOOR=1.4-r0
 # psycopg's libpq from Alpine, linked to the OpenSSL above, so the database TLS is scanned and
 # pinned like the rest (psycopg-binary bundles its own libpq and an older OpenSSL; the owner's
 # choice of 2026-11-21); the release of the data Postgres itself
-ARG LIBPQ_VERSION=18.7-r0
-RUN apk add --no-cache "libssl3=${OPENSSL_VERSION}" "libcrypto3=${OPENSSL_VERSION}" \
-        "krb5-libs>=${KRB5_FLOOR}" "zlib=${ZLIB_VERSION}" "libpq=${LIBPQ_VERSION}" \
+ARG LIBPQ_FLOOR=18.7-r0
+# Floors, not exact versions (ADR-0005 amendment 5): Alpine's newest build at or above each
+RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" \
+        "krb5-libs>=${KRB5_FLOOR}" "zlib>=${ZLIB_FLOOR}" "libpq>=${LIBPQ_FLOOR}" \
     # The worker never installs anything: no pip in the running image
     && python -m pip uninstall --yes --root-user-action=ignore pip \
     && rm -rf /root/.cache

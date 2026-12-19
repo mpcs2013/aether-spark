@@ -21,9 +21,10 @@ RUN dotnet publish src/dotnet/AetherSpark.Ingester --no-restore -c Release -o /a
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-alpine3.24@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a
 # The time-zone database, which the base lacks: the SEC's header states the acceptance time in US
 # Eastern time, converted to UTC with daylight-saving rules (data-plane.md, section 2). The base
-# carries OpenSSL 3.5.10-r0 since 10.0.16, so the OpenSSL pin of 2026-11-20 is gone
-ARG TZDATA_VERSION=2026f-r0
-RUN apk add --no-cache "tzdata=${TZDATA_VERSION}"
+# carries OpenSSL 3.5.10-r0 since 10.0.16, so the OpenSSL pin of 2026-11-20 is gone. A floor, not
+# an exact version (ADR-0005 amendment 5): Alpine's newest tzdata at or above it
+ARG TZDATA_FLOOR=2026f-r0
+RUN apk add --no-cache "tzdata>=${TZDATA_FLOOR}"
 # No diagnostics socket in /tmp: the ingester has no listener of any kind (D10)
 ENV DOTNET_EnableDiagnostics=0
 COPY --from=build /app /app

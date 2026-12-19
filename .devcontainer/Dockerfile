@@ -36,22 +36,30 @@ COPY --from=gitleaks-build /gitleaks /gitleaks
 FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
 
 ARG TARGETARCH
+# Ubuntu's packages by a floor (ADR-0005 amendment 5), checked as in deploy/compose/egress/Dockerfile.
 # apt itself, fixed for CVE-2026-109518; the base image still ships 2.8.3 (2026-11-06)
-ARG APT_VERSION=2.8.4ubuntu0.1
+ARG APT_FLOOR=2.8.4ubuntu0.1
 # glibc, fixed for CVE-2026-136270 (noble-security, 2026-12-08); the base was built hours before it
-ARG LIBC_VERSION=2.39-0ubuntu8.13
+ARG LIBC_FLOOR=2.39-0ubuntu8.13
 # shadow's login and passwd, fixed for CVE-2026-150246 (noble-security; the owner's cooldown exception
 # of 2026-12-18); the base still ships 1:4.13+dfsg1-4ubuntu3.2
-ARG SHADOW_VERSION=1:4.13+dfsg1-4ubuntu3.4
+ARG SHADOW_FLOOR=1:4.13+dfsg1-4ubuntu3.4
 ARG JUST_VERSION=1.59.0
 ARG JUST_SHA256_AMD64=409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
 ARG JUST_SHA256_ARM64=23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d
 
 RUN set -eu; \
     apt-get update -qq; \
-    apt-get install -y -qq --no-install-recommends "apt=${APT_VERSION}" "libapt-pkg6.0t64=${APT_VERSION}" \
-        "libc6=${LIBC_VERSION}" "libc-bin=${LIBC_VERSION}" \
-        "login=${SHADOW_VERSION}" "passwd=${SHADOW_VERSION}"; \
+    set -- "apt>=${APT_FLOOR}" "libapt-pkg6.0t64>=${APT_FLOOR}" \
+        "libc6>=${LIBC_FLOOR}" "libc-bin>=${LIBC_FLOOR}" \
+        "login>=${SHADOW_FLOOR}" "passwd>=${SHADOW_FLOOR}"; \
+    names=; for floor in "$@"; do names="$names ${floor%%>=*}"; done; \
+    apt-get install -y -qq --no-install-recommends $names; \
+    for floor in "$@"; do \
+        name="${floor%%>=*}"; want="${floor#*>=}"; have="$(dpkg-query -W -f='${Version}' "$name")"; \
+        dpkg --compare-versions "$have" ge "$want" || { echo "$name $have is below its floor $want" >&2; exit 1; }; \
+        echo "floor ok: $name $have (at least $want)"; \
+    done; \
     rm -rf /var/lib/apt/lists/*; \
     case "${TARGETARCH}" in \
         amd64) triple=x86_64-unknown-linux-musl; sum="${JUST_SHA256_AMD64}" ;; \
