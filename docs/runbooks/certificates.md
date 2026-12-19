@@ -17,6 +17,7 @@ How AetherSpark's own certificate authority (CA) is made, watched, renewed and t
 | ClickHouse's certificate and key | volume `aetherspark_clickhouse-tls` | The same, with `clickhouse-renewer`; ClickHouse re-reads them on its hourly configuration reload |
 | Keycloak's certificate and key | volume `aetherspark_keycloak-tls` | The same, with `keycloak-renewer`; Keycloak re-reads them every hour itself |
 | Traefik's certificates | Traefik's memory (tmpfs) | Ordered from step-ca at every start, renewed by Traefik |
+| `nas-backup`'s password | WSL2: `~/.aetherspark/secrets/dev/step-ca-nas-backup.age` | Made by `ca configure` and sealed beside the root key, outside the secrets manifest, so `unseal` (the boot service's too) never opens it. Only `ca sign-request` does (the NAS's certificate, below) |
 
 The root key exists unencrypted only for a moment: in a throw-away container's in-memory folder and in the tool's memory, on its way into `age`. It never touches a disk unencrypted.
 
@@ -29,6 +30,7 @@ In PowerShell or in WSL2: from PowerShell, these `just` commands run in WSL2 by 
 | `just down` | Stops the stack and empties the in-memory secrets folder. Volumes, so the CA, stay |
 | `just ca status` | The intermediate's remaining days and the root's fingerprint; exit 1 below 60 days |
 | `just ca root` | Prints the root certificate (for the trust steps below) |
+| `just ca sign-request nas-backup FILE` | Signs the NAS's certificate request (below); on the Spark `python3 -I deploy/ca/ca.py sign-request nas-backup FILE` |
 | `just stack-test` | Tests C3, C3b, C5 (postgres-auth, postgres-data, ClickHouse, Keycloak), C9a, C9b, C10 (what exists so far) and C11 in a throw-away copy of the stack (about 20 minutes; needs port 443, so `just down` first) |
 
 `just up` prints `ca status` at the end. Below 60 days it says so: renew the intermediate (below).
@@ -73,6 +75,33 @@ just ca status
 
 It opens the sealed root key in memory, signs a new intermediate for one more year and restarts step-ca if it runs. The root, and so the browsers' trust, stay the same. Certificates already issued stay valid until they expire (within a day) and are renewed under the new intermediate.
 
+## Sign the NAS's certificate request (the Spark, about every 60 days)
+From cutover stage 2 the backup reaches the NAS over TLS, so the NAS needs a certificate that the backup trusts. The NAS makes its own key, keeps it, and sends only a certificate request, through the owner. The Spark's CA signs it with `nas-backup`, its provisioner for this one certificate ([cutover.md](../architecture/cutover.md), stage 2, decision 7):
+- the name is `backup.aether.home.arpa`, whatever the request asks;
+- server use only, 90 days, no renewal through the CA;
+- only P-256 keys, or RSA keys of at least 2048 bits.
+
+The stack must be up: step-ca signs it. Copy the request into the admin account's home folder on the Spark, then in the Spark's root shell ([spark-host.md](spark-host.md)):
+
+```bash
+python3 -I deploy/ca/ca.py sign-request nas-backup /home/spark-admin/backup.aether.home.arpa-YYYYMMDD.csr
+```
+
+Do not `chown` the files it writes: they are public and readable as written, and a `chown` as root in a folder the admin account controls would follow a link planted there.
+
+It prints, and the A-012 entry for the home infrastructure states:
+
+| Line | What it is for |
+|---|---|
+| `file SHA-256` | The request file, unchanged on its way: compare it with the value in the home infrastructure's entry before going on |
+| `its public key's SHA-256` | The home infrastructure compares it with the NAS's key before it installs the certificate (a request swapped on the way would show here) |
+| `until …` | The end date: renew about 30 days before it, when the NAS's own alert fires |
+| `root fingerprint` | The root the backup trusts; the same as `ca status` prints |
+
+It writes two files next to the request: `….crt` (the certificate and the intermediate, which the NAS serves) and `….root.crt` (the CA's root). Both are public; the owner hands them to the home infrastructure. It refuses, and writes nothing, when either file is already there, when the key is of another kind, or when ca.json or the store lacks `nas-backup`: then restart the stack (`just up`; on the Spark `systemctl restart aetherspark-stack`), whose start writes ca.json and restarts step-ca.
+
+**Renewal** is the same command with a new request and a new key from the NAS; nothing is renewed through the CA.
+
 ## When something is wrong
 | Situation | What you see | What to do |
 |---|---|---|
@@ -83,6 +112,7 @@ It opens the sealed root key in memory, signs a new intermediate for one more ye
 | postgres-auth serves an old certificate | Keycloak's connection fails with an expired certificate although the renewer is healthy | postgres-auth re-reads its files every hour; `docker compose logs postgres-auth` shows `configuration reloaded`, and any error loading the files. `just up` restarts it |
 | The CA volume is damaged or the intermediate key or `step-ca-password` is lost | step-ca does not start | Desktop: re-init (below). Spark: restore the volume from the backup (WP3.4) |
 | The root key is lost or stolen, or the dev key is lost | — | Re-init (below), and remove the old root from every browser |
+| `sign-request` says the sealed password does not open `nas-backup`'s key | The store and ca.json no longer belong together (for example a store restored over a newer one) | Move `step-ca-nas-backup.age` out of the store, restart the stack (it makes a new key and password), sign again. Certificates already issued stay valid |
 
 ## Re-init the desktop CA (throws the old CA away)
 Development values are throw-away (secrets.md), so a new CA is cheap. In WSL2:
@@ -94,11 +124,12 @@ mv ~/.aetherspark/secrets/dev/step-ca-root-key.age ~/.aetherspark/secrets/dev/st
 just up
 ```
 
-`just up` refuses to make a new CA while the old root key is still in the store, so that no root key is overwritten by accident. After the new CA is up: remove the old root from the browsers, trust the new one (above), then delete the `.old` file.
+`just up` refuses to make a new CA while the old root key is still in the store, so that no root key is overwritten by accident. After the new CA is up: remove the old root from the browsers, trust the new one (above), then delete the `.old` file. The new CA gets a new `nas-backup` key and password by itself (the old sealed password is replaced); a certificate the old CA signed for the NAS no longer chains to the new root, so the NAS needs a new one.
 
 ## Concepts
 - **Root and intermediate:** the root is the top signer that clients trust. It signs one intermediate and then goes off-line (sealed in the store). The intermediate does the daily signing; if it is lost, the root makes a new one, and nobody has to change what they trust.
 - **Name constraint:** a limit inside the CA's own certificates: "only names under `aether.localhost`". Clients that check it (all the stack's clients and the browsers, which test C11 verifies) refuse anything else from this CA.
-- **Provisioner:** step-ca's word for "who may ask for which certificate". Traefik asks over ACME and proves the name by answering on it. Each internal service has a JWK provisioner whose certificate always carries that service's own name, whatever the request says.
+- **Provisioner:** step-ca's word for "who may ask for which certificate". Traefik asks over ACME and proves the name by answering on it; its provisioner refuses any name that is not one label under the suffix, and the NAS's name. Each internal service has a JWK provisioner whose certificate always carries that service's own name, whatever the request says. `nas-backup` is the same kind for the NAS, but its password is opened only to sign, by hand.
+- **Certificate request (CSR):** the public half of a key and the name wanted, signed with the key. The CA signs the public half into a certificate; the private key never leaves the machine that made it.
 - **Bootstrap and renewal:** the first certificate needs a password (the provisioner's), used once by `just up`'s bootstrap step. Afterwards the renewer proves itself with the current certificate and needs no password. An expired certificate cannot be renewed, which is why `just up` bootstraps again after a long stop. Before that step, `just up` stops the renewers that are still running, then starts them again with the new certificates. A renewer remembers its old certificate and key, and it could otherwise write a certificate for the old key over the new one (#147).
 - **Fingerprint:** a short hash of a certificate. Two files with the same fingerprint are the same certificate, which is how you check that you trust the right root.

@@ -173,6 +173,7 @@ It must end with `the pipeline image holds the checked-out code`. Anything else 
 | `just down` | `systemctl stop aetherspark-stack` (it runs `down.sh`) |
 | `just secrets enter <name>` | `python3 -I deploy/secret-store/secret_store.py enter <name>` |
 | `just ca status` | `python3 -I deploy/ca/ca.py status` |
+| `just ca sign-request nas-backup <file>` | `python3 -I deploy/ca/ca.py sign-request nas-backup <file>` (the NAS's certificate, [certificates.md](certificates.md)) |
 | `just taxonomies` | `bash deploy/compose/stack/taxonomies.sh` ([taxonomies.md](taxonomies.md)) |
 | `just retry-failed` | `bash deploy/compose/stack/retry-failed.sh` |
 | `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
