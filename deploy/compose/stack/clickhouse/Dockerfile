@@ -4,7 +4,7 @@
 # carried five libc6 findings, three with no fix; this one only zlib's and OpenSSL's, fixed here.
 # The start script, the server configuration and the migrations are mounted from this folder at
 # run time, not copied in; the image's own configuration in /etc/clickhouse-server is not used.
-FROM clickhouse/clickhouse-server:26.8.51.4-alpine@sha256:cd0a3a1ada19ccf1b85d9d56d823dee5b7086583bb6a5801489caef8f4a47893
+FROM clickhouse/clickhouse-server:26.8.62.8-alpine@sha256:ac676ad1e567aa1a925850ded53ee614052560cbcde772229b36439d98b1da81
 
 # zlib (CVE-2026-4738, Critical) and OpenSSL fixed in Alpine, not yet in the base image (scan of
 # 2026-11-19; OpenSSL 3.5.10-r0 since 2026-12-01), as in postgres-auth/Dockerfile; drop them once
