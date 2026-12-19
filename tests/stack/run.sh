@@ -2483,11 +2483,18 @@ standin_plain() {
     if [ -z "${AETHERSPARK_STANDIN_CTL:-}" ]; then dc --profile standin-tls rm -sf backup-standin-tls >/dev/null 2>&1; else standin stop; fi
     standin start
 }
-bk_tls() { AETHERSPARK_BACKUP_TLS=1 bk "$@"; }
+# Each TLS run within five minutes: restic retries an unreachable target for many minutes, and a
+# failure here must never hold the job until CI's limit (the first run of B8, 2026-12-19)
+bk_tls() { AETHERSPARK_BACKUP_TLS=1 timeout 300 bash "$repo/deploy/backup/backup.sh" "$@" "${overlay[@]}"; }
+# The target's address is set here, in the test's own shell: `check` runs its function in a
+# subshell, so an export there is lost when the check ends (the first run of B8 resolved the name
+# to the documentation address for that reason)
+ca sign-request nas-backup "$nas/standin.csr" >/dev/null 2>&1
+tls_address="$(standin_tls "$nas/standin.crt" "$nas/standin.key")" || tls_address=""
+export AETHERSPARK_BACKUP_TARGET_ADDRESS="$tls_address"
 tls_setup() {
-    ca sign-request nas-backup "$nas/standin.csr" >/dev/null || return 1
-    AETHERSPARK_BACKUP_TARGET_ADDRESS="$(standin_tls "$nas/standin.crt" "$nas/standin.key")" || return 1
-    export AETHERSPARK_BACKUP_TARGET_ADDRESS
+    [ -s "$nas/standin.crt" ] || { echo "nas-backup signed no certificate for the stand-in"; return 1; }
+    [ -n "$tls_address" ] || { echo "the stand-in did not start with TLS"; return 1; }
     # The name instead of the address, as the owner enters it on the Spark; the TLS repository
     # file is built from it
     enter backup-address "backup.aether.localhost:$tls_port" \
@@ -2537,6 +2544,8 @@ tls_back() {
         && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null
 }
 check "B8: the stand-in and the address back as before (plain, for the restore drill below)" tls_back
+unset AETHERSPARK_BACKUP_TARGET_ADDRESS
+rm -rf "$(dirname "$AETHERSPARK_SECRETS_DIR")/backup"  # a timed-out run's staging folder, if any
 
 echo "--- B9: one at a time (cutover.md, decision 5)"
 lock_refuses() { # another run, a restore or a start holds the shared lock: a run is refused at once
