@@ -1,0 +1,7 @@
+revenue FY ending 2019-09-01 (from 2018-09-03) 152,703,000,000 USD Revenues 10-K 0000909832-19-000019, accepted 2019-10-10 22:06:12 UTC
+operating income FY ending 2019-09-01 [not reported]
+cash at 2019-09-01 8,384,000,000 USD CashAndCashEquivalentsAtCarryingValue 10-K 0000909832-19-000019, accepted 2019-10-10 22:06:12 UTC
+long-term debt at 2019-09-01 [not reported]
+flags:
+cash at 2019-09-01: form-period 0000909832-19-000019 (10-K states Q4)
+revenue FY ending 2019-09-01 (from 2018-09-03): form-period 0000909832-19-000019 (10-K states Q4)

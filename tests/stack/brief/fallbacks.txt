@@ -1,0 +1,7 @@
+revenue FY ending 2024-12-31 (from 2024-01-01) 700,000,000 USD RevenueFromContractWithCustomerExcludingAssessedTax 10-K 0007654371-25-000001, accepted 2025-02-11 21:00:00 UTC
+operating income FY ending 2024-12-31 [not reported]
+cash at 2025-03-31 45,000,000 USD CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents [includes restricted cash] 10-Q 0007654371-25-000002, accepted 2025-05-06 20:00:00 UTC
+cash at 2024-12-31 40,000,000 USD CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents [includes restricted cash] 10-K 0007654371-25-000001, accepted 2025-02-11 21:00:00 UTC
+long-term debt at 2025-03-31 210,000,000 USD LongTermDebt [items differ between the two dates] 10-Q 0007654371-25-000002, accepted 2025-05-06 20:00:00 UTC
+long-term debt at 2024-12-31 200,000,000 USD LongTermDebtNoncurrent [non-current only; items differ between the two dates] 10-K 0007654371-25-000001, accepted 2025-02-11 21:00:00 UTC
+flags: none

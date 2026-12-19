@@ -173,10 +173,12 @@ It must end with `the pipeline image holds the checked-out code`. Anything else 
 | `just down` | `systemctl stop aetherspark-stack` (it runs `down.sh`) |
 | `just secrets enter <name>` | `python3 -I deploy/secret-store/secret_store.py enter <name>` |
 | `just ca status` | `python3 -I deploy/ca/ca.py status` |
+| `just ca sign-request nas-backup <file>` | `python3 -I deploy/ca/ca.py sign-request nas-backup <file>` (the NAS's certificate, [certificates.md](certificates.md)) |
 | `just taxonomies` | `bash deploy/compose/stack/taxonomies.sh` ([taxonomies.md](taxonomies.md)) |
 | `just retry-failed` | `bash deploy/compose/stack/retry-failed.sh` |
 | `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
 | `just check-consistency` | `bash deploy/compose/stack/check-consistency.sh` (data-plane.md, 5b; read-only, exit 0 when every fact matches its filing) |
+| `just brief <CIK or ticker> [date]` | `bash deploy/compose/stack/brief.sh <CIK or ticker> [date]` (research-brief.md; read-only, nothing logged; its output is the owner's only, ADR-0015; exit 0 printed, 1 refused, 2 a wrong call or a store not running) |
 | `just golden [case]` | `bash tools/golden_check.sh [case]` (data-plane.md, 5c1b; the container runs as the stack's account from `stack.env`, never as root; reads `/srv/taxonomies` and the repository only, no network; exit 0 when every case matches) |
 
 Any other Compose call names the Spark's settings file too: `docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml …` (the `$dc` above).
