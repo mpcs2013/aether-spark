@@ -22,6 +22,25 @@
     <format_schema_path>/var/lib/clickhouse/format_schemas/</format_schema_path>
     <user_scripts_path>/var/lib/clickhouse/user_scripts/</user_scripts_path>
 
+    <!-- The backup job's disk (docs/architecture/cutover.md, stage 2, decision 8): the volume
+         clickhouse-backup at /backups, the only place a BACKUP or RESTORE may name. ClickHouse 26.8
+         cannot limit the owner's READ/WRITE ON DISK right to one disk (every filtered form was
+         refused at backup time, 2026-12-20), so this setting is the limit: another disk, and a path
+         that leaves this one, are refused (BAD_ARGUMENTS); File() needs WRITE ON FILE, held by
+         nobody. The job empties the volume after each run. -->
+    <storage_configuration>
+        <disks>
+            <backups>
+                <type>local</type>
+                <path>/backups/</path>
+            </backups>
+        </disks>
+    </storage_configuration>
+    <backups>
+        <allowed_disk>backups</allowed_disk>
+        <allowed_path>/backups/</allowed_path>
+    </backups>
+
     <user_directories>
         <users_xml>
             <path>/tmp/clickhouse/users.xml</path>

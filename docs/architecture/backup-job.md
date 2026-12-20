@@ -47,7 +47,7 @@ Every snapshot has the same four paths from the first one on (A-015, condition c
 
 ## Restore
 - **`just restore`** (the stack down) refuses to run if the `step-ca` or `postgres-auth-data` volume is not empty. With `--replace` it first copies both aside (`<volume>-before-restore`) and names the copies.
-- **Which snapshot:** by default the newest of this host and tag, after showing the candidates; it refuses one dated in the future. **After an incident** (the desktop or a backup key possibly compromised) it takes an explicit snapshot ID, chosen from before the incident and checked against the time the NAS received it (the home infrastructure's records).
+- **Which snapshot:** by default the newest of this host and tag, after showing the candidates; it refuses one dated in the future. **After an incident** (the desktop or a backup key possibly compromised) it takes an explicit snapshot ID, chosen from before the incident and checked against the time the NAS received it (the home infrastructure's records). *Note of 2026-12-20:* the ID alone does not show that a snapshot is genuine, and neither does restic's authenticated encryption (any holder of a repository key can write one); the NAS's arrival time before the incident is what does, so both are required. A snapshot is code for the restore: Keycloak's dump and, on the Spark, the data Postgres's are loaded by non-superuser roles only.
 - **Steps:** restore the snapshot into the staging folder; copy the CA files into the empty `step-ca` volume; start `postgres-auth` with what it needs (step-ca, the bootstrap step, its renewer); load the dump inside `postgres-auth` as the `keycloak` role (`--no-owner --no-acl --single-transaction --exit-on-error`); remove the staging folder; leave the rest to `just up`.
 - **The sealed store** is restored next to the live one (`…/secrets/dev.restored-<date>`), never over it; on a machine without a store it is restored in place. Unsealing it needs the dev key (on a new machine: its off-line copy).
 - **After the restore:** the root CA's fingerprint (`just ca root`) is compared with the written-down value; a difference means stop.
@@ -110,6 +110,33 @@ Every snapshot has the same four paths from the first one on (A-015, condition c
   - **TLS by name:** a second repository file, `backup-repository-tls` (the same four entered values, `https`). On the Spark TLS is always on, and the owner enters the target's name, `backup.aether.home.arpa:<port>`, as the address; a repository naming any other host is refused before restic runs. Compose pins that name to the NAS's address (`extra_hosts`, from `host.yml`'s `spark_host_nas_addr` through `stack.env`; unset, a documentation address, so the run fails closed). restic trusts only the stack CA's root, copied into the staging folder at each run (`--cacert`). A machine without its CA yet (`restore-secrets`, `restore`) takes the root certificate the owner keeps, from `AETHERSPARK_BACKUP_ROOT_FILE`, only when the CA has none, and prints its fingerprint to compare with the recovery sheet.
   - **Not over TLS:** `prove-append-only` speaks plain HTTP from the host; on the Spark the home infrastructure proves the refused delete on the NAS (the session's step 3). The end date of the certificate the NAS serves, for the health check, comes with that check (stage 2, PR 4).
   - **Tests:** the stack test's B8 (a snapshot over TLS by name against the stand-in with a certificate from `nas-backup`; a foreign root, another name and a missing address refused) and B9 (a run while the lock is held is refused at once); `tests/python/test_backup_sh.py` (the Spark's paths with a stand-in `docker`: TLS, the root's copies, the lock, the root file, swap, the stack's account); the host-role test for the timer's order and its assertion, and the swap assertion. A security review (2026-12-19, GO WITH FIXES) found the gaps the last items close.
+
+- **The data stores in the snapshot, on the Spark** ([cutover.md](cutover.md), stage 2, decision 8, with its design check and acceptance criteria; PR 3a, 2026-12-20). This is the contract PR 3b's restore reads; a change to it changes both sides:
+
+  | Path | File | What |
+  |---|---|---|
+  | `/backup/postgres-data` | `research.dump` | `pg_dump --format=custom` of `research`, run inside `postgres-data` on its socket as `backup_reader` |
+  | | `checks.tsv` | `deploy/backup/postgres-checks.sql`, run as `backup_reader` right after the dump: per table its rows and an order-free checksum of them (the md5 of the sorted md5s of each row's text); the rights of the database, each schema, relation and column, and the default privileges, each list sorted, PUBLIC included; how many tables have row-level security (must be 0) |
+  | `/backup/clickhouse` | `backup/` | `BACKUP DATABASE research, DATABASE meta` to the disk `backups` (the volume `clickhouse-backup`), as `data_owner`; its `.backup` metadata and data, moved into the staging folder by `backup-files`, which empties the volume |
+  | | `checks.tsv` | per MergeTree table of `research` and `meta`, its rows and `sum(cityHash64(*))` |
+  | `/backup/taxonomies` | `MANIFEST.sha256` | the taxonomy store's manifest, the trust-on-first-use anchor of [egress.md](egress.md); a restore leaves the store alone, and a fresh fetch is compared with it by hand |
+
+  Each `checks.tsv` line has four tab-separated fields (name, kind, number, value), sorted (`LC_ALL=C`); the restore runs the same queries and compares line by line. Only the Spark's snapshots hold these paths (backup.sh forces them there, as TLS); the desktop's repository keeps its four (A-015 condition c); the stack test asks for them with `AETHERSPARK_BACKUP_DATA=1`.
+  - **The order:**
+    1. the owner commands' lock (no reload, retry-failed, consistency check or filers backfill meanwhile);
+    2. writers a killed run left stopped are started first, and ClickHouse's backup volume is emptied;
+    3. the room in memory is checked: twice the stores' size on disk must be free in the staging folder's tmpfs, or nothing stops;
+    4. Keycloak's dump and the CA's copy, as before;
+    5. the pipeline and the ingester, those that run, stop (their containers listed beside the shared lock);
+    6. the dump and its checks, the BACKUP and its checks;
+    7. the writers start again, as the same containers, each healthy;
+    8. the manifest is copied;
+    9. the upload, and the check of the snapshot's seven paths.
+  
+    The job prints the staging folder's peak. On any exit it empties ClickHouse's volume if a BACKUP was made, and starts the writers it stopped.
+  - **The rights:** `backup_reader` (`pg_read_all_data`, `CONNECT`, the socket only; its secret `postgres-data-backup-password`, generated); ClickHouse's `data_owner` gets `BACKUP` on both databases and `WRITE ON DISK`, limited by `backups.allowed_disk` (cutover.md says why it cannot be limited otherwise).
+  - **Tests:** the stack test's B1 (the seven paths and the contract's files; the checks' counts as the migration owner and as ClickHouse count; the rights of the pipeline and the ingester, none for PUBLIC; the manifest as stored; the volume empty; the writers as before; the reader on the socket only and writing nothing; the peak printed) and B5 (a run after a killed one starts the stopped ingester first and empties a backup left in the volume); `test_backup_sh.py` (the order, the desktop untouched, a failed BACKUP, a killed job, row-level security, too little room, no manifest, an owner command running).
+  - **Snapshot provenance:** see the Restore section above and [cutover.md](cutover.md)'s acceptance criteria: restic's authenticated encryption shows who could have written a snapshot (a holder of a repository key), not that it is genuine. After an incident the owner names the snapshot, and the NAS's arrival record must show it predates the incident.
 
 ## Document changes (in this note's pull request)
 - **ADR-0003, a dated note:** the restic job is a one-shot service in its own profile, `backup`, started once a day by `just up` and by `just backup`. *Replaces*, in the note of 2026-10-23, "`ops` (observability, restic)" with "`ops` (observability)".

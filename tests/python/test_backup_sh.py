@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import json
 import os
 import shutil
 import subprocess
@@ -35,10 +34,17 @@ pytestmark = pytest.mark.skipif(
 
 SNAPSHOT = "abcdef0123456789abcdef0123456789"
 PATHS = ["/backup/ca", "/backup/keycloak", "/backup/sealed", "/backup/feed"]
+DATA_PATHS = ["/backup/postgres-data", "/backup/clickhouse", "/backup/taxonomies"]
+PIPELINE_ID = "aaaaaaaaaaaa"
+INGESTER_ID = "bbbbbbbbbbbb"
 
 # Records each call with the variables the job hands Compose, and answers as the stack would: the
 # CA's root and the CA copy into the staging folder, a dump, a reachable target, a repository that
-# opens, one snapshot with the four paths
+# opens, one snapshot with the paths the job uploaded. On the Spark also the data stores
+# (cutover.md, stage 2, decision 8): the pipeline and the ingester running, the data Postgres's
+# dump, size and checks, ClickHouse's size, tables, BACKUP and checks, the backup's metadata file.
+# Knobs: NO_ROOT, CH_FAIL (BACKUP fails), PG_RLS (a table with row security), PG_KB (the data
+# Postgres's size in KB)
 FAKE_DOCKER = f"""#!/bin/bash
 sealed_seen=no
 [ -n "$(ls -A "$AETHERSPARK_SECRETS_STORE" 2>/dev/null)" ] && sealed_seen=yes
@@ -51,10 +57,29 @@ case " $* " in
         echo root > "$AETHERSPARK_BACKUP_DIR/tls/root_ca.crt"; exit 0 ;;
     *" backup-files -a /ca/. /backup/ca/ "*)
         echo ca > "$AETHERSPARK_BACKUP_DIR/ca/ca.json"; exit 0 ;;
+    *" cp -a /clickhouse-backup/snapshot/. "*)
+        echo metadata > "$AETHERSPARK_BACKUP_DIR/clickhouse/backup/.backup"; exit 0 ;;
     *" exec -T postgres-auth "*) echo dump; exit 0 ;;
+    *" exec -T postgres-data "*" pg_dump "*) echo data-dump; exit 0 ;;
+    *" exec -T postgres-data "*"pg_database_size"*) echo "${{PG_KB:-100}}"; exit 0 ;;
+    *" exec -T postgres-data "*)
+        printf 'ref.filings\\ttable\\t3\\tabc\\n'
+        printf 'row-security\\ttables\\t%s\\t\\n' "${{PG_RLS:-0}}"; exit 0 ;;
+    *" exec -T clickhouse "*"bytes_on_disk"*) echo 200; exit 0 ;;
+    *" exec -T clickhouse "*"system.tables"*) echo research.facts; exit 0 ;;
+    *" exec -T clickhouse "*"BACKUP DATABASE"*) [ -n "$CH_FAIL" ] && exit 1; echo ok; exit 0 ;;
+    *" exec -T clickhouse "*"cityHash64"*) printf 'research.facts\\trows\\t5\\t123\\n'; exit 0 ;;
+    *" ps -q --status running pipeline "*) echo {PIPELINE_ID}; exit 0 ;;
+    *" ps -q --status running ingester "*) echo {INGESTER_ID}; exit 0 ;;
+    " inspect "*) echo healthy; exit 0 ;;
     *" backup --json "*)
+        printf '%s\\n' "$@" | grep '^/backup/' | grep -v '^/backup/tls/' > "$DOCKER_LOG.paths"
         echo '{{"message_type": "summary", "snapshot_id": "{SNAPSHOT}"}}'; exit 0 ;;
-    *" snapshots --json {SNAPSHOT} "*) echo '[{{"paths": {json.dumps(PATHS)}}}]'; exit 0 ;;
+    *" snapshots --json {SNAPSHOT} "*)
+        printf '[{{"paths": ['
+        sed 's/.*/"&"/' "$DOCKER_LOG.paths" | paste -sd, -
+        printf ']}}]\\n'
+        exit 0 ;;
 esac
 exit 0
 """
@@ -87,6 +112,9 @@ def _setup(tmp_path: Path, *, root: bool = False) -> dict[str, str]:
     # The machine's own swap must not decide a test: a stand-in with its header line only
     swaps = tmp_path / "swaps"
     swaps.write_text("Filename\tType\tSize\tUsed\tPriority\n")
+    taxonomies = tmp_path / "taxonomies"
+    taxonomies.mkdir()
+    (taxonomies / "MANIFEST.sha256").write_text("0" * 64 + "  https/example/a.xsd\n")
     staging = SHM / f"aetherspark-backup-test-{uuid.uuid4().hex}" / "backup"
     if sys.platform == "win32":  # never runs there (pytestmark); mypy checks it there too
         uid, gid = 1000, 1000
@@ -103,6 +131,8 @@ def _setup(tmp_path: Path, *, root: bool = False) -> dict[str, str]:
         "AETHERSPARK_UID": str(uid),
         "AETHERSPARK_GID": str(gid),
         "AETHERSPARK_SWAPS_FILE": str(swaps),
+        "AETHERSPARK_TAXONOMY_DIR": str(taxonomies),
+        "AETHERSPARK_LOG_DIR": str(tmp_path / "logs"),
     }
 
 
@@ -116,6 +146,11 @@ def _run(env: dict[str, str], *args: str) -> tuple[int, str, list[dict[str, str]
     lines = log.read_text().splitlines() if log.exists() else []
     calls = [dict(zip(keys, line.split("\t", 4), strict=True)) for line in lines]
     return done.returncode, done.stdout + done.stderr, calls
+
+
+def _compose(calls: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The Compose calls (the plain `docker start` and `inspect` of the writers are not)."""
+    return [c for c in calls if c["args"].startswith("compose ")]
 
 
 def _restic(calls: list[dict[str, str]]) -> list[str]:
@@ -136,7 +171,7 @@ def test_on_the_spark_the_job_runs_over_tls_by_name(tmp_path: Path) -> None:
     assert restic and all("--cacert /backup/tls/root_ca.crt" in c for c in restic), restic
     assert {c["repository"] for c in calls} == {"backup-repository-tls"}
     # Every Compose call with the Spark's overlay, as up.sh makes them
-    assert all(f"-f {SPARK_OVERLAY}" in c["args"] for c in calls), calls[0]["args"]
+    assert all(f"-f {SPARK_OVERLAY}" in c["args"] for c in _compose(calls)), calls[0]["args"]
     assert not Path(env["AETHERSPARK_BACKUP_DIR"]).exists()  # the staging folder is gone
     assert Path(env["AETHERSPARK_BACKUP_MARKER"]).read_text().strip()
 
@@ -156,8 +191,8 @@ def test_run_as_root_the_containers_read_copies_in_the_staging_folder(tmp_path: 
     staging = env["AETHERSPARK_BACKUP_DIR"]
     rc, out, calls = _run(env, "run")
     assert rc == 0, out
-    assert {c["store"] for c in calls} == {f"{staging}/sealed"}
-    assert {c["feed"] for c in calls} == {f"{staging}/feed"}
+    assert {c["store"] for c in _compose(calls)} == {f"{staging}/sealed"}
+    assert {c["feed"] for c in _compose(calls)} == {f"{staging}/feed"}
     # restic saw the store's copy; the store itself is untouched
     upload = next(c for c in calls if " backup --json " in f" {c['args']} ")
     assert upload["sealed_seen"] == "yes"
@@ -272,3 +307,118 @@ def test_a_run_while_the_lock_is_held_is_refused_before_anything_starts(tmp_path
         holder.kill()
         holder.wait()
     assert done.returncode == 0, done.stdout + done.stderr
+
+
+# --- the data stores (cutover.md, stage 2, decision 8; PR 3a) -------------------------------------
+
+
+def _index(calls: list[dict[str, str]], needle: str) -> int:
+    """The position of the first call whose arguments hold `needle`."""
+    return next(i for i, c in enumerate(calls) if needle in c["args"])
+
+
+def _started(calls: list[dict[str, str]]) -> list[str]:
+    return [c["args"].split()[1] for c in calls if c["args"].startswith("start ")]
+
+
+def test_on_the_spark_the_snapshot_holds_the_data_stores(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa"}
+    rc, out, calls = _run(env, "run")
+    assert rc == 0, out
+    upload = next(c for c in calls if " backup --json " in f" {c['args']} ")
+    assert upload["args"].split()[-7:] == PATHS + DATA_PATHS
+    # The writers stop before the first dump and are back, the same containers, after the last check
+    stop = _index(calls, " stop pipeline")
+    assert stop < _index(calls, " sh pg_dump ") < _index(calls, "BACKUP DATABASE")
+    assert _index(calls, "cityHash64") < _index(calls, f"start {PIPELINE_ID}") < calls.index(upload)
+    assert _started(calls) == [PIPELINE_ID, INGESTER_ID]
+    # ClickHouse's volume is emptied first (a killed job's leftovers) and by the copy that moves it
+    empties = [i for i, c in enumerate(calls) if "find /clickhouse-backup -mindepth 1" in c["args"]]
+    assert empties and empties[0] < stop
+    assert "the staging folder held" in out
+    assert not (Path(env["AETHERSPARK_SECRETS_DIR"]).parent / "backup-stopped").exists()
+
+
+def test_on_the_desktop_the_data_stores_stay_out(tmp_path: Path) -> None:
+    rc, out, calls = _run(_setup(tmp_path), "run")
+    assert rc == 0, out
+    upload = next(c for c in calls if " backup --json " in f" {c['args']} ")
+    assert upload["args"].split()[-4:] == PATHS
+    data = ("postgres-data", "exec -T clickhouse", " stop pipeline", " stop ingester", "start ")
+    assert [c for c in calls if any(s in c["args"] for s in data)] == []
+
+
+def test_a_failed_clickhouse_backup_brings_the_writers_back(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa", "CH_FAIL": "1"}
+    rc, out, calls = _run(env, "run")
+    assert rc == 1
+    assert "the ClickHouse backup failed" in out
+    assert all(" backup --json " not in f" {c} " for c in _restic(calls))
+    # ... and empties ClickHouse's volume after the BACKUP that may have left files there
+    assert _started(calls) == [PIPELINE_ID, INGESTER_ID]
+    assert _index(calls, "BACKUP DATABASE") < max(
+        i for i, c in enumerate(calls) if "find /clickhouse-backup -mindepth 1" in c["args"]
+    )
+    assert not Path(env["AETHERSPARK_BACKUP_DIR"]).exists()
+    assert not (Path(env["AETHERSPARK_SECRETS_DIR"]).parent / "backup-stopped").exists()
+
+
+def test_a_killed_job_s_writers_are_started_before_anything_else(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa"}
+    left = Path(env["AETHERSPARK_SECRETS_DIR"]).parent / "backup-stopped"
+    left.write_text("cccccccccccc\n")
+    rc, out, calls = _run(env, "run")
+    assert rc == 0, out
+    assert _started(calls)[0] == "cccccccccccc"
+    assert _index(calls, "start cccccccccccc") < _index(calls, " stop pipeline")
+    assert not left.exists()
+
+
+def test_row_level_security_stops_the_snapshot(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa", "PG_RLS": "1"}
+    rc, out, calls = _run(env, "run")
+    assert rc == 1
+    assert "row-level security" in out
+    assert all(" backup --json " not in f" {c} " for c in _restic(calls))
+    assert _started(calls) == [PIPELINE_ID, INGESTER_ID]
+
+
+def test_without_room_in_memory_for_the_dumps_nothing_stops(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa", "PG_KB": str(10**12)}
+    rc, out, calls = _run(env, "run")
+    assert rc == 1
+    assert "the in-memory folder has" in out
+    assert not any(" stop pipeline" in c["args"] for c in calls)
+
+
+def test_without_the_taxonomy_manifest_no_snapshot(tmp_path: Path) -> None:
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa"}
+    (Path(env["AETHERSPARK_TAXONOMY_DIR"]) / "MANIFEST.sha256").unlink()
+    rc, out, calls = _run(env, "run")
+    assert rc == 1
+    assert "has no MANIFEST.sha256" in out
+    assert all(" backup --json " not in f" {c} " for c in _restic(calls))
+    assert _started(calls) == [PIPELINE_ID, INGESTER_ID]
+
+
+def test_an_owner_command_running_stops_the_spark_s_run_before_any_writer(tmp_path: Path) -> None:
+    assert FLOCK is not None
+    env = {**_setup(tmp_path), "AETHERSPARK_PLACE": "home.arpa"}
+    logs = Path(env["AETHERSPARK_LOG_DIR"])
+    logs.mkdir()
+    holder = subprocess.Popen([FLOCK, str(logs / "owner.lock"), "sleep", "30"])  # noqa: S603
+    try:
+        for _ in range(50):
+            probe = subprocess.run(  # noqa: S603
+                [FLOCK, "-n", str(logs / "owner.lock"), "true"], check=False, capture_output=True
+            )
+            if probe.returncode != 0:
+                break
+            time.sleep(0.1)
+        rc, out, calls = _run(env, "run")
+    finally:
+        holder.kill()
+        holder.wait()
+    assert rc == 1
+    assert "an owner command" in out and "is running" in out
+    assert not any(" stop " in c["args"] or "postgres-data" in c["args"] for c in calls)

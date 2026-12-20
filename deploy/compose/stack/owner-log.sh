@@ -50,7 +50,8 @@ owner_logged() {
 #
 # takes the owner commands' one lock (`flock` on owner.lock in the log folder) for the rest of the
 # calling script, so `just reload`, `just retry-failed` and the consistency check never run at the
-# same time (data-plane.md, 5b). Returns 1, with a message, when another one holds it; 3 when the
+# same time (data-plane.md, 5b), nor while the backup job dumps the data stores (it holds the same
+# lock then; cutover.md, stage 2, decision 8). Returns 1, with a message, when another one holds it; 3 when the
 # lock file cannot be made or flock fails otherwise (missing, refused). The lock goes with the
 # script's process (file descriptor 9).
 owner_lock() {
@@ -63,7 +64,7 @@ owner_lock() {
     local rc=0
     flock -n 9 && return 0 || rc=$?
     if [ "$rc" -eq 1 ]; then
-        echo "$name: another owner command (reload, retry-failed or check-consistency) is running; nothing was run" >&2
+        echo "$name: another owner command (reload, retry-failed or check-consistency) or the backup job is running; nothing was run" >&2
         return 1
     fi
     echo "$name: cannot take the owner commands' lock (flock exit $rc); nothing was run" >&2

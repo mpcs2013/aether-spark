@@ -72,6 +72,15 @@ if [ "$tls" = 1 ]; then
     restic_tls=(--cacert /backup/tls/root_ca.crt)
 fi
 export AETHERSPARK_BACKUP_REPOSITORY="$repository_secret"
+# The data stores in the snapshot (cutover.md, stage 2, decision 8; backup-job.md, "The snapshot's
+# contents"): always on the Spark, as TLS, elsewhere only where a test asks for it. The desktop's
+# repository keeps its four paths (A-015 condition c)
+data="${AETHERSPARK_BACKUP_DATA:-0}"
+[ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ] && data=1
+# The taxonomy store, as up.sh finds it (its manifest goes into the snapshot)
+if [ -z "${AETHERSPARK_TAXONOMY_DIR:-}" ]; then
+    if [ -n "${WSL_DISTRO_NAME:-}" ]; then AETHERSPARK_TAXONOMY_DIR=/mnt/e/aetherspark/taxonomies; else AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies; fi
+fi
 # Run as root (the Spark's timer and its owner sessions), the job's containers still run as the
 # stack's account (decision 5). They read the sealed store and the package feed, which are root's
 # there, from copies in the staging folder given to that account: the files are sealed, or packages
@@ -96,6 +105,7 @@ tag=aetherspark-stack
 # marker's place from its settings (stack.env, host role); its first start, 2026-12-05, stopped here
 marker="${AETHERSPARK_BACKUP_MARKER:-${HOME:?HOME is not set: set AETHERSPARK_BACKUP_MARKER}/.aetherspark/backup-last}"
 paths=(/backup/ca /backup/keycloak /backup/sealed /backup/feed)
+[ "$data" = 1 ] && paths+=(/backup/postgres-data /backup/clickhouse /backup/taxonomies)
 
 say() { echo "backup: $*"; }
 warn_or_fail() { # message: a warning under --if-due (just up goes on), else an error
@@ -189,6 +199,7 @@ sys.exit(0 if secret_store.is_tmpfs(pathlib.Path(sys.argv[2])) else 1)' "$repo/d
     mkdir -p "$AETHERSPARK_BACKUP_DIR"
     chmod 0700 "$AETHERSPARK_BACKUP_DIR"
     mkdir "$AETHERSPARK_BACKUP_DIR"/{ca,keycloak,sealed,feed,restore,tls}
+    [ "$data" = 1 ] && mkdir -p "$AETHERSPARK_BACKUP_DIR"/{postgres-data,clickhouse/backup,taxonomies}
     python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import secret_store, pathlib
 sys.exit(0 if secret_store.is_tmpfs(pathlib.Path(sys.argv[2])) else 1)' "$repo/deploy/secret-store" "$AETHERSPARK_BACKUP_DIR" \
         || { say "$AETHERSPARK_BACKUP_DIR is not on a tmpfs: nothing plaintext goes to a disk" >&2; exit 1; }
@@ -219,8 +230,13 @@ step_ca_stopped=0
 # it was when the container was created, and any unseal since then wrote new files, so the old
 # container cannot start again (the desktop stack test of 2026-11-17)
 start_step_ca() { dc up -d --wait --force-recreate step-ca >/dev/null; }
-cleanup() { # however the job ends: step-ca running again, no staging folder
+ch_backup_made=0
+cleanup() { # however the job ends: step-ca and the writers running again, no backup left behind
     if [ "$step_ca_stopped" = 1 ]; then start_step_ca 2>/dev/null || say "start step-ca by hand: just up" >&2; fi
+    if [ "$ch_backup_made" = 1 ]; then
+        empty_ch_volume 2>/dev/null || say "ClickHouse's backup volume could not be emptied: the next run empties it first" >&2
+    fi
+    start_writers || say "the pipeline or the ingester did not come back healthy: just up (or the next run) starts them" >&2
     rm -rf "$AETHERSPARK_BACKUP_DIR"
 }
 
@@ -231,7 +247,7 @@ dump_keycloak() { # pg_dump inside postgres-auth, as the keycloak role, over TLS
         trap "rm -f /tmp/backup.pgpass" EXIT
         PGPASSFILE=/tmp/backup.pgpass pg_dump --format=custom --no-password \
             "host=$(hostname -i | cut -d" " -f1) dbname=keycloak user=keycloak sslmode=require connect_timeout=10"
-    ' > "$AETHERSPARK_BACKUP_DIR/keycloak/keycloak.dump"
+    ' > "$AETHERSPARK_BACKUP_DIR/keycloak/keycloak.dump" || return 1
     [ -s "$AETHERSPARK_BACKUP_DIR/keycloak/keycloak.dump" ]
 }
 
@@ -241,6 +257,159 @@ copy_ca() { # step-ca stopped only for the copy: its database is not safe to cop
     dc --profile backup run --rm --no-deps -T --entrypoint cp backup-files -a /ca/. /backup/ca/
     start_step_ca
     step_ca_stopped=0
+}
+
+# --- the data stores (cutover.md, stage 2, decision 8; the Spark, and the tests that ask) ---------
+# backup-job.md, "The snapshot's contents", is the contract the restore (PR 3b) reads:
+#   /backup/postgres-data/research.dump   pg_dump --format=custom of research, as backup_reader
+#   /backup/postgres-data/checks.tsv      per table its rows and an order-free checksum of them, then
+#                                         the rights (database, schemas, relations, columns, default
+#                                         privileges) and the tables with row-level security (0)
+#   /backup/clickhouse/backup/            BACKUP DATABASE research, DATABASE meta (.backup and data)
+#   /backup/clickhouse/checks.tsv         per MergeTree table its rows and sum(cityHash64(*))
+#   /backup/taxonomies/MANIFEST.sha256    the taxonomy store's trust-on-first-use anchor (egress.md)
+# Each checks.tsv line: name, kind, number, value (tab-separated, sorted by name)
+
+# The writers stop for the minutes of the dumps: the pipeline (it hands its job back on stop) and
+# the ingester, those of them that run; no owner command (reload, retry-failed, the backfill, the
+# consistency check) runs meanwhile, as the job holds their lock too (owner-log.sh). The stopped
+# containers are listed beside the shared lock, outside the staging folder, so that a run after a
+# job that was killed starts them first; a reboot starts everything anyway (the boot service).
+# Each comes back as the same container, with the settings up.sh gave it
+stopped_file="$(dirname "$secrets_dir")/backup-stopped"
+log_dir="${AETHERSPARK_LOG_DIR:-$repo/logs}"
+
+take_owner_lock() { # the owner commands' lock (owner-log.sh, owner_lock), on fd 7 for this job
+    if ! (umask 077 && mkdir -p "$log_dir") || ! { exec 7>>"$log_dir/owner.lock"; } 2>/dev/null; then
+        say "cannot take the owner commands' lock in $log_dir" >&2
+        exit 1
+    fi
+    flock -n 7 || { say "an owner command (reload, retry-failed, the backfill or the consistency check) is running: no snapshot of the data stores meanwhile" >&2; exit 1; }
+}
+
+healthy() { # container id: healthy (or running, without a health check) within 3 minutes
+    local s
+    for _ in $(seq 1 180); do
+        s="$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$1" 2>/dev/null)" || return 1
+        case $s in healthy | running) return 0 ;; unhealthy | exited | dead) return 1 ;; esac
+        sleep 1
+    done
+    return 1
+}
+
+stop_writers() {
+    local s id
+    : >"$stopped_file"
+    for s in pipeline ingester; do
+        id="$(dc ps -q --status running "$s" 2>/dev/null || true)"
+        [ -n "$id" ] || continue
+        printf '%s\n' "$id" >>"$stopped_file"
+        dc stop "$s" >/dev/null
+    done
+}
+
+start_writers() { # the containers in the list, each started and healthy; the list goes once all are
+    [ -e "$stopped_file" ] || return 0
+    local id rc=0
+    while read -r id; do
+        [[ "$id" =~ ^[0-9a-f]{12,64}$ ]] || continue
+        docker start "$id" >/dev/null 2>&1 && healthy "$id" || rc=1
+    done <"$stopped_file"
+    [ "$rc" = 0 ] && rm -f "$stopped_file"
+    return "$rc"
+}
+
+empty_ch_volume() {
+    dc --profile backup run --rm --no-deps -T --entrypoint sh backup-files \
+        -c 'find /clickhouse-backup -mindepth 1 -maxdepth 1 -exec rm -rf {} +'
+}
+
+# The staging folder lives in memory: the dumps need room there. The stores' size on disk is an
+# upper bound (a custom-format dump is compressed, a BACKUP copies ClickHouse's compressed parts);
+# the job wants twice that free, and prints the folder's peak with each snapshot (decision 8)
+room_needed_kb() {
+    local pg ch
+    pg="$(pg_as_reader -c "SELECT pg_database_size('research') / 1024")"
+    ch="$(owner_ch -q "SELECT intDiv(sum(bytes_on_disk), 1024) FROM system.parts WHERE active AND database IN ('research', 'meta')")"
+    [[ "$pg" =~ ^[0-9]+$ ]] && [[ "$ch" =~ ^[0-9]+$ ]] || return 1
+    echo $((2 * (pg + ch)))
+}
+check_room() {
+    local need free
+    need="$(room_needed_kb)" || { say "the stores' size cannot be read" >&2; exit 1; }
+    free="$(df -Pk "$AETHERSPARK_BACKUP_DIR" | awk 'NR == 2 { print $4 }')"
+    [ "$free" -ge "$need" ] \
+        || { say "the in-memory folder has $((free / 1024)) MB free, the dumps want $((need / 1024)) MB: no snapshot" >&2; exit 1; }
+}
+
+# As backup_reader on postgres-data's own socket: its password in a pgpass file in the container's
+# in-memory /tmp, removed on any exit; never an argument or an environment variable. The program
+# (psql or pg_dump) and its arguments follow
+as_reader() {
+    dc exec -T postgres-data sh -ceu '
+        umask 077
+        { printf "*:*:research:backup_reader:"; cat /run/secrets/postgres-data-backup-password; printf "\n"; } > /tmp/reader.pgpass
+        trap "rm -f /tmp/reader.pgpass" EXIT
+        program=$1; shift
+        PGPASSFILE=/tmp/reader.pgpass "$program" --no-password -h /var/run/postgresql -U backup_reader -d research "$@"' sh "$@"
+}
+pg_as_reader() { as_reader psql -X -q -t -A -v ON_ERROR_STOP=1 "$@"; }
+owner_ch() { dc exec -T clickhouse clickhouse-client --config-file /tmp/clickhouse/owner-client.xml "$@"; }
+
+# Each step below is called with ||, where `set -e` does not stop at a failing command: every one
+# that writes a file returns its own command's status, never only that of a test of the file
+# (a pg_dump that fails half-way leaves a file that is not empty)
+dump_data_postgres() { # pg_dump keeps row security on for its reader and fails if a table had any
+    as_reader pg_dump --format=custom >"$AETHERSPARK_BACKUP_DIR/postgres-data/research.dump" || return 1
+    [ -s "$AETHERSPARK_BACKUP_DIR/postgres-data/research.dump" ]
+}
+
+pg_checks() { # the contract's checks.tsv: rows and checksums, the rights, row security
+    local f="$AETHERSPARK_BACKUP_DIR/postgres-data/checks.tsv"
+    pg_as_reader -F "$(printf '\t')" <"$repo/deploy/backup/postgres-checks.sql" | LC_ALL=C sort >"$f" || return 1
+    [ -s "$f" ] || return 1
+    awk -F '\t' '$1 == "row-security" && $3 != 0 { bad = 1 } END { exit bad }' "$f" \
+        || { say "a table of the data Postgres has row-level security: its reader may not see every row" >&2; return 1; }
+}
+
+backup_clickhouse() { # BACKUP to its own disk, then out of the volume into the staging folder
+    ch_backup_made=1
+    owner_ch -q "BACKUP DATABASE research, DATABASE meta TO Disk('backups', 'snapshot')" >/dev/null || return 1
+    dc --profile backup run --rm --no-deps -T --entrypoint sh backup-files -c \
+        'cp -a /clickhouse-backup/snapshot/. /backup/clickhouse/backup/ && find /clickhouse-backup -mindepth 1 -maxdepth 1 -exec rm -rf {} +' \
+        || return 1
+    ch_backup_made=0
+    [ -s "$AETHERSPARK_BACKUP_DIR/clickhouse/backup/.backup" ]
+}
+
+ch_checks() { # the contract's checks.tsv: each MergeTree table's rows and sum(cityHash64(*))
+    local f="$AETHERSPARK_BACKUP_DIR/clickhouse/checks.tsv" tables t
+    mapfile -t tables < <(owner_ch --format TabSeparated -q "SELECT database || '.' || name FROM system.tables
+        WHERE database IN ('research', 'meta') AND engine LIKE '%MergeTree' ORDER BY database, name")
+    [ "${#tables[@]}" -gt 0 ] || return 1
+    for t in "${tables[@]}"; do
+        [[ "$t" =~ ^(research|meta)\.[A-Za-z0-9_]+$ ]] || { say "ClickHouse lists an unexpected table name" >&2; return 1; }
+    done
+    for t in "${tables[@]}"; do
+        owner_ch --format TabSeparated -q "SELECT '$t', 'rows', count(), toString(sum(cityHash64(*))) FROM $t" || return 1
+    done | LC_ALL=C sort >"$f" || return 1
+    [ -s "$f" ]
+}
+
+copy_manifest() {
+    [ -s "$AETHERSPARK_TAXONOMY_DIR/MANIFEST.sha256" ] && [ ! -L "$AETHERSPARK_TAXONOMY_DIR/MANIFEST.sha256" ] \
+        || { say "the taxonomy store $AETHERSPARK_TAXONOMY_DIR has no MANIFEST.sha256 (just taxonomies first)" >&2; return 1; }
+    cp "$AETHERSPARK_TAXONOMY_DIR/MANIFEST.sha256" "$AETHERSPARK_BACKUP_DIR/taxonomies/"
+}
+
+back_up_data() { # in this order, the writers stopped only between the first dump and the last check
+    stop_writers
+    dump_data_postgres || { say "the data Postgres dump failed" >&2; exit 1; }
+    pg_checks || { say "the data Postgres checks failed" >&2; exit 1; }
+    backup_clickhouse || { say "the ClickHouse backup failed" >&2; exit 1; }
+    ch_checks || { say "the ClickHouse checks failed" >&2; exit 1; }
+    start_writers || { say "the pipeline or the ingester did not come back healthy" >&2; exit 1; }
+    copy_manifest || exit 1
 }
 
 # Every container of the job mounts the staging folder, so it exists before any of them starts
@@ -259,9 +428,20 @@ run() {
     answers || warn_or_fail "the backup target does not answer"
     restic_ cat config >/dev/null 2>&1 \
         || warn_or_fail "the repository does not open with AetherSpark's key (just backup key-add first; a new, empty scratch repository: just backup init)"
+    if [ "$data" = 1 ]; then
+        take_owner_lock
+        # A job that was killed may have left writers stopped or a backup in ClickHouse's volume
+        start_writers || { say "the writers a killed job stopped do not come back healthy: just up first" >&2; exit 1; }
+        empty_ch_volume || { say "ClickHouse's backup volume cannot be emptied" >&2; exit 1; }
+        check_room
+    fi
     dump_keycloak || { say "the Keycloak dump failed" >&2; exit 1; }
     copy_ca
-    local out id
+    [ "$data" = 1 ] && back_up_data
+    # As root, every staged file is the stack account's, which restic's container runs as
+    if [ "$(id -u)" = 0 ]; then chown -R "$AETHERSPARK_UID:$AETHERSPARK_GID" "$AETHERSPARK_BACKUP_DIR"; fi
+    local out id peak
+    peak="$(du -sk "$AETHERSPARK_BACKUP_DIR" | cut -f1)"
     out="$(restic_ backup --json --host "$host" --tag "$tag" "${paths[@]}")"
     id="$(printf '%s\n' "$out" | python3 -I -c 'import json, sys
 ids = [m["snapshot_id"] for m in map(json.loads, filter(None, sys.stdin.read().splitlines())) if m.get("message_type") == "summary"]
@@ -275,6 +455,8 @@ sys.exit(0 if len(s) == 1 and sorted(s[0]["paths"]) == sorted(sys.argv[1:]) else
     mkdir -p "$(dirname "$marker")"
     date -u +%F > "$marker"
     say "snapshot ${id:0:8} (host $host, tag $tag)"
+    [ "$data" = 1 ] && say "the staging folder held $((peak / 1024)) MB at its peak (the data stores' dumps included)"
+    return 0
 }
 
 # --- restore (backup-job.md, Restore) ---------------------------------------------------------

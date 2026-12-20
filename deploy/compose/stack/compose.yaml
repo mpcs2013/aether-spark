@@ -203,7 +203,7 @@ services:
     environment:
       AETHERSPARK_PG_RELOAD_SECONDS: "${AETHERSPARK_PG_RELOAD_SECONDS:-3600}"
       AETHERSPARK_PG_SHARED_BUFFERS: "256MB"
-    secrets: [postgres-data-superuser-password, postgres-data-owner-password, postgres-data-ingester-password, postgres-data-pipeline-password]
+    secrets: [postgres-data-superuser-password, postgres-data-owner-password, postgres-data-ingester-password, postgres-data-pipeline-password, postgres-data-backup-password]
     tmpfs:
       - /tmp
       - "/var/run/postgresql:uid=${AETHERSPARK_UID:-1000},gid=${AETHERSPARK_GID:-1000},mode=0700"
@@ -253,6 +253,9 @@ services:
       - ./clickhouse:/clickhouse:ro
       - { type: volume, source: clickhouse-data, target: /var/lib/clickhouse, volume: { nocopy: true } }
       - clickhouse-tls:/tls:ro
+      # The backup job's disk (config.xml's backups.allowed_disk; cutover.md, stage 2, decision 8):
+      # empty between runs, the job's file-copy container moves each BACKUP out of it
+      - { type: volume, source: clickhouse-backup, target: /backups, volume: { nocopy: true } }
     networks:
       ingest:
         aliases: ["clickhouse.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
@@ -712,7 +715,9 @@ services:
     pids_limit: 100
     networks: [backup]
 
-  # Copies the CA volume to and from the staging folder (step-ca stopped meanwhile); no network
+  # Copies the CA volume to and from the staging folder (step-ca stopped meanwhile); on the Spark
+  # also ClickHouse's backup out of its volume, which it empties afterwards (cutover.md, stage 2,
+  # decision 8); no network
   backup-files:
     <<: [*no-restart, *hardening]
     image: aetherspark/restic:local
@@ -722,6 +727,7 @@ services:
     network_mode: none
     volumes:
       - step-ca:/ca
+      - clickhouse-backup:/clickhouse-backup
       - type: bind
         source: "${AETHERSPARK_BACKUP_DIR:-/run/aetherspark/backup}"
         target: /backup
@@ -765,6 +771,8 @@ secrets:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-ingester-password"
   postgres-data-pipeline-password:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-pipeline-password"
+  postgres-data-backup-password:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-backup-password"
   step-ca-provisioner-clickhouse:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/step-ca-provisioner-clickhouse"
   clickhouse-owner-password:
@@ -786,6 +794,7 @@ volumes:
   postgres-data-data: {}
   clickhouse-tls: {}
   clickhouse-data: {}
+  clickhouse-backup: {}
 
 networks:
   # A fixed subnet, so that the source address Traefik sees from the host is known (its gateway)
