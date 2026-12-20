@@ -103,11 +103,14 @@ updates:
       # (by any name, as for .NET above)
       - dependency-name: "*keycloak/keycloak"
 
-  # Test client images in the egress tests' Compose files
+  # Images pinned in Compose files. One image has one reference across the repository (the image
+  # scan refuses two), so every folder with one is listed here: tests/python/test_dependabot_dirs.py
+  # checks it (#229 updated the egress tests' curl but not the model-pull job's, 2026-12-20)
   - package-ecosystem: docker-compose
     directories:
-      - /tests/egress
-      - /deploy/compose/stack   # Traefik
+      - /tests/egress             # the egress tests' clients
+      - /deploy/compose/egress    # the model-pull job's curl (deploy/compose/egress/compose.yaml)
+      - /deploy/compose/stack     # Traefik
       - /deploy/compose/llm     # NVIDIA's vLLM (docs/architecture/llm-chat.md)
     schedule:
       interval: weekly
