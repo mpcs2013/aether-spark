@@ -65,15 +65,6 @@
     },
     {
       "id": "CVE-2026-4738",
-      "target": "curlimages/curl",
-      "package": "zlib",
-      "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but the curl image (8.23.0, the latest, 2026-10-28) is built on Alpine's base image, which still carries zlib 1.3.2-r1 (re-checked 2026-12-02). curl uses zlib only to decompress, which the egress tests never ask for (no --compressed); the LLM trial's model pull that also used it ended on 2026-12-02. Dependabot moves the pin when a rebuilt image ships.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-4738",
       "target": "python",
       "package": "zlib",
       "reason": "Published 2026-11-08; Alpine ships zlib 1.4-r0, but even the Python image rebuilt on 2026-12-01 (digest c5ba3dee) still carries zlib 1.3.2-r1 from Alpine's base image (re-checked 2026-12-02). Egress tests' UDP test client only (socket, struct and sys), on throwaway CI runners and the desktop; the pipeline's own image installs zlib 1.4-r0 over it. Dependabot moves the pin when a rebuilt image ships.",
@@ -155,168 +146,6 @@
     },
     {
       "id": "CVE-2026-107778",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-107778",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112314",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112314",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112320",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112320",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112321",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112321",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112322",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112322",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112323",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-112323",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-119079",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-119079",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-40355",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-40355",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-40356",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-40356",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "Test client only (egress and stack tests on throwaway CI runners and the desktop). The tests never request Kerberos (GSS-API/Negotiate) authentication, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but curl's image is not rebuilt yet: re-checked 2026-12-02, 8.23.0 (2026-10-28) is still the newest and carries 1.22.2-r1. Dependabot moves the image when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-107778",
       "target": "python",
       "package": "krb5-libs",
       "reason": "Test image only (the egress and stack tests' small check scripts on throwaway CI runners and the desktop). The scripts never use Kerberos, so krb5 is not reached. Alpine has the fix (1.22.3-r0), but re-checked 2026-12-02 even the image's rebuild of 2026-12-01 (digest c5ba3dee) still carries krb5-libs 1.22.2-r1. Dependabot moves the digest when a rebuild carries the fix, and the scan then reports this entry as stale.",
@@ -470,78 +299,6 @@
     },
     {
       "id": "CVE-2026-88823",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "AES-GCM-SIV leaves earlier AAD unauthenticated after an empty AAD update (forgery). Only applications that call AES-GCM-SIV through OpenSSL's EVP interface are affected; TLS does not use AES-GCM-SIV. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-88823",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "AES-GCM-SIV leaves earlier AAD unauthenticated after an empty AAD update (forgery). Only applications that call AES-GCM-SIV through OpenSSL's EVP interface are affected; TLS does not use AES-GCM-SIV. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-95692",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "AES-GCM-SIV reads past a too-short IV and truncates a too-long one. Only applications that call AES-GCM-SIV through OpenSSL's EVP interface are affected; TLS does not use AES-GCM-SIV. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-95692",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "AES-GCM-SIV reads past a too-short IV and truncates a too-long one. Only applications that call AES-GCM-SIV through OpenSSL's EVP interface are affected; TLS does not use AES-GCM-SIV. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-95691",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "OpenSSL's QUIC client: a malicious QUIC server can cause a use-after-free read. Only applications that use OpenSSL as a QUIC (HTTP/3) client are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-95691",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "OpenSSL's QUIC client: a malicious QUIC server can cause a use-after-free read. Only applications that use OpenSSL as a QUIC (HTTP/3) client are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107496",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "CMS_encrypt() loops forever on an EC recipient certificate with group order 1. Only applications that CMS-encrypt to a certificate an attacker supplies are affected; OpenSSL's TLS and QUIC do not use this path. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107496",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "CMS_encrypt() loops forever on an EC recipient certificate with group order 1. Only applications that CMS-encrypt to a certificate an attacker supplies are affected; OpenSSL's TLS and QUIC do not use this path. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no CMS, no AES-GCM-SIV. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-88823",
       "target": "python",
       "package": "libcrypto3",
       "reason": "AES-GCM-SIV leaves earlier AAD unauthenticated after an empty AAD update (forgery). Only applications that call AES-GCM-SIV through OpenSSL's EVP interface are affected; TLS does not use AES-GCM-SIV. Egress tests' UDP test client only (tests/egress/udp.py imports socket, struct and sys, never ssl), on throwaway CI runners and the desktop. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
@@ -632,24 +389,6 @@
     },
     {
       "id": "CVE-2026-107493",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "A use-after-free in PEM_X509_INFO_read_bio_ex() after a read failure. Only applications that pass it an existing stack and feed it malformed PEM are affected; OpenSSL's own TLS CA loading passes none (OpenSSL: Low). Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107493",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "A use-after-free in PEM_X509_INFO_read_bio_ex() after a read failure. Only applications that pass it an existing stack and feed it malformed PEM are affected; OpenSSL's own TLS CA loading passes none (OpenSSL: Low). Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107493",
       "target": "python",
       "package": "libcrypto3",
       "reason": "A use-after-free in PEM_X509_INFO_read_bio_ex() after a read failure. Only applications that pass it an existing stack and feed it malformed PEM are affected; OpenSSL's own TLS CA loading passes none (OpenSSL: Low). Test helpers only (the egress tests' UDP client, the stack test's stand-in SEC, checks and TLS client), on throwaway CI runners and the desktop, and the stand-in SEC of `aspire run`. The one TLS client (the stack test's tls.py) connects over TCP to the test's own servers with the stack's own CA file; nothing uses QUIC, DANE or CMS. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
@@ -680,24 +419,6 @@
       "target": "traefik",
       "package": "libssl3",
       "reason": "A malicious QUIC peer can make OpenSSL queue RETIRE_CONNECTION_ID frames without limit until memory runs out. Only OpenSSL's QUIC stack is affected, not TLS over TCP. Traefik, written in Go, does its cryptography and TLS with Go's own libraries; OpenSSL is in the image only as a dependency of Alpine's package tool, and nothing in the image calls it. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107494",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "A malicious QUIC peer can make OpenSSL queue RETIRE_CONNECTION_ID frames without limit until memory runs out. Only OpenSSL's QUIC stack is affected, not TLS over TCP. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-107494",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "A malicious QUIC peer can make OpenSSL queue RETIRE_CONNECTION_ID frames without limit until memory runs out. Only OpenSSL's QUIC stack is affected, not TLS over TCP. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
       "issue": 31,
       "approved": "2026-12-06",
       "expires": "2027-01-18"
@@ -740,24 +461,6 @@
     },
     {
       "id": "CVE-2026-121482",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "Verifying a crafted CMS or PKCS#7 SignedData message with CRL checking on takes CPU time that grows with the square of its size. Only applications that verify such messages are affected; TLS and QUIC do not use this path. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-121482",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "Verifying a crafted CMS or PKCS#7 SignedData message with CRL checking on takes CPU time that grows with the square of its size. Only applications that verify such messages are affected; TLS and QUIC do not use this path. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-121482",
       "target": "python",
       "package": "libcrypto3",
       "reason": "Verifying a crafted CMS or PKCS#7 SignedData message with CRL checking on takes CPU time that grows with the square of its size. Only applications that verify such messages are affected; TLS and QUIC do not use this path. Test helpers only (the egress tests' UDP client, the stack test's stand-in SEC, checks and TLS client), on throwaway CI runners and the desktop, and the stand-in SEC of `aspire run`. The one TLS client (the stack test's tls.py) connects over TCP to the test's own servers with the stack's own CA file; nothing uses QUIC, DANE or CMS. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
@@ -794,24 +497,6 @@
     },
     {
       "id": "CVE-2026-124709",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "An OpenSSL QUIC server keeps the state of rejected streams that a client resets, so its memory grows (OpenSSL: Low). Only QUIC servers are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-124709",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "An OpenSSL QUIC server keeps the state of rejected streams that a client resets, so its memory grows (OpenSSL: Low). Only QUIC servers are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-124709",
       "target": "python",
       "package": "libcrypto3",
       "reason": "An OpenSSL QUIC server keeps the state of rejected streams that a client resets, so its memory grows (OpenSSL: Low). Only QUIC servers are affected. Test helpers only (the egress tests' UDP client, the stack test's stand-in SEC, checks and TLS client), on throwaway CI runners and the desktop, and the stand-in SEC of `aspire run`. The one TLS client (the stack test's tls.py) connects over TCP to the test's own servers with the stack's own CA file; nothing uses QUIC, DANE or CMS. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
@@ -842,24 +527,6 @@
       "target": "traefik",
       "package": "libssl3",
       "reason": "A TLS client with DANE enabled, given a mix of DANE-TA and PKIX TLSA records, can crash on a NULL pointer. Only DANE-enabled TLS clients are affected. Traefik, written in Go, does its cryptography and TLS with Go's own libraries; OpenSSL is in the image only as a dependency of Alpine's package tool, and nothing in the image calls it. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-84786",
-      "target": "curlimages/curl",
-      "package": "libcrypto3",
-      "reason": "A TLS client with DANE enabled, given a mix of DANE-TA and PKIX TLSA records, can crash on a NULL pointer. Only DANE-enabled TLS clients are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-06",
-      "expires": "2027-01-18"
-    },
-    {
-      "id": "CVE-2026-84786",
-      "target": "curlimages/curl",
-      "package": "libssl3",
-      "reason": "A TLS client with DANE enabled, given a mix of DANE-TA and PKIX TLSA records, can crash on a NULL pointer. Only DANE-enabled TLS clients are affected. Test client only (egress and stack tests on throwaway CI runners and the desktop): HTTP and HTTPS over TCP, never HTTP/3 (QUIC), no DANE, no CMS or PKCS#7, and the only certificate files it reads are the tests' own. Fixed in Alpine's OpenSSL 3.5.10-r0 (2026-12-01), which no release of this image carries yet (checked 2026-12-06); the next one that does is taken after the usual 7-day cooldown, and the scan then reports this entry as stale.",
       "issue": 31,
       "approved": "2026-12-06",
       "expires": "2027-01-18"
@@ -993,33 +660,6 @@
     {
       "id": "CVE-2026-140044",
       "target": "clickhouse",
-      "package": "ssl_client",
-      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-140044",
-      "target": "curlimages/curl",
-      "package": "busybox",
-      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-140044",
-      "target": "curlimages/curl",
-      "package": "busybox-binsh",
-      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-140044",
-      "target": "curlimages/curl",
       "package": "ssl_client",
       "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet (checked on alpine:3.24 and three of AetherSpark's images on 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the base images still carry r31. A rebuild on a base with r32 makes the scan report this entry as stale.",
       "issue": 31,
@@ -1459,33 +1099,6 @@
       "expires": "2027-01-07"
     },
     {
-      "id": "CVE-2026-38754",
-      "target": "curlimages/curl",
-      "package": "busybox",
-      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. Test client only (egress and stack tests on throwaway CI runners and the desktop): the tests run curl over HTTP, HTTPS and ICMP, never BusyBox's wget against an FTP server, and no outside party supplies an awk script or shell input. The pinned image carries r31; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-18",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-38754",
-      "target": "curlimages/curl",
-      "package": "busybox-binsh",
-      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. Test client only (egress and stack tests on throwaway CI runners and the desktop): the tests run curl over HTTP, HTTPS and ICMP, never BusyBox's wget against an FTP server, and no outside party supplies an awk script or shell input. The pinned image carries r31; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-18",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-38754",
-      "target": "curlimages/curl",
-      "package": "ssl_client",
-      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. Test client only (egress and stack tests on throwaway CI runners and the desktop): the tests run curl over HTTP, HTTPS and ICMP, never BusyBox's wget against an FTP server, and no outside party supplies an awk script or shell input. The pinned image carries r31; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-18",
-      "expires": "2027-01-07"
-    },
-    {
       "id": "CVE-2026-38755",
       "target": "curlimages/curl",
       "package": "busybox",
@@ -1616,24 +1229,6 @@
       "target": "python",
       "package": "ssl_client",
       "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. Test image only (the egress and stack tests' small check scripts on throwaway CI runners and the desktop): the scripts are Python, never BusyBox's wget against an FTP server, and no outside party supplies an awk script or shell input. The pinned digest carries r31; Dependabot moves it when a rebuild carries the fix, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-18",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-111423",
-      "target": "curlimages/curl",
-      "package": "krb5",
-      "reason": "MIT krb5 flaws fixed in Alpine's 1.22.3-r0 (CVE-2026-111423, PAC checksum validation) and 1.22.4-r0 (CVE-2026-137717 and -144714 crash or exhaust a KDC; CVE-2026-144713 concerns cross-realm auth_to_local rules). Test client only (egress and stack tests on throwaway CI runners and the desktop): the tests never request Kerberos (GSS-API/Negotiate) authentication and the image runs no KDC, so krb5 is not reached. The pinned image carries 1.22.2-r1; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
-      "issue": 31,
-      "approved": "2026-12-18",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-111423",
-      "target": "curlimages/curl",
-      "package": "krb5-libs",
-      "reason": "MIT krb5 flaws fixed in Alpine's 1.22.3-r0 (CVE-2026-111423, PAC checksum validation) and 1.22.4-r0 (CVE-2026-137717 and -144714 crash or exhaust a KDC; CVE-2026-144713 concerns cross-realm auth_to_local rules). Test client only (egress and stack tests on throwaway CI runners and the desktop): the tests never request Kerberos (GSS-API/Negotiate) authentication and the image runs no KDC, so krb5 is not reached. The pinned image carries 1.22.2-r1; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
       "issue": 31,
       "approved": "2026-12-18",
       "expires": "2027-01-07"
