@@ -4,9 +4,9 @@ annotated-types==0.8.0 \
     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7 \
     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
     # via pydantic
-arelle-release==2.47.6 \
-    --hash=sha256:570f87577d76805c7beb65a313c044c6b2dd950419bec0039a7341bdc0c73546 \
-    --hash=sha256:f2f70bceced16554e1df227fd0c027a06e203d4783adb547a5f84d6dc184cdf3
+arelle-release==2.48.1 \
+    --hash=sha256:acceda8af0296f790d8c0df2ea5f63880f965431be3ae1923df49265e33e07a0 \
+    --hash=sha256:de10ac14e4822b52434fb81e9cf9bf402c87f1db55f867ca8a81028b579ea249
     # via aetherspark-pipeline
 isodate==0.7.2 \
     --hash=sha256:28009937d8031054830160fce6d409ed342816b543597cece116d966c6d99e15 \
@@ -194,9 +194,9 @@ pillow==13.0.0 \
     --hash=sha256:ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b \
     --hash=sha256:ffea6b2986a797c84b6d1d27d4f43e0b83c73fc16281a930891cd237cf0d08fe
     # via arelle-release
-psycopg==3.3.9 \
-    --hash=sha256:87c1d85c3e0e88e811d3c0b3808f947bd967c6faf34af6cd86fd021f77793d6c \
-    --hash=sha256:d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6
+psycopg==3.3.10 \
+    --hash=sha256:29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972 \
+    --hash=sha256:a0c6910e905c0bf28ece8a5c6374ecacdb21c32938dc376090add4b59b433440
     # via aetherspark-pipeline
 pydantic==2.14.4 \
     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
