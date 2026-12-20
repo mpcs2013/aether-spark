@@ -33,6 +33,11 @@ updates:
       # it comes with the runtime's move too. Drop this rule then
       - dependency-name: "OpenTelemetry*"
         versions: [">= 1.21.0"]
+      # Wolverine 7 expects new message-store tables and a new column, which the ingester's start check
+      # refuses until a migration file adds them (#235, 2026-12-20). Its major comes as a planned PR
+      # with that file, which drops this rule; minor and patch versions of 6 still come weekly
+      - dependency-name: "WolverineFx*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: uv
     directory: /
