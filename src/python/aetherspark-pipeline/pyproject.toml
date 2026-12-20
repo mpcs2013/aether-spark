@@ -14,7 +14,7 @@ dependencies = [
     "aetherspark-common",
     "psycopg>=3.3,<4",
     "lxml>=6.1,<7",
-    "arelle-release>=2.47.4,<2.48",
+    "arelle-release>=2.47.4,<2.49",
 ]
 
 [tool.uv.sources]
