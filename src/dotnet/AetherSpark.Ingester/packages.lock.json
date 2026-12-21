@@ -58,9 +58,9 @@
       },
       "WolverineFx": {
         "type": "Direct",
-        "requested": "[6.66.1, )",
-        "resolved": "6.66.1",
-        "contentHash": "DHx/zR3dKd3GMB9CwBTf5Nj75AlHwh+cBLyXX2JaDFS/p7XVPwPoC4OasfiwMNBOQvdk5PC8W5VjqOxKBB7SRw==",
+        "requested": "[6.68.4, )",
+        "resolved": "6.68.4",
+        "contentHash": "CljrWizTlTQjWuXPlpo06/LTbaa4dCEAtDsWdvSswMpk8TAlyUMFs09CEmGEMMZvTiq6t/p7RfZ1Cx/6D7OfiA==",
         "dependencies": {
           "Cronos": "0.11.0",
           "JasperFx": "2.102.0",
@@ -80,12 +80,12 @@
       },
       "WolverineFx.Postgresql": {
         "type": "Direct",
-        "requested": "[6.66.1, )",
-        "resolved": "6.66.1",
-        "contentHash": "ll5qzRDDS4WQ7WEZ79NuCPgS1nYj0FqsJ2BLLYJEUcu8YOdjb/mREY0VUg6VzyF8c0c5lB60fDtEDfbAludPGQ==",
+        "requested": "[6.68.4, )",
+        "resolved": "6.68.4",
+        "contentHash": "7u8PApQDUHUUYOSAi8hJbg0crLzkth/k++BkJ+Okka96KzIverhD9tzJMPJLPq60cshptII4VJkjaIw4nRXNRA==",
         "dependencies": {
-          "Weasel.Postgresql": "9.50.0",
-          "WolverineFx.RDBMS": "6.66.1"
+          "Weasel.Postgresql": "9.51.2",
+          "WolverineFx.RDBMS": "6.68.4"
         }
       },
       "Cronos": {
@@ -739,20 +739,6 @@
           "OpenTelemetry.Api": "1.20.1"
         }
       },
-      "Patched.DistributedLock.Core": {
-        "type": "Transitive",
-        "resolved": "1.0.11",
-        "contentHash": "JUDAhM5ca24AxE+3OGFYGQoPszKkEOLX7jykJgglJxam668Cf5aHmB/MOJR7/fWZPWFC0egwQ9S9yQyzrFaECA=="
-      },
-      "Patched.DistributedLock.Postgres": {
-        "type": "Transitive",
-        "resolved": "1.3.3",
-        "contentHash": "dCk328m177iENwX1TpUhoYapIAncPwYbeahz8YPb3IXMalteLl6p2w+cSmhDMptlu9zesjUGBYLmHi4Mu3X5fw==",
-        "dependencies": {
-          "Npgsql": "8.0.6",
-          "Patched.DistributedLock.Core": "[1.0.11, 1.1.0)"
-        }
-      },
       "Polly.Core": {
         "type": "Transitive",
         "resolved": "8.6.5",
@@ -860,31 +846,30 @@
       },
       "Weasel.Core": {
         "type": "Transitive",
-        "resolved": "9.50.0",
-        "contentHash": "1pkdHGPsR4sCdQApIaji5mm8SuuD8jIg7IY6EkrOzdDgialP2XPIAfnhdD1lyl1LTPfeD1Qn69IWpR2hSiT4Cg==",
+        "resolved": "9.51.2",
+        "contentHash": "xG90aK/KszywGYv1FRL8Bng7BQiUAmhJUFpvGjdFmy05tzJCnymHjDiP54u0c4iXoBKoVlBrx0BOP+q1h/N2/Q==",
         "dependencies": {
           "JasperFx": "2.101.0"
         }
       },
       "Weasel.Postgresql": {
         "type": "Transitive",
-        "resolved": "9.50.0",
-        "contentHash": "MG8McjMpX4+0KoTUsZXBXCTvwpXUH8quKuPyAouvyZp6u61HPLFV4526z6bfPmWhb+8w84bjeWp7+EsAdk6Img==",
+        "resolved": "9.51.2",
+        "contentHash": "t7SxckIZzwecgg4Wi7Yn8xVPcgh2r2FADwTPQgxtss4wZyyyhBMhtP1bfv+eHYEMZuIPiOV69qRaTO+/5Iz5Iw==",
         "dependencies": {
           "JasperFx.Events": "2.101.0",
           "Npgsql": "9.0.4",
           "Npgsql.NetTopologySuite": "9.0.4",
-          "Patched.DistributedLock.Postgres": "1.3.3",
-          "Weasel.Core": "9.50.0"
+          "Weasel.Core": "9.51.2"
         }
       },
       "WolverineFx.RDBMS": {
         "type": "Transitive",
-        "resolved": "6.66.1",
-        "contentHash": "+MiWw0jZazV6ah7eaWwZ82WFwdDiRiFphn4krvjuiFStFOqFdlXXQy0iqRojf2Nti7ifaXt34LRcYh6FaVvwgg==",
+        "resolved": "6.68.4",
+        "contentHash": "72LUDGeZcvkGlELbGdoEMYytz1XhsDcOUdCLn4Hav4aOe7NKKjCzIFV2nPyY4j2MVqVGjf2X5yZbPS7jEDZATQ==",
         "dependencies": {
-          "Weasel.Core": "9.50.0",
-          "WolverineFx": "6.66.1"
+          "Weasel.Core": "9.51.2",
+          "WolverineFx": "6.68.4"
         }
       },
       "aetherspark.servicedefaults": {
