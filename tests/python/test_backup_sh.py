@@ -65,7 +65,7 @@ case " $* " in
     *" exec -T postgres-data "*)
         printf 'ref.filings\\ttable\\t3\\tabc\\n'
         printf 'row-security\\ttables\\t%s\\t\\n' "${{PG_RLS:-0}}"; exit 0 ;;
-    *" exec -T clickhouse "*"bytes_on_disk"*) echo 200; exit 0 ;;
+    *" exec -T clickhouse "*"total_bytes"*) echo 200; exit 0 ;;
     *" exec -T clickhouse "*"system.tables"*) echo research.facts; exit 0 ;;
     *" exec -T clickhouse "*"BACKUP DATABASE"*) [ -n "$CH_FAIL" ] && exit 1; echo ok; exit 0 ;;
     *" exec -T clickhouse "*"cityHash64"*) printf 'research.facts\\trows\\t5\\t123\\n'; exit 0 ;;

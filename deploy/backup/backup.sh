@@ -330,7 +330,9 @@ empty_ch_volume() {
 room_needed_kb() {
     local pg ch
     pg="$(pg_as_reader -c "SELECT pg_database_size('research') / 1024")"
-    ch="$(owner_ch -q "SELECT intDiv(sum(bytes_on_disk), 1024) FROM system.parts WHERE active AND database IN ('research', 'meta')")"
+    # system.tables, not system.parts: it lists the tables a user may see without a grant of its
+    # own (PR #241's first CI run: data_owner holds no SELECT on system.parts)
+    ch="$(owner_ch -q "SELECT intDiv(ifNull(sum(total_bytes), 0), 1024) FROM system.tables WHERE database IN ('research', 'meta')")"
     [[ "$pg" =~ ^[0-9]+$ ]] && [[ "$ch" =~ ^[0-9]+$ ]] || return 1
     echo $((2 * (pg + ch)))
 }
