@@ -2340,6 +2340,11 @@ bk() { bash "$repo/deploy/backup/backup.sh" "$@" "${overlay[@]}"; }
 # test's own restic calls make it as backup.sh does, and backup.sh's next run removes it
 bk_staging="$(dirname "$AETHERSPARK_SECRETS_DIR")/backup"
 export AETHERSPARK_BACKUP_DIR="$bk_staging"
+# Every snapshot here also holds the data stores, as on the Spark, where backup.sh forces it
+# (cutover.md, stage 2, decision 8; PR 3a). The desktop's real repository keeps its four paths. The
+# taxonomy store was emptied after the golden cases: a stand-in manifest stands for its anchor
+export AETHERSPARK_BACKUP_DATA=1
+printf '%064d  https/example.org/stand-in.xsd\n' 0 >"$AETHERSPARK_TAXONOMY_DIR/MANIFEST.sha256"
 t_stage() { mkdir -p "$bk_staging/sealed" "$bk_staging/feed" "$AETHERSPARK_PACKAGE_FEED" && chmod 0700 "$bk_staging"; }
 # The local folder feed (WP3.5) with one package in it; the snapshot must carry it
 feed_pkg=ostium.stack-test.0.0.1.nupkg
@@ -2380,12 +2385,14 @@ owner_setup() {
     owner_restic init >/dev/null && owner_restic key add --new-password-file /run/secrets/backup-key-password >/dev/null
 }
 check "B: the owner creates the repository and adds AetherSpark's key (as key-add does)" owner_setup
+writers() { dc ps --status running --services 2>/dev/null | grep -xE 'pipeline|ingester' | sort | tr '\n' ' '; }
+writers_before="$(writers)"
 bk_out="$(bk run 2>&1)" && bk_rc=0 || bk_rc=$?
 check "B: just backup makes a snapshot" [ "$bk_rc" -eq 0 ]
 [ "$bk_rc" -eq 0 ] || printf '%s\n' "$bk_out" | tail -15 | sed 's/^/      /'
 snap="$(restic_t snapshots --json --host aetherspark-desktop --tag aetherspark-stack --latest 1 2>/dev/null \
     | python3 -I -c 'import json, sys; s = json.load(sys.stdin); print(s[-1]["id"] if s else "")')"
-b1() { # exactly the four paths; no TLS volume, no unsealed secret, no age key; the sealed files only
+b1() { # exactly the seven paths; no TLS volume, no unsealed secret, no age key; the sealed files only
     restic_t ls --json "$snap" | python3 -I -c 'import json, sys
 items = [json.loads(l) for l in sys.stdin if l.strip()]
 paths = sorted(i["path"] for i in items if "node" in (i.get("struct_type"), i.get("message_type")) and "path" in i)
@@ -2395,11 +2402,72 @@ sealed = [p for p in paths if p.startswith("/backup/sealed/") and not p.endswith
 dump = "/backup/keycloak/keycloak.dump" in paths
 ca = any(p.startswith("/backup/ca/certs/root_ca.crt") for p in paths)
 feed = "/backup/feed/" + sys.argv[1] in paths
-ok = tops == {"ca", "keycloak", "sealed", "feed"} and not bad and not sealed and dump and ca and feed
-print(sorted(tops), bad[:3], sealed[:3], dump, ca, feed) if not ok else None
+# The data stores (backup-job.md, the snapshot contents), with the files the restore reads
+data = [f for f in ("/backup/postgres-data/research.dump", "/backup/postgres-data/checks.tsv",
+        "/backup/clickhouse/backup/.backup", "/backup/clickhouse/checks.tsv", "/backup/taxonomies/MANIFEST.sha256")
+        if f not in paths]
+parts = any(p.startswith("/backup/clickhouse/backup/data/research/") for p in paths)
+want = {"ca", "keycloak", "sealed", "feed", "postgres-data", "clickhouse", "taxonomies"}
+ok = tops == want and not bad and not sealed and dump and ca and feed and not data and parts
+print(sorted(tops), bad[:3], sealed[:3], dump, ca, feed, data, parts) if not ok else None
 sys.exit(0 if ok else 1)' "$feed_pkg"
 }
-check "B1: the snapshot holds exactly ca, keycloak (the dump), sealed (*.age only) and feed (its package)" b1
+check "B1: the snapshot holds exactly ca, keycloak (the dump), sealed (*.age only), feed (its package) and the data stores" b1
+snap_file() { restic_t dump "$snap" "$1"; }
+# The reader sees every row: each table's count in the snapshot's checks is the migration owner's
+# (row security binds neither here; no table has any, and the job refuses one that has). Wolverine's
+# own tables are left out of this comparison only: the ingester, started again after the dumps,
+# records its node there at once
+pg_counts_live() {
+    owner_sql "SELECT n.nspname || '.' || c.relname || ' ' || (xpath('/row/n/text()', query_to_xml(format('SELECT count(*) AS n FROM %I.%I', n.nspname, c.relname), false, true, '')))[1]::text
+        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE c.relkind IN ('r', 'p') AND n.nspname <> 'information_schema' AND n.nspname NOT LIKE 'pg\_%'
+            AND c.relname NOT LIKE 'wolverine\_%' ORDER BY 1"
+}
+b1_pg() {
+    local snapped live
+    snapped="$(snap_file /backup/postgres-data/checks.tsv | awk -F '\t' '$2 == "table" && $1 !~ /^ingest_ops\.wolverine_/ { print $1 " " $3 }' | LC_ALL=C sort)" || return 1
+    live="$(pg_counts_live | LC_ALL=C sort)" || return 1
+    [ -n "$snapped" ] && [ "$snapped" = "$live" ] || { diff <(printf '%s\n' "$snapped") <(printf '%s\n' "$live") | head -5; return 1; }
+    snap_file /backup/postgres-data/checks.tsv | grep -qxP 'row-security\ttables\t0\t' || { echo "row security is not 0"; return 1; }
+}
+check "B1: the data Postgres's checks count every table's rows as its migration owner sees them" b1_pg
+b1_rights() { # the rights in the snapshot name the roles and grant nothing to PUBLIC (an entry "=...")
+    local rights
+    rights="$(snap_file /backup/postgres-data/checks.tsv | awk -F '\t' '$2 == "rights"')" || return 1
+    grep -qP '^relation ingest_ops\.job_runs\trights\t0\t.*pipeline=r' <<<"$rights" || { echo "no pipeline right on job_runs"; return 1; }
+    grep -qP '^default data_owner ref r\trights\t0\t.*ingester=arwd' <<<"$rights" || { echo "no default right for the ingester"; return 1; }
+    ! grep -qP '(\t|,)=[A-Za-z*]*/' <<<"$rights" || { echo "a right for PUBLIC"; return 1; }
+}
+check "B1: ... and the rights as they stand: the pipeline's and the ingester's, none for PUBLIC" b1_rights
+b1_ch() {
+    local snapped live
+    snapped="$(snap_file /backup/clickhouse/checks.tsv | awk -F '\t' '{ print $1 " " $3 }' | LC_ALL=C sort)" || return 1
+    live="$(owner_ch "SELECT database || '.' || name || ' ' || toString(total_rows) FROM system.tables WHERE database IN ('research', 'meta') AND engine LIKE '%MergeTree' ORDER BY 1" | LC_ALL=C sort)" || return 1
+    [ -n "$snapped" ] && [ "$snapped" = "$live" ] || { diff <(printf '%s\n' "$snapped") <(printf '%s\n' "$live") | head -5; return 1; }
+}
+check "B1: ClickHouse's checks count every table's rows as its server does" b1_ch
+b1_manifest() { cmp -s <(snap_file /backup/taxonomies/MANIFEST.sha256) "$AETHERSPARK_TAXONOMY_DIR/MANIFEST.sha256"; }
+check "B1: the taxonomy store's manifest, as it is" b1_manifest
+ch_volume_empty() { t_stage && dc --profile backup run --rm --no-deps -T --entrypoint sh backup-files -c '[ -z "$(ls -A /clickhouse-backup)" ]'; }
+check "B1: ClickHouse's backup volume is empty again" ch_volume_empty
+check "B1: the writers run as before the job (now: ${writers_before:-none})" [ "$(writers)" = "$writers_before" ]
+check "B1: no list of stopped writers is left" [ ! -e "$(dirname "$AETHERSPARK_SECRETS_DIR")/backup-stopped" ]
+check "B1: the job names the staging folder's peak" grep -q 'the staging folder held [0-9]* MB at its peak' <<<"$bk_out"
+reader_only_local() { # backup_reader signs in on the socket only, and writes nothing there
+    local c
+    c="$(dc ps -q postgres-data)"
+    docker exec -i "$c" sh -c '
+        umask 077
+        { printf "*:*:research:backup_reader:"; cat /run/secrets/postgres-data-backup-password; printf "\n"; } >/tmp/probe.pgpass
+        trap "rm -f /tmp/probe.pgpass" EXIT
+        export PGPASSFILE=/tmp/probe.pgpass
+        psql -h "$(hostname -i | cut -d" " -f1)" -U backup_reader -d research -X -q -c "SELECT 1" 2>&1 \
+            | grep -qE "pg_hba.conf rejects connection|no pg_hba.conf entry" || { echo "a network sign-in was not refused"; exit 1; }
+        psql -h /var/run/postgresql -U backup_reader -d research -X -q -v ON_ERROR_STOP=1 \
+            -c "UPDATE ref.issuers SET name = name WHERE false" 2>&1 | grep -q "permission denied" || { echo "the reader could write"; exit 1; }'
+}
+check "B1: the backup reader signs in only on the socket and writes nothing" reader_only_local
 b2() { # the job's settings name files only; no secret value in its rendered Compose or its output.
     # The login's name, the address and the path are not secret (the name is part of this project's)
     local config f
@@ -2439,6 +2507,27 @@ check "B5: ... and step-ca running" [ "$(docker inspect -f '{{.State.Health.Stat
 # A new container, as up.sh starts one: the B tests unsealed again since postgres-auth was created,
 # and Docker Desktop keeps a secret file as it was at creation (the desktop run of 2026-11-17)
 check "B5: postgres-auth is back after the failed job" dc up -d --wait --force-recreate postgres-auth
+# A job killed while the writers were stopped and its BACKUP sat in ClickHouse's volume (PR 3a): the
+# next run starts them first, as the same container, and empties the volume, else its BACKUP of the
+# same name would fail
+killed_job() {
+    local id stopped
+    stopped="$(dirname "$AETHERSPARK_SECRETS_DIR")/backup-stopped"
+    id="$(dc ps -q --status running ingester)"
+    dc stop ingester >/dev/null && printf '%s\n' "$id" >"$stopped" || return 1
+    t_stage && dc --profile backup run --rm --no-deps -T --entrypoint sh backup-files \
+        -c 'mkdir -p /clickhouse-backup/snapshot && echo left >/clickhouse-backup/snapshot/.backup' || return 1
+    rm -f "$AETHERSPARK_BACKUP_MARKER"
+    bk run >"$work/killed-job.log" 2>&1 || { tail -5 "$work/killed-job.log"; return 1; }
+    [ "$(docker inspect -f '{{.State.Health.Status}}' "$id")" = healthy ] || { echo "the ingester is not back"; return 1; }
+    [ ! -e "$stopped" ] || { echo "the list of stopped writers is left"; return 1; }
+}
+if [ -n "$(dc ps -q --status running ingester)" ]; then
+    check "B5: after a job killed with the writers stopped, the next run starts them first and makes its snapshot" killed_job
+    check "B5: ... and leaves ClickHouse's backup volume empty" ch_volume_empty
+else
+    printf 'SKIP  B5: the killed job needs a running ingester\n'
+fi
 if [ -n "$layer3" ]; then
     b7() { # the job's network reaches the target and nothing else; the drop is logged
         local mark out

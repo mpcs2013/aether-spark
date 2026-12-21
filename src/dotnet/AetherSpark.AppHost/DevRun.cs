@@ -18,7 +18,7 @@ internal sealed class DevRun
     public const string Contact = "aspire-run@example.org";
 
     /// <summary>The database's roles with a password (deploy/compose/stack/postgres-data/run.sh).</summary>
-    private static readonly string[] Roles = ["superuser", "owner", "ingester", "pipeline"];
+    private static readonly string[] Roles = ["superuser", "owner", "ingester", "pipeline", "backup"];
 
     private DevRun(string folder) => Folder = folder;
 
@@ -36,7 +36,7 @@ internal sealed class DevRun
 
     public string HeartbeatFile => Path.Combine(Folder, "heartbeat");
 
-    /// <summary>The database's four passwords, by their secret names in the stack (compose.yaml).</summary>
+    /// <summary>The database's five passwords, by their secret names in the stack (compose.yaml).</summary>
     public IReadOnlyDictionary<string, string> DatabasePasswords { get; private init; } = new Dictionary<string, string>();
 
     /// <summary>

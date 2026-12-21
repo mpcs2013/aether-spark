@@ -13,8 +13,12 @@
 #
 # The roles: data_owner owns the database and its schemas and is the only one that changes tables;
 # it signs in only on this container's socket. ingester and pipeline sign in over TLS from the ingest
-# network and get rows only (migrations/0001_schemas.sql). No value is printed, logged, placed in an
-# argument or in an environment variable.
+# network and get rows only (migrations/0001_schemas.sql). backup_reader is the backup job's
+# (docs/architecture/cutover.md, stage 2, decision 8): it reads everything through the built-in
+# pg_read_all_data (SELECT on every table, view and sequence, USAGE on every schema; it bypasses no
+# row-level security, and no table here has any), has CONNECT on research, changes nothing, and
+# signs in only on this container's socket (pg_hba.conf), where the job's pg_dump runs. No value is
+# printed, logged, placed in an argument or in an environment variable.
 set -euo pipefail
 umask 077
 secrets=/run/secrets
@@ -73,7 +77,7 @@ done
 PGPASSFILE=/tmp/pgpass psql -h "$socket" -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 <<'SQL'
 SET log_statement = 'none';
 SET log_min_error_statement = 'panic';
-SELECT format('CREATE ROLE %I LOGIN', r) FROM unnest(ARRAY['data_owner', 'ingester', 'pipeline']) AS r
+SELECT format('CREATE ROLE %I LOGIN', r) FROM unnest(ARRAY['data_owner', 'ingester', 'pipeline', 'backup_reader']) AS r
     WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = r) \gexec
 \set password `cat /run/secrets/postgres-data-owner-password`
 SELECT format('ALTER ROLE data_owner WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', :'password') \gexec
@@ -81,10 +85,13 @@ SELECT format('ALTER ROLE data_owner WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATER
 SELECT format('ALTER ROLE ingester WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', :'password') \gexec
 \set password `cat /run/secrets/postgres-data-pipeline-password`
 SELECT format('ALTER ROLE pipeline WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', :'password') \gexec
+\set password `cat /run/secrets/postgres-data-backup-password`
+SELECT format('ALTER ROLE backup_reader WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', :'password') \gexec
 \unset password
+GRANT pg_read_all_data TO backup_reader;
 SELECT 'CREATE DATABASE research OWNER data_owner' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'research') \gexec
 REVOKE ALL ON DATABASE research FROM PUBLIC;
-GRANT CONNECT ON DATABASE research TO ingester, pipeline;
+GRANT CONNECT ON DATABASE research TO ingester, pipeline, backup_reader;
 \connect research
 SET log_statement = 'none';
 -- Nobody creates or reads in public: every table lives in a schema of the migrations

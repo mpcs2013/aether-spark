@@ -11,6 +11,9 @@
        research.facts and on each view by name, never a grant on research.* (data-plane.md, 5b).
      - No `default` user, no ingester (it never reads ClickHouse), and nobody holds a source right
        (URL, FILE, REMOTE, S3, …), so table functions that reach outside are refused for everyone.
+     - data_owner also makes the backup job's BACKUP of both databases (docs/architecture/cutover.md,
+       stage 2, decision 8): ClickHouse 26.8 asks for BACKUP on each and WRITE ON DISK, which it
+       cannot limit to one disk; config.xml's backups.allowed_disk does (the backup disk only).
      The rights live here, not in SQL: users from this file cannot be changed through SQL. -->
 <clickhouse>
     <profiles>
@@ -25,8 +28,9 @@
             </networks>
             <profile>default</profile>
             <grants>
-                <query>GRANT CREATE DATABASE, CREATE TABLE, CREATE VIEW, ALTER TABLE, DROP TABLE, SELECT, INSERT, OPTIMIZE ON research.*</query>
-                <query>GRANT CREATE DATABASE, CREATE TABLE, SELECT, INSERT ON meta.*</query>
+                <query>GRANT CREATE DATABASE, CREATE TABLE, CREATE VIEW, ALTER TABLE, DROP TABLE, SELECT, INSERT, OPTIMIZE, BACKUP ON research.*</query>
+                <query>GRANT CREATE DATABASE, CREATE TABLE, SELECT, INSERT, BACKUP ON meta.*</query>
+                <query>GRANT WRITE ON DISK</query>
                 <query>GRANT SYSTEM RELOAD CONFIG ON *.*</query>
             </grants>
         </data_owner>

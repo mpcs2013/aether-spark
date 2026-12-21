@@ -265,7 +265,9 @@ def _hold_lock(run: Run) -> subprocess.Popen[bytes]:
     return holder
 
 
-BUSY = "another owner command (reload, retry-failed or check-consistency) is running"
+BUSY = (
+    "another owner command (reload, retry-failed or check-consistency) or the backup job is running"
+)
 
 
 @pytest.mark.parametrize(
@@ -274,6 +276,8 @@ BUSY = "another owner command (reload, retry-failed or check-consistency) is run
         ("check-consistency.sh", (), "check-consistency"),
         ("retry-failed.sh", (), "retry-failed"),
         ("reload.sh", ("--all",), "reload"),
+        # It writes the data Postgres too, so it takes the lock the backup job holds (PR 3a)
+        ("filers-backfill.sh", (), "filers-backfill"),
     ],
 )
 def test_one_owner_command_at_a_time(
