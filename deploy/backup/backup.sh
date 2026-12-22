@@ -18,7 +18,8 @@
 #   restore [--snapshot ID] [--replace] [--expect-root FINGERPRINT]
 #                     the stack down: the CA volume and Keycloak's database from a snapshot (the
 #                     newest of this host and tag, never one dated in the future; after an incident
-#                     name one from before it). Refuses volumes that are not empty; --replace keeps
+#                     name one from before it), and on the Spark the data Postgres and ClickHouse
+#                     (restore_data). Refuses volumes that are not empty; --replace keeps
 #                     them aside as <volume>-before-restore. Counts as the day's snapshot, so
 #                     the `just up` that follows adds none. Then `just up`.
 #
@@ -237,6 +238,11 @@ cleanup() { # however the job ends: step-ca and the writers running again, no ba
         empty_ch_volume 2>/dev/null || say "ClickHouse's backup volume could not be emptied: the next run empties it first" >&2
     fi
     start_writers || say "the pipeline or the ingester did not come back healthy: just up (or the next run) starts them" >&2
+    if [ "$data_stores_up" = 1 ]; then
+        # A restore that stopped part-way: no store stays in its restore mode
+        dc rm -sf postgres-data clickhouse >/dev/null 2>&1 || true
+        say "the restore of the data stores stopped part-way: their volumes may hold a part of it; restore again with --replace" >&2
+    fi
     rm -rf "$AETHERSPARK_BACKUP_DIR"
 }
 
@@ -414,6 +420,132 @@ back_up_data() { # in this order, the writers stopped only between the first dum
     copy_manifest || exit 1
 }
 
+# --- their restore (PR 3b; cutover.md, stage 2, decision 8 and its acceptance criteria) ----------
+# Each store starts in its restore mode (run.sh): its roles or users and an empty database, then it
+# waits before its migrations. The job checks the dump's entries against the allow-list
+# (dump_entries.py), loads it as data_owner with the dump's rights kept (--no-owner, never a
+# superuser), runs ClickHouse's RESTORE as its migration owner from the backup disk, and lets each
+# store go on. Then: the migrations must have applied none, each store's checks.tsv must equal the
+# snapshot's line by line (rows, checksums, every right), and the roles must work as before. The
+# taxonomy store is left alone: its taxonomies are fetched again, and a fresh fetch is compared
+# with the snapshot's manifest by hand (backup-job.md)
+data_stores_up=0
+
+awaiting() { # service: in its restore mode within 3 minutes; fails if it stopped (not empty)
+    local c
+    for _ in $(seq 1 180); do
+        c="$(dc ps -q "$1" 2>/dev/null || true)"
+        if [ -n "$c" ]; then
+            docker exec "$c" test -e /tmp/awaiting-restore 2>/dev/null && return 0
+            [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] || return 1
+        fi
+        sleep 1
+    done
+    return 1
+}
+
+store_ready() { # service: its start's ready file within 10 minutes (the migrations done). Not the
+    # health status: a restore can outlast the health check's start period, which marks the store
+    # unhealthy for a while although it then gets ready; only a stopped container is a failure
+    local c
+    c="$(dc ps -q "$1" 2>/dev/null || true)"
+    [ -n "$c" ] || return 1
+    for _ in $(seq 1 600); do
+        docker exec "$c" test -e /tmp/ready 2>/dev/null && return 0
+        [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] || return 1
+        sleep 1
+    done
+    return 1
+}
+
+restore_failed() { # service, message: the store gives up its restore mode, the job stops
+    dc exec -T "$1" touch /tmp/restore-failed >/dev/null 2>&1 || true
+    say "$2" >&2
+    exit 1
+}
+
+applied_none() { # service: its start's migration step applied no file after the restore
+    dc logs --no-log-prefix "$1" 2>/dev/null | grep -F 'migrations up to date (0 applied now)' >/dev/null
+}
+
+same_checks() { # store: the restored store's checks.tsv equals the snapshot's, line by line
+    local snapped="$AETHERSPARK_BACKUP_DIR/restore/backup/$1/checks.tsv" now="$AETHERSPARK_BACKUP_DIR/$1/checks.tsv"
+    if ! cmp -s "$snapped" "$now"; then
+        # names, kinds and counts only: a checksum or a right list says nothing secret, but no data
+        say "$1 after the restore differs from the snapshot's checks:" >&2
+        diff "$snapped" "$now" | grep -E '^[<>]' | cut -f1-3 | head -10 >&2
+        return 1
+    fi
+}
+
+roles_work() { # the data Postgres's roles after the restore, in transactions rolled back. The
+    # superuser only switches roles here (SET ROLE), so each statement is checked with that role's rights
+    dc exec -T postgres-data sh -ceu '
+        umask 077
+        { printf "*:*:research:postgres:"; cat /run/secrets/postgres-data-superuser-password; printf "\n"; } >/tmp/roles.pgpass
+        trap "rm -f /tmp/roles.pgpass" EXIT
+        p() { PGPASSFILE=/tmp/roles.pgpass psql -h /var/run/postgresql -U postgres -d research -X -q -t -A -v ON_ERROR_STOP=1 "$@"; }
+        p -c "BEGIN" -c "SET ROLE ingester" \
+            -c "INSERT INTO ref.issuers (cik, name, first_seen_at, updated_at) VALUES (9999999999, '"'"'restore probe'"'"', now(), now())" \
+            -c "SELECT count(*) FROM ingest_ops.job_runs" -c "ROLLBACK" >/dev/null
+        p -c "BEGIN" -c "SET ROLE pipeline" -c "SELECT count(*) FROM ingest_ops.job_runs" \
+            -c "UPDATE ingest_ops.job_runs SET attempts = attempts WHERE false" -c "ROLLBACK" >/dev/null
+        if p -c "BEGIN" -c "SET ROLE backup_reader" -c "UPDATE ref.issuers SET name = name WHERE false" -c "ROLLBACK" >/dev/null 2>&1; then
+            echo "the backup reader could write" >&2; exit 1
+        fi'
+}
+
+restore_data() {
+    local r="$AETHERSPARK_BACKUP_DIR/restore/backup" f
+    for f in postgres-data/research.dump postgres-data/checks.tsv clickhouse/backup/.backup clickhouse/checks.tsv; do
+        [ -f "$r/$f" ] && [ ! -L "$r/$f" ] && [ -s "$r/$f" ] \
+            || { say "the snapshot has no $f (or it is not a plain file): one from before the data stores?" >&2; exit 1; }
+    done
+    [ -z "$(find "$r/postgres-data" "$r/clickhouse" -type l -print -quit)" ] \
+        || { say "the snapshot's data stores hold a link: refused" >&2; exit 1; }
+    data_stores_up=1
+    # The data Postgres
+    dc up -d --wait postgres-data-renewer >/dev/null
+    AETHERSPARK_PG_RESTORE=1 dc up -d --no-deps postgres-data >/dev/null
+    awaiting postgres-data || { say "postgres-data did not reach its restore mode (is its volume empty?)" >&2; exit 1; }
+    dc exec -T postgres-data pg_restore -l <"$r/postgres-data/research.dump" | python3 -I "$repo/deploy/backup/dump_entries.py" \
+        || restore_failed postgres-data "the dump holds entries a dump of research never holds: refused, nothing loaded"
+    dc exec -T postgres-data sh -ceu '
+        umask 077
+        { printf "*:*:research:data_owner:"; cat /run/secrets/postgres-data-owner-password; printf "\n"; } >/tmp/restore.pgpass
+        trap "rm -f /tmp/restore.pgpass" EXIT
+        PGPASSFILE=/tmp/restore.pgpass pg_restore --no-owner --single-transaction --exit-on-error --no-password \
+            -h /var/run/postgresql -U data_owner -d research' <"$r/postgres-data/research.dump" \
+        || restore_failed postgres-data "pg_restore failed: nothing was loaded (one transaction)"
+    dc exec -T postgres-data touch /tmp/restore-done
+    store_ready postgres-data || { say "postgres-data did not get ready after the restore (dc logs postgres-data)" >&2; exit 1; }
+    applied_none postgres-data || { say "postgres-data's migrations changed the restored database" >&2; exit 1; }
+    pg_checks || { say "the data Postgres's checks failed after the restore" >&2; exit 1; }
+    same_checks postgres-data || exit 1
+    roles_work || { say "a role of the data Postgres does not work as before the restore" >&2; exit 1; }
+    # ClickHouse: the BACKUP onto its disk, the restore mode, the RESTORE as the migration owner
+    dc up -d --wait clickhouse-renewer >/dev/null
+    empty_ch_volume || { say "ClickHouse's backup volume cannot be emptied" >&2; exit 1; }
+    ch_backup_made=1
+    dc --profile backup run --rm --no-deps -T --entrypoint sh backup-files -c \
+        'mkdir /clickhouse-backup/snapshot && cp -a /backup/restore/backup/clickhouse/backup/. /clickhouse-backup/snapshot/' \
+        || { say "ClickHouse's backup cannot be put on its disk" >&2; exit 1; }
+    AETHERSPARK_CH_RESTORE=1 dc up -d --no-deps clickhouse >/dev/null
+    awaiting clickhouse || { say "clickhouse did not reach its restore mode (is its volume empty?)" >&2; exit 1; }
+    owner_ch -q "RESTORE DATABASE research, DATABASE meta FROM Disk('backups', 'snapshot')" >/dev/null \
+        || restore_failed clickhouse "ClickHouse's RESTORE failed"
+    dc exec -T clickhouse touch /tmp/restore-done
+    store_ready clickhouse || { say "clickhouse did not get ready after the restore (dc logs clickhouse)" >&2; exit 1; }
+    applied_none clickhouse || { say "ClickHouse's migrations changed the restored databases" >&2; exit 1; }
+    ch_checks || { say "ClickHouse's checks failed after the restore" >&2; exit 1; }
+    same_checks clickhouse || exit 1
+    empty_ch_volume && ch_backup_made=0
+    # Both stopped again: `just up` starts them as always, out of their restore mode
+    dc rm -sf postgres-data clickhouse >/dev/null
+    data_stores_up=0
+    say "the data Postgres and ClickHouse restored: no migration applied, every table's rows and checksum and every right as in the snapshot"
+}
+
 # Every container of the job mounts the staging folder, so it exists before any of them starts
 # (Docker would create a missing one as root, compose.yaml: create_host_path false) and is gone after
 staged() { take_lock; trap cleanup EXIT; stage; }
@@ -566,16 +698,20 @@ restore() {
     [ -z "$running" ] || { say "the stack is running ($(printf '%s' "$running" | tr '\n' ' ')): just down first" >&2; exit 1; }
     staged
     copy_root
-    local id v
+    local id v vols=(step-ca postgres-auth-data) includes=(--include /backup/ca --include /backup/keycloak)
+    if [ "$data" = 1 ]; then
+        vols+=(postgres-data-data clickhouse-data clickhouse-backup)
+        includes+=(--include /backup/postgres-data --include /backup/clickhouse)
+    fi
     id="$(choose restic_)"
-    for v in step-ca postgres-auth-data; do
+    for v in "${vols[@]}"; do
         volume_empty "$v" && continue
         if [ "$replace" = 1 ]; then set_aside "$v"; else
             say "the volume $v is not empty: a restore never writes over live data; --replace keeps it aside" >&2
             exit 1
         fi
     done
-    restic_ restore "$id" --target /backup/restore --include /backup/ca --include /backup/keycloak >/dev/null
+    restic_ restore "$id" --target /backup/restore "${includes[@]}" >/dev/null
     local dump="$AETHERSPARK_BACKUP_DIR/restore/backup/keycloak/keycloak.dump"
     [ -f "$dump" ] && [ ! -L "$dump" ] && [ -s "$dump" ] || { say "the snapshot has no Keycloak dump (or it is not a plain file)" >&2; exit 1; }
     # The volumes as `just up` makes them (the stack user's), then the CA's files into its own
@@ -593,9 +729,14 @@ restore() {
         PGPASSFILE=/tmp/restore.pgpass pg_restore --no-owner --no-acl --single-transaction --exit-on-error --no-password \
             --dbname "host=$(hostname -i | cut -d" " -f1) dbname=keycloak user=keycloak sslmode=require connect_timeout=10"
     ' < "$AETHERSPARK_BACKUP_DIR/restore/backup/keycloak/keycloak.dump"
+    [ "$data" = 1 ] && restore_data
     local fingerprint
     fingerprint="$(python3 -I "$repo/deploy/ca/ca.py" status 2>/dev/null | sed -n 's/.*root fingerprint \([0-9a-f]*\).*/\1/p')"
-    say "snapshot ${id:0:8} restored: the CA and Keycloak's database"
+    if [ "$data" = 1 ]; then
+        say "snapshot ${id:0:8} restored: the CA, Keycloak's database, the data Postgres and ClickHouse"
+    else
+        say "snapshot ${id:0:8} restored: the CA and Keycloak's database"
+    fi
     if [ -n "$expect_root" ]; then
         [ "$fingerprint" = "$expect_root" ] || { say "the root fingerprint $fingerprint is not the expected one: stop" >&2; exit 1; }
         say "the root fingerprint matches the expected one"

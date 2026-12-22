@@ -2754,6 +2754,15 @@ root_fp() { ca status | sed -n 's/.*root fingerprint \([0-9a-f]*\).*/\1/p'; }
 fp_before="$(root_fp)"
 rm -f "$AETHERSPARK_BACKUP_MARKER"
 check "B6: a fresh snapshot before the drill" bk run
+# The data stores as the snapshot holds them, table by table (PR 3b): the restore must bring these
+# back. Wolverine's own tables aside, as in B1 (the ingester records its node at every start)
+ch_counts_live() {
+    owner_ch "SELECT database || '.' || name || ' ' || toString(total_rows) FROM system.tables WHERE database IN ('research', 'meta') AND engine LIKE '%MergeTree' ORDER BY 1"
+}
+pg_rows_before="$(pg_counts_live | LC_ALL=C sort)"
+ch_rows_before="$(ch_counts_live | LC_ALL=C sort)"
+rows_to_restore() { [ -n "$pg_rows_before" ] && [ -n "$ch_rows_before" ]; }
+check "B6: ... the data stores hold rows to restore" rows_to_restore
 refuse "B6: just backup restore refuses while the stack runs" bk restore
 dc down -v >/dev/null 2>&1
 python3 -I "$repo/deploy/secret-store/secret_store.py" clear >/dev/null
@@ -2775,11 +2784,28 @@ print(missing) if missing else None; sys.exit(1 if missing else 0)' "$repo/deplo
 # restored ca.json's nas-backup key and its password still belong together
 check "B6: ... and nas-backup's sealed password, as before" test "$(sha256sum "$sealed_nas")" = "$sealed_sum"
 check "B6: ... and the local feed with its package" grep -qxF 'a stand-in package' "$AETHERSPARK_PACKAGE_FEED/$feed_pkg"
-restore_all() { bk restore --expect-root "$fp_before"; }
+restore_all() {
+    bk restore --expect-root "$fp_before" >"$work/restore.log" 2>&1 || { tail -12 "$work/restore.log"; return 1; }
+}
 rm -f "$AETHERSPARK_BACKUP_MARKER"
 check "B6: just backup restore brings back the CA and Keycloak's database (root fingerprint as before)" restore_all
 check "B6: ... and counts as today's snapshot, so the just up after it adds none" [ "$(cat "$AETHERSPARK_BACKUP_MARKER" 2>/dev/null)" = "$(date -u +%F)" ]
+check "B6: ... and the data stores, before their migrations: none applied, every table's rows, checksum and right as the snapshot's checks" \
+    grep -F 'the data Postgres and ClickHouse restored: no migration applied' "$work/restore.log"
 check "B6: just up after the restore reaches healthy" up
+same_rows() { # label, before, now
+    [ "$2" = "$3" ] && return 0
+    echo "$1 differ:"; diff <(printf '%s\n' "$2") <(printf '%s\n' "$3") | head -6; return 1
+}
+check "B6: the data Postgres's rows are back, table by table" same_rows "rows" "$pg_rows_before" "$(pg_counts_live | LC_ALL=C sort)"
+check "B6: ClickHouse's rows are back, table by table" same_rows "rows" "$ch_rows_before" "$(ch_counts_live | LC_ALL=C sort)"
+none_applied_at_up() {
+    local s
+    for s in postgres-data clickhouse; do
+        dc logs --no-log-prefix "$s" 2>/dev/null | grep -F 'migrations up to date (0 applied now)' >/dev/null || { echo "$s applied migrations"; return 1; }
+    done
+}
+check "B6: after just up, postgres-data and clickhouse ran their migrations with none to apply" none_applied_at_up
 check "B6: the root CA is the same" [ "$(root_fp)" = "$fp_before" ]
 on_nas none 'step certificate create backup.aether.localhost /nas/again.csr /nas/again.key --csr \
     --kty EC --curve P-256 --no-password --insecure >/dev/null 2>&1'

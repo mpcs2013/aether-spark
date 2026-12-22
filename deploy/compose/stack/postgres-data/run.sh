@@ -99,6 +99,33 @@ REVOKE ALL ON SCHEMA public FROM PUBLIC;
 SQL
 rm -f /tmp/pgpass
 
+# Restore mode (deploy/backup/backup.sh restore; cutover.md, stage 2, decision 8): the roles and the
+# empty database are in place as above; the start then waits, before its migrations, until the job
+# has loaded the snapshot's dump as data_owner (/tmp/restore-done) or given up (/tmp/restore-failed).
+# Only into an empty research: one with a schema of its own stops the restore mode, nothing loaded.
+# The migrations then run as at every start, and the job requires that they apply none
+if [ "${AETHERSPARK_PG_RESTORE:-0}" = 1 ]; then
+    { printf '*:*:research:data_owner:'; cat "$secrets/postgres-data-owner-password"; printf '\n'; } >/tmp/restore.pgpass
+    schemas="$(PGPASSFILE=/tmp/restore.pgpass psql -h "$socket" -U data_owner -d research -X -q -t -A -v ON_ERROR_STOP=1 \
+        -c "SELECT count(*) FROM pg_namespace WHERE nspname NOT IN ('public', 'information_schema') AND nspname NOT LIKE 'pg\_%'")" || schemas=unknown
+    rm -f /tmp/restore.pgpass
+    if [ "$schemas" != 0 ]; then
+        log "restore mode: research is not empty (schemas of its own: $schemas): no restore over data"
+        kill -INT "$server"; wait "$server" || true; exit 1
+    fi
+    touch /tmp/awaiting-restore
+    log "restore mode: the roles and an empty research are in place; waiting for the dump"
+    until [ -e /tmp/restore-done ] || [ -e /tmp/restore-failed ]; do
+        kill -0 "$server" 2>/dev/null || { wait "$server" || exit $?; exit 1; }
+        sleep 1
+    done
+    if [ -e /tmp/restore-failed ]; then
+        log "restore mode: the restore failed: not ready"
+        kill -INT "$server"; wait "$server" || true; exit 1
+    fi
+    log "restore mode: the dump is loaded; the migrations follow"
+fi
+
 bash /postgres-data/migrate.sh || { log "the migrations failed: not ready"; kill -INT "$server"; wait "$server" || true; exit 1; }
 touch /tmp/ready
 log "ready: roles, database research and its migrations in place; reload every ${reload} s"
