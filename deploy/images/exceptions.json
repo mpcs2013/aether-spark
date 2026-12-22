@@ -1324,6 +1324,33 @@
       "expires": "2027-01-07"
     },
     {
+      "id": "CVE-2026-155441",
+      "target": "curlimages/curl",
+      "package": "krb5",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test client only (egress and stack tests on throwaway CI runners and the desktop): the image runs no kadmind and the tests never request Kerberos (GSS-API/Negotiate) authentication, so the flaw is not reached. The pinned image carries 1.22.3-r0; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-155441",
+      "target": "curlimages/curl",
+      "package": "krb5-libs",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test client only (egress and stack tests on throwaway CI runners and the desktop): the image runs no kadmind and the tests never request Kerberos (GSS-API/Negotiate) authentication, so the flaw is not reached. The pinned image carries 1.22.3-r0; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-155441",
+      "target": "python",
+      "package": "krb5-libs",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test image only (the egress and stack tests' small check scripts on throwaway CI runners and the desktop): the scripts never use Kerberos and the image runs no kadmind, so the flaw is not reached. The pinned digest carries 1.22.2-r1; Dependabot moves it when a rebuild carries the fix, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "GO-2026-7037",
       "target": "traefik",
       "package": "stdlib",
