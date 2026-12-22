@@ -52,6 +52,30 @@ until owner -q "SELECT 1" >/dev/null 2>&1; do
     sleep 1
 done
 
+# Restore mode (deploy/backup/backup.sh restore; cutover.md, stage 2, decision 8): the users are in
+# place; the start then waits, before its migrations, until the job has run its RESTORE as the
+# migration owner (/tmp/restore-done) or given up (/tmp/restore-failed). Only while neither research
+# nor meta exists (ClickHouse itself also refuses a RESTORE into a table with data). The migrations
+# then run as at every start, and the job requires that they apply none
+if [ "${AETHERSPARK_CH_RESTORE:-0}" = 1 ]; then
+    present="$(owner -q "SELECT count() FROM system.databases WHERE name IN ('research', 'meta')")" || present=unknown
+    if [ "$present" != 0 ]; then
+        log "restore mode: research or meta exists already ($present): no restore over data"
+        kill -TERM "$server"; wait "$server" || true; exit 1
+    fi
+    touch /tmp/awaiting-restore
+    log "restore mode: the users are in place, no research or meta yet; waiting for the RESTORE"
+    until [ -e /tmp/restore-done ] || [ -e /tmp/restore-failed ]; do
+        kill -0 "$server" 2>/dev/null || { wait "$server" || exit $?; exit 1; }
+        sleep 1
+    done
+    if [ -e /tmp/restore-failed ]; then
+        log "restore mode: the restore failed: not ready"
+        kill -TERM "$server"; wait "$server" || true; exit 1
+    fi
+    log "restore mode: the RESTORE is done; the migrations follow"
+fi
+
 bash /clickhouse/migrate.sh || { log "the migrations failed: not ready"; kill -TERM "$server"; wait "$server" || true; exit 1; }
 touch /tmp/ready
 log "ready: users and the migrations in place; configuration reloaded every ${reload} s"

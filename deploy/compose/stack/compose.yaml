@@ -203,6 +203,8 @@ services:
     environment:
       AETHERSPARK_PG_RELOAD_SECONDS: "${AETHERSPARK_PG_RELOAD_SECONDS:-3600}"
       AETHERSPARK_PG_SHARED_BUFFERS: "256MB"
+      # 1 only for backup.sh restore's own start of the service (run.sh, restore mode)
+      AETHERSPARK_PG_RESTORE: "${AETHERSPARK_PG_RESTORE:-0}"
     secrets: [postgres-data-superuser-password, postgres-data-owner-password, postgres-data-ingester-password, postgres-data-pipeline-password, postgres-data-backup-password]
     tmpfs:
       - /tmp
@@ -240,6 +242,8 @@ services:
     entrypoint: ["bash", "/clickhouse/run.sh"]
     environment:
       AETHERSPARK_CH_RELOAD_SECONDS: "${AETHERSPARK_CH_RELOAD_SECONDS:-3600}"
+      # 1 only for backup.sh restore's own start of the service (run.sh, restore mode)
+      AETHERSPARK_CH_RESTORE: "${AETHERSPARK_CH_RESTORE:-0}"
     secrets: [clickhouse-owner-password, clickhouse-pipeline-password]
     tmpfs:
       - /tmp
