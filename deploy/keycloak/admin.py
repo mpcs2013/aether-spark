@@ -622,6 +622,11 @@ def realm_clients() -> list[tuple[dict[str, Any], str]]:
     return clients
 
 
+# A client's fields Keycloak keeps as sets: it answers them in an order of its own, so they are
+# compared without their order (two redirect addresses since cutover stage 2, PR 4a)
+SET_FIELDS = frozenset({"redirectUris", "webOrigins"})
+
+
 def apply_clients(admin: Admin) -> list[str]:
     """Creates or updates each client with exactly the fields above and its secret from the store;
     fields not named stay as Keycloak keeps them."""
@@ -645,7 +650,10 @@ def apply_clients(admin: Admin) -> list[str]:
             got = client.get(key)
             if key == "attributes":
                 got = {k: client.get("attributes", {}).get(k) for k in value}
-            if got != value:
+            same = got == value
+            if key in SET_FIELDS and isinstance(got, list) and isinstance(value, list):
+                same = sorted(got) == sorted(value)
+            if not same:
                 findings.append(
                     f"{REALM} client {wanted['clientId']} {key}: {got!r} is not {value!r}"
                 )
