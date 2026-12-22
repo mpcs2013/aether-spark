@@ -40,6 +40,7 @@ overlay=(-f "$repo/tests/stack/compose.test.yaml")
 name=whoami.aether.localhost
 auth=auth.aether.localhost
 admin=auth-admin.aether.localhost
+alerts=ntfy.aether.localhost
 pg=postgres-auth.svc.aether.localhost
 fails=0
 
@@ -377,7 +378,7 @@ check "Traefik serves $name with a certificate from the CA (curl checks name and
 # them, not only the test page's (amd64 CI once met the admin name still without one, 2026-11-08)
 all_names_ready() {
     local h
-    for h in "$name" "$auth" "$admin"; do
+    for h in "$name" "$auth" "$admin" "$alerts"; do
         for _ in $(seq 1 45); do
             curl -sS -o /dev/null --max-time 5 --resolve "$h:443:127.0.0.1" --cacert "$work/root.crt" \
                 "https://$h/" 2>/dev/null && continue 2
@@ -387,7 +388,7 @@ all_names_ready() {
         return 1
     done
 }
-check "Traefik serves all its names ($name, $auth, $admin)" all_names_ready
+check "Traefik serves all its names ($name, $auth, $admin, $alerts)" all_names_ready
 issuer_ok() {
     echo | openssl s_client -connect 127.0.0.1:443 -servername "$name" 2>/dev/null \
         | openssl x509 -noout -issuer | grep -q 'AetherSpark Intermediate CA (localhost)'
@@ -2111,6 +2112,104 @@ fa_secrets_hidden() {
     if docker logs "$id" 2>&1 | grep -q 'code='; then echo "an authorization code in the log"; return 1; fi
 }
 check "no secret in forward-auth's process environments, inspect output or log; no authorization code in its log (C5)" fa_secrets_hidden
+
+echo "--- E13: the alerts page, ntfy (cutover.md, stage 2, decision 9; PR 4a)"
+# This machine reaches Traefik from ingress's gateway, 172.30.30.1: the Spark host's address for
+# the health check's route (the default), and the NAS's stand-in once Traefik is given it below.
+# A token is tk_ and the secret's first 29 characters (ntfy/start.sh)
+nas_tok="tk_$(head -c 29 "$AETHERSPARK_SECRETS_DIR/ntfy-nas-token")"
+health_tok="tk_$(head -c 29 "$AETHERSPARK_SECRETS_DIR/ntfy-health-token")"
+post() { # topic, token, message: prints the status code (the body to $work/kc.body)
+    via "$alerts" "/$1" -X POST -H "Authorization: Bearer $2" -d "$3"
+}
+check "the health check's post from the Spark host is accepted" answers 200 "$alerts" /spark -X POST \
+    -H "Authorization: Bearer $health_tok" -d 'stack test: the health check'
+nas_elsewhere() { # the NAS's own token, from an address that is not the NAS's: no route, Traefik's 404
+    traefik_refuses "$alerts" /nas -X POST -H "Authorization: Bearer $nas_tok" -d 'stack test: from elsewhere'
+}
+check "the NAS's post from another address (another Home device) is refused: Traefik has no route for it" nas_elsewhere
+check "... and with a forged X-Forwarded-For naming the NAS's address too" traefik_refuses "$alerts" /nas -X POST \
+    -H "Authorization: Bearer $nas_tok" -H 'X-Forwarded-For: 192.0.2.1' -H 'X-Real-Ip: 192.0.2.1' -d x
+nas_here() { # Traefik given this machine as the NAS's address: the NAS's post is accepted
+    AETHERSPARK_NAS_SOURCE=172.30.30.1/32 dc up -d --no-deps --force-recreate traefik >/dev/null 2>&1 || return 1
+    local code=""
+    for _ in $(seq 1 45); do
+        code="$(post nas "$nas_tok" 'stack test: the NAS' 2>/dev/null)"
+        [ "$code" = 200 ] && return 0
+        sleep 2
+    done
+    echo "status $code"
+    return 1
+}
+check "the NAS's post from the NAS's address is accepted (this machine as its stand-in)" nas_here
+check "... also as PUT" answers 200 "$alerts" /nas -X PUT -H "Authorization: Bearer $nas_tok" -d 'stack test: PUT'
+check "the NAS's token on the health check's topic is refused (ntfy)" answers 403 "$alerts" /spark -X POST \
+    -H "Authorization: Bearer $nas_tok" -d x
+check "the health check's token on the NAS's topic is refused (ntfy)" answers 403 "$alerts" /nas -X POST \
+    -H "Authorization: Bearer $health_tok" -d x
+check "a post without a token is refused (ntfy)" answers 403 "$alerts" /nas -X POST -d x
+check "a post with an unknown token is refused (ntfy)" answers 401 "$alerts" /nas -X POST \
+    -H 'Authorization: Bearer tk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaa' -d x
+check "a post to another topic finds no route (Traefik)" traefik_refuses "$alerts" /other -X POST \
+    -H "Authorization: Bearer $nas_tok" -d x
+check "a post to a topic's other paths finds no route (Traefik)" traefik_refuses "$alerts" /nas/publish -X POST \
+    -H "Authorization: Bearer $nas_tok" -d x
+read_through_publish() { # a sender's address reading: only the read route, which wants a sign-in
+    local code
+    code="$(via "$alerts" '/nas/json?poll=1&since=all' -H "Authorization: Bearer $nas_tok")" || return 1
+    case $code in 302 | 401) ;; *) echo "status $code"; return 1 ;; esac
+    if grep -q 'stack test' "$work/kc.body"; then echo "a message in the answer"; return 1; fi
+}
+check "a read from a sender's address, with its token, gets the sign-in, no message" read_through_publish
+alerts_flow() {
+    python3 -I "$repo/tests/stack/oidc_flow.py" "$work/user" stack-test-user "$work/root.crt" \
+        --alerts "https://$alerts/spark/json?poll=1&since=all" 'stack test: the health check'
+}
+check "the alerts page: sign-in through ntfy-auth, the health check's message there, no post as a reader, sign-out" alerts_flow
+ntfy_settings() { # what the server runs with, asked inside its container
+    local id cfg
+    id="$(dc ps -q ntfy)"
+    cfg="$(docker exec "$id" wget -q -O - --no-check-certificate https://127.0.0.1:8443/v1/config)" || return 1
+    for want in '"enable_signup":false' '"enable_login":false' '"enable_reservations":false' \
+        '"enable_web_push":false' '"enable_emails":false' '"enable_calls":false'; do
+        grep -qF "$want" <<<"$cfg" || { echo "not in its web config: $want"; return 1; }
+    done
+    docker exec "$id" grep -qx 'cache-duration: "168h"' /tmp/server.yml || { echo "messages not kept 168 h"; return 1; }
+    docker exec "$id" grep -qx 'auth-default-access: deny-all' /tmp/server.yml || { echo "default access not deny-all"; return 1; }
+    if docker exec "$id" grep -qE '^(upstream-base-url|attachment-cache-dir|smtp-|web-push-|firebase-)' /tmp/server.yml; then
+        echo "a relay, attachments, mail or push is configured"; return 1
+    fi
+}
+check "ntfy: sign-up, sign-in, reservations, mail and push off; no relay, no attachments; deny-all by default; 7 days kept" ntfy_settings
+ntfy_secrets_hidden() { # neither token, in either form, in inspect output, a log or a process environment
+    local id s v c
+    id="$(dc ps -q ntfy)"
+    for s in ntfy-nas-token ntfy-health-token; do
+        v="$(head -c 29 "$AETHERSPARK_SECRETS_DIR/$s")"
+        for c in ntfy traefik ntfy-auth; do
+            if docker inspect "$(dc ps -q "$c")" | grep -qF "$v"; then echo "$s in $c's inspect"; return 1; fi
+            if docker logs "$(dc ps -q "$c")" 2>&1 | grep -qF "$v"; then echo "$s in $c's log"; return 1; fi
+        done
+        if docker exec "$id" sh -c 'for e in /proc/[0-9]*/environ; do tr "\0" "\n" <"$e"; done' 2>/dev/null \
+            | grep -qF "$v"; then echo "$s in a process environment"; return 1; fi
+    done
+    [ "$(docker exec "$id" stat -c %a /tmp/server.yml)" = 600 ] || { echo "server.yml is not 0600"; return 1; }
+}
+check "no token in ntfy's, Traefik's or ntfy-auth's inspect output or log, nor in ntfy's process environments; its configuration 0600 in memory" ntfy_secrets_hidden
+ntfy_kept() { # the messages survive a restart of the server (its cache volume)
+    dc restart ntfy >/dev/null 2>&1 || return 1
+    for _ in $(seq 1 30); do
+        [ "$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q ntfy)" 2>/dev/null)" = healthy ] && break
+        sleep 2
+    done
+    docker exec "$(dc ps -q ntfy)" wget -q -O - --no-check-certificate \
+        'https://127.0.0.1:8443/nas/json?poll=1&since=all' | grep -q 'stack test: the NAS'
+}
+check "the messages survive a restart of ntfy" ntfy_kept
+dc up -d --no-deps --force-recreate --wait traefik >/dev/null 2>&1
+check "Traefik is back with the stack's sender addresses, with all its names" all_names_ready
+check "... and the NAS's route admits this machine no more" traefik_refuses "$alerts" /nas -X POST \
+    -H "Authorization: Bearer $nas_tok" -d x
 # The back channel, as a service on auth-edge sees it; a test client with a service account first
 cat >"$work/service_client.py" <<'EOF'
 import secrets, sys
@@ -2247,6 +2346,8 @@ kc_first="$(kc_serial)"
 fingerprint() { on_pki "step certificate fingerprint /tls/$1/tls.crt" 2>/dev/null; }
 fa_first="$(fingerprint forward-auth)"
 wa_first="$(fingerprint whoami)"
+nt_first="$(fingerprint ntfy)"
+na_first="$(fingerprint ntfy-auth)"
 errors=0 pg_errors=0 kc_errors=0
 for _ in $(seq 1 30); do # 150 s: the renewers renew before 120 s, Traefik every minute
     [ "$(host_curl "https://$name/stack-test/" 2>/dev/null)" = OK ] || errors=$((errors + 1))
@@ -2279,6 +2380,8 @@ watched() { # service, port: renewed, and served after cert-watch's restart (two
 }
 check "forward-auth was renewed and serves the new certificate (cert-watch restarted it)" watched forward-auth 4443 "$fa_first"
 check "the test page was renewed and serves the new certificate (cert-watch restarted it)" watched whoami 8443 "$wa_first"
+check "the alerts page was renewed and serves the new certificate (cert-watch restarted it)" watched ntfy 8443 "$nt_first"
+check "its sign-in helper was renewed and serves the new certificate (cert-watch restarted it)" watched ntfy-auth 4443 "$na_first"
 tr_renewed() { [ "$tr_first" != "$(served_serial)" ]; }
 check "Traefik renewed its certificate (new serial)" tr_renewed
 check "the renewer is healthy" renewer_healthy
@@ -2733,6 +2836,8 @@ else
     c6 keycloak traefik "$(gw 172.30.61.1)"
     c6 forward-auth traefik "$(gw 172.30.63.1)"
     c6 whoami traefik "$(gw 172.30.63.1)"
+    c6 ntfy traefik "$(gw 172.30.63.1)"
+    c6 ntfy-auth traefik "$(gw 172.30.63.1)"
     if [ -n "$layer3" ]; then
         # Traefik is on ingress, a network with a route out: only the host rules stop it (E9)
         c6 traefik keycloak 172.30.30.1

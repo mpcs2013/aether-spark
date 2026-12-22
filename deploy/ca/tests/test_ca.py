@@ -162,6 +162,8 @@ def test_provisioners_follow_the_manifest() -> None:
         "whoami",
         "postgres-data",
         "clickhouse",
+        "ntfy",
+        "ntfy-auth",
     ]
     compose = COMPOSE.read_text(encoding="utf-8")
     # The bootstrap step serves exactly these, each with its own volume and secret

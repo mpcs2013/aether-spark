@@ -81,8 +81,8 @@ services:
       STEPPATH: /tmp/.step
       CA_URL: "https://step-ca.svc.aether.${AETHERSPARK_PLACE:-localhost}:9000"
       PLACE: "${AETHERSPARK_PLACE:-localhost}"
-      SERVICES: postgres-auth keycloak forward-auth whoami postgres-data clickhouse
-    secrets: [step-ca-provisioner-postgres-auth, step-ca-provisioner-keycloak, step-ca-provisioner-forward-auth, step-ca-provisioner-whoami, step-ca-provisioner-postgres-data, step-ca-provisioner-clickhouse]
+      SERVICES: postgres-auth keycloak forward-auth whoami postgres-data clickhouse ntfy ntfy-auth
+    secrets: [step-ca-provisioner-postgres-auth, step-ca-provisioner-keycloak, step-ca-provisioner-forward-auth, step-ca-provisioner-whoami, step-ca-provisioner-postgres-data, step-ca-provisioner-clickhouse, step-ca-provisioner-ntfy, step-ca-provisioner-ntfy-auth]
     volumes:
       - ./cert-bootstrap.sh:/bootstrap.sh:ro
       - *ca-certs
@@ -92,6 +92,8 @@ services:
       - whoami-tls:/tls/whoami
       - postgres-data-tls:/tls/postgres-data
       - clickhouse-tls:/tls/clickhouse
+      - ntfy-tls:/tls/ntfy
+      - ntfy-auth-tls:/tls/ntfy-auth
     networks: [pki]
     depends_on:
       step-ca: { condition: service_healthy }
@@ -153,6 +155,19 @@ services:
     volumes:
       - *ca-certs
       - clickhouse-tls:/tls
+
+  # The same for the alerts page and its sign-in helper; cert-watch.sh restarts both on a new one
+  ntfy-renewer:
+    <<: *renewer
+    volumes:
+      - *ca-certs
+      - ntfy-tls:/tls
+
+  ntfy-auth-renewer:
+    <<: *renewer
+    volumes:
+      - *ca-certs
+      - ntfy-auth-tls:/tls
 
   # Keycloak's own database server (decision 5): the official image (Alpine, zlib fixed; its FROM line
   # is the pin) with this repository's start script (postgres-auth/run.sh says why not the image's),
@@ -551,6 +566,109 @@ services:
     depends_on:
       whoami-renewer: { condition: service_healthy }
 
+  # The alerts page (cutover.md, stage 2, decision 9): ntfy, to which the NAS and the Spark's health
+  # check post short fixed messages, each with its own token and only to its own topic; read in the
+  # owner's browser behind the Keycloak sign-in (ntfy-auth). Traefik's routes (traefik/dynamic/
+  # ntfy.yml) admit each sender's posts from its address only. start.sh writes the configuration into
+  # memory from the two tokens; the messages of the last 7 days stay on the cache volume. On edge
+  # only, with no way out: no upstream relay, no mail, no web push.
+  ntfy:
+    <<: [*no-restart, *hardening]
+    build: ./ntfy
+    image: aetherspark/ntfy:local
+    labels: { aetherspark.role: ntfy }
+    entrypoint: ["sh", "/cert-watch/cert-watch.sh", "/tls/tls.crt", "sh", "/usr/local/bin/ntfy-start.sh"]
+    environment:
+      AETHERSPARK_PLACE: "${AETHERSPARK_PLACE:-localhost}"
+      CERT_WATCH_SECONDS: "${AETHERSPARK_CERT_WATCH_SECONDS:-60}"
+    secrets: [ntfy-nas-token, ntfy-health-token]
+    healthcheck:
+      # Inside the container only; its certificate names the internal name, not 127.0.0.1
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--no-check-certificate", "https://127.0.0.1:8443/v1/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    tmpfs: [/tmp]
+    mem_limit: 128m
+    pids_limit: 100
+    volumes:
+      - ./cert-watch:/cert-watch:ro
+      - ntfy-tls:/tls:ro
+      - ntfy-cache:/var/cache/ntfy
+    networks:
+      edge:
+        aliases: ["ntfy.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
+    depends_on:
+      ntfy-renewer: { condition: service_healthy }
+
+  # The alerts page's sign-in helper: oauth2-proxy as forward-auth, the same Keycloak client, with its
+  # own name, cookie and certificate (the owner's decision of 2026-12-22: no cookie shared by the
+  # pages). Every option is forward-auth's except the five marked.
+  ntfy-auth:
+    <<: [*no-restart, *hardening]
+    image: aetherspark/forward-auth:local
+    labels: { aetherspark.role: ui-api }
+    entrypoint: ["sh", "/cert-watch/cert-watch.sh", "/tls/tls.crt", "oauth2-proxy"]
+    command:
+      - --provider=oidc
+      - --provider-display-name=AetherSpark
+      - --client-id=forward-auth
+      - --client-secret-file=/run/secrets/forward-auth-client-secret
+      # its own (1 of 5)
+      - --cookie-secret-file=/run/secrets/ntfy-auth-cookie-secret
+      # its own (2 of 5)
+      - --cookie-name=_aetherspark_alerts
+      - --cookie-secure=true
+      - --cookie-samesite=lax
+      - --oidc-issuer-url=https://auth.aether.${AETHERSPARK_PLACE:-localhost}/realms/aetherspark
+      - --skip-oidc-discovery
+      - --login-url=https://auth.aether.${AETHERSPARK_PLACE:-localhost}/realms/aetherspark/protocol/openid-connect/auth
+      - --redeem-url=https://auth-backchannel.aether.${AETHERSPARK_PLACE:-localhost}:9443/realms/aetherspark/protocol/openid-connect/token
+      - --oidc-jwks-url=https://auth-backchannel.aether.${AETHERSPARK_PLACE:-localhost}:9443/realms/aetherspark/protocol/openid-connect/certs
+      - --provider-ca-file=/ca-certs/root_ca.crt
+      - --code-challenge-method=S256
+      # its own (3 and 4 of 5)
+      - --redirect-url=https://ntfy.aether.${AETHERSPARK_PLACE:-localhost}/oauth2/callback
+      - --whitelist-domain=ntfy.aether.${AETHERSPARK_PLACE:-localhost}
+      - --email-domain=*
+      - --oidc-email-claim=preferred_username
+      - --insecure-oidc-allow-unverified-email
+      - --skip-provider-button
+      - --upstream=static://202
+      - --set-xauthrequest
+      - --reverse-proxy
+      - --trusted-proxy-ip=172.30.63.2
+      - --http-address=
+      - --https-address=:4443
+      - --tls-cert-file=/tls/tls.crt
+      - --tls-key-file=/tls/tls.key
+      - --exclude-logging-path=/oauth2/callback
+    environment:
+      CERT_WATCH_SECONDS: "${AETHERSPARK_CERT_WATCH_SECONDS:-60}"
+    secrets: [forward-auth-client-secret, ntfy-auth-cookie-secret]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--no-check-certificate", "https://127.0.0.1:4443/ping"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    tmpfs: [/tmp]
+    mem_limit: 128m
+    pids_limit: 100
+    volumes:
+      - ./cert-watch:/cert-watch:ro
+      # its own (5 of 5)
+      - ntfy-auth-tls:/tls:ro
+      - *ca-certs
+    networks:
+      edge:
+        aliases: ["ntfy-auth.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
+      auth-edge: {}
+    depends_on:
+      ntfy-auth-renewer: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+
   traefik:
     <<: *hardening
     image: traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a
@@ -606,6 +724,11 @@ services:
       AETHERSPARK_PLACE: "${AETHERSPARK_PLACE:-localhost}"
       # The only source the Keycloak admin route admits (keycloak.yml); see compose-base.md
       AETHERSPARK_ADMIN_SOURCE: "${AETHERSPARK_ADMIN_SOURCE:-172.30.30.1/32}"
+      # The two alert senders' addresses (ntfy.yml): the NAS's on the AetherSpark network (the host
+      # role writes it on the Spark; unset, a documentation address that nothing has), and the Spark
+      # host's as Traefik sees it on ingress (flow H12, root only)
+      AETHERSPARK_NAS_SOURCE: "${AETHERSPARK_NAS_SOURCE:-192.0.2.1/32}"
+      AETHERSPARK_HEALTH_SOURCE: "${AETHERSPARK_HEALTH_SOURCE:-172.30.30.1/32}"
     volumes:
       # Traefik reads the folder recursively; the tests add their route under dynamic/test/
       - ./traefik/dynamic:/etc/traefik/dynamic/stack:ro
@@ -619,8 +742,8 @@ services:
       # Keycloak's only caller; Keycloak trusts forwarded headers from this address only
       auth-front:
         ipv4_address: 172.30.61.2
-      # The apps' network: forward-auth and the test page; forward-auth trusts forwarded headers from
-      # this address only
+      # The apps' network: forward-auth, the test page and the alerts page; forward-auth and ntfy-auth
+      # trust forwarded headers from this address only
       edge:
         ipv4_address: 172.30.63.2
       # The back-channel entrypoint's network: services reach Keycloak's protocol paths by this name
@@ -633,6 +756,7 @@ services:
           - "auth.aether.${AETHERSPARK_PLACE:-localhost}"
           - "auth-admin.aether.${AETHERSPARK_PLACE:-localhost}"
           - "whoami.aether.${AETHERSPARK_PLACE:-localhost}"
+          - "ntfy.aether.${AETHERSPARK_PLACE:-localhost}"
           - "auth-backchannel.aether.${AETHERSPARK_PLACE:-localhost}"
     depends_on:
       step-ca: { condition: service_healthy }
@@ -785,6 +909,16 @@ secrets:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/clickhouse-pipeline-password"
   sec-user-agent-contact:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/sec-user-agent-contact"
+  step-ca-provisioner-ntfy:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/step-ca-provisioner-ntfy"
+  step-ca-provisioner-ntfy-auth:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/step-ca-provisioner-ntfy-auth"
+  ntfy-nas-token:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/ntfy-nas-token"
+  ntfy-health-token:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/ntfy-health-token"
+  ntfy-auth-cookie-secret:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/ntfy-auth-cookie-secret"
 
 # Created and given to the stack user by `just up` (deploy/ca/ca.py volumes)
 volumes:
@@ -799,6 +933,9 @@ volumes:
   clickhouse-tls: {}
   clickhouse-data: {}
   clickhouse-backup: {}
+  ntfy-tls: {}
+  ntfy-auth-tls: {}
+  ntfy-cache: {}
 
 networks:
   # A fixed subnet, so that the source address Traefik sees from the host is known (its gateway)

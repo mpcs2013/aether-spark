@@ -26,6 +26,7 @@ services:
   keycloak: *spark-build
   forward-auth: *spark-build
   whoami: *spark-build
+  ntfy: *spark-build
   backup: *spark-build
   egress-runtime: *spark-build
   ingester: *spark-build

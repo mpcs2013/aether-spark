@@ -45,7 +45,7 @@ internal static class Realm
             {
                 ClientId = "forward-auth",
                 Kind = ClientKind.Bff,
-                RedirectUris = [$"https://whoami.aether.{Place}/oauth2/callback"],
+                RedirectUris = [$"https://whoami.aether.{Place}/oauth2/callback", $"https://ntfy.aether.{Place}/oauth2/callback"],
                 PostLogoutRedirectUris = [$"https://whoami.aether.{Place}/"],
                 WebOrigins = [],
                 SecretPlaceholder = "FORWARD_AUTH_CLIENT_SECRET",

@@ -61,6 +61,7 @@ updates:
       - /deploy/compose/stack/clickhouse
       - /deploy/compose/stack/forward-auth
       - /deploy/compose/stack/whoami
+      - /deploy/compose/stack/ntfy
       - /deploy/backup
       - /src/dotnet/AetherSpark.Ingester
       - /src/python/aetherspark-pipeline
