@@ -3239,6 +3239,186 @@
       "issue": 31,
       "approved": "2026-12-22",
       "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet, as the stack's other Alpine images (checked 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the stack's pinned base still carries r31. A rebuild on a base or a floor with a fixed BusyBox makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet, as the stack's other Alpine images (checked 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the stack's pinned base still carries r31. A rebuild on a base or a floor with a fixed BusyBox makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-140044",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "The flaw is in busybox-extras' OpenRC service, which starts BusyBox httpd at boot as root and without a document root. This image has no busybox-extras, no OpenRC and no httpd applet, as the stack's other Alpine images (checked 2026-12-02), so nothing in it is affected; the scanner matches the package name. Fixed in Alpine's 1.37.0-r32; the stack's pinned base still carries r31. A rebuild on a base or a floor with a fixed BusyBox makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-124747",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38753",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38754",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-38755",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "BusyBox flaws fixed in Alpine's 1.37.0-r35 (built 2026-12-17): CVE-2026-124747 in wget's FTP resume, CVE-2026-38753 in awk and CVE-2026-38754/-38755 in the ash shell, each reached only through a crafted FTP download, awk script or shell input. This image runs BusyBox only for its own fixed scripts (cert-watch.sh, start.sh) and its health check; it never runs wget against an FTP server, and no outside party supplies an awk script or shell input. The stack's pinned base carries r31; r35 is on both architectures' mirrors (checked 2026-12-22), and the stack-wide floor follows after its cooldown, as the owner chooses; the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GO-2026-7037",
+      "target": "ntfy",
+      "package": "stdlib",
+      "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08), in ntfy v2.38.4's release binary (Go 1.27.4, x/net 0.63.0), taken as built: the owner's decision of 2026-12-22, since ntfy's web page would need npm in the Spark's builds. GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers), GO-2026-7038 (CPU and memory on crafted JSON), GO-2026-7051 (CPU on long invalid hostnames) and GO-2026-7052 (many trailers through a reverse proxy, which ntfy is not): each a denial of service, with no code execution or data exposure. Traefik is in front and admits only the NAS's posts from its address, the Spark host's from the host and the owner's reads behind the Keycloak sign-in, so only those can send ntfy a request. An ntfy release built with Go 1.27.5 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GO-2026-7038",
+      "target": "ntfy",
+      "package": "stdlib",
+      "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08), in ntfy v2.38.4's release binary (Go 1.27.4, x/net 0.63.0), taken as built: the owner's decision of 2026-12-22, since ntfy's web page would need npm in the Spark's builds. GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers), GO-2026-7038 (CPU and memory on crafted JSON), GO-2026-7051 (CPU on long invalid hostnames) and GO-2026-7052 (many trailers through a reverse proxy, which ntfy is not): each a denial of service, with no code execution or data exposure. Traefik is in front and admits only the NAS's posts from its address, the Spark host's from the host and the owner's reads behind the Keycloak sign-in, so only those can send ntfy a request. An ntfy release built with Go 1.27.5 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GO-2026-7051",
+      "target": "ntfy",
+      "package": "stdlib",
+      "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08), in ntfy v2.38.4's release binary (Go 1.27.4, x/net 0.63.0), taken as built: the owner's decision of 2026-12-22, since ntfy's web page would need npm in the Spark's builds. GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers), GO-2026-7038 (CPU and memory on crafted JSON), GO-2026-7051 (CPU on long invalid hostnames) and GO-2026-7052 (many trailers through a reverse proxy, which ntfy is not): each a denial of service, with no code execution or data exposure. Traefik is in front and admits only the NAS's posts from its address, the Spark host's from the host and the owner's reads behind the Keycloak sign-in, so only those can send ntfy a request. An ntfy release built with Go 1.27.5 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GO-2026-7051",
+      "target": "ntfy",
+      "package": "golang.org/x/net",
+      "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08), in ntfy v2.38.4's release binary (Go 1.27.4, x/net 0.63.0), taken as built: the owner's decision of 2026-12-22, since ntfy's web page would need npm in the Spark's builds. GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers), GO-2026-7038 (CPU and memory on crafted JSON), GO-2026-7051 (CPU on long invalid hostnames) and GO-2026-7052 (many trailers through a reverse proxy, which ntfy is not): each a denial of service, with no code execution or data exposure. Traefik is in front and admits only the NAS's posts from its address, the Spark host's from the host and the owner's reads behind the Keycloak sign-in, so only those can send ntfy a request. An ntfy release built with Go 1.27.5 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GO-2026-7052",
+      "target": "ntfy",
+      "package": "stdlib",
+      "reason": "Go flaws fixed in Go 1.27.5 and 1.26.12 and in golang.org/x/net 0.64.0 (all 2026-12-08), in ntfy v2.38.4's release binary (Go 1.27.4, x/net 0.63.0), taken as built: the owner's decision of 2026-12-22, since ntfy's web page would need npm in the Spark's builds. GO-2026-7037 (memory on crafted Content-Type or Content-Disposition headers), GO-2026-7038 (CPU and memory on crafted JSON), GO-2026-7051 (CPU on long invalid hostnames) and GO-2026-7052 (many trailers through a reverse proxy, which ntfy is not): each a denial of service, with no code execution or data exposure. Traefik is in front and admits only the NAS's posts from its address, the Spark host's from the host and the owner's reads behind the Keycloak sign-in, so only those can send ntfy a request. An ntfy release built with Go 1.27.5 makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
     }
   ]
 }

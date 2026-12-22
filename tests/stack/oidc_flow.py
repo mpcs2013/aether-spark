@@ -2,6 +2,8 @@
 chain). Standard library; used by tests/stack/run.sh.
 
     python3 -I oidc_flow.py STATE_DIR USERNAME CA_FILE
+    python3 -I oidc_flow.py STATE_DIR USERNAME CA_FILE --page PAGE_URL
+    python3 -I oidc_flow.py STATE_DIR USERNAME CA_FILE --alerts TOPIC_JSON_URL TEXT
 
 STATE_DIR holds the user's files: `password` (read; replaced by `password` again when Keycloak asks
 for a new one), `totp` (the app-code secret, written when Keycloak asks to set one up, read at later
@@ -328,11 +330,44 @@ def page_sign_in(state: Path, username: str, cafile: str, page_url: str) -> None
     step("after signing out of the page, it sends the browser to sign-in again")
 
 
+def alerts_sign_in(state: Path, username: str, cafile: str, topic_url: str, text: str) -> None:
+    """The alerts page (cutover.md, stage 2, decision 9): its read route sends a browser without a
+    session to Keycloak's sign-in through ntfy-auth; after the sign-in the topic's messages are
+    there, and the reader still cannot post."""
+    browser = Browser(cafile)
+    browser.stop = ""
+    status, location, _ = browser.send(topic_url)
+    if status != 302 or not location.startswith(f"{OIDC}/auth?"):
+        raise Failed(f"without a session the topic answers {status} to {location.split('?')[0]!r}")
+    step("without a session: a redirect to Keycloak's sign-in")
+    page, _ = browser.follow(topic_url)
+    host = urllib.parse.urlparse(topic_url).netloc
+    page, _ = keycloak_steps(
+        browser, state, username, page, lambda u: urllib.parse.urlparse(u).netloc == host
+    )
+    if text not in page:
+        raise Failed("the topic's message is not there after the sign-in")
+    step("after the sign-in, the topic's message is there")
+    topic = urllib.parse.urlparse(topic_url).path.split("/")[1]
+    status, _, _ = browser.send(f"https://{host}/{topic}/publish?message=signed-in-reader")
+    if status != 403:
+        raise Failed(f"a signed-in reader's post through the read route answers {status}, not 403")
+    step("a signed-in reader cannot post (ntfy: everyone may only read)")
+    browser.send(f"https://{host}/oauth2/sign_out")
+    status, location, _ = browser.send(topic_url)
+    if status != 302 or not location.startswith(f"{OIDC}/auth?"):
+        raise Failed(f"after signing out the topic answers {status}")
+    step("after signing out, it sends the browser to sign-in again")
+
+
 def main() -> int:
     state, username, cafile = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
     page = sys.argv[5] if len(sys.argv) > 5 and sys.argv[4] == "--page" else ""
+    alerts = sys.argv[5:7] if len(sys.argv) > 6 and sys.argv[4] == "--alerts" else []
     try:
-        if page:
+        if alerts:
+            alerts_sign_in(state, username, cafile, alerts[0], alerts[1])
+        elif page:
             page_sign_in(state, username, cafile, page)
         else:
             sign_in(state, username, cafile)

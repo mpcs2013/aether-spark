@@ -50,7 +50,7 @@
       "serviceAccountsEnabled": false,
       "frontchannelLogout": false,
       "fullScopeAllowed": false,
-      "redirectUris": ["https://whoami.aether.${AETHERSPARK_PLACE}/oauth2/callback"],
+      "redirectUris": ["https://whoami.aether.${AETHERSPARK_PLACE}/oauth2/callback", "https://ntfy.aether.${AETHERSPARK_PLACE}/oauth2/callback"],
       "webOrigins": [],
       "attributes": {
         "pkce.code.challenge.method": "S256",

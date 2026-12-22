@@ -1,0 +1,81 @@
+# The alerts page (docs/architecture/cutover.md, stage 2, decision 9): ntfy at ntfy.aether.<place>.
+# Two publish routes, each admitting only POST or PUT on its sender's exact topic path from its
+# sender's address, with no sign-in in front: ntfy itself refuses a post without the sender's token,
+# or with a token on the other topic. The read route admits only GET and HEAD, from the owner's
+# addresses (AETHERSPARK_ADMIN_SOURCE, as Keycloak's admin route), behind the Keycloak sign-in
+# (ntfy-auth). A request that fits no publish route falls to the read route, so a post from another
+# address, or a read from a sender's address, finds nothing it may do. ClientIP() is the
+# connection's address, never a forwarded header. Access logs stay off (Traefik has none
+# configured): a sender may put its token into the address.
+http:
+  routers:
+    ntfy-publish-nas:
+      rule: >-
+        Host(`ntfy.aether.{{ env "AETHERSPARK_PLACE" }}`) && Path(`/nas`) &&
+        (Method(`POST`) || Method(`PUT`)) && ClientIP(`{{ env "AETHERSPARK_NAS_SOURCE" }}`)
+      priority: 300
+      entryPoints: [websecure]
+      service: ntfy
+      tls:
+        certResolver: stepca
+
+    ntfy-publish-spark:
+      rule: >-
+        Host(`ntfy.aether.{{ env "AETHERSPARK_PLACE" }}`) && Path(`/spark`) &&
+        (Method(`POST`) || Method(`PUT`)) && ClientIP(`{{ env "AETHERSPARK_HEALTH_SOURCE" }}`)
+      priority: 300
+      entryPoints: [websecure]
+      service: ntfy
+      tls:
+        certResolver: stepca
+
+    # ntfy-auth's own pages on the same name: the callback after Keycloak, sign-out
+    ntfy-oauth2:
+      rule: 'Host(`ntfy.aether.{{ env "AETHERSPARK_PLACE" }}`) && PathPrefix(`/oauth2/`)'
+      priority: 200
+      entryPoints: [websecure]
+      middlewares: [keycloak-admin-source]
+      service: ntfy-auth
+      tls:
+        certResolver: stepca
+
+    ntfy-read:
+      rule: 'Host(`ntfy.aether.{{ env "AETHERSPARK_PLACE" }}`) && (Method(`GET`) || Method(`HEAD`))'
+      priority: 100
+      entryPoints: [websecure]
+      middlewares: [keycloak-admin-source, ntfy-auth]
+      service: ntfy
+      tls:
+        certResolver: stepca
+
+  middlewares:
+    ntfy-auth:
+      forwardAuth:
+        address: 'https://ntfy-auth.svc.aether.{{ env "AETHERSPARK_PLACE" }}:4443/'
+        # As forward-auth: only what ntfy-auth answers reaches the page as the user
+        trustForwardHeader: false
+        authResponseHeaders: [X-Auth-Request-User, X-Auth-Request-Preferred-Username, X-Auth-Request-Email]
+        tls:
+          ca: /ca-certs/root_ca.crt
+
+  services:
+    ntfy:
+      loadBalancer:
+        serversTransport: ntfy
+        servers:
+          - url: 'https://ntfy.svc.aether.{{ env "AETHERSPARK_PLACE" }}:8443'
+
+    ntfy-auth:
+      loadBalancer:
+        serversTransport: ntfy-auth
+        servers:
+          - url: 'https://ntfy-auth.svc.aether.{{ env "AETHERSPARK_PLACE" }}:4443'
+
+  # Traefik checks each certificate: AetherSpark's root only, and the service's internal name
+  serversTransports:
+    ntfy:
+      serverName: 'ntfy.svc.aether.{{ env "AETHERSPARK_PLACE" }}'
+      rootCAs: [/ca-certs/root_ca.crt]
+    ntfy-auth:
+      serverName: 'ntfy-auth.svc.aether.{{ env "AETHERSPARK_PLACE" }}'
+      rootCAs: [/ca-certs/root_ca.crt]

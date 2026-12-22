@@ -119,7 +119,7 @@ Development values are throw-away (secrets.md), so a new CA is cheap. In WSL2:
 
 ```bash
 just down
-docker volume rm aetherspark_step-ca aetherspark_postgres-auth-tls aetherspark_keycloak-tls aetherspark_forward-auth-tls aetherspark_whoami-tls aetherspark_postgres-data-tls aetherspark_clickhouse-tls
+docker volume rm aetherspark_step-ca aetherspark_postgres-auth-tls aetherspark_keycloak-tls aetherspark_forward-auth-tls aetherspark_whoami-tls aetherspark_postgres-data-tls aetherspark_clickhouse-tls aetherspark_ntfy-tls aetherspark_ntfy-auth-tls
 mv ~/.aetherspark/secrets/dev/step-ca-root-key.age ~/.aetherspark/secrets/dev/step-ca-root-key.age.old
 just up
 ```

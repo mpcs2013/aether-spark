@@ -35,6 +35,7 @@
 | Sign-in (Keycloak, realm `aetherspark`) | `auth.aether.localhost` | `auth.aether.home.arpa` |
 | Keycloak admin console | `auth-admin.aether.localhost` | `auth-admin.aether.home.arpa` |
 | Test relying party (G3) | `whoami.aether.localhost` | `whoami.aether.home.arpa` |
+| Alerts page (ntfy; cutover.md, stage 2, decision 9) | `ntfy.aether.localhost` | `ntfy.aether.home.arpa` |
 
 **Internal names** (container to container): `<service>.svc.aether.<place>`, set as Docker network aliases on that service's networks, for example `keycloak.svc.aether.localhost` on `auth-front` and `postgres-auth.svc.aether.localhost` on `db-auth`. Services never use a public name to reach each other, because some clients send every `*.localhost` name to their own loopback without asking DNS.
 
@@ -63,6 +64,8 @@ Placement in WP3.1:
 | `postgres-auth` | `postgres` | `db-auth` |
 | forward-auth (test relying party) | `ui-api` | `edge`, `auth-edge` |
 | whoami page | `ui-api` | `edge` |
+| ntfy (the alerts page; added in cutover stage 2, PR 4a) | `ntfy` | `edge` |
+| ntfy-auth (the alerts page's sign-in helper, as forward-auth) | `ui-api` | `edge`, `auth-edge` |
 | Keycloak's renewer, `postgres-auth`'s renewer | `cert-renewer` | `pki` |
 
 **Correction to the egress design.** Keycloak has **no separate admin listener**: its admin console and admin API are served on the same HTTPS port as sign-in, and `hostname-admin` does not stop the admin API from answering on the sign-in name (Keycloak's reverse-proxy and hostname guides). Path rules at Traefik only protect it if Traefik is the only way in. So Keycloak joins no network but `auth-front` and `db-auth`. The egress design's "admin API listens on a separate port", its group rule "Keycloak … joins every group's network" and the lint rule text built on them change: *Traefik joins the `auth-<group>` networks with a path-filtered back-channel entrypoint; Keycloak joins only `auth-front` and `db-auth`* (texts in "Document changes").

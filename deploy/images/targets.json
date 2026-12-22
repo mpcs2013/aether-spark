@@ -11,12 +11,13 @@
     { "name": "keycloak", "context": "deploy/keycloak" },
     { "name": "forward-auth", "context": "deploy/compose/stack/forward-auth" },
     { "name": "whoami", "context": "deploy/compose/stack/whoami" },
+    { "name": "ntfy", "context": "deploy/compose/stack/ntfy" },
     { "name": "backup", "context": "deploy/backup" },
     { "name": "backup-standin", "context": "tests/stack/standin" },
     { "name": "egress-lab", "context": "tests/egress/lab" },
     { "name": "host-role-test", "context": "tests/host-role" }
   ],
-  "local_images": ["aetherspark/egress-proxy:local", "aetherspark/step-ca:local", "aetherspark/postgres-auth:local", "aetherspark/postgres-data:local", "aetherspark/clickhouse:local", "aetherspark/ingester:local", "aetherspark/pipeline:local","aetherspark/keycloak:local", "aetherspark/forward-auth:local", "aetherspark/whoami:local", "aetherspark/restic:local", "aetherspark/rest-server:local"],
+  "local_images": ["aetherspark/egress-proxy:local", "aetherspark/step-ca:local", "aetherspark/postgres-auth:local", "aetherspark/postgres-data:local", "aetherspark/clickhouse:local", "aetherspark/ingester:local", "aetherspark/pipeline:local","aetherspark/keycloak:local", "aetherspark/forward-auth:local", "aetherspark/whoami:local", "aetherspark/ntfy:local", "aetherspark/restic:local", "aetherspark/rest-server:local"],
   "pull": [],
   "exclude": {
     "deploy/images/grype.Dockerfile": "the scanner's own pin, read by scan.sh; nothing builds it"
