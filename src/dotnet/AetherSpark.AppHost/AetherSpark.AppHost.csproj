@@ -13,6 +13,15 @@
     <ProjectReference Include="..\AetherSpark.Ingester\AetherSpark.Ingester.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- YamlDotNet 18.1.0 comes in through Aspire.Hosting 13.6.5. GHSA-r5w3-c3gf-w53h (High: a
+         crafted YAML document can exhaust the stack) is fixed in 18.1.2, published 2026-12-20,
+         which no Aspire release carries yet. The AppHost runs only on the desktop, and none of our
+         code reads YAML with it. The owner approved on 2026-12-22 to hold the advisory here only
+         until 18.1.2's cooldown ends on 2026-12-27; then pin YamlDotNet 18.1.2 and remove this. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-r5w3-c3gf-w53h" />
+  </ItemGroup>
+
   <!-- Ostium.* hashes are checked against the lock file (ADR-0009), which this project does not have -->
   <Target Name="ForbidOstiumWithoutLockFile" BeforeTargets="CollectPackageReferences">
     <ItemGroup>

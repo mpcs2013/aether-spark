@@ -1324,6 +1324,33 @@
       "expires": "2027-01-07"
     },
     {
+      "id": "CVE-2026-155441",
+      "target": "curlimages/curl",
+      "package": "krb5",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test client only (egress and stack tests on throwaway CI runners and the desktop): the image runs no kadmind and the tests never request Kerberos (GSS-API/Negotiate) authentication, so the flaw is not reached. The pinned image carries 1.22.3-r0; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-155441",
+      "target": "curlimages/curl",
+      "package": "krb5-libs",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test client only (egress and stack tests on throwaway CI runners and the desktop): the image runs no kadmind and the tests never request Kerberos (GSS-API/Negotiate) authentication, so the flaw is not reached. The pinned image carries 1.22.3-r0; Dependabot moves it when a rebuilt one ships, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-155441",
+      "target": "python",
+      "package": "krb5-libs",
+      "reason": "MIT krb5 up to 1.22.4: an authenticated attacker can make kadmind, the Kerberos admin server, free an invalid pointer during a password change; fixed in Alpine's 1.22.5-r0 (published 2026-12-20). Test image only (the egress and stack tests' small check scripts on throwaway CI runners and the desktop): the scripts never use Kerberos and the image runs no kadmind, so the flaw is not reached. The pinned digest carries 1.22.2-r1; Dependabot moves it when a rebuild carries the fix, and the scan then reports this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "GO-2026-7037",
       "target": "traefik",
       "package": "stdlib",
@@ -3121,6 +3148,96 @@
       "reason": "SQLite in Red Hat's UBI base of the Keycloak image, there for the base's package tools. Keycloak keeps its data in postgres-auth and never opens a SQLite database, and nothing in the container runs the package tools. Red Hat has no fixed package yet (not-fixed on 2026-12-19). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
       "issue": 31,
       "approved": "2026-12-19",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-146838",
+      "target": "keycloak",
+      "package": "glibc",
+      "reason": "glibc in Red Hat's UBI base of the Keycloak image. CVE-2026-146838 overflows a buffer only when wide characters are converted in the CP1255 character set, which only the yi_US locale uses; the image's only language pack is glibc-langpack-en, so no such locale can be set. Red Hat's fix (2.34-290.el9_9.3) is in no Keycloak 26.8.2 image yet: the 26.8.2-5 rebuild of 2026-12-14 still carries 2.34-290.el9_9 (scanned 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-146838",
+      "target": "keycloak",
+      "package": "glibc-common",
+      "reason": "glibc in Red Hat's UBI base of the Keycloak image. CVE-2026-146838 overflows a buffer only when wide characters are converted in the CP1255 character set, which only the yi_US locale uses; the image's only language pack is glibc-langpack-en, so no such locale can be set. Red Hat's fix (2.34-290.el9_9.3) is in no Keycloak 26.8.2 image yet: the 26.8.2-5 rebuild of 2026-12-14 still carries 2.34-290.el9_9 (scanned 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-146838",
+      "target": "keycloak",
+      "package": "glibc-langpack-en",
+      "reason": "glibc in Red Hat's UBI base of the Keycloak image. CVE-2026-146838 overflows a buffer only when wide characters are converted in the CP1255 character set, which only the yi_US locale uses; the image's only language pack is glibc-langpack-en, so no such locale can be set. Red Hat's fix (2.34-290.el9_9.3) is in no Keycloak 26.8.2 image yet: the 26.8.2-5 rebuild of 2026-12-14 still carries 2.34-290.el9_9 (scanned 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nspr",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nss",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nss-softokn",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nss-softokn-freebl",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nss-sysinit",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-149235",
+      "target": "keycloak",
+      "package": "nss-util",
+      "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
+      "issue": 31,
+      "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-151508",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "vllm",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-151508 crashes the engine through structured-output requests only with speculative decoding (Model Runner V1 pads rejected draft-token slots); deploy/compose/llm/compose.yaml configures no speculative decoding, and turning it on means removing this entry first. Fixed in vLLM 0.34.0; NVIDIA's 26.11 (vLLM 0.33.0) is its latest vLLM image: review at its next one.",
+      "issue": 31,
+      "approved": "2026-12-22",
       "expires": "2027-01-07"
     }
   ]
