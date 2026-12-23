@@ -33,6 +33,10 @@ reach() { # url, prefix command...
     local url=$1; shift
     [ "$("$@" curl -s -o /dev/null -m 5 -g -w '%{http_code}' "$url" 2>/dev/null)" != 000 ] && echo open || echo closed
 }
+reach_from() { # url, source address, prefix command...: as reach, from that one of its addresses
+    local url=$1 src=$2; shift 2
+    [ "$("$@" curl -s -o /dev/null -m 5 -g --interface "$src" -w '%{http_code}' "$url" 2>/dev/null)" != 000 ] && echo open || echo closed
+}
 ex() { dc exec -T "$@"; }
 outcome() { if "$@" >/dev/null 2>&1; then echo ok; else echo fail; fi; }
 # Kernel log lines from this run only (earlier runs leave theirs): newer than the last line's
@@ -213,6 +217,23 @@ check E19 "out network to published 443 via a host address" closed "$(reach "htt
 check E19 "control: host answers on Home IPv6" open "$(reach "http://[${HOME_V6}1]:8098/" ip netns exec t3home)"
 check E19 "Home IPv6 to published 443" closed "$(reach "http://[${HOME_V6}1]:443/" ip netns exec t3home)"
 check E19 "Home IPv6 to published 8080" closed "$(reach "http://[${HOME_V6}1]:8080/" ip netns exec t3home)"
+# The NAS's alerts (cutover.md, stage 2, decision 9): on the Spark its address is on the
+# AetherSpark network, outside the Home subnets. A device of the other network stands in for it,
+# with the rules applied again for that address; the settings come back before E17
+nas_at() { # address: the rules applied with it as the NAS's
+    sed -i "s/^AS_NAS_ADDR=.*/AS_NAS_ADDR=\"$1\"/" "$env_file" && rules apply >/dev/null 2>&1
+}
+if nas_at "$OTHER_NET.10"; then
+    check E19 "the NAS, outside the Home subnets, to 443" open \
+        "$(reach_from "http://$OTHER_NET.1:443/" "$OTHER_NET.10" ip netns exec t3other)"
+    check E19 "the NAS to another published port" closed \
+        "$(reach_from "http://$OTHER_NET.1:8080/" "$OTHER_NET.10" ip netns exec t3other)"
+    check E19 "another device of the NAS's network to 443" closed \
+        "$(reach_from "http://$OTHER_NET.1:443/" "$OTHER_NET.53" ip netns exec t3other)"
+else
+    check E19 "the rules applied with the NAS on the other network" ok fail
+fi
+nas_at "$HOME_NET.20" || check E19 "the rules applied with the NAS back in place" ok fail
 
 # E17 Docker restart: the rules stay in place and still work
 echo "--- Docker restart"

@@ -105,6 +105,11 @@ tag=aetherspark-stack
 # The day of the last snapshot (--if-due). A service has no HOME: the Spark's boot service gets the
 # marker's place from its settings (stack.env, host role); its first start, 2026-12-05, stopped here
 marker="${AETHERSPARK_BACKUP_MARKER:-${HOME:?HOME is not set: set AETHERSPARK_BACKUP_MARKER}/.aetherspark/backup-last}"
+# For the Spark's health check (cutover.md, stage 2, decision 10), next to the marker: the time of
+# the last good snapshot, which only a successful run writes (the marker holds a date only, and a
+# restore writes it too), and over TLS the end date of the certificate the target serves
+ok_file="$(dirname "$marker")/backup-last-ok"
+cert_end_file="$(dirname "$marker")/backup-target-cert-end"
 paths=(/backup/ca /backup/keycloak /backup/sealed /backup/feed)
 [ "$data" = 1 ] && paths+=(/backup/postgres-data /backup/clickhouse /backup/taxonomies)
 
@@ -550,6 +555,31 @@ restore_data() {
 # (Docker would create a missing one as root, compose.yaml: create_host_path false) and is gone after
 staged() { take_lock; trap cleanup EXIT; stage; }
 
+write_stamp() { # file, line: replaced whole (a new file moved over the old), never half-written
+    local tmp
+    mkdir -p "$(dirname "$1")"
+    tmp="$(mktemp "$1.XXXXXX")"
+    printf '%s\n' "$2" >"$tmp" && chmod 0644 "$tmp" && mv -f "$tmp" "$1" || { rm -f "$tmp"; return 1; }
+}
+
+# The end date of the certificate the target serves (cutover.md, stage 2, decisions 6 and 10), for
+# the health check's 14 days: read from the job's own network by the name restic uses, and checked
+# against the CA's root as restic checks it, so it is the certificate the run trusted. A failure is
+# a warning only, after the snapshot; the health check reports an end date older than two days
+record_target_cert() {
+    local end
+    end="$(dc --profile backup run --rm --no-deps -T -e "TARGET_NAME=$target_name" --entrypoint sh backup -c '
+        set -o pipefail
+        hp="$(sed -E "s#^rest:https://[^@/]*@([^/]+).*#\1#" "$RESTIC_REPOSITORY_FILE")"
+        openssl s_client -connect "$hp" -servername "$TARGET_NAME" -verify_hostname "$TARGET_NAME" \
+            -CAfile /backup/tls/root_ca.crt -verify_return_error </dev/null 2>/dev/null \
+            | openssl x509 -noout -enddate -dateopt iso_8601' 2>/dev/null)" || end=""
+    if [[ $end =~ ^notAfter=([0-9]{4}-[0-9]{2}-[0-9]{2})\ ([0-9]{2}:[0-9]{2}:[0-9]{2})Z$ ]]; then
+        write_stamp "$cert_end_file" "${BASH_REMATCH[1]}T${BASH_REMATCH[2]}Z" && return 0
+    fi
+    say "the end date of the target's certificate could not be read (the snapshot is made)" >&2
+}
+
 run() {
     if [ "$if_due" = 1 ] && [ "$(cat "$marker" 2>/dev/null)" = "$(date -u +%F)" ]; then exit 0; fi
     ready || warn_or_fail "no backup login yet (just secrets enter; docs/runbooks/restore-drill.md)"
@@ -588,6 +618,8 @@ sys.exit(0 if len(s) == 1 and sorted(s[0]["paths"]) == sorted(sys.argv[1:]) else
         || { say "snapshot ${id:0:8} does not hold the expected paths" >&2; exit 1; }
     mkdir -p "$(dirname "$marker")"
     date -u +%F > "$marker"
+    write_stamp "$ok_file" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    [ "$tls" = 1 ] && record_target_cert
     say "snapshot ${id:0:8} (host $host, tag $tag)"
     [ "$data" = 1 ] && say "the staging folder held $((peak / 1024)) MB at its peak (the data stores' dumps included)"
     return 0

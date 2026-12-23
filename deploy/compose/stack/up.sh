@@ -25,6 +25,11 @@ mkdir -p "$lock_dir"
 exec 9>"$lock_dir/stack.lock"
 flock -w 1800 9 || { echo "up: a backup or restore still runs after 30 minutes: try again when it ends" >&2; exit 2; }
 export AETHERSPARK_STACK_LOCK_HELD=1
+# The services this start leaves running, for the Spark's health check (cutover.md, stage 2,
+# decision 10), written below once all are healthy; until then, and after `just down`, there is no
+# list and the check looks at no container (a failed start fails the boot service, which it reports)
+services_file="$lock_dir/stack-services.json"
+rm -f "$services_file"
 # shellcheck source=deploy/compose/stack/images.sh
 . "$repo/deploy/compose/stack/images.sh"
 mapfile -t extra < <(stack_overlay "$repo")
@@ -101,6 +106,20 @@ dc run --rm cert-bootstrap
 dc up -d --wait --force-recreate "${renewers[@]}"
 mapfile -t others < <(dc config --services | grep -v -- '-renewer$')
 dc up -d --wait --force-recreate "${without[@]}" "${others[@]}"
+# The list: the project and every service now running (one-shot steps have ended, a service left
+# out above is not on it). A service on it that stops or turns unhealthy is a problem for the check
+dc ps --status running --format json | python3 -I -c 'import json, os, sys
+text = sys.stdin.read().strip()
+rows = json.loads(text) if text.startswith("[") else [json.loads(line) for line in text.splitlines() if line.strip()]
+projects = {r["Project"] for r in rows}
+if len(projects) != 1:
+    sys.exit("up: the running services do not belong to one project")
+out = {"project": projects.pop(), "services": sorted({r["Service"] for r in rows})}
+tmp = sys.argv[1] + ".tmp"
+with open(tmp, "w", encoding="utf-8") as f:
+    json.dump(out, f)
+    f.write("\n")
+os.replace(tmp, sys.argv[1])' "$services_file"
 # The aetherspark realm as the repository says (deploy/keycloak/admin.py apply): Keycloak imports
 # the realm file only into an empty database. Skipped before `just keycloak setup` has run
 python3 -I "$repo/deploy/keycloak/admin.py" apply --if-ready \

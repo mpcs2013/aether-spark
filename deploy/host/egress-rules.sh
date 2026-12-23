@@ -24,7 +24,9 @@
 #   AS_RESOLVERS     upstream resolvers the proxies may query on port 53 (IPv4, space separated);
 #                    also Docker's "dns" in /etc/docker/daemon.json
 #   AS_HOME_SUBNETS  sources allowed to open TCP 443 to the `ingress` network (space separated)
-#   AS_NAS_ADDR      backup target address for the `backup` network (empty: no backup flow)
+#   AS_NAS_ADDR      backup target address for the `backup` network (empty: no backup flow); also
+#                    a source of TCP 443 to `ingress`, for the NAS's alerts to ntfy (cutover.md,
+#                    stage 2, decision 9), since on the Spark it is not in AS_HOME_SUBNETS
 #   AS_NAS_PORT      backup target port
 # Host mode only:
 #   AS_LAN_IF        the host's LAN interface; nothing else carries host traffic
@@ -87,6 +89,11 @@ rules_v4() {
     for s in $AS_HOME_SUBNETS; do
         echo "-A DOCKER-USER -s $s -o as-ingress -p tcp -m conntrack --ctstate NEW --ctorigdstport 443 -j RETURN"
     done
+    # The NAS's alerts (cutover.md, stage 2, decision 9): from its own address to 443 only; Traefik
+    # then admits only its POST or PUT on its topic, by that address
+    if [ -n "$AS_NAS_ADDR" ]; then
+        echo "-A DOCKER-USER -s $AS_NAS_ADDR -o as-ingress -p tcp -m conntrack --ctstate NEW --ctorigdstport 443 -j RETURN"
+    fi
     for b in "${OUT_BRIDGES[@]}"; do
         for r in $AS_RESOLVERS; do
             echo "-A DOCKER-USER -i $b -d $r -p udp --dport 53 -j RETURN"

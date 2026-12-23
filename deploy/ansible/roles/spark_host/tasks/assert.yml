@@ -432,3 +432,62 @@
   when:
     - spark_host_stack | bool
     - not (ansible_check_mode and spark_host_backup_timer is defined and spark_host_backup_timer is changed)
+
+# --- The checks on their timers (cutover.md, stage 2, decision 10) ------------------------------
+# Each timer off would silence its check without a failed unit to report; not while the timer
+# itself is still pending in check mode (before the run that installs it)
+- name: Read whether the consistency check and the health check run on their timers
+  ansible.builtin.command: systemctl is-enabled aetherspark-consistency.timer aetherspark-health.timer  # noqa: command-instead-of-module
+  register: spark_host_assert_check_timers
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when:
+    - spark_host_stack | bool
+    - not (ansible_check_mode and spark_host_consistency_timer is defined and spark_host_consistency_timer is changed)
+    - not (ansible_check_mode and spark_host_health_timer is defined and spark_host_health_timer is changed)
+
+- name: Assert the consistency check and the health check run on their timers
+  ansible.builtin.assert:
+    that: spark_host_assert_check_timers.stdout_lines == ['enabled', 'enabled']
+    fail_msg: >-
+      aetherspark-consistency.timer and aetherspark-health.timer are
+      {{ spark_host_assert_check_timers.stdout_lines | join(' and ') }}, not both enabled
+    quiet: true
+  when:
+    - spark_host_stack | bool
+    - not (ansible_check_mode and spark_host_consistency_timer is defined and spark_host_consistency_timer is changed)
+    - not (ansible_check_mode and spark_host_health_timer is defined and spark_host_health_timer is changed)
+
+# --- The NAS's address, in two settings files (cutover.md, stage 2, decisions 6 and 9) ----------
+# host.yml gives it to the stack (the backup's hosts entry, ntfy's NAS route), the rules' settings
+# to the host firewall (the backup flow, the NAS's alerts to 443). Two addresses would admit the
+# alerts from one machine and send the backups to another, so they must be the same
+- name: Read the host firewall's settings for the NAS's address
+  ansible.builtin.stat:
+    path: /etc/aetherspark/egress-rules.env
+  register: spark_host_assert_rules_env_stat
+  when: spark_host_stack | bool
+
+- name: Read the NAS's address in the host firewall's settings
+  ansible.builtin.slurp:
+    src: /etc/aetherspark/egress-rules.env
+  register: spark_host_assert_rules_env
+  when:
+    - spark_host_stack | bool
+    - spark_host_assert_rules_env_stat.stat.exists
+
+- name: Assert host.yml and the host firewall's settings name the same NAS address
+  ansible.builtin.assert:
+    that: spark_host_assert_rules_nas == spark_host_nas_addr
+    fail_msg: >-
+      the NAS's address differs: host.yml has "{{ spark_host_nas_addr }}", egress-rules.env has
+      "{{ spark_host_assert_rules_nas }}" (both from the desktop's site folder; docs/runbooks/spark-host.md)
+    quiet: true
+  vars:
+    spark_host_assert_rules_nas: >-
+      {{ (spark_host_assert_rules_env.content | b64decode
+          | regex_findall('^AS_NAS_ADDR="?([^"\s]*)"?\s*$', multiline=True) or ['']) | first }}
+  when:
+    - spark_host_stack | bool
+    - spark_host_assert_rules_env_stat.stat.exists

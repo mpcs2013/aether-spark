@@ -80,6 +80,9 @@
 - name: The stack's account, folders, settings and boot service
   ansible.builtin.import_tasks: stack.yml
   when: spark_host_stack | bool
+- name: The consistency check and the health check on their timers
+  ansible.builtin.import_tasks: checks.yml
+  when: spark_host_stack | bool
 - name: Firewall host mode (last)
   ansible.builtin.import_tasks: firewall.yml
   when: spark_host_apply_rules | bool

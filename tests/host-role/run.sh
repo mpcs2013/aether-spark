@@ -71,8 +71,41 @@ env_ok=$(inside 'f=/etc/aetherspark/stack.env; u=$(id -u aetherspark); g=$(id -g
         && grep -qx AETHERSPARK_PUBLISH_ADDRESS=192.0.2.10 $f \
         && grep -qx AETHERSPARK_SECRETS_RECIPIENTS=/etc/aetherspark/age/recovery.pub $f \
         && grep -qx AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last $f \
-        && grep -qx AETHERSPARK_BACKUP_TARGET_ADDRESS=192.0.2.30 $f && echo yes || echo no')
+        && grep -qx AETHERSPARK_BACKUP_TARGET_ADDRESS=192.0.2.30 $f \
+        && grep -qx AETHERSPARK_NAS_SOURCE=192.0.2.30/32 $f && echo yes || echo no')
 check S "the stack's settings hold the account's ids, the place, host.yml's addresses and the backup marker, root-only" yes "$env_ok"
+# The two checks on timers (cutover.md, stage 2, decision 10): the consistency check at 06:00 UTC
+# with catch-up, only with the stack, writing its timestamp only after a check that passed; the
+# health check every 5 minutes, whatever the stack's state
+# shellcheck disable=SC2016 # expands inside the container
+checks_ok=$(inside 'c=aetherspark-consistency h=aetherspark-health
+    [ "$(systemctl show -P Requisite $c.service)" = aetherspark-stack.service ] \
+        && systemctl show -P ExecStart $c.service | grep -q "deploy/compose/stack/check-consistency.sh " \
+        && systemctl show -P ExecStartPost $c.service | grep -q "deploy/host/health_check.py mark-consistency " \
+        && systemctl show -P EnvironmentFiles $c.service | grep -q "^/etc/aetherspark/stack.env " \
+        && [ "$(systemctl show -P TimeoutStartUSec $c.service)" = 30min ] \
+        && grep -qx "OnCalendar=\*-\*-\* 06:00:00 UTC" /etc/systemd/system/$c.timer \
+        && [ "$(systemctl show -P Persistent $c.timer)" = yes ] \
+        && [ -z "$(systemctl show -P Requisite $h.service)" ] \
+        && systemctl show -P ExecStart $h.service | grep -q "deploy/host/health_check.py run " \
+        && grep -qx "OnUnitActiveSec=5min" /etc/systemd/system/$h.timer \
+        && for t in $c $h; do [ "$(systemctl is-enabled $t.timer)" = enabled ] && [ "$(systemctl is-active $t.timer)" = active ] || exit 1; done \
+        && echo yes || echo no')
+check S "the consistency check runs at 06:00 UTC with the stack, the health check every 5 minutes" yes "$checks_ok"
+# The health check's round, for real on this Ubuntu's Python: no Docker, no token and no stack here,
+# so the round finds no snapshot and no consistency check, keeps its messages for later and still
+# ends well; its state is root's only
+# shellcheck disable=SC2016 # expands inside the container
+health_ok=$(inside 'd=/var/lib/aetherspark/health
+    systemctl start aetherspark-health.service && [ "$(stat -c "%U %a" $d)" = "root 700" ] \
+        && [ "$(stat -c "%U %a" $d/state.json)" = "root 600" ] \
+        && grep -q "\"open\": {[^}]*\"backup\"" $d/state.json && grep -q "\"open\": {[^}]*\"consistency\"" $d/state.json \
+        && grep -q "\"outbox\": \[{" $d/state.json && echo yes || echo no')
+check S "the health check's round runs: no snapshot and no consistency check found, the messages kept, its state root's" yes "$health_ok"
+# shellcheck disable=SC2016 # expands inside the container
+cons_ok=$(inside 'systemctl start aetherspark-consistency.service 2>/dev/null && exit 1
+    [ ! -e /srv/aetherspark/consistency-last-ok ] && echo yes || echo no')
+check S "the consistency check does not start without the stack, and writes no timestamp" yes "$cons_ok"
 # The nightly backup (cutover.md, decision 5): after the boot service and only with it, at 02:00
 # with catch-up, enabled
 # shellcheck disable=SC2016 # expands inside the container
@@ -112,6 +145,9 @@ breaks=(
     "the in-memory folder readable by all|chmod 0755 /run/aetherspark/secrets|chmod 0700 /run/aetherspark/secrets|/run/aetherspark/secrets is missing or not aetherspark 0700"
     "the stack not started at boot|systemctl disable -q aetherspark-stack.service|systemctl enable -q aetherspark-stack.service|aetherspark-stack.service is disabled"
     "the nightly backup off its timer|systemctl disable -q aetherspark-backup.timer|systemctl enable -q aetherspark-backup.timer|aetherspark-backup.timer is disabled"
+    "the consistency check off its timer|systemctl disable -q aetherspark-consistency.timer|systemctl enable -q aetherspark-consistency.timer|aetherspark-health.timer are disabled and enabled"
+    "the health check off its timer|systemctl disable -q aetherspark-health.timer|systemctl enable -q aetherspark-health.timer|aetherspark-health.timer are enabled and disabled"
+    "the host firewall's settings name another NAS|printf 'AS_NAS_ADDR=\"192.0.2.31\"\n' >/etc/aetherspark/egress-rules.env|rm /etc/aetherspark/egress-rules.env|the NAS's address differs"
     "swap switched on|printf '/swap.img file 16777212 88 -2\n' >>/root/swaps|sed -i '\$d' /root/swaps|swap is active (/swap.img)"
     "node-exporter on every address|sed -i 's/127.0.0.1:9100/:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|sed -i 's/=:9100/=127.0.0.1:9100/' /etc/default/prometheus-node-exporter && systemctl restart prometheus-node-exporter|listens beyond loopback"
 )
@@ -126,6 +162,11 @@ for b in "${breaks[@]}"; do
 done
 sleep 1
 check A "all breaks undone: the assertions pass" "rc=0 changed=0 failed=0" "$(role --check --tags assert | counts)"
+# The control for the NAS's break: the host firewall's settings with host.yml's address pass
+inside "printf 'AS_HOME_SUBNETS=\"198.51.100.0/24\"\nAS_NAS_ADDR=\"192.0.2.30\"\nAS_NAS_PORT=\"8002\"\n' >/etc/aetherspark/egress-rules.env"
+check A "the host firewall's settings name host.yml's NAS address: the assertions pass" "rc=0 changed=0 failed=0" \
+    "$(role --check --tags assert | counts)"
+inside 'rm /etc/aetherspark/egress-rules.env'
 
 # Swap that comes back after the role's run: a full check-mode run fails on it too (the assertion
 # waits only while the role's own swap change is pending, never for swap that is simply on)
