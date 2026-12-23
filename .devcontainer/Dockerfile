@@ -1,7 +1,7 @@
 # Dev container: Ubuntu 24.04, the DGX OS userland, with the repo's pinned toolchain (WP2.4).
 # Every input is pinned by digest or checksum (ADR-0005); builds for amd64 and arm64.
 
-FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # gitleaks from its tagged source, built with a current Go: the release image and binaries carry an
 # old Alpine and Go 1.24's standard library, with fixed High/Critical findings (#31). The source
@@ -33,7 +33,7 @@ FROM scratch AS gitleaks-bin
 COPY --from=gitleaks-build /gitleaks /gitleaks
 
 # .NET SDK on Ubuntu 24.04 (noble); global.json names the minimum (latestFeature roll-forward)
-FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-noble@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
 
 ARG TARGETARCH
 # Ubuntu's packages by a floor (ADR-0005 amendment 5), checked as in deploy/compose/egress/Dockerfile.

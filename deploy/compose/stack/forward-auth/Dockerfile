@@ -4,7 +4,7 @@
 # cert-watch.sh, which restarts it after each renewal. The official image is distroless (no shell).
 FROM quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048 AS upstream
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08), and OpenSSL 3.5.10-r0 (2026-12-01) for nine
 # CVEs of the base's OpenSSL (issue #31, the owner's choice of 2026-12-06); drop once the base
 # carries them. Floors, not exact versions (ADR-0005 amendment 5)
