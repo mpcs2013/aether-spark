@@ -2132,6 +2132,9 @@ check "... and with a forged X-Forwarded-For naming the NAS's address too" traef
     -H "Authorization: Bearer $nas_tok" -H 'X-Forwarded-For: 192.0.2.1' -H 'X-Real-Ip: 192.0.2.1' -d x
 nas_here() { # Traefik given this machine as the NAS's address: the NAS's post is accepted
     AETHERSPARK_NAS_SOURCE=172.30.30.1/32 dc up -d --no-deps --force-recreate traefik >/dev/null 2>&1 || return 1
+    # Every name's certificate first, not only ntfy's: the sign-in check below goes through
+    # Keycloak's, which a new Traefik may not serve yet (TLS "unrecognized name", CI 2026-12-23)
+    all_names_ready || return 1
     local code=""
     for _ in $(seq 1 45); do
         code="$(post nas "$nas_tok" 'stack test: the NAS' 2>/dev/null)"
