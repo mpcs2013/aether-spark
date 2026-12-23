@@ -14,9 +14,11 @@
 #     shape is a mismatch of its own. A job running for longer than twice the worker's stuck-job
 #     limit (1 hour) is a mismatch too; jobs queued or running are named.
 #
-# Signs in as the migration owner of both databases, as `just reload` does (the password in a
-# pgpass file made by mktemp in the container's in-memory /tmp, removed on exit; ClickHouse with the
-# start script's own client file); no password is an argument or an environment variable. The exit
+# Signs in to ClickHouse as its migration owner, read-only, with the start script's own client file,
+# and to the data Postgres as the backup reader, which reads everything and changes nothing (since
+# cutover stage 2, PR 4b; data-plane.md, decision 7's addition of 2026-12-12), with its password in
+# a pgpass file made by mktemp in the container's in-memory /tmp, removed on exit. No password is an
+# argument or an environment variable. The exit
 # status comes from a mismatch count computed in SQL, never from counting output lines: 0 when
 # everything matches, 1 with the mismatches named (at most 100, then the total) or when the run was
 # refused, 2 when a store is not running, 3 when its log could not be written. Every value printed
@@ -164,9 +166,9 @@ run() {
                 trap "rm -rf \"$dir\"" EXIT
                 head -c 33554433 >"$dir/list.json"
                 [ "$(stat -c %s "$dir/list.json")" -le 33554432 ] || { echo "the list is over 32 MiB; refused" >&2; exit 1; }
-                { printf "*:*:*:data_owner:"; cat /run/secrets/postgres-data-owner-password; printf "\n"; } >"$dir/pgpass"
+                { printf "*:*:research:backup_reader:"; cat /run/secrets/postgres-data-backup-password; printf "\n"; } >"$dir/pgpass"
                 { printf "%s\n" "\\set list \`cat $dir/list.json\`"; printf "%s\n" "$1"; } >"$dir/check.sql"
-                PGPASSFILE="$dir/pgpass" psql -h /var/run/postgresql -U data_owner -d research -X -q -t -A \
+                PGPASSFILE="$dir/pgpass" psql -h /var/run/postgresql -U backup_reader -d research -X -q -t -A \
                     -v ON_ERROR_STOP=1 -v VERBOSITY=terse -v SHOW_CONTEXT=never -f "$dir/check.sql"' _ "$CHECK_SQL" \
                 2> >(LC_ALL=C tr -c '\n[:print:]' '?' >&2)
     )" || { echo "check-consistency: the data Postgres could not run the checks" >&2; return 1; }

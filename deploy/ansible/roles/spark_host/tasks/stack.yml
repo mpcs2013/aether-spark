@@ -65,7 +65,9 @@
     mode: "0644"
 
 # Addresses and paths only, no secret; root-only like the host's other settings. The admin route
-# admits the admin desktop (compose-base.md, "The admin route's source").
+# admits the admin desktop (compose-base.md, "The admin route's source"). The NAS's address is the
+# backup's hosts entry and the one sender ntfy's NAS route admits (cutover.md, stage 2, decisions 6
+# and 9); the assertions check that the host firewall's settings name the same address.
 - name: The stack's settings
   ansible.builtin.copy:
     dest: /etc/aetherspark/stack.env
@@ -88,6 +90,7 @@
       AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last
       {% if spark_host_nas_addr | length > 0 %}
       AETHERSPARK_BACKUP_TARGET_ADDRESS={{ spark_host_nas_addr }}
+      AETHERSPARK_NAS_SOURCE={{ spark_host_nas_addr }}/32
       {% endif %}
     owner: root
     group: root

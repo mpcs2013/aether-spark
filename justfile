@@ -25,7 +25,7 @@ py-ci:
     {{ uv }} python -I contracts/generate.py --check
     {{ uv }} ruff check
     {{ uv }} ruff format --check
-    {{ uv }} mypy contracts src/python deploy/backup deploy/ca deploy/compose deploy/images deploy/keycloak deploy/packages deploy/secret-store tests/python tests/stack tools/pin_check.py
+    {{ uv }} mypy contracts src/python deploy/backup deploy/ca deploy/compose deploy/host deploy/images deploy/keycloak deploy/packages deploy/secret-store tests/python tests/stack tools/pin_check.py
     {{ uv }} pytest
 
 # .NET: locked restore, build (warnings are errors), tests

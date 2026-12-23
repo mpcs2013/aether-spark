@@ -25,3 +25,5 @@ spark_host_nas_addr: 192.0.2.30
 # stand-in for /proc/swaps instead (run.sh writes it), and its fstab and swap-file tasks run as usual
 spark_host_manage_swap: false
 spark_host_swaps_file: /root/swaps
+# The units run the copy the role runs from, so the health check's round runs for real here
+spark_host_checkout: /repo

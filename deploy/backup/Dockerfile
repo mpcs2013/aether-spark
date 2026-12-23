@@ -38,9 +38,13 @@ RUN set -eu; \
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08), and OpenSSL 3.5.10-r0 (2026-12-01) for nine
 # CVEs of the base's OpenSSL (issue #31, the owner's choice of 2026-12-06); drop once the base
-# carries them. Floors, not exact versions (ADR-0005 amendment 5)
+# carries them. Floors, not exact versions (ADR-0005 amendment 5). OpenSSL's own tool, from the same
+# floor, reads the end date of the certificate the NAS serves at each run (cutover.md, stage 2,
+# decisions 6 and 10; the owner's choice of 2026-12-23)
 ARG ZLIB_FLOOR=1.4-r0
 ARG OPENSSL_FLOOR=3.5.10-r0
-RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}"
+RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" \
+        "openssl>=${OPENSSL_FLOOR}" \
+    && openssl version
 COPY --from=build /out/restic /usr/bin/restic
 ENTRYPOINT ["/usr/bin/restic"]

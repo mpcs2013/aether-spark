@@ -2132,6 +2132,9 @@ check "... and with a forged X-Forwarded-For naming the NAS's address too" traef
     -H "Authorization: Bearer $nas_tok" -H 'X-Forwarded-For: 192.0.2.1' -H 'X-Real-Ip: 192.0.2.1' -d x
 nas_here() { # Traefik given this machine as the NAS's address: the NAS's post is accepted
     AETHERSPARK_NAS_SOURCE=172.30.30.1/32 dc up -d --no-deps --force-recreate traefik >/dev/null 2>&1 || return 1
+    # Every name's certificate first, not only ntfy's: the sign-in check below goes through
+    # Keycloak's, which a new Traefik may not serve yet (TLS "unrecognized name", CI 2026-12-23)
+    all_names_ready || return 1
     local code=""
     for _ in $(seq 1 45); do
         code="$(post nas "$nas_tok" 'stack test: the NAS' 2>/dev/null)"
@@ -2210,6 +2213,48 @@ dc up -d --no-deps --force-recreate --wait traefik >/dev/null 2>&1
 check "Traefik is back with the stack's sender addresses, with all its names" all_names_ready
 check "... and the NAS's route admits this machine no more" traefik_refuses "$alerts" /nas -X POST \
     -H "Authorization: Bearer $nas_tok" -d x
+# The health check itself (deploy/host/health_check.py; cutover.md, stage 2, decision 10; PR 4b), as
+# the Spark's timer runs it but against this stack: Traefik's published port stands in for its
+# fixed address on ingress, the same source address either way (the ingress gateway)
+health() { # command: the health check with this stack's settings and a state folder of its own
+    AETHERSPARK_PLACE=localhost AETHERSPARK_HEALTH_TRAEFIK=127.0.0.1:443 \
+        AETHERSPARK_HEALTH_STATE="$work/health" python3 -I "$repo/deploy/host/health_check.py" "$@"
+}
+services_listed() { # up.sh's list: this project and its running services, ntfy and Traefik among them
+    python3 -I -c 'import json, sys
+d = json.load(open(sys.argv[1]))
+ok = d["project"] == sys.argv[2] and {"ntfy", "traefik", "step-ca"} <= set(d["services"])
+sys.exit(0 if ok else f"listed: {d}")' "$(dirname "$AETHERSPARK_SECRETS_DIR")/stack-services.json" "$COMPOSE_PROJECT_NAME"
+}
+check "up.sh lists the services it left running, for the health check" services_listed
+health_test() { # its test message, through Traefik by name, trusting the CA's root it reads itself
+    local out
+    out="$(health test 2>&1)" || { printf '%s\n' "$out"; return 1; }
+    docker exec "$(dc ps -q ntfy)" wget -q -O - --no-check-certificate \
+        'https://127.0.0.1:8443/spark/json?poll=1&since=all' | grep -q 'A test message from the health check' \
+        || { echo "not on the page"; return 1; }
+}
+check "the health check's test message reaches the alerts page (its route, its token, the CA's root)" health_test
+health_round() { # one round: it ends well, posts what it found, and finds every listed service up
+    local out
+    out="$(health run 2>&1)" || { printf '%s\n' "$out"; return 1; }
+    if grep -q 'waiting' <<<"$out"; then printf '%s\n' "$out"; return 1; fi
+    grep -qE '^health: [0-9]+ problems open' <<<"$out" || { printf '%s\n' "$out"; return 1; }
+    # A service seen down once waits a round before it counts: none may be waiting either
+    python3 -I -c 'import json, sys
+s = json.load(open(sys.argv[1]))
+bad = [k for k in [*s.get("pending", {}), *s.get("open", {})] if k.startswith("container:")]
+sys.exit(f"seen down: {bad}" if bad else 0)' "$work/health/state.json"
+}
+check "a round of the health check posts what it finds and finds every listed service up" health_round
+nas_token_terminal() { # printed on a terminal only: nothing into a pipe, the token on a terminal
+    local piped printed rc=0
+    piped="$(health nas-token 2>/dev/null)" || rc=$?
+    [ "$rc" -eq 2 ] && [ -z "$piped" ] || { echo "into a pipe: exit $rc"; return 1; }
+    printed="$(script -qec "env AETHERSPARK_SECRETS_DIR='$AETHERSPARK_SECRETS_DIR' python3 -I '$repo/deploy/host/health_check.py' nas-token" /dev/null | tr -d '\r')"
+    [ "$printed" = "$nas_tok" ] || { echo "on a terminal it printed something else (not shown)"; return 1; }
+}
+check "the NAS's token is printed on a terminal only, in ntfy's form" nas_token_terminal
 # The back channel, as a service on auth-edge sees it; a test client with a service account first
 cat >"$work/service_client.py" <<'EOF'
 import secrets, sys
@@ -2490,9 +2535,19 @@ owner_setup() {
 check "B: the owner creates the repository and adds AetherSpark's key (as key-add does)" owner_setup
 writers() { dc ps --status running --services 2>/dev/null | grep -xE 'pipeline|ingester' | sort | tr '\n' ' '; }
 writers_before="$(writers)"
+rm -f "$work/backup-last-ok" "$work/backup-target-cert-end"
 bk_out="$(bk run 2>&1)" && bk_rc=0 || bk_rc=$?
 check "B: just backup makes a snapshot" [ "$bk_rc" -eq 0 ]
 [ "$bk_rc" -eq 0 ] || printf '%s\n' "$bk_out" | tail -15 | sed 's/^/      /'
+# For the Spark's health check (cutover.md, stage 2, decision 10): next to the day marker, the time
+# of the last good snapshot, which only a successful run writes
+ok_recent() { # file: a time written within the last 10 minutes, in the job's form
+    python3 -I -c 'import datetime as dt, sys
+t = dt.datetime.strptime(open(sys.argv[1]).read().strip(), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+sys.exit(0 if dt.timedelta(0) <= dt.datetime.now(dt.timezone.utc) - t < dt.timedelta(minutes=10) else 1)' "$1"
+}
+check "B: ... and writes the time of the last good snapshot, for the health check" ok_recent "$work/backup-last-ok"
+check "B: ... and, without TLS, no end date of a target's certificate" [ ! -e "$work/backup-target-cert-end" ]
 snap="$(restic_t snapshots --json --host aetherspark-desktop --tag aetherspark-stack --latest 1 2>/dev/null \
     | python3 -I -c 'import json, sys; s = json.load(sys.stdin); print(s[-1]["id"] if s else "")')"
 b1() { # exactly the seven paths; no TLS volume, no unsealed secret, no age key; the sealed files only
@@ -2700,6 +2755,18 @@ check "B8: a snapshot over TLS by name, trusting only the stack CA's root" [ "$b
 [ "$bk_rc" -eq 0 ] || printf '%s\n' "$bk_out" | tail -15 | sed 's/^/      /'
 tls_snapshots() { bk_tls snapshots 2>/dev/null | grep -c aetherspark-desktop; }
 check "B8: ... the repository now holds the earlier snapshots and this one" [ "$(tls_snapshots)" -gt "$n_before" ]
+# The end date of the certificate the target serves, read by the job with openssl over its own
+# network (decisions 6 and 10), compared with the certificate's own, read by the health check's
+# parser: two separate readings of the same date
+nas_end_recorded() {
+    local want got
+    want="$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import health_check as h
+print(h.iso(h.not_after(open(sys.argv[2]).read())))' "$repo/deploy/host" "$nas/standin.crt")" || return 1
+    got="$(cat "$work/backup-target-cert-end" 2>/dev/null)"
+    [ "$got" = "$want" ] || { echo "recorded '$got', the certificate ends $want"; return 1; }
+}
+check "B8: ... and records the end date of the certificate the target serves, for the health check" nas_end_recorded
+ok_after_tls="$(cat "$work/backup-last-ok" 2>/dev/null)"
 foreign_refused() {
     standin_tls "$nas/foreign.crt" "$nas/foreign.key" >/dev/null || return 1
     rm -f "$AETHERSPARK_BACKUP_MARKER"
@@ -2710,6 +2777,7 @@ foreign_refused() {
     grep -qi 'certificate signed by unknown authority' <<<"$out" || { printf '%s\n' "$out" | tail -5; return 1; }
 }
 check "B8: a certificate from another root fails the run" foreign_refused
+check "B8: ... and the failed run writes no time of a good snapshot" [ "$(cat "$work/backup-last-ok" 2>/dev/null)" = "$ok_after_tls" ]
 other_name_refused() { # a repository that names another host under the suffix: refused before restic
     standin_tls "$nas/standin.crt" "$nas/standin.key" >/dev/null || return 1
     enter backup-address "other.aether.localhost:$tls_port" \
@@ -2893,8 +2961,11 @@ restore_all() {
     bk restore --expect-root "$fp_before" >"$work/restore.log" 2>&1 || { tail -12 "$work/restore.log"; return 1; }
 }
 rm -f "$AETHERSPARK_BACKUP_MARKER"
+ok_before_restore="$(cat "$work/backup-last-ok" 2>/dev/null)"
 check "B6: just backup restore brings back the CA and Keycloak's database (root fingerprint as before)" restore_all
 check "B6: ... and counts as today's snapshot, so the just up after it adds none" [ "$(cat "$AETHERSPARK_BACKUP_MARKER" 2>/dev/null)" = "$(date -u +%F)" ]
+check "B6: ... but writes no time of a good snapshot (only a successful run does)" \
+    [ "$(cat "$work/backup-last-ok" 2>/dev/null)" = "$ok_before_restore" ]
 check "B6: ... and the data stores, before their migrations: none applied, every table's rows, checksum and right as the snapshot's checks" \
     grep -F 'the data Postgres and ClickHouse restored: no migration applied' "$work/restore.log"
 check "B6: just up after the restore reaches healthy" up
@@ -2945,8 +3016,10 @@ service_stop() {
     ! missing_settings "$work/down.log" || return 1
     [ -z "$(dc --profile '*' ps -aq)" ] || { echo "containers left: $(dc --profile '*' ps -a --format '{{.Name}}' | tr '\n' ' ')"; return 1; }
     [ -z "$(ls -A "$AETHERSPARK_SECRETS_DIR" 2>/dev/null)" ] || { echo "secrets left in memory"; return 1; }
+    # A stack stopped on purpose: the health check looks at no container (cutover.md, decision 10)
+    [ ! -e "$(dirname "$AETHERSPARK_SECRETS_DIR")/stack-services.json" ] || { echo "up.sh's list of services is left"; return 1; }
 }
-check "down.sh, the boot service's stop, the same way: no container and no secret in memory left (#182)" service_stop
+check "down.sh, the boot service's stop, the same way: no container, no secret in memory and no list of services left (#182)" service_stop
 
 echo "stack-test: $fails failed"
 [ "$fails" -eq 0 ]

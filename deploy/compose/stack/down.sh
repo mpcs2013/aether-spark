@@ -16,6 +16,8 @@ lock_dir="$(dirname "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(i
 if [ -d "$lock_dir" ]; then
     exec 9>"$lock_dir/stack.lock"
     flock -w 60 9 || echo "down: a backup or restore still runs after a minute; stopping anyway" >&2
+    # A stack stopped on purpose: the health check stops looking at its containers (up.sh)
+    rm -f "$lock_dir/stack-services.json"
 fi
 docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${extra[@]}" --profile '*' down
 python3 -I "$repo/deploy/secret-store/secret_store.py" clear

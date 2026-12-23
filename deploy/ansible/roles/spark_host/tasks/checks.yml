@@ -1,0 +1,122 @@
+---
+# The Spark's two checks on timers (cutover.md, stage 2, decision 10, and its addition of
+# 2026-12-12): the daily consistency check, and the health check that posts to ntfy. Both run as
+# root from the release checkout with the Spark's settings, like the nightly backup.
+
+# Every fact against its filing (data-plane.md, 5b), read-only, at 06:00 UTC, two hours after the
+# daily walk; after a missed morning as soon as the Spark is up again, and only with the stack. It
+# keeps its logs where the owner's own runs keep theirs (the checkout's logs/, whose lock the
+# owner commands and the backup job share) and removes its logs older than 30 days. Only a check
+# that exits 0 writes consistency-last-ok (ExecStartPost runs after a successful start only); the
+# health check reads that time and the unit's state, never the check's output.
+- name: The consistency check's service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-consistency.service
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, stage 2, decision 10): the daily
+      # consistency check
+      [Unit]
+      Description=AetherSpark consistency check (every fact against its filing)
+      Documentation=https://github.com/mpcs2013/aether-spark/blob/main/docs/architecture/data-plane.md
+      Requisite=aetherspark-stack.service
+      After=aetherspark-stack.service
+
+      [Service]
+      Type=oneshot
+      EnvironmentFile=/etc/aetherspark/stack.env
+      WorkingDirectory={{ spark_host_checkout }}
+      ExecStartPre=-/usr/bin/find {{ spark_host_checkout }}/logs -maxdepth 1 -name "check-consistency-*.log" -mtime +30 -delete
+      ExecStart=/usr/bin/bash {{ spark_host_checkout }}/deploy/compose/stack/check-consistency.sh
+      ExecStartPost=/usr/bin/python3 -I {{ spark_host_checkout }}/deploy/host/health_check.py mark-consistency
+      TimeoutStartSec=30min
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_consistency_unit
+
+- name: The consistency check's timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-consistency.timer
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, stage 2, decision 10): every day at
+      # 06:00 UTC
+      [Unit]
+      Description=AetherSpark consistency check every day at 06:00 UTC
+
+      [Timer]
+      OnCalendar=*-*-* 06:00:00 UTC
+      Persistent=true
+      Unit=aetherspark-consistency.service
+
+      [Install]
+      WantedBy=timers.target
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_consistency_timer
+
+# Every 5 minutes, whatever the stack's state: a failed boot service is one of its problems. Not
+# tied to the stack's service, and no catch-up (a missed round is simply the next one). Its state
+# (the open problems, the messages waiting, the CA's root) in /var/lib/aetherspark/health, root's
+# only; systemd makes the folder.
+- name: The health check's service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-health.service
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, stage 2, decision 10): one round of
+      # the health check
+      [Unit]
+      Description=AetherSpark health check (alerts to ntfy)
+      Documentation=https://github.com/mpcs2013/aether-spark/blob/main/docs/architecture/cutover.md
+      After=aetherspark-stack.service
+
+      [Service]
+      Type=oneshot
+      EnvironmentFile=/etc/aetherspark/stack.env
+      StateDirectory=aetherspark/health
+      StateDirectoryMode=0700
+      ExecStart=/usr/bin/python3 -I {{ spark_host_checkout }}/deploy/host/health_check.py run
+      TimeoutStartSec=4min
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_health_unit
+
+- name: The health check's timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/aetherspark-health.timer
+    content: |
+      # Written by the host role (docs/architecture/cutover.md, stage 2, decision 10): every 5 minutes
+      [Unit]
+      Description=AetherSpark health check every 5 minutes
+
+      [Timer]
+      OnBootSec=3min
+      OnUnitActiveSec=5min
+      AccuracySec=15s
+      Unit=aetherspark-health.service
+
+      [Install]
+      WantedBy=timers.target
+    owner: root
+    group: root
+    mode: "0644"
+  register: spark_host_health_timer
+
+# In check mode before the run that writes a timer, systemd does not know it yet; the files above
+# already show the pending change
+- name: The consistency check runs on its timer
+  ansible.builtin.systemd_service:
+    name: aetherspark-consistency.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ spark_host_consistency_unit is changed or spark_host_consistency_timer is changed }}"
+  when: not (ansible_check_mode and spark_host_consistency_timer is changed)
+
+- name: The health check runs on its timer
+  ansible.builtin.systemd_service:
+    name: aetherspark-health.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ spark_host_health_unit is changed or spark_host_health_timer is changed }}"
+  when: not (ansible_check_mode and spark_host_health_timer is changed)

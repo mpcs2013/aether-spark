@@ -177,7 +177,7 @@ A report can carry text from an injected filing. If the browser rendered a remot
 | E16 | Internal container | TCP to host services on the bridge gateway address (sshd, exporters, Docker API) | Refused | — | ✓ | ✓ |
 | E17 | After reboot, and after `systemctl restart docker` | Containers start; repeat E2, E9, E16 | Same results; no container started before the rules | — | ✓ | ✓ |
 | E18 | Host | Traffic between two non-Docker interfaces (e.g. AetherSpark network ↔ another) | Not forwarded | — | ✓ | ✓ |
-| E19 | Ingress | A non-443 port on the host; 443 from a source outside the allowed ones; both ports over the host's IPv6; 443 through a host address from another Docker network | Refused | — | ✓ | ✓ |
+| E19 | Ingress | A non-443 port on the host; 443 from a source outside the allowed ones; both ports over the host's IPv6; 443 through a host address from another Docker network. *Since cutover stage 2, PR 4b:* 443 from the NAS's address outside the Home subnets is admitted (its alerts, decision 9), another port from it and 443 from another device of its network are not | Refused (the NAS's 443: admitted) | — | ✓ | ✓ |
 | E20 | Images and containers | Search image history, layers and every container's environment for the private feed token | Not found | — | ✓ | ✓ |
 | E21 | Probe on `out-runtime` (test only) | Public TCP 443; port 80; a private address on 443; ICMP; DNS via Docker's resolver; DNS to a public resolver | Works; fails; fails; fails; works; fails | — | ✓ | ✓ |
 | E22 | Container on `backup` | UDP with the source address and port of a client on `out-runtime` that has an open connection to the resolver | Dropped before it rides that connection; logged | — | ✓ | ✓ |
