@@ -165,6 +165,8 @@ enter() { # name, value: through the test's file descriptor, never an argument o
 }
 cleanup() {
     cd / || return
+    [ -n "${watch_pid:-}" ] && sudo -n kill "$watch_pid" 2>/dev/null
+    [ -n "${events_pid:-}" ] && kill "$events_pid" 2>/dev/null
     if [ "${AS_STACK_KEEP:-0}" = 1 ]; then echo "kept: project $COMPOSE_PROJECT_NAME, $work"; return; fi
     docker rm -f "$COMPOSE_PROJECT_NAME-foreign" >/dev/null 2>&1
     dc --profile '*' down -v >/dev/null 2>&1
@@ -282,9 +284,31 @@ fi
 layer3="${AETHERSPARK_LAYER3:-}"
 klog() { sudo -n dmesg 2>/dev/null; }
 klog_mark() { klog | tail -n 1 | awk -F'[][]' '{gsub(/ /, "", $2); print $2}'; }
+stack_bridges='as-(ingress|auth-front|pki|db-auth|edge|auth-edge|ingest)'
 if [ -n "$layer3" ]; then
     klog_start="$(klog_mark)"
     [ -n "$klog_start" ] || { echo "FAIL  the kernel log is readable (sudo dmesg)"; exit 1; }
+    # E14's detail if it fails (tests/stack/dns_watch.py), from before just up: the containers' start
+    # and stop times, and every DNS query that crosses the stack's bridges. Both end with the run.
+    docker events --filter type=container --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" \
+        --filter event=create --filter event=start --filter event=restart --filter event=kill \
+        --filter event=stop --filter event=die --filter event=destroy \
+        --format '{{.TimeNano}} {{.Action}} {{index .Actor.Attributes "com.docker.compose.service"}}' \
+        >"$work/events.log" 2>&1 &
+    events_pid=$!
+    sudo -n python3 -I "$repo/tests/stack/dns_watch.py" watch "$work/dns.log" "$stack_bridges" $$ \
+        >/dev/null 2>"$work/dns-watch.err" &
+    watch_pid=$!
+    watching() {
+        local i
+        for i in $(seq 50); do
+            [ -s "$work/dns.log" ] && return 0
+            sleep 0.2
+        done
+        cat "$work/dns-watch.err"
+        return 1
+    }
+    check "E14's detail: the DNS watcher watches the stack's bridges" watching
 fi
 
 echo "--- setup: just up with the test route, the boot service's way (only the settings, no HOME)"
@@ -2869,7 +2893,6 @@ c6() { # service, control name, gateway (layer 3) or "": the control works, ever
 }
 # Kernel log lines since a mark, from the stack's own bridges. Never `grep -q` at the end of a
 # pipeline: it exits at the first match and, with pipefail, a found line would read as not found.
-stack_bridges='as-(ingress|auth-front|pki|db-auth|edge|auth-edge|ingest)'
 drops_since() { klog | awk -F'[][]' -v since="$1" '$2 + 0 > since + 0' | grep -E "aetherspark-[a-z]+:IN=$stack_bridges "; }
 gw() { [ -n "$layer3" ] && echo "$1"; } # the host-service probe needs layer 3's host listener
 if [ -z "$curl_image" ]; then
@@ -2888,6 +2911,14 @@ else
             return 1
         }
         check "E14: nothing from the stack's networks was dropped during the whole run" no_drops
+        # On a drop: when, the names asked around it and the containers' starts and stops before it
+        e14_drops="$(drops_since "$klog_start")"
+        if [ -n "$e14_drops" ]; then
+            echo "      E14's detail (tests/stack/dns_watch.py):"
+            printf '%s\n' "$e14_drops" \
+                | python3 -I "$repo/tests/stack/dns_watch.py" report "$work/dns.log" "$work/events.log" \
+                | head -60 | sed 's/^/        /'
+        fi
         # E16: a host service on every address; containers must not reach it through a bridge
         python3 -m http.server 8099 --bind 0.0.0.0 >/dev/null 2>&1 &
         host_pid=$!
@@ -2911,6 +2942,16 @@ else
         c6 traefik keycloak 172.30.30.1
         traefik_dropped() { drops_since "$probes_start" | grep 'IN=as-ingress ' >/dev/null; }
         check "E9: Traefik's attempts were dropped and logged on ingress" traefik_dropped
+        # E14's detail works: the watcher saw both of the probe's lookups from Traefik's address,
+        # the one Docker's resolver forwards from Traefik's namespace and the one to 1.1.1.1
+        traefik_asked() {
+            local lines
+            lines="$(awk -F'\t' '$3 == "as-ingress" && $4 == "172.30.30.2" && $9 == "www.sec.gov"' "$work/dns.log")"
+            printf '%s\n' "$lines" | awk -F'\t' '$6 != "1.1.1.1"' | grep . >/dev/null \
+                && printf '%s\n' "$lines" | awk -F'\t' '$6 == "1.1.1.1"' | grep . >/dev/null \
+                || { echo "seen: $(grep -vc '^#' "$work/dns.log") queries"; return 1; }
+        }
+        check "E14's detail: the DNS watcher saw Traefik's lookups on ingress (Docker's resolver and 1.1.1.1)" traefik_asked
         kill "$host_pid" 2>/dev/null
         wait "$host_pid" 2>/dev/null
     else
