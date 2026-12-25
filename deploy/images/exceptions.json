@@ -46,6 +46,24 @@
       "expires": "2027-01-04"
     },
     {
+      "id": "CVE-2026-154739",
+      "target": "python",
+      "package": "sqlite-libs",
+      "reason": "A heap overflow in SQLite's FTS5 full-text search (a NEAR query on FTS5 tables with pgsz=65536); it needs an attacker who can run SQL. Test helpers only (the egress tests' UDP client, the stack test's stand-in SEC, checks and TLS client), on throwaway CI runners and the desktop; nothing in them imports sqlite3 (re-checked 2026-12-24). Matched since the database of 2026-12-24 against SQLite through 3.55.0; Alpine 3.24 ships 3.53.4-r0 and records no fix. A rebuild on a fixed Alpine package makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-24",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-154740",
+      "target": "python",
+      "package": "sqlite-libs",
+      "reason": "A heap overflow in SQLite's FTS5 full-text search (merging prefix lists of a crafted FTS5 index); it needs a crafted database file or an attacker who can run SQL. Test helpers only (the egress tests' UDP client, the stack test's stand-in SEC, checks and TLS client), on throwaway CI runners and the desktop; nothing in them imports sqlite3 (re-checked 2026-12-24). Matched since the database of 2026-12-24 against SQLite through 3.55.0; Alpine 3.24 ships 3.53.4-r0 and records no fix. A rebuild on a fixed Alpine package makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-24",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "GHSA-mgcc-cww5-fp2q",
       "target": "step-ca",
       "package": "github.com/go-jose/go-jose/v3",
@@ -88,60 +106,6 @@
       "reason": "Uncontrolled memory allocation when guava's compact maps are deserialized. Keycloak reads requests as JSON and forms; Java serialization happens only between cluster nodes, and AetherSpark's Keycloak runs as one node with cache=local (no cluster port). Fixed in guava 33.7.2, not yet in a Keycloak release Ostium has noticed. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035, O-047).",
       "issue": 31,
       "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-119373",
-      "target": "keycloak",
-      "package": "sqlite-libs",
-      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted FTS5 table and query. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-119379",
-      "target": "keycloak",
-      "package": "sqlite-libs",
-      "reason": "The system SQLite library, used in the image only by the package manager's database (rpm never runs in the container). Keycloak is Java and never loads it; the flaw needs a crafted changeset for SQLite's session extension. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-119586",
-      "target": "keycloak",
-      "package": "sqlite-libs",
-      "reason": "The SQLite command line's recovery command on a crafted database; the image has no use for it, rpm never runs in the container, and Keycloak (Java) never loads the system SQLite library. No fixed package in the image's base yet. Re-checked 2026-12-02: 26.8.2 is still the latest Keycloak; the base moves only with Ostium's next notice (O-035 and O-047 list it).",
-      "issue": 31,
-      "approved": "2026-12-02",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "keycloak",
-      "package": "glibc",
-      "reason": "glibc passes an unchecked OUTPUT_CHARSET to setuid programs, so a user who can already run commands and set the environment could gain privileges through one. Keycloak's container runs with no-new-privileges and every capability dropped, so a setuid program gains nothing there. Red Hat's fix (2.34-290.el9_9.2, 2026-12-08) is in no Keycloak image: the 26.8.2-4 rebuild of 2026-12-07 still has 2.34-290.el9_9, and the image has no package manager to update it. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
-      "issue": 31,
-      "approved": "2026-12-12",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "keycloak",
-      "package": "glibc-common",
-      "reason": "The same glibc flaw as the glibc entry (setuid programs and OUTPUT_CHARSET), in the package with glibc's shared tools and data. Keycloak's container runs with no-new-privileges and every capability dropped. No Keycloak image has Red Hat's fix (2.34-290.el9_9.2) yet. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
-      "issue": 31,
-      "approved": "2026-12-12",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "keycloak",
-      "package": "glibc-langpack-en",
-      "reason": "The same glibc flaw as the glibc entry (setuid programs and OUTPUT_CHARSET); this package holds only the English locale data. Keycloak's container runs with no-new-privileges and every capability dropped. No Keycloak image has Red Hat's fix (2.34-290.el9_9.2) yet. Review at Ostium's notice for 26.8.2-4 (due by 2026-12-21, O-047).",
-      "issue": 31,
-      "approved": "2026-12-12",
       "expires": "2027-01-07"
     },
     {
@@ -584,6 +548,24 @@
       "issue": 31,
       "approved": "2026-11-26",
       "expires": "2027-01-04"
+    },
+    {
+      "id": "CVE-2026-154739",
+      "target": "pipeline",
+      "package": "sqlite-libs",
+      "reason": "A heap overflow in SQLite's FTS5 full-text search (a NEAR query on FTS5 tables with pgsz=65536); it needs an attacker who can run SQL. The pipeline worker: nothing in it imports sqlite3 (re-checked 2026-12-24); SQLite is in the image only as part of Python's Alpine base, as in the stack tests' python image. Matched since the database of 2026-12-24 against SQLite through 3.55.0; Alpine 3.24 ships 3.53.4-r0 and records no fix. A rebuild on a fixed Alpine package makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-24",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-154740",
+      "target": "pipeline",
+      "package": "sqlite-libs",
+      "reason": "A heap overflow in SQLite's FTS5 full-text search (merging prefix lists of a crafted FTS5 index); it needs a crafted database file or an attacker who can run SQL. The pipeline worker: nothing in it imports sqlite3 (re-checked 2026-12-24); SQLite is in the image only as part of Python's Alpine base, as in the stack tests' python image. Matched since the database of 2026-12-24 against SQLite through 3.55.0; Alpine 3.24 ships 3.53.4-r0 and records no fix. A rebuild on a fixed Alpine package makes the scan report this entry as stale.",
+      "issue": 31,
+      "approved": "2026-12-24",
+      "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-140044",
@@ -3133,6 +3115,15 @@
       "expires": "2027-01-07"
     },
     {
+      "id": "CVE-2026-154752",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "ffmpeg",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. CVE-2026-154752 is in ffmpeg's ASF/WMV demuxer; ffmpeg decodes media for multimodal requests, Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. Whether NVIDIA's 26.12 fixes it is known only once that image is scanned, with the move to 26.12.",
+      "issue": 31,
+      "approved": "2026-12-25",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "CVE-2026-154739",
       "target": "keycloak",
       "package": "sqlite-libs",
@@ -3238,6 +3229,24 @@
       "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-151508 crashes the engine through structured-output requests only with speculative decoding (Model Runner V1 pads rejected draft-token slots); deploy/compose/llm/compose.yaml configures no speculative decoding, and turning it on means removing this entry first. Fixed in vLLM 0.34.0; NVIDIA's 26.11 (vLLM 0.33.0) is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-145037",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "vllm",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-145037 lets a caller of /v1/systemone pass its own chat template in chat_template_kwargs, skipping vLLM's template check, to replace system blocks the operator pinned. The only caller is the owner's client (deploy/compose/llm/ask.py), which calls /v1/chat/completions and sends only enable_thinking; the server pins no chat template or system blocks to protect from its caller. Fixed in vLLM 0.34.0; NVIDIA's 26.12 (vLLM 0.35.0, published 2026-12-15) carries the fix, and moving to it is its own change.",
+      "issue": 31,
+      "approved": "2026-12-25",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "GHSA-p9cj-vqc4-6qf6",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "transformers",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. GHSA-p9cj-vqc4-6qf6 (CVE-2026-145808) is in Transformers' own server, the `transformers serve` command, whose model-loading and transcription handlers ignore its model pin. The container runs `vllm serve` (deploy/compose/llm/compose.yaml), never `transformers serve`, and without --trust-remote-code. Fixed in Transformers 5.25.0; NVIDIA's 26.11 carries 5.20.2 and is its latest vLLM image: review at its next one.",
+      "issue": 31,
+      "approved": "2026-12-24",
       "expires": "2027-01-07"
     },
     {
