@@ -3115,6 +3115,15 @@
       "expires": "2027-01-07"
     },
     {
+      "id": "CVE-2026-154752",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "ffmpeg",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. CVE-2026-154752 is in ffmpeg's ASF/WMV demuxer; ffmpeg decodes media for multimodal requests, Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. Whether NVIDIA's 26.12 fixes it is known only once that image is scanned, with the move to 26.12.",
+      "issue": 31,
+      "approved": "2026-12-25",
+      "expires": "2027-01-07"
+    },
+    {
       "id": "CVE-2026-154739",
       "target": "keycloak",
       "package": "sqlite-libs",
@@ -3220,6 +3229,15 @@
       "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-151508 crashes the engine through structured-output requests only with speculative decoding (Model Runner V1 pads rejected draft-token slots); deploy/compose/llm/compose.yaml configures no speculative decoding, and turning it on means removing this entry first. Fixed in vLLM 0.34.0; NVIDIA's 26.11 (vLLM 0.33.0) is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-22",
+      "expires": "2027-01-07"
+    },
+    {
+      "id": "CVE-2026-145037",
+      "target": "nvcr.io/nvidia/vllm",
+      "package": "vllm",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-145037 lets a caller of /v1/systemone pass its own chat template in chat_template_kwargs, skipping vLLM's template check, to replace system blocks the operator pinned. The only caller is the owner's client (deploy/compose/llm/ask.py), which calls /v1/chat/completions and sends only enable_thinking; the server pins no chat template or system blocks to protect from its caller. Fixed in vLLM 0.34.0; NVIDIA's 26.12 (vLLM 0.35.0, published 2026-12-15) carries the fix, and moving to it is its own change.",
+      "issue": 31,
+      "approved": "2026-12-25",
       "expires": "2027-01-07"
     },
     {
