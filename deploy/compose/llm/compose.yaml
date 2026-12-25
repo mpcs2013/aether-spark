@@ -10,7 +10,7 @@ name: aetherspark-llm
 
 services:
   vllm:
-    # NVIDIA's vLLM 26.11 (vLLM 0.33.0, CUDA 13.5), built 2026-11-13; the index digest, arm64 for
+    # NVIDIA's vLLM 26.12 (vLLM 0.35.0, CUDA 13.5.1), built 2026-12-15; the index digest, arm64 for
     # the Spark, amd64 for CI's scan
     image: nvcr.io/nvidia/vllm:26.12-py3@sha256:d67a0f152ac297159c7063a5b958beb7958b5c620b25e2a477ac63c98146da38
     labels: { aetherspark.role: llm-serving }
@@ -22,7 +22,8 @@ services:
       - --host=0.0.0.0
       - --port=8000
       # Half of the unified memory: the model (~31 GB) and its KV cache, inside the 70 GB LLM budget;
-      # the stack keeps the other half
+      # the stack keeps the other half. Since vLLM 0.34 the default is all of it (the KV cache sized
+      # from the memory free after warmup); set, the value is used as given, so it stays set
       - --gpu-memory-utilization=0.5
       - --max-model-len=32768
       # Qwen3's reasoning in its own field, so the chat can label it and keep it out of the
