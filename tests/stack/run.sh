@@ -990,6 +990,102 @@ brief_hostile() { # filer text: the name, the unit and the flag's detail cleaned
     ! printf '%s' "$out" | grep "$(printf '\033')" >/dev/null || { echo "an escape"; return 1; }
 }
 check "brief: filer text with an escape, a carriage return, a NUL, an invalid byte and 10,000 characters: printed as '?', cut" brief_hostile
+# The advisor's machine mode (WP4b.5, advisor-slice.md): brief.sh --tsv gives the table's values as
+# typed records, ending with their count. The header, figure and flag lines rebuilt from the
+# records with the brief's own layout must equal the brief's, so the advisor reads exactly them.
+brief_tsv_same() { # the brief's arguments
+    local human tsv rebuilt header
+    human="$(brief_ "$@" 2>&1)" || { echo "the brief: exit $?: $human"; return 1; }
+    tsv="$(brief_ --tsv "$@")" || { echo "--tsv: exit $?"; return 1; }
+    ! printf '%s' "$tsv" | LC_ALL=C grep "$(printf '[^[:print:]\t]')" >/dev/null || { echo "an unprintable byte"; return 1; }
+    [ "$(printf '%s\n' "$tsv" | tail -1 | cut -f1)" = end ] || { echo "the end line is not last: $tsv"; return 1; }
+    [ "$(printf '%s\n' "$tsv" | awk -F'\t' '
+        !($1 == "header" && NF == 8 || $1 == "fact" && NF == 13 || $1 == "flag" && NF == 6 || $1 == "end" && NF == 3) { bad++ }
+        $1 == "fact" { f++ } $1 == "flag" { g++ } $1 == "end" { e = $2 " " $3 }
+        END { print (bad == 0 && e == (f + 0) " " (g + 0)) }')" = 1 ] || { echo "the records' shape or count: $tsv"; return 1; }
+    header="$(printf '%s\n' "$tsv" | awk -F'\t' '$1 == "header" {
+        printf "brief: %s (CIK %s%s%s)\nas known on: %s New York (%s UTC)\n", $2, $3,
+            ($4 == "-" ? "" : ", ticker " $4 " (today\047s)"), ($7 == 1 ? "" : ", not in the universe"), $6, $5
+        if ($8 != 0) printf "%s jobs queued or running: figures may be incomplete\n", $8 }')"
+    [ "$header" = "$(printf '%s\n' "$human" | awk '/^$/ { exit } { print }')" ] ||
+        { echo "the header: $header"; return 1; }
+    rebuilt="$(printf '%s\n' "$tsv" | awk -F'\t' '
+        $1 == "fact" {
+            source = ($11 == "") ? "" : sprintf("%s %s, accepted %s UTC", $10, $11, $12)
+            notes = $8; if ($9 != "") notes = (notes == "" ? $9 : notes "; " $9)
+            printf "%-17s %-40s %18s %-4s %s%s%s\n", $3, $4, $5, $6, $7, (notes == "" ? "" : " [" notes "]"),
+                   (source == "" ? "" : "  " source)
+        }
+        $1 == "flag" { printf "  %s: %s%s%s\n", $2, $4, ($5 == "" ? "" : " " $5), ($6 == "" ? "" : " (" $6 ")") }' | brief_norm)"
+    [ "$rebuilt" = "$(printf '%s\n' "$human" | grep -v '^flags' | brief_norm)" ] ||
+        { diff <(printf '%s\n' "$rebuilt") <(printf '%s\n' "$human" | grep -v '^flags' | brief_norm); return 1; }
+}
+brief_tsv_each() { # each argument: one brief's arguments, space-separated
+    local args
+    for args in "$@"; do
+        # shellcheck disable=SC2086 # the arguments are split on purpose
+        brief_tsv_same $args || { echo "for: $args"; return 1; }
+    done
+}
+check "advisor: brief.sh --tsv gives exactly the values of each made-up brief's table, as typed records with their count" \
+    brief_tsv_each "7654370 2025-06-30" "7654370 2025-03-01" "7654370 2025-02-09" "7654371 2025-06-30" \
+    "7654372 2018-06-30" "7654372 2019-06-30" "7654373 2025-06-30" "7654373 2026-06-30" "7654374 2025-06-30" \
+    "7654375 2025-06-30" "7654376 2025-06-30" "7654377 2025-06-30" "7654378 2025-06-30" "7654381 2025-06-30" \
+    "brfa 2025-06-30" "7654379 2025-06-30" "7654370 2025-06-30T21:00:00Z"
+brief_tsv_refused() { # a refusal keeps the brief's exit status and gives no record at all
+    local out status=0
+    out="$(brief_ --tsv 7654389 2>/dev/null)" || status=$?
+    [ "$status" = 1 ] && [ -z "$out" ] || { echo "unknown CIK: exit $status, records: $out"; return 1; }
+    status=0
+    out="$(brief_ --tsv 7654370 2026-02-30 2>/dev/null)" || status=$?
+    [ "$status" = 2 ] && [ -z "$out" ] || { echo "impossible date: exit $status, records: $out"; return 1; }
+}
+check "advisor: a refused brief in --tsv mode keeps its exit status and gives no record" brief_tsv_refused
+# advisor.sh end to end on a made-up company, with a stand-in for the model's engine only: every
+# docker call for the chat's Compose file is answered by the stand-in, all others reach Docker. An
+# answer with no number is shown; one with a number that is no label's value is withheld after
+# its one retry; the figures are printed with their filings either way.
+advisor_stand_in() {
+    local bin="$work/advisor-bin" real out
+    real="$(command -v docker)"
+    mkdir -p "$bin"
+    : >"$work/advisor-engine-calls"
+    cat >"$bin/docker" <<EOF
+#!/bin/bash
+case "\$*" in
+    *deploy/compose/llm/compose.yaml*" ps -q vllm") echo vllm-stand-in; exit 0 ;;
+    *deploy/compose/llm/compose.yaml*" exec -T vllm python3 -I /chat/ask.py --json")
+        request="\$(cat)"
+        echo call >> "$work/advisor-engine-calls"
+        case "\$request" in
+            *"please fail"*) echo '{"content": "Revenue was 999 billion (F1)."}' ;;
+            *) echo '{"content": "F1 is the revenue of the newer fiscal year."}' ;;
+        esac
+        exit 0 ;;
+    *deploy/compose/llm/*) echo "stand-in: unexpected call: \$*" >&2; exit 9 ;;
+esac
+exec "$real" "\$@"
+EOF
+    chmod 755 "$bin/docker"
+    out="$(printf 'What does F1 show?\nplease fail\n/exit\n' |
+        PATH="$bin:$PATH" bash "$repo/deploy/compose/stack/advisor.sh" 7654370 2025-06-30 2>&1)" ||
+        { echo "exit $?: $out"; return 1; }
+    [[ "$out" == *"model| F1 is the revenue of the newer fiscal year."* ]] || { echo "the shown answer: $out"; return 1; }
+    [[ "$out" == *"answer withheld: 1 numbers are not the values"*"999 billion"* ]] || { echo "the withheld answer: $out"; return 1; }
+    [ "$(printf '%s\n' "$out" | grep -c '^checked: numbers only, not statements$')" = 2 ] || { echo "the checked lines: $out"; return 1; }
+    [[ "$out" == *"figures: Brief Plain Co (CIK 7654370)"* ]] || { echo "the header: $out"; return 1; }
+    [[ "$out" != *"Revenue was 999 billion"* ]] || { echo "the withheld answer was shown: $out"; return 1; }
+    [ "$(wc -l <"$work/advisor-engine-calls")" = 3 ] || { echo "engine calls: $(wc -l <"$work/advisor-engine-calls")"; return 1; }
+    # The brief's refusals keep their exit status, and the engine is never asked
+    local status
+    : >"$work/advisor-engine-calls"
+    status=0; out="$(PATH="$bin:$PATH" bash "$repo/deploy/compose/stack/advisor.sh" 7654389 </dev/null 2>&1)" || status=$?
+    [ "$status" = 1 ] && [[ "$out" == *"no company with CIK 7654389 is known"* ]] || { echo "unknown CIK: exit $status: $out"; return 1; }
+    status=0; out="$(PATH="$bin:$PATH" bash "$repo/deploy/compose/stack/advisor.sh" 7654370 2026-02-30 </dev/null 2>&1)" || status=$?
+    [ "$status" = 2 ] || { echo "impossible date: exit $status: $out"; return 1; }
+    [ ! -s "$work/advisor-engine-calls" ] || { echo "the engine was asked after a refusal"; return 1; }
+}
+check "advisor: advisor.sh on a made-up company with a stand-in engine: an answer shown, one withheld after its retry, the figures printed; the brief's refusals keep their status, the engine not asked" advisor_stand_in
 brief_removed() {
     owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381 SETTINGS lightweight_deletes_sync = 2" &&
         owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381" &&
@@ -1781,6 +1877,9 @@ check "brief, c33: the day before the 10-Q (accepted 21:14 in New York), the 10-
     brief_is golden-c33-before 1099219 2026-11-04
 check "brief, c33: on its acceptance day in New York (02:14 UTC the next day), the 10-Q's balance sheet too" \
     brief_is golden-c33-day 1099219 2026-11-05
+check "advisor: brief.sh --tsv gives exactly the values of each golden brief's table, as typed records with their count" \
+    brief_tsv_each "1959348 2025-08-06" "1959348 2025-08-07" "29915 2026-02-03" "1751788 2026-02-03" \
+    "909832 2019-10-10" "1685040 2024-02-22" "1685040 2024-02-21" "1099219 2026-11-04" "1099219 2026-11-05"
 golden_again() { # D2: every golden job processed again; facts, kept-out records and views unchanged
     local before after nothing
     before="$(owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE accession_no IN ($golden_accs)")" || return 1
