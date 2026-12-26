@@ -20,7 +20,12 @@ ARG LIBXML2_FLOOR=2.13.9-r5
 # findings that 1.22.4-r0 fixes), since 2026-12-19: Alpine's x86_64 mirror then had only 1.22.5-r0
 # and aarch64 only 1.22.4-r0. Drop it once the base carries a fixed one
 ARG KRB5_FLOOR=1.22.4-r0
-# All three are floors, not exact versions (ADR-0005 amendment 5): apk installs Alpine's newest
-# build at or above each, so a newer build no longer breaks this image
+# BusyBox, its /bin/sh and ssl_client at least 1.37.0-r35 (2026-12-17), which fixes the base's r31
+# findings (CVE-2026-38753, -38754, -38755, -124747, -140044; issue #31, the owner's choice of
+# 2026-12-26), on both architectures; drop it once the base carries it
+ARG BUSYBOX_FLOOR=1.37.0-r35
+# All are floors, not exact versions (ADR-0005 amendment 5): apk installs Alpine's newest build at
+# or above each, so a newer build no longer breaks this image
 RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" "libxml2>=${LIBXML2_FLOOR}" \
-    "krb5-libs>=${KRB5_FLOOR}"
+    "krb5-libs>=${KRB5_FLOOR}" \
+    "busybox>=${BUSYBOX_FLOOR}" "busybox-binsh>=${BUSYBOX_FLOOR}" "ssl_client>=${BUSYBOX_FLOOR}"

@@ -14,7 +14,11 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 # carries them. Floors, not exact versions (ADR-0005 amendment 5)
 ARG ZLIB_FLOOR=1.4-r0
 ARG OPENSSL_FLOOR=3.5.10-r0
-RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}"
+# BusyBox, its /bin/sh and ssl_client at least 1.37.0-r35, as in forward-auth/Dockerfile (the
+# owner's choice of 2026-12-26); drop it together with that file's
+ARG BUSYBOX_FLOOR=1.37.0-r35
+RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" \
+        "busybox>=${BUSYBOX_FLOOR}" "busybox-binsh>=${BUSYBOX_FLOOR}" "ssl_client>=${BUSYBOX_FLOOR}"
 COPY --from=upstream /usr/bin/ntfy /usr/local/bin/ntfy
 COPY start.sh /usr/local/bin/ntfy-start.sh
 RUN ntfy --help >/dev/null
