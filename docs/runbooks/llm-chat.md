@@ -22,7 +22,7 @@ unset HISTFILE   # this shell's commands stay out of root's history on disk
 Also the first session on a new engine image (26.12 since 2026-12-25): the same steps, at night and announced in A-012 first, since the pull and the first start under full load come back.
 
 1. **The ops proxy:** `$dc --profile egress-ops up -d --wait egress-ops`. Stopping early at any step before 4: `$dc --profile egress-ops rm -sf egress-ops`, then `exit`.
-2. **The release,** as in spark-host.md ("A new release tag over SSH"): `fetch`, `checkout`, `verify-tag`, check mode (it must end with `changed=0 failed=0`). Then whether the stack changed since the tag it runs (`git describe --tags` before the checkout names it, say `v0.2.5`):
+2. **The release,** as in spark-host.md ("A new release tag over SSH"): `fetch`, `checkout`, `verify-tag`, check mode (it must end with `failed=0`, and its changes must be only those spark-host.md names as deferred to the stage 2 session; `changed=0` once that session has run). Then whether the stack changed since the tag it runs (`git describe --tags` before the checkout names it, say `v0.2.5`):
    ```bash
    git diff --quiet v0.2.5 <tag> -- deploy/compose/stack src && echo "the stack is unchanged"
    ```
