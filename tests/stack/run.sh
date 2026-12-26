@@ -320,6 +320,24 @@ pass "just up reaches healthy (CA initialised, postgres-auth bootstrapped and st
 # A missing setting in a step up.sh only warns about (the backup) would otherwise pass unseen
 boot_log_clean() { ! missing_settings "$work/up.log" && ! grep -E '^up: .*failed' "$work/up.log"; }
 check "the boot service's way leaves no missing-setting error and no failed step in just up's log (#182)" boot_log_clean
+# Traefik reads every stack name it asks for from its hosts entries (#251), so it never asks Docker's
+# resolver, which forwards a stopped service's name out of ingress (E14): each entry must name the
+# address its service really has
+traefik_hosts_match() {
+    local hosts names name svc got ip
+    hosts="$(dc exec -T traefik cat /etc/hosts)" || { echo "cannot read Traefik's /etc/hosts"; return 1; }
+    names="$(printf '%s\n' "$hosts" | awk -v p=".svc.aether.$AETHERSPARK_PLACE" \
+        'substr($2, length($2) - length(p) + 1) == p {print $2}' | sort -u)"
+    [ "$(printf '%s\n' "$names" | grep -c .)" -eq 6 ] || { echo "entries: $(printf '%s ' $names)"; return 1; }
+    for name in $names; do
+        svc="${name%%.svc.aether.*}"
+        got="$(printf '%s\n' "$hosts" | awk -v n="$name" '$2 == n {print $1}' | sort -u)"
+        [ "$(printf '%s\n' "$got" | grep -c .)" -eq 1 ] || { echo "$name: entries $(printf '%s ' $got)"; return 1; }
+        ip="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$(dc ps -q "$svc")" 2>/dev/null)"
+        case " $ip " in *" $got "*) ;; *) echo "$name: hosts entry $got, container ${ip:-not running}"; return 1 ;; esac
+    done
+}
+check "Traefik's hosts entries name the six back ends at the addresses they have, so it asks no resolver for them (#251)" traefik_hosts_match
 # The report on a failed just up (#170) runs only on a failure: here on a renewer stopped on purpose,
 # then started again (its certificate stays valid for the few seconds)
 up_report_shows() {
