@@ -58,7 +58,9 @@ services:
     secrets: [step-ca-password]
     volumes: ["step-ca:/ca"]
     networks:
+      # Fixed: Traefik reaches it by its hosts entry (traefik's extra_hosts, #251)
       pki:
+        ipv4_address: 172.30.50.2
         aliases: ["step-ca.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
     healthcheck:
       test: ["CMD", "step", "ca", "health", "--ca-url", "https://step-ca.svc.aether.${AETHERSPARK_PLACE:-localhost}:9000", "--root", "/ca/certs/root_ca.crt"]
@@ -531,7 +533,9 @@ services:
       - forward-auth-tls:/tls:ro
       - *ca-certs
     networks:
+      # Fixed: Traefik reaches it by its hosts entry (traefik's extra_hosts, #251)
       edge:
+        ipv4_address: 172.30.63.3
         aliases: ["forward-auth.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
       auth-edge: {}
     depends_on:
@@ -561,7 +565,9 @@ services:
       - ./cert-watch:/cert-watch:ro
       - whoami-tls:/tls:ro
     networks:
+      # Fixed: Traefik reaches it by its hosts entry (traefik's extra_hosts, #251)
       edge:
+        ipv4_address: 172.30.63.4
         aliases: ["whoami.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
     depends_on:
       whoami-renewer: { condition: service_healthy }
@@ -597,7 +603,9 @@ services:
       - ntfy-tls:/tls:ro
       - ntfy-cache:/var/cache/ntfy
     networks:
+      # Fixed: Traefik reaches it by its hosts entry (traefik's extra_hosts, #251)
       edge:
+        ipv4_address: 172.30.63.5
         aliases: ["ntfy.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
     depends_on:
       ntfy-renewer: { condition: service_healthy }
@@ -662,7 +670,9 @@ services:
       - ntfy-auth-tls:/tls:ro
       - *ca-certs
     networks:
+      # Fixed: Traefik reaches it by its hosts entry (traefik's extra_hosts, #251)
       edge:
+        ipv4_address: 172.30.63.6
         aliases: ["ntfy-auth.svc.aether.${AETHERSPARK_PLACE:-localhost}"]
       auth-edge: {}
     depends_on:
@@ -758,6 +768,18 @@ services:
           - "whoami.aether.${AETHERSPARK_PLACE:-localhost}"
           - "ntfy.aether.${AETHERSPARK_PLACE:-localhost}"
           - "auth-backchannel.aether.${AETHERSPARK_PLACE:-localhost}"
+    # Every stack name Traefik asks for (its routes, forward-auth addresses and ACME server), at the
+    # service's fixed address (#251). Traefik reads these and never asks Docker's resolver, which,
+    # for a service that is stopped or restarting, forwards the name out of ingress, the only
+    # network with a route out, where the host rules drop it (E14) and log it as an attempt to get
+    # out. tests/python/test_traefik_hosts.py keeps this list complete and matched.
+    extra_hosts:
+      - "step-ca.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.50.2"
+      - "keycloak.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.61.3"
+      - "forward-auth.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.63.3"
+      - "whoami.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.63.4"
+      - "ntfy.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.63.5"
+      - "ntfy-auth.svc.aether.${AETHERSPARK_PLACE:-localhost}:172.30.63.6"
     depends_on:
       step-ca: { condition: service_healthy }
     healthcheck:
@@ -953,7 +975,8 @@ networks:
     internal: true
     enable_ipv6: false
     driver_opts: { com.docker.network.bridge.name: as-pki }
-    ipam: { config: [{ subnet: 172.30.50.0/24, gateway: 172.30.50.1 }] }
+    # The lower half for fixed addresses (step-ca's, #251), as on the other networks that have one
+    ipam: { config: [{ subnet: 172.30.50.0/24, gateway: 172.30.50.1, ip_range: 172.30.50.128/25 }] }
   # Keycloak (PR 5) and its database only; the subnet is the one postgres-auth/pg_hba.conf admits
   db-auth:
     internal: true
