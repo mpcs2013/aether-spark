@@ -11,4 +11,8 @@ FROM clickhouse/clickhouse-server:26.8.51.4-alpine@sha256:cd0a3a1ada19ccf1b85d9d
 # the base carries them. Floors, not exact versions (ADR-0005 amendment 5)
 ARG ZLIB_FLOOR=1.4-r0
 ARG OPENSSL_FLOOR=3.5.10-r0
-RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}"
+# BusyBox, its /bin/sh and ssl_client at least 1.37.0-r35, as in forward-auth/Dockerfile (the
+# owner's choice of 2026-12-26); drop it once the base carries it
+ARG BUSYBOX_FLOOR=1.37.0-r35
+RUN apk add --no-cache "zlib>=${ZLIB_FLOOR}" "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" \
+        "busybox>=${BUSYBOX_FLOOR}" "busybox-binsh>=${BUSYBOX_FLOOR}" "ssl_client>=${BUSYBOX_FLOOR}"

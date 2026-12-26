@@ -31,7 +31,11 @@ ARG LIBXML2_FLOOR=2.13.9-r5
 # krb5-libs at least 1.22.4-r0, as in postgres-auth/Dockerfile (2026-12-19); change or drop it
 # together with that file's
 ARG KRB5_FLOOR=1.22.4-r0
+# BusyBox, its /bin/sh and ssl_client at least 1.37.0-r35, as in postgres-auth/Dockerfile (the
+# owner's choice of 2026-12-26); drop it together with that file's
+ARG BUSYBOX_FLOOR=1.37.0-r35
 # Floors, not exact versions (ADR-0005 amendment 5), as there
 RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" "libxml2>=${LIBXML2_FLOOR}" \
-    "krb5-libs>=${KRB5_FLOOR}"
+    "krb5-libs>=${KRB5_FLOOR}" \
+    "busybox>=${BUSYBOX_FLOOR}" "busybox-binsh>=${BUSYBOX_FLOOR}" "ssl_client>=${BUSYBOX_FLOOR}"
 COPY --from=build /out/usr/local/ /usr/local/

@@ -25,9 +25,17 @@ ARG ZLIB_FLOOR=1.4-r0
 # pinned like the rest (psycopg-binary bundles its own libpq and an older OpenSSL; the owner's
 # choice of 2026-11-21); the release of the data Postgres itself
 ARG LIBPQ_FLOOR=18.7-r0
+# BusyBox, its /bin/sh and ssl_client at least 1.37.0-r35 (2026-12-17), as in the stack's other
+# images (compose/stack/postgres-auth/Dockerfile), and sqlite-libs at least 3.54.1-r1 (2026-12-16),
+# which fixes CVE-2026-119373, -119374 and -119379 of the base's 3.53.4-r0; the owner's choice of
+# 2026-12-26 (issue #31), both on both architectures. Drop each once the base carries it
+ARG BUSYBOX_FLOOR=1.37.0-r35
+ARG SQLITE_FLOOR=3.54.1-r1
 # Floors, not exact versions (ADR-0005 amendment 5): Alpine's newest build at or above each
 RUN apk add --no-cache "libssl3>=${OPENSSL_FLOOR}" "libcrypto3>=${OPENSSL_FLOOR}" \
         "krb5-libs>=${KRB5_FLOOR}" "zlib>=${ZLIB_FLOOR}" "libpq>=${LIBPQ_FLOOR}" \
+        "busybox>=${BUSYBOX_FLOOR}" "busybox-binsh>=${BUSYBOX_FLOOR}" "ssl_client>=${BUSYBOX_FLOOR}" \
+        "sqlite-libs>=${SQLITE_FLOOR}" \
     # The worker never installs anything: no pip in the running image
     && python -m pip uninstall --yes --root-user-action=ignore pip \
     && rm -rf /root/.cache
