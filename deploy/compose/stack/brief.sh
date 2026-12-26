@@ -7,10 +7,19 @@
 # system logs (ClickHouse's query log, Postgres on a failed statement) and Docker's in-memory event
 # list may hold the CIK or ticker asked, never the figures.
 #
-#   brief.sh <CIK or ticker> [YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS[.fff]Z]
+#   brief.sh [--tsv] <CIK or ticker> [YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS[.fff]Z]
 #
 # A date means the end of that day in New York (the SEC's clock); no date means now. All digits is a
 # CIK; anything else a ticker naming today's company (ADR-0020's note of 2026-12-17).
+#
+# --tsv is the advisor's machine mode (docs/architecture/advisor-slice.md): the same values, as typed
+# tab-separated records on standard output instead of the table, and every notice on standard error:
+#   header  name, CIK, ticker given or -, the moment in UTC, in New York, 1 in the universe or 0,
+#           jobs queued or running
+#   fact    the 12 columns of clickhouse/queries/brief.sql, one record per line of it
+#   flag    the 5 columns of clickhouse/queries/brief-flags.sql, one record per flag
+#   end     the number of fact and of flag records; written last, and only when the brief exits 0
+# A query line of the wrong number of columns is refused in this mode (exit 1).
 #
 # Who sees its output (ADR-0015): the owner only, in their own terminal. The development agent never
 # runs this against the stores; its tests use made-up and golden companies only.
@@ -33,7 +42,19 @@ usage() {
 clean() { tr -c '\t\n[:print:]' '?'; }
 
 # The arguments, before any store is asked
+tsv=0
+if [ "${1:-}" = "--tsv" ]; then
+    tsv=1
+    shift
+fi
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] || usage
+
+# A notice beside the brief's output: on standard output with the table, on standard error with the
+# records (so standard output holds records only)
+notice() { if [ "$tsv" = 1 ]; then echo "$*" >&2; else echo "$*"; fi; }
+# The number of non-empty lines of a query's output, and whether each has exactly N columns
+lines() { printf '%s\n' "$1" | awk 'length($0) > 0 { n++ } END { print n + 0 }'; }
+shaped() { printf '%s\n' "$1" | awk -F'\t' -v n="$2" 'length($0) > 0 && NF != n { bad = 1 } END { exit bad }'; }
 who="$1" when="${2:-}"
 cik=0 ticker=""
 if [[ "$who" =~ ^[0-9]{1,10}$ ]]; then
@@ -143,21 +164,29 @@ fi
 figures="$(ch_query --param_cik="$cik" --param_as_of="$as_of" -q "$(cat "$queries/brief.sql") FORMAT TSV")" ||
     { echo "brief: the figures' query was refused (over its limits?)" >&2; exit 1; }
 
-by_ticker="" outside=""
-[ -z "$ticker" ] || by_ticker=", ticker $ticker (today's)"
-[ "$listed" = 1 ] || outside=", not in the universe"
-printf 'brief: %s (CIK %s%s%s)\n' "${name:-?}" "$cik" "$by_ticker" "$outside"
-printf 'as known on: %s New York (%s UTC)\n' "${as_of_ny%.*}" "${as_of%.*}"
-[ "$jobs" -eq 0 ] || printf '%s jobs queued or running: figures may be incomplete\n' "$jobs"
-echo
-# order, figure, period, value, unit, item, note, note, form, accession number, accepted, fact hash
-printf '%s\n' "$figures" | awk -F'\t' '
-    NF >= 12 {
-        source = ($10 == "") ? "" : sprintf("%s %s, accepted %s UTC", $9, $10, $11)
-        notes = $7; if ($8 != "") notes = (notes == "" ? $8 : notes "; " $8)
-        printf "%-17s %-40s %18s %-4s %s%s%s\n", $2, $3, $4, $5, $6, (notes == "" ? "" : " [" notes "]"),
-               (source == "" ? "" : "  " source)
-    }' | clean
+if [ "$tsv" = 1 ]; then
+    # ClickHouse's TSV escapes a tab inside a value, so every line has exactly the query's columns
+    shaped "$figures" 12 || { echo "brief: the figures' query gave a line of the wrong shape" >&2; exit 1; }
+    printf 'header\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "${name:-?}" "$cik" "${ticker:--}" "${as_of%.*}" \
+        "${as_of_ny%.*}" "$listed" "$jobs" | clean
+    printf '%s\n' "$figures" | awk 'length($0) > 0 { print "fact\t" $0 }' | clean
+else
+    by_ticker="" outside=""
+    [ -z "$ticker" ] || by_ticker=", ticker $ticker (today's)"
+    [ "$listed" = 1 ] || outside=", not in the universe"
+    printf 'brief: %s (CIK %s%s%s)\n' "${name:-?}" "$cik" "$by_ticker" "$outside"
+    printf 'as known on: %s New York (%s UTC)\n' "${as_of_ny%.*}" "${as_of%.*}"
+    [ "$jobs" -eq 0 ] || printf '%s jobs queued or running: figures may be incomplete\n' "$jobs"
+    echo
+    # order, figure, period, value, unit, item, note, note, form, accession number, accepted, fact hash
+    printf '%s\n' "$figures" | awk -F'\t' '
+        NF >= 12 {
+            source = ($10 == "") ? "" : sprintf("%s %s, accepted %s UTC", $9, $10, $11)
+            notes = $7; if ($8 != "") notes = (notes == "" ? $8 : notes "; " $8)
+            printf "%-17s %-40s %18s %-4s %s%s%s\n", $2, $3, $4, $5, $6, (notes == "" ? "" : " [" notes "]"),
+                   (source == "" ? "" : "  " source)
+        }' | clean
+fi
 
 # The flags of the shown facts: label, fact hash and accession number of each figure with a value,
 # checked again here before they become a query parameter. A figure with a value that fails the
@@ -169,19 +198,27 @@ shown="$(printf '%s\n' "$figures" | awk -F'\t' "$well_shaped"' {
         printf "%s(\x27%s %s\x27,\x27%s\x27,\x27%s\x27)", (n++ ? "," : ""), $2, $3, $12, $10
     }')"
 unchecked=$((valued - checked))
-echo
+[ "$tsv" = 1 ] || echo
+flags=""
 if [ -z "$shown" ]; then
     if [ "$valued" -eq 0 ]; then
-        echo "flags: none (no figure shown)"
+        if [ "$tsv" = 1 ]; then
+            printf 'end\t%s\t0\n' "$(lines "$figures")"
+        else
+            echo "flags: none (no figure shown)"
+        fi
         exit 0
     fi
 else
     flags="$(ch_query --param_cik="$cik" --param_as_of="$as_of" --param_shown="[$shown]" \
         -q "$(cat "$queries/brief-flags.sql") FORMAT TSV")" || {
-        echo "flags: not checked (the query was refused, over its limits?)"
+        notice "flags: not checked (the query was refused, over its limits?)"
         exit 1
     }
-    if [ -z "$flags" ]; then
+    if [ "$tsv" = 1 ]; then
+        shaped "$flags" 5 || { echo "brief: the flags' query gave a line of the wrong shape" >&2; exit 1; }
+        [ -z "$flags" ] || printf '%s\n' "$flags" | awk 'length($0) > 0 { print "flag\t" $0 }' | clean
+    elif [ -z "$flags" ]; then
         echo "flags: none"
     else
         echo "flags:"
@@ -191,6 +228,9 @@ else
     fi
 fi
 if [ "$unchecked" -gt 0 ]; then
-    echo "flags: not checked for $unchecked figures (an unexpected accession number or fact hash)"
+    notice "flags: not checked for $unchecked figures (an unexpected accession number or fact hash)"
     exit 1
+fi
+if [ "$tsv" = 1 ]; then
+    printf 'end\t%s\t%s\n' "$(lines "$figures")" "$(lines "$flags")"
 fi

@@ -6,7 +6,9 @@ its subnet in P4a, and Docker refuses overlapping networks."""
 
 from __future__ import annotations
 
+import ast
 import email.message
+import http.client
 import importlib.util
 import io
 import ipaddress
@@ -158,3 +160,186 @@ def test_the_chat_is_internal_and_publishes_nothing() -> None:
     assert "com.docker.network.bridge.name: as-llm" in text
     assert "--reasoning-parser=qwen3" in text
     assert "oom_score_adj: 1000" in text
+    # The conversation never reaches the engine's log, which persists until `docker compose down`
+    assert "enable-log-requests" not in text
+
+
+# ask.py --json: the advisor's machine mode (advisor-slice.md, ADR-0006 note 3)
+
+GOOD = {
+    "messages": [{"role": "system", "content": "rules"}, {"role": "user", "content": "Q?"}],
+    "think": False,
+}
+
+
+class _Reply:
+    def __init__(self, body: object) -> None:
+        self._body = json.dumps(body).encode()
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self) -> _Reply:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        return None
+
+
+class _Stdin:
+    def __init__(self, data: bytes) -> None:
+        self.buffer = io.BytesIO(data)
+
+
+def _json_mode(
+    monkeypatch: pytest.MonkeyPatch, request: object, urlopen: Any
+) -> tuple[ModuleType, int]:
+    ask = _ask()
+    raw = request if isinstance(request, bytes) else json.dumps(request).encode()
+    monkeypatch.setattr(ask.sys, "stdin", _Stdin(raw))
+    monkeypatch.setattr(ask.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(ask.sys, "argv", ["ask.py", "--json"])
+    return ask, ask.main()
+
+
+def test_json_mode_sends_fixed_settings_and_no_tools(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    sent: list[dict[str, Any]] = []
+
+    def urlopen(request: Any, timeout: float) -> _Reply:
+        sent.append(json.loads(request.data))
+        assert timeout < 180  # inside the advisor's own limit for the whole call
+        return _Reply({"choices": [{"message": {"content": "F1 is revenue.", "reasoning": "x"}}]})
+
+    _, status = _json_mode(monkeypatch, GOOD, urlopen)
+    assert status == 0
+    assert json.loads(capsys.readouterr().out) == {"content": "F1 is revenue."}
+    body = sent[0]
+    assert body["model"] == "interactive"
+    assert body["messages"] == GOOD["messages"]
+    assert body["max_tokens"] == 1024
+    assert "stream" not in body
+    for key in ("tools", "tool_choice", "response_format", "functions"):
+        assert key not in body
+
+
+def test_json_mode_with_think_allows_a_longer_answer(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    sent: list[dict[str, Any]] = []
+
+    def urlopen(request: Any, timeout: float) -> _Reply:
+        sent.append(json.loads(request.data))
+        return _Reply({"choices": [{"message": {"content": "ok"}}]})
+
+    _, status = _json_mode(monkeypatch, {**GOOD, "think": True}, urlopen)
+    assert status == 0
+    assert sent[0]["max_tokens"] == 4096
+    assert sent[0]["chat_template_kwargs"] == {"enable_thinking": True}
+
+
+@pytest.mark.parametrize(
+    "request_",
+    [
+        {**GOOD, "tools": []},
+        {"messages": GOOD["messages"]},
+        {**GOOD, "think": "yes"},
+        {**GOOD, "messages": []},
+        {**GOOD, "messages": [{"role": "tool", "content": "x"}]},
+        {**GOOD, "messages": [{"role": "user", "content": "x", "name": "y"}]},
+        {**GOOD, "messages": [{"role": "user", "content": 5}]},
+        {**GOOD, "max_tokens": 99999},
+        b"not json",
+        b"\xff\xfe",
+        b"[" * 100000,
+    ],
+)
+def test_json_mode_refuses_any_other_request(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], request_: object
+) -> None:
+    def urlopen(request: Any, timeout: float) -> _Reply:
+        raise AssertionError("nothing may be sent")
+
+    _, status = _json_mode(monkeypatch, request_, urlopen)
+    assert status == 2
+    assert "not a request" in capsys.readouterr().err
+
+
+def test_json_mode_refuses_a_request_too_large(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ask = _ask()
+    big = {**GOOD, "messages": [{"role": "user", "content": "x" * (ask.JSON_MAX_REQUEST + 1)}]}
+    _, status = _json_mode(monkeypatch, big, lambda *a, **k: None)
+    assert status == 2
+    assert "too large" in capsys.readouterr().err
+
+
+PRIVATE = "the owner's private question"
+
+
+def _http(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("http://x", code, "Bad", email.message.Message(), io.BytesIO())
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected", "code"),
+    [
+        (_http(400), "HTTP 400", 3),  # most often too long: the advisor goes on
+        (_http(500), "HTTP 500", 1),
+        (urllib.error.URLError("refused"), "no answer from the server (URLError)", 1),
+        (TimeoutError("slow"), "no answer from the server (TimeoutError)", 1),
+        (http.client.RemoteDisconnected("gone"), "no answer from the server", 1),
+    ],
+)
+def test_json_mode_errors_never_echo_the_conversation(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    failure: Exception,
+    expected: str,
+    code: int,
+) -> None:
+    def urlopen(request: Any, timeout: float) -> _Reply:
+        raise failure
+
+    request = {**GOOD, "messages": [{"role": "user", "content": PRIVATE}]}
+    _, status = _json_mode(monkeypatch, request, urlopen)
+    assert status == code
+    out = capsys.readouterr()
+    assert expected in out.err
+    assert PRIVATE not in out.err and PRIVATE not in out.out
+
+
+def test_json_mode_reply_not_understood(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _, status = _json_mode(monkeypatch, GOOD, lambda request, timeout: _Reply({"choices": []}))
+    assert status == 1
+    assert "not understood (IndexError)" in capsys.readouterr().err
+
+
+def test_json_mode_a_reply_without_text_is_exit_3(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    reply = _Reply({"choices": [{"message": {"content": None, "reasoning": "long"}}]})
+    _, status = _json_mode(monkeypatch, {**GOOD, "think": True}, lambda request, timeout: reply)
+    assert status == 3
+    assert "no text" in capsys.readouterr().err
+
+
+def test_readline_is_imported_by_the_chat_only() -> None:
+    # The machine mode reads no terminal: no module-level import of readline
+    tree = ast.parse((LLM / "ask.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom, ast.With)):
+            assert "readline" not in ast.dump(node)
+
+
+def test_json_mode_takes_no_other_argument(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ask = _ask()
+    monkeypatch.setattr(ask.sys, "argv", ["ask.py", "--json", "--think"])
+    assert ask.main() == 2
+    assert "no other argument" in capsys.readouterr().err

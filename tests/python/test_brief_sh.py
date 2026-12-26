@@ -309,3 +309,105 @@ def test_nothing_is_logged() -> None:
     text = SCRIPT.read_text(encoding="utf-8")
     for name in ["owner-log.sh", "owner_logged", "logs/"]:
         assert name not in text
+
+
+# --tsv, the advisor's machine mode (advisor-slice.md): typed records on standard output only
+
+
+def _records(stdout: str) -> list[list[str]]:
+    return [line.split("\t") for line in stdout.splitlines()]
+
+
+def test_tsv_gives_typed_records_and_their_count(tmp_path: Path) -> None:
+    flags = f"{LABEL}\\t1\\tnegative-value\\t{ACC}\\tbelow 0\\n"
+    result, calls = _run(tmp_path, "--tsv", "7654370", "2025-06-30", CH_FLAGS=flags)
+    assert result.returncode == 0, result.stderr
+    records = _records(result.stdout)
+    assert [r[0] for r in records] == ["header", "fact", "fact", "flag", "end"]
+    assert records[0] == [
+        "header",
+        "Brief Plain Co",
+        "7654370",
+        "-",
+        "2025-07-01 03:59:59",
+        "2025-06-30 23:59:59",
+        "1",
+        "0",
+    ]
+    assert records[1][1:] == FIGURE.splitlines()[0].split("\t")
+    assert len(records[2]) == 13
+    assert records[3] == ["flag", LABEL, "1", "negative-value", ACC, "below 0"]
+    assert records[4] == ["end", "2", "1"]
+    assert result.stderr == ""
+    # The same reads as the table: read-only, limits, values as parameters
+    assert all("--readonly" in c for c in _clickhouse(calls))
+
+
+def test_tsv_header_with_a_ticker_and_outside_the_universe(tmp_path: Path) -> None:
+    reply = "company\\t7654370\\tBrief Plain Co\\t0\\njobs\\t4\\n"
+    result, _ = _run(tmp_path, "--tsv", "brfa", PG_REPLY=reply)
+    assert result.returncode == 0, result.stderr
+    header = _records(result.stdout)[0]
+    assert header[3] == "BRFA" and header[6] == "0" and header[7] == "4"
+
+
+def test_tsv_without_flags_still_ends_with_its_count(tmp_path: Path) -> None:
+    result, _ = _run(tmp_path, "--tsv", "7654370")
+    assert result.returncode == 0, result.stderr
+    assert _records(result.stdout)[-1] == ["end", "2", "0"]
+
+
+def test_tsv_with_no_figure_valued_ends_with_its_count(tmp_path: Path) -> None:
+    empty = "20\toperating income\tno fiscal year known\t\t\t\tnot reported\t\t\t\t\t\n"
+    result, calls = _run(tmp_path, "--tsv", "7654370", CH_FIGURES=_escaped(empty))
+    assert result.returncode == 0, result.stderr
+    assert _records(result.stdout)[-1] == ["end", "1", "0"]
+    assert len(_clickhouse(calls)) == 2
+
+
+def test_tsv_refuses_a_figures_line_of_the_wrong_shape(tmp_path: Path) -> None:
+    short = FIGURE.splitlines()[0].rsplit("\t", 1)[0] + "\n"
+    result, _ = _run(tmp_path, "--tsv", "7654370", CH_FIGURES=_escaped(short))
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert "the figures' query gave a line of the wrong shape" in result.stderr
+
+
+def test_tsv_refuses_a_flags_line_of_the_wrong_shape(tmp_path: Path) -> None:
+    result, _ = _run(tmp_path, "--tsv", "7654370", CH_FLAGS=f"{LABEL}\\t1\\tscale\\n")
+    assert result.returncode == 1
+    assert "end\t" not in result.stdout
+    assert "the flags' query gave a line of the wrong shape" in result.stderr
+
+
+def test_tsv_a_refused_flags_query_gives_no_end_line_and_says_so_on_stderr(tmp_path: Path) -> None:
+    result, _ = _run(tmp_path, "--tsv", "7654370", CH_FLAGS_FAIL="1")
+    assert result.returncode == 1
+    assert "end\t" not in result.stdout and "flags:" not in result.stdout
+    assert "flags: not checked" in result.stderr
+
+
+def test_tsv_an_unchecked_figure_gives_no_end_line(tmp_path: Path) -> None:
+    figures = _escaped(FIGURE.replace(HASH, "z" * 64))
+    result, _ = _run(tmp_path, "--tsv", "7654370", CH_FIGURES=figures)
+    assert result.returncode == 1
+    assert "end\t" not in result.stdout
+    assert "not checked for 1 figures" in result.stderr
+
+
+def test_tsv_refusals_keep_their_status_and_give_no_record(tmp_path: Path) -> None:
+    unknown = "company\\t7654389\\t-\\t0\\njobs\\t0\\n"
+    result, _ = _run(tmp_path, "--tsv", "7654389", PG_REPLY=unknown, CH_HEADER=f"{NOW}\\t0\\n")
+    assert result.returncode == 1 and result.stdout == ""
+    for args in (["--tsv"], ["--tsv", "--tsv", "7654370"], ["--tsv", "7654370", "2026-02-30"]):
+        result, calls = _run(tmp_path, *args)
+        assert result.returncode == 2 and result.stdout == "", args
+        assert not calls
+
+
+def test_tsv_records_are_cleaned(tmp_path: Path) -> None:
+    reply = "company\\t7654370\\tBrief\\033[31m Co\\r\\t1\\njobs\\t0\\n"
+    result, _ = _run(tmp_path, "--tsv", "7654370", PG_REPLY=reply)
+    assert result.returncode == 0, result.stderr
+    assert "\x1b" not in result.stdout and "\r" not in result.stdout
+    assert _records(result.stdout)[0][1] == "Brief?[31m Co?"

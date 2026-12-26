@@ -181,6 +181,7 @@ It must end with `the pipeline image holds the checked-out code`. Anything else 
 | `just reload <list>` | `bash deploy/compose/stack/reload.sh <list>` |
 | `just check-consistency` | `bash deploy/compose/stack/check-consistency.sh` (data-plane.md, 5b; read-only, exit 0 when every fact matches its filing) |
 | `just brief <CIK or ticker> [date]` | `bash deploy/compose/stack/brief.sh <CIK or ticker> [date]` (research-brief.md; read-only, nothing logged; its output is the owner's only, ADR-0015; exit 0 printed, 1 refused, 2 a wrong call or a store not running) |
+| *(Spark only, no recipe: the desktop has no model server)* | `bash deploy/compose/stack/advisor.sh <CIK or ticker> [date]` (advisor-slice.md, WP4b.5: questions about the brief's figures, answered by the chat's model, every number checked; needs the stack and the chat's model server started, [llm-chat.md](llm-chat.md); its output is the owner's only, ADR-0015; exit 0 after `/exit`, the brief's own code when the brief refused, 1 the model server not running or not answering) |
 | `just golden [case]` | `bash tools/golden_check.sh [case]` (data-plane.md, 5c1b; the container runs as the stack's account from `stack.env`, never as root; reads `/srv/taxonomies` and the repository only, no network; exit 0 when every case matches) |
 
 Any other Compose call names the Spark's settings file too: `docker compose -f deploy/compose/stack/compose.yaml -f deploy/compose/stack/spark.yaml …` (the `$dc` above).
