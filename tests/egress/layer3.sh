@@ -152,7 +152,12 @@ serve 8098 "${HOME_V6}1"                         # a host service on the Home IP
 ip netns exec t3other python3 tests/egress/udp.py serve "$OTHER_NET.53" 53 "$udp_log" >/dev/null 2>&1 &
 pids+=($!)
 out=$(dc up -d --build --wait egress-runtime client-runtime client-agent client-plain client-backup \
-    probe-out sender-out forger-backup web-ingress 2>&1) || { echo "$out"; echo "stack did not start"; exit 1; }
+    probe-out sender-out forger-backup web-ingress 2>&1) || {
+    echo "$out"
+    # Docker names no holder when a published port is taken (#252): web-ingress's host ports
+    bash tests/egress/port-holders.sh 443 8080
+    echo "stack did not start"; exit 1
+}
 for _ in $(seq 1 20); do [ "$(reach "http://$HOME_NET.20:8002/")" = open ] && break; sleep 0.5; done
 
 echo "--- layer 3"
