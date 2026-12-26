@@ -19,6 +19,8 @@ unset HISTFILE   # this shell's commands stay out of root's history on disk
 ```
 
 ## 1. The first session
+Also the first session on a new engine image (26.12 since 2026-12-25): the same steps, at night and announced in A-012 first, since the pull and the first start under full load come back.
+
 1. **The ops proxy:** `$dc --profile egress-ops up -d --wait egress-ops`. Stopping early at any step before 4: `$dc --profile egress-ops rm -sf egress-ops`, then `exit`.
 2. **The release,** as in spark-host.md ("A new release tag over SSH"): `fetch`, `checkout`, `verify-tag`, check mode (it must end with `changed=0 failed=0`). Then whether the stack changed since the tag it runs (`git describe --tags` before the checkout names it, say `v0.2.5`):
    ```bash
@@ -99,12 +101,12 @@ It removes the container and its log; the model and the image stay. Stop it befo
 ## Later sessions
 The root shell, then section 2 (start), section 3 (chat), section 4 (stop). No ops proxy, no internet, no announcement (see "Heat" above).
 
-## Once, after the first session: the trial's image
-The trial's image (`26.10-py3`, 39 GB unpacked) may still be on the Spark. Once the new one has answered, remove the old one:
+## Once, after the first session on a new image: the previous image
+The previous image (`26.11-py3`, about 39 GB unpacked) stays on the Spark until it is removed; the trial's `26.10-py3` was already gone on 2026-12-19. Once the new one has answered, remove the previous one:
 
 ```bash
 docker image ls nvcr.io/nvidia/vllm --digests
-docker image rm nvcr.io/nvidia/vllm@sha256:0a0de9362545e3e062750bec4ad4f722422a04a81182b5258a7deda4325e9313
+docker image rm nvcr.io/nvidia/vllm@sha256:d773319054eae41f5eea626da6fd72bbdb747b39deaabcae36f62cae9453a0ae
 ```
 
 ## What to send back after the first session

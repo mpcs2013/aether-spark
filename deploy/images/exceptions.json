@@ -2497,34 +2497,7 @@
       "id": "CVE-2026-107696",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-111182",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "orjson",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. orjson parses the server's JSON requests; the only client is the owner's chat client, which sends the owner's typed text. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-111186",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "orjson",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. orjson parses the server's JSON requests; the only client is the owner's chat client, which sends the owner's typed text. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-120506",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "orjson",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. orjson parses the server's JSON requests; the only client is the owner's chat client, which sends the owner's typed text. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2533,7 +2506,7 @@
       "id": "CVE-2026-125181",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2542,7 +2515,7 @@
       "id": "CVE-2026-125196",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2551,7 +2524,7 @@
       "id": "CVE-2026-125201",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2560,7 +2533,7 @@
       "id": "CVE-2026-125202",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2569,7 +2542,7 @@
       "id": "CVE-2026-125203",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2578,7 +2551,7 @@
       "id": "CVE-2026-125204",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2587,7 +2560,7 @@
       "id": "CVE-2026-125208",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2596,7 +2569,7 @@
       "id": "CVE-2026-125209",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2605,7 +2578,7 @@
       "id": "CVE-2026-125210",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2614,7 +2587,7 @@
       "id": "CVE-2026-125211",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2623,7 +2596,7 @@
       "id": "CVE-2026-125212",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2632,7 +2605,7 @@
       "id": "CVE-2026-125213",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2641,7 +2614,7 @@
       "id": "CVE-2026-125214",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2650,7 +2623,7 @@
       "id": "CVE-2026-125218",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2659,7 +2632,7 @@
       "id": "CVE-2026-125219",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2668,7 +2641,7 @@
       "id": "CVE-2026-125222",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2677,7 +2650,7 @@
       "id": "CVE-2026-125227",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2686,7 +2659,7 @@
       "id": "CVE-2026-125229",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2695,7 +2668,7 @@
       "id": "CVE-2026-125233",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2704,7 +2677,7 @@
       "id": "CVE-2026-125235",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2713,7 +2686,7 @@
       "id": "CVE-2026-125239",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2722,7 +2695,7 @@
       "id": "CVE-2026-125241",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2731,7 +2704,7 @@
       "id": "CVE-2026-125244",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2740,7 +2713,7 @@
       "id": "CVE-2026-125248",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2749,7 +2722,7 @@
       "id": "CVE-2026-125249",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2758,7 +2731,7 @@
       "id": "CVE-2026-125250",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2767,7 +2740,7 @@
       "id": "CVE-2026-125251",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2776,7 +2749,7 @@
       "id": "CVE-2026-125256",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2785,7 +2758,7 @@
       "id": "CVE-2026-125257",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2794,7 +2767,7 @@
       "id": "CVE-2026-125259",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2803,7 +2776,7 @@
       "id": "CVE-2026-125260",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2812,7 +2785,7 @@
       "id": "CVE-2026-125262",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2821,7 +2794,7 @@
       "id": "CVE-2026-125267",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2830,7 +2803,7 @@
       "id": "CVE-2026-125269",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2839,7 +2812,7 @@
       "id": "CVE-2026-135706",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2848,7 +2821,7 @@
       "id": "CVE-2026-135709",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2857,7 +2830,7 @@
       "id": "CVE-2026-135722",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2866,7 +2839,7 @@
       "id": "CVE-2026-135723",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2875,7 +2848,7 @@
       "id": "CVE-2026-135725",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2884,7 +2857,7 @@
       "id": "CVE-2026-135734",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2893,7 +2866,7 @@
       "id": "CVE-2026-135736",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2902,7 +2875,7 @@
       "id": "CVE-2026-135737",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2911,7 +2884,7 @@
       "id": "CVE-2026-135738",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2920,7 +2893,7 @@
       "id": "CVE-2026-135739",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2929,7 +2902,7 @@
       "id": "CVE-2026-135740",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2938,7 +2911,7 @@
       "id": "CVE-2026-135742",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -2947,52 +2920,7 @@
       "id": "CVE-2026-135743",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libc-bin",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libc-dev-bin",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libc6",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-136270",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libc6-dev",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-19",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-143951",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "libdbus-1-3",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3000,17 +2928,17 @@
     {
       "id": "CVE-2026-150246",
       "target": "nvcr.io/nvidia/vllm",
-      "package": "login",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "package": "login.defs",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
-      "approved": "2026-12-19",
+      "approved": "2026-12-25",
       "expires": "2027-01-07"
     },
     {
       "id": "CVE-2026-150246",
       "target": "nvcr.io/nvidia/vllm",
       "package": "passwd",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. An Ubuntu package of NVIDIA's base image, not on the server's own path: no login or password change, no setuid use, no D-Bus daemon in the container. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3019,7 +2947,7 @@
       "id": "CVE-2026-151019",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3028,7 +2956,7 @@
       "id": "CVE-2026-151021",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3037,7 +2965,7 @@
       "id": "CVE-2026-151025",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3046,7 +2974,7 @@
       "id": "CVE-2026-151029",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3055,7 +2983,7 @@
       "id": "CVE-2026-151034",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3064,7 +2992,7 @@
       "id": "CVE-2026-151035",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3073,7 +3001,7 @@
       "id": "CVE-2026-151036",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3082,7 +3010,7 @@
       "id": "CVE-2026-151040",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3091,7 +3019,7 @@
       "id": "CVE-2026-151041",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3100,7 +3028,7 @@
       "id": "CVE-2026-151042",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3109,7 +3037,7 @@
       "id": "CVE-2026-70632",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.11 is its latest vLLM image: review at its next one.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. ffmpeg decodes images, audio and video for multimodal requests; Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-19",
       "expires": "2027-01-07"
@@ -3118,7 +3046,7 @@
       "id": "CVE-2026-154752",
       "target": "nvcr.io/nvidia/vllm",
       "package": "ffmpeg",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. CVE-2026-154752 is in ffmpeg's ASF/WMV demuxer; ffmpeg decodes media for multimodal requests, Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. Whether NVIDIA's 26.12 fixes it is known only once that image is scanned, with the move to 26.12.",
+      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session; the container runs with all capabilities dropped. CVE-2026-154752 is in ffmpeg's ASF/WMV demuxer; ffmpeg decodes media for multimodal requests, Qwen3-30B-A3B is text-only and the chat sends text only, so ffmpeg is never reached. NVIDIA's 26.12 still carries it (scan of 2026-12-25) and is its latest vLLM image: review at its next one.",
       "issue": 31,
       "approved": "2026-12-25",
       "expires": "2027-01-07"
@@ -3220,33 +3148,6 @@
       "reason": "NSS and NSPR in Red Hat's UBI base of the Keycloak image. CVE-2026-149235 is a use-after-free in NSS's libraries. Keycloak runs on Java, whose TLS and cryptography are the JDK's own; NSS is reached only through a PKCS#11 (FIPS mode) configuration, which our Keycloak does not have. Turning FIPS mode on means removing these entries first. Red Hat has no fixed package yet (not-fixed on 2026-12-22). Review at Ostium's Keycloak 26.8.2-5 notice (O-057, target 2026-12-28).",
       "issue": 31,
       "approved": "2026-12-22",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-151508",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-151508 crashes the engine through structured-output requests only with speculative decoding (Model Runner V1 pads rejected draft-token slots); deploy/compose/llm/compose.yaml configures no speculative decoding, and turning it on means removing this entry first. Fixed in vLLM 0.34.0; NVIDIA's 26.11 (vLLM 0.33.0) is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-22",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "CVE-2026-145037",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "vllm",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. CVE-2026-145037 lets a caller of /v1/systemone pass its own chat template in chat_template_kwargs, skipping vLLM's template check, to replace system blocks the operator pinned. The only caller is the owner's client (deploy/compose/llm/ask.py), which calls /v1/chat/completions and sends only enable_thinking; the server pins no chat template or system blocks to protect from its caller. Fixed in vLLM 0.34.0; NVIDIA's 26.12 (vLLM 0.35.0, published 2026-12-15) carries the fix, and moving to it is its own change.",
-      "issue": 31,
-      "approved": "2026-12-25",
-      "expires": "2027-01-07"
-    },
-    {
-      "id": "GHSA-p9cj-vqc4-6qf6",
-      "target": "nvcr.io/nvidia/vllm",
-      "package": "transformers",
-      "reason": "The owner's terminal chat on the Spark (docs/architecture/llm-chat.md, WP5b.1), served on the internal llm network only: no port, no way out, reached only by the owner's chat client in an admin SSH session. GHSA-p9cj-vqc4-6qf6 (CVE-2026-145808) is in Transformers' own server, the `transformers serve` command, whose model-loading and transcription handlers ignore its model pin. The container runs `vllm serve` (deploy/compose/llm/compose.yaml), never `transformers serve`, and without --trust-remote-code. Fixed in Transformers 5.25.0; NVIDIA's 26.11 carries 5.20.2 and is its latest vLLM image: review at its next one.",
-      "issue": 31,
-      "approved": "2026-12-24",
       "expires": "2027-01-07"
     },
     {
