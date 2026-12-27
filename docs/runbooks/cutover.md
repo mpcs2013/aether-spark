@@ -209,7 +209,7 @@ The owner's session that makes the Spark back itself up to the NAS every night, 
 - **The Spark's repository on the NAS** has three keys, as the desktop's: its original password, which is your recovery key and stays in your password manager; AetherSpark's own key, generated and sealed on the Spark, which the nightly job uses; and the NAS's maintenance key. Adding a key needs the original password once (step 3).
 - **The alerts page** is `https://ntfy.aether.home.arpa`, read in the desktop's browser after the Keycloak sign-in. Two senders may post, each only to its own topic and from its own address: the health check (`spark`) and the NAS (`nas`), each with its own token.
 - **The NAS's certificate** is signed by the Spark's CA for `backup.aether.home.arpa` only, for 90 days; you renew it about every 60 days with a new request from the NAS ([certificates.md](certificates.md), "Sign the NAS's certificate request").
-- **`--replace` keeps the live volumes aside:** the drill restores onto empty volumes, and the volumes it replaces stay as `<volume>-before-restore` until you remove them. That is the drill's way back.
+- **`--replace` keeps the live volumes aside:** the drill restores onto empty volumes, and the volumes it replaces stay as `<volume>-before-restore` until you remove them. `backup.sh restore-undo` puts them back: the drill's way back.
 
 ### Before the session
 1. **Merged and tagged:** stage 2's pull requests (#228, #232, #241, #242, #245, #247) and this runbook, in the session's release tag (`v0.2.9` or later), signed and pushed as in stage 1's "Before the session", step 2. The Spark may already run an earlier release over SSH; the role's changes that waited for this session are the ones [spark-host.md](spark-host.md) lists ("A new release tag over SSH").
@@ -218,7 +218,7 @@ The owner's session that makes the Spark back itself up to the NAS every night, 
 4. **From the home infrastructure, before the date** (A-012): the Spark's repository and its login (name, password, the port and the path); the repository's original password, which goes into your password manager as the recovery key (the entry's name goes in chat, never in the repository); the NAS's routing fix with its repeat capture (precondition 2). The login's password and the original password reach you only on the NAS's own screen or in your password manager, never in A-012, a chat or a file.
 5. **The NAS's address in both settings files.** `host.yml` in the site folder needs `spark_host_nas_addr: <the NAS's address on the AetherSpark network>`, the same address as `AS_NAS_ADDR` in `egress-rules.env`; the role refuses two different ones. If you change either file, copy it to the Spark: `host.yml` as in stage 1, step 2, and `egress-rules.env` as in [spark-host.md](spark-host.md), step 3.
 6. **Your password manager:** the Spark's root fingerprint (stage 1, step 6), the repository's original password, and room for two new entries (the NAS's alerts token, the repository's key IDs).
-7. **The drill's `--replace` and its way back rehearsed** before the formal notice: neither has run yet on a stack with data (the stack test's B6 restores onto removed volumes). The rehearsal's result goes into this runbook's Record.
+7. **The drill's `--replace` and its way back rehearsed:** since 2026-12-27 the stack test's B10 runs both in every CI run, on the test stack's data (`restore --replace` over live volumes, then `backup.sh restore-undo`, with the rows, the root and a sign-in compared). Its result in the release's CI run goes into this runbook's Record.
 8. **The chat's model server stopped** on the Spark (`docker compose -f deploy/compose/llm/compose.yaml down`, [llm-chat.md](llm-chat.md), section 4): `down.sh` does not stop it, and the backup's room check and the drill need its memory.
 9. **The desktop's clipboard:** Windows' clipboard history (Win+V) and its sync keep what you copy. Switch the history off for the session (Settings → System → Clipboard), or clear it (Win+V, "Clear all") after steps 3 and 4 (referred to below as "Before the session", step 9).
 
@@ -369,28 +369,17 @@ bash tools/golden_check.sh; echo "golden exit $?"
 
 The unit's last run ended with status 0, `consistency-last-ok` holds the time just now, and `golden exit 0`. Last, sign in at `https://whoami.aether.home.arpa` in a Firefox private window with your security key: the same users and keys came back. The two times give the restore time; NFR-OPS-03's "from bare DGX OS" adds the host part, the console rehearsal of spark-host.md, still open.
 
-**If a step of the drill fails:** keep the state and send back the last lines. The desktop is still the system of record until step 6, so nothing is lost. The way back puts the volumes kept aside in place again. A failed restore can leave step-ca, postgres-auth and their helpers running (it starts them itself), and `systemctl stop` does nothing once the boot unit is inactive or failed. So the block runs `down.sh` itself (what the unit's stop runs), checks that no container of the project is left, and stops at the first error instead of writing into a volume still in use. A volume with no copy kept aside was empty before the drill, so its restored contents go. In the same root shell:
+**If a step of the drill fails:** keep the state and send back the last lines. The desktop is still the system of record until step 6, so nothing is lost. The way back is `backup.sh restore-undo`: it puts back what the restore kept aside, from the list the restore wrote (`restore-kept-aside`, next to the backup's marker): each kept volume from its copy, and each volume that was empty before emptied again. A failed restore can leave step-ca, postgres-auth and their helpers running (it starts them itself), and `systemctl stop` does nothing once the boot unit is inactive or failed, so `down.sh` comes first (what the unit's stop runs). `restore-undo` changes nothing while a container of the stack exists, while a copy the list names is gone, or without the list. In the same root shell:
 
 ```bash
 systemctl stop aetherspark-stack
 bash deploy/compose/stack/down.sh
-( set -eu
-  p=aetherspark
-  [ -z "$(docker ps -q --filter "label=com.docker.compose.project=$p")" ] || { echo "STOP: containers of $p still run"; exit 1; }
-  for v in step-ca postgres-auth-data postgres-data-data clickhouse-data clickhouse-backup; do
-    if docker volume inspect "${p}_${v}" >/dev/null 2>&1; then docker volume rm "${p}_${v}" >/dev/null; fi
-    if docker volume inspect "${p}_${v}-before-restore" >/dev/null 2>&1; then
-      docker volume create --label "com.docker.compose.project=$p" --label "com.docker.compose.volume=$v" "${p}_${v}" >/dev/null
-      docker run --rm --network none -v "${p}_${v}-before-restore:/from:ro" -v "${p}_${v}:/to" --entrypoint sh aetherspark/restic:local -c 'cp -a /from/. /to/'
-      echo "${p}_${v}: put back"
-    else
-      echo "${p}_${v}: was empty before the drill, left empty"
-    fi
-  done
-) && systemctl start aetherspark-stack
+bash deploy/backup/backup.sh restore-undo
+systemctl start aetherspark-stack
+systemctl status aetherspark-stack --no-pager
 ```
 
-It must print a line for each of the five volumes and end with the stack started (`systemctl status aetherspark-stack --no-pager`: `active (exited)`, every container healthy). Then `python3 -I deploy/ca/ca.py status` shows the recorded root fingerprint, and `systemctl start aetherspark-consistency.service` ends with `consistency-last-ok` renewed (as in the drill above). Anything else, an error or a volume "in use": stop and send back the lines; the copies kept aside stay untouched. The `set -eu` block runs in a subshell, so an error ends the block, not your root shell. The copies stay until the stack has run a day; then remove them as below.
+`restore-undo` prints `… put back from …-before-restore` for each kept volume (`… was empty before the restore: left empty` for `clickhouse-backup`), then `next: just up`; then `active (exited)`, every container healthy. Then `python3 -I deploy/ca/ca.py status` shows the recorded root fingerprint, and `systemctl start aetherspark-consistency.service` ends with `consistency-last-ok` renewed (as in the drill above). Anything else: stop and send back the lines; the copies kept aside stay untouched, and so does the list, so `restore-undo` can run again once the cause is gone. The stack test's B10 runs exactly this, a `restore --replace` over live data and then `restore-undo`, in every CI run. The copies stay until the stack has run a day; then remove them as below.
 
 **After a drill that passed,** the volumes kept aside stay until the next morning's checks (step 6) have passed; then remove them, since the CA's copy holds its intermediate key:
 
@@ -413,7 +402,7 @@ docker volume ls -q --filter name=-before-restore | xargs -r docker volume rm
 ### Record (stage 2)
 | Step | Result |
 |---|---|
-| Before 7 | the rehearsal of `--replace` and the way back |
+| Before 7 | B10 in the release's CI run (`restore --replace`, then `restore-undo`) |
 | Before | |
 | 1 | |
 | 2 | |
