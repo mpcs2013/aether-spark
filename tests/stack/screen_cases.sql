@@ -77,6 +77,8 @@ FROM values(
     (7654394, '0007654394-25-000001', '10-K', 'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents', 'iso4217:USD', 5000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
     (7654394, '0007654394-25-000001', '10-K', 'us-gaap:LongTermDebtNoncurrent', 'iso4217:USD', 20000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
     (7654394, '0007654394-25-000001', '10-K', 'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'iso4217:USD', 40000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
-    -- 7654395, a hostile name (screen_cases_pg.sql): revenue only
+    -- 7654395, a hostile name (screen_cases_pg.sql): revenue only; a 10-K/A accepted later states
+    -- 2024 again, unchanged, so the amendment is the source (the first real run was refused on one)
     (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
-    (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2023-01-01', '2023-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'));
+    (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2023-01-01', '2023-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654395, '0007654395-25-000002', '10-K/A', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-03-27 21:00:00.000', 2024, 'FY'));

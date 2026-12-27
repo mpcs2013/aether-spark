@@ -1933,6 +1933,23 @@ check "brief, c33: on its acceptance day in New York (02:14 UTC the next day), t
 check "advisor: brief.sh --tsv gives exactly the values of each golden brief's table, as typed records with their count" \
     brief_tsv_each "1959348 2025-08-06" "1959348 2025-08-07" "29915 2026-02-03" "1751788 2026-02-03" \
     "909832 2019-10-10" "1685040 2024-02-22" "1685040 2024-02-21" "1099219 2026-11-04" "1099219 2026-11-05"
+# The screener on the same real filings (its first real run, 2026-12-27, was refused on a 10-K/A's
+# line): every golden company read, and c13's figures from the 10-K/A from its acceptance (the
+# expected values from golden-c13-before.txt and golden-c13-after.txt, written by hand)
+screen_golden() { # the date, then c13's (1959348) expected "operating_income_y0 revenue_y0_source"
+    local out="$work/screen-golden-$1" got
+    rm -rf "$out"
+    screen_ "$out" "asof=$1" >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
+    got="$(python3 -I -c 'import csv, sys
+for r in csv.DictReader(open(sys.argv[1], newline="")):
+    if r["cik"] == "1959348":
+        print(r["operating_income_y0"], r["revenue_y0_source"])' "$(ls "$out"/screen-*.csv | head -1)")"
+    [ "$got" = "$2" ] || { echo "c13: $got"; return 1; }
+}
+check "screen on real filings: before the 10-K/A's acceptance, c13's operating income from the 10-K" \
+    screen_golden 2025-08-06 "109000000 10-K 0001628280-25-007817"
+check "screen on real filings: from it, the 10-K/A's restated one, and no line refused" \
+    screen_golden 2025-08-07 "120000000 10-K/A 0001628280-25-038568"
 golden_again() { # D2: every golden job processed again; facts, kept-out records and views unchanged
     local before after nothing
     before="$(owner_ch "SELECT count(), sum(cityHash64(*)) FROM research.facts WHERE accession_no IN ($golden_accs)")" || return 1
