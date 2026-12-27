@@ -1,0 +1,537 @@
+"""The screener (docs/architecture/screener.md; WP4b.2, first part): every company's standard
+figures as known at one moment, the values derived from them, the owner's criteria, and a report.
+
+Run by deploy/compose/stack/screen.sh, which reads the stores and hands this program two streams:
+the figures (screen.sql's lines) on one file descriptor and the companies' names and tickers on
+another. Standard library only, run with `python3 -I`. Nothing is computed by a model: growth,
+margins and debt-to-equity are computed here in decimal, from the figures as stated.
+
+The report is written to a folder of the owner's (never the repository), as an HTML page and a CSV
+file, readable by the owner only (0600). The terminal gets counts and the files' names only: the
+research values stay in the report (ADR-0015).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import html
+import io
+import os
+import re
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any, TextIO
+
+YEAR_FIGURES = ("revenue", "operating income", "net income", "operating cash flow")
+INSTANT_FIGURES = ("cash", "long-term debt", "equity")
+FIGURES = YEAR_FIGURES + INSTANT_FIGURES
+YEARS = 3  # the newest three fiscal years: two years of growth
+MAX_LINES = 2_000_000
+MAX_NAME = 80
+ITEMS = {
+    "revenue": (
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet",
+    ),
+    "operating income": ("OperatingIncomeLoss",),
+    "net income": ("NetIncomeLoss", "ProfitLoss"),
+    "operating cash flow": (
+        "NetCashProvidedByUsedInOperatingActivities",
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    ),
+    "cash": (
+        "CashAndCashEquivalentsAtCarryingValue",
+        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    ),
+    "long-term debt": ("LongTermDebt", "LongTermDebtNoncurrent"),
+    "equity": (
+        "StockholdersEquity",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    ),
+}
+# What an item other than the first means for the reader
+ITEM_NOTES = {
+    "ProfitLoss": "includes noncontrolling interests",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": "continuing operations only",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": "includes restricted cash",
+    "LongTermDebtNoncurrent": "non-current only",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": (
+        "includes noncontrolling interests"
+    ),
+}
+FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
+DATE = r"\d{4}-\d{2}-\d{2}"
+FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{6}}")
+FACT_LINE = re.compile(
+    rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
+    rf"\t(-?\d{{1,30}}(?:\.\d{{1,10}})?)\t([0-9KQ/-]{{4,6}}|\?)\t(\d{{10}}-\d{{2}}-\d{{6}}|\?)"
+    rf"\t({DATE} \d{{2}}:\d{{2}}:\d{{2}})"
+)
+NAME_LINE = re.compile(r"(\d{1,10})\t([^\t]*)\t([A-Z0-9.,-]{0,200})")
+SORTS = ("revenue", "growth", "margin", "de", "name")
+PCT_Q = Decimal("0.1")
+RATIO_Q = Decimal("0.01")
+MILLION = Decimal(1_000_000)
+
+
+class Refused(Exception):
+    """The input is not what screen.sh sends: nothing is written."""
+
+
+@dataclass(frozen=True)
+class Fact:
+    figure: str
+    start: str
+    end: str
+    item: str
+    value: Decimal
+    form: str
+    accession: str
+    accepted: str
+
+
+@dataclass
+class Company:
+    cik: int
+    name: str = "(no name recorded)"
+    tickers: str = ""
+    fiscal: dict[str, str] = field(default_factory=dict)  # end -> earliest start
+    facts: dict[tuple[str, str], Fact] = field(default_factory=dict)  # (figure, end) -> fact
+
+
+def clean(text: str, cap: int) -> str:
+    """Filer text, cut and made printable ASCII (each other character becomes '?')."""
+    return "".join(c if " " <= c <= "~" else "?" for c in text[:cap])
+
+
+def parse_facts(lines: list[str]) -> dict[int, Company]:
+    if sum(1 for line in lines if line) > MAX_LINES:
+        raise Refused(f"more than {MAX_LINES} lines of figures")
+    companies: dict[int, Company] = {}
+    for n, line in enumerate(lines, 1):
+        if not line:
+            continue
+        if m := FY_LINE.fullmatch(line):
+            cik, end, start = int(m[1]), m[2], m[3]
+            c = companies.setdefault(cik, Company(cik))
+            if end in c.fiscal:
+                raise Refused(f"line {n}: a fiscal year given twice")
+            c.fiscal[end] = start
+            continue
+        if m := FACT_LINE.fullmatch(line):
+            cik, figure, start, end, item = int(m[1]), m[2], m[3], m[4], m[5]
+            if figure not in ITEMS or item not in ITEMS[figure]:
+                raise Refused(f"line {n}: an item the query does not choose")
+            try:
+                value = Decimal(m[6])
+            except InvalidOperation as exc:
+                raise Refused(f"line {n}: not a number") from exc
+            c = companies.setdefault(cik, Company(cik))
+            key = (figure, end)
+            if key in c.facts:
+                raise Refused(f"line {n}: a figure given twice for one period")
+            c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9])
+            continue
+        raise Refused(f"line {n}: not a line of the screener's query")
+    return companies
+
+
+def parse_names(lines: list[str], companies: dict[int, Company]) -> None:
+    for n, line in enumerate(lines, 1):
+        if not line:
+            continue
+        m = NAME_LINE.fullmatch(line)
+        if not m:
+            raise Refused(f"names, line {n}: not a company's line")
+        c = companies.get(int(m[1]))
+        if c is None:
+            continue
+        if m[2] and m[2] != "-":
+            c.name = clean(m[2], MAX_NAME)
+        c.tickers = m[3]
+
+
+def fiscal_years(c: Company) -> list[str]:
+    """The newest fiscal years, newest first, as the brief finds them: the latest end date, then
+    each time the latest end on or before the previous year's start, so no two overlap."""
+    chain: list[str] = []
+    ends = sorted(c.fiscal)
+    while ends and len(chain) < YEARS:
+        end = ends[-1]
+        chain.append(end)
+        start = c.fiscal[end]
+        ends = [e for e in ends if e <= start]
+    return chain
+
+
+def pct(part: Decimal, whole: Decimal) -> Decimal:
+    return (part / whole * 100).quantize(PCT_Q, rounding=ROUND_HALF_EVEN)
+
+
+ADJACENT = dt.timedelta(days=7)
+
+
+def adjacent(c: Company, newer: str, older: str) -> bool:
+    """Two fiscal years next to each other: the newer starts at most a week after the older ends
+    (52/53-week years shift by a few days). After a change of fiscal year, or with a year missing,
+    a gap would make a growth over more than a year look annual."""
+    start = dt.date.fromisoformat(c.fiscal[newer])
+    return start - dt.date.fromisoformat(older) <= ADJACENT
+
+
+@dataclass
+class Row:
+    company: Company
+    years: list[str]
+    values: dict[tuple[str, int], Fact | None]  # (figure, year index) -> fact
+    growth: list[Decimal | None]  # revenue growth, newest first (year 0 against year 1, ...)
+    growth_notes: list[str]  # why a growth has no value, when it is not a missing figure
+    margin: list[Decimal | None]  # operating margin per year
+    net_margin: Decimal | None
+    de: Decimal | None
+    de_note: str
+
+
+def derive(c: Company) -> Row:
+    years = fiscal_years(c)
+    values: dict[tuple[str, int], Fact | None] = {}
+    for i, end in enumerate(years):
+        for figure in FIGURES:
+            values[(figure, i)] = c.facts.get((figure, end))
+
+    def v(figure: str, i: int) -> Decimal | None:
+        f = values.get((figure, i))
+        return f.value if f else None
+
+    growth: list[Decimal | None] = []
+    growth_notes: list[str] = []
+    for i in range(YEARS - 1):
+        now, before = v("revenue", i), v("revenue", i + 1)
+        if i + 1 < len(years) and not adjacent(c, years[i], years[i + 1]):
+            growth.append(None)
+            growth_notes.append("years not adjacent")
+            continue
+        growth.append(pct(now - before, abs(before)) if now is not None and before else None)
+        growth_notes.append("")
+    margin: list[Decimal | None] = []
+    for i in range(YEARS):
+        rev, op = v("revenue", i), v("operating income", i)
+        margin.append(pct(op, rev) if rev is not None and rev > 0 and op is not None else None)
+    rev0, ni0 = v("revenue", 0), v("net income", 0)
+    net_margin = pct(ni0, rev0) if rev0 is not None and rev0 > 0 and ni0 is not None else None
+    debt, equity = v("long-term debt", 0), v("equity", 0)
+    de: Decimal | None = None
+    de_note = ""
+    if equity is None:
+        de_note = "equity not reported"
+    elif equity <= 0:
+        de_note = "equity zero or negative"
+    elif debt is None:
+        de_note = "long-term debt not reported"
+    else:
+        de = (debt / equity).quantize(RATIO_Q, rounding=ROUND_HALF_EVEN)
+    return Row(c, years, values, growth, growth_notes, margin, net_margin, de, de_note)
+
+
+@dataclass(frozen=True)
+class Criteria:
+    revenue: Decimal | None = None  # the newest year's revenue, at least (USD)
+    growth: Decimal | None = None  # revenue growth in each of the last two years, at least (%)
+    margin: Decimal | None = None  # the newest year's operating margin, at least (%)
+    de: Decimal | None = None  # long-term debt to equity at the newest year's end, at most
+
+    def describe(self) -> list[str]:
+        out = []
+        if self.revenue is not None:
+            out.append(f"revenue in the newest fiscal year at least USD {self.revenue:,}")
+        if self.growth is not None:
+            out.append(f"revenue growth at least {self.growth} % in each of the last two years")
+        if self.margin is not None:
+            out.append(f"operating margin at least {self.margin} % in the newest fiscal year")
+        if self.de is not None:
+            out.append(f"long-term debt to equity at most {self.de} at the newest year's end")
+        return out or ["none: every company with a fiscal year known"]
+
+
+def failures(r: Row, k: Criteria) -> list[str]:
+    """Why a company does not pass, one reason per criterion; a figure not reported fails it."""
+    out = []
+    if not r.years:
+        return ["no fiscal year known"]
+    rev = r.values.get(("revenue", 0))
+    if k.revenue is not None and (rev is None or rev.value < k.revenue):
+        out.append("revenue")
+    if k.growth is not None and any(g is None or g < k.growth for g in r.growth):
+        out.append("growth")
+    if k.margin is not None and (r.margin[0] is None or r.margin[0] < k.margin):
+        out.append("margin")
+    if k.de is not None and (r.de is None or r.de > k.de):
+        out.append("debt to equity")
+    return out
+
+
+def sort_key(sort: str) -> Callable[[Row], tuple[Any, ...]]:
+    low = Decimal("-1e30")
+
+    def key(r: Row) -> tuple[Any, ...]:
+        rev = r.values.get(("revenue", 0))
+        if sort == "name":
+            return (r.company.name.lower(), r.company.cik)
+        if sort == "growth":
+            g = r.growth[0]
+            return (-(g if g is not None else low), r.company.cik)
+        if sort == "margin":
+            m = r.margin[0]
+            return (-(m if m is not None else low), r.company.cik)
+        if sort == "de":  # lowest first, unknown last
+            return (r.de if r.de is not None else Decimal("1e30"), r.company.cik)
+        return (-(rev.value if rev else low), r.company.cik)
+
+    return key
+
+
+def millions(value: Decimal) -> str:
+    return f"{(value / MILLION).quantize(PCT_Q, rounding=ROUND_HALF_EVEN):,}"
+
+
+def source(f: Fact) -> str:
+    note = ITEM_NOTES.get(f.item)
+    period = f"{f.start} to {f.end}" if f.start != f.end else f"at {f.end}"
+    return (
+        f"{f.item}{' (' + note + ')' if note else ''}; {period}; {f.form} {f.accession}, "
+        f"accepted {f.accepted} UTC; exact value USD {f.value:,}"
+    )
+
+
+def filing_url(cik: int, f: Fact) -> str | None:
+    if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", f.accession):
+        return None
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{f.accession.replace('-', '')}/"
+
+
+def cell(cik: int, f: Fact | None) -> str:
+    if f is None:
+        return '<td class="nr">not reported</td>'
+    text = html.escape(millions(f.value))
+    url = filing_url(cik, f)
+    inner = f'<a href="{html.escape(url)}">{text}</a>' if url else text
+    mark = "*" if f.item in ITEM_NOTES else ""
+    return f'<td title="{html.escape(source(f))}">{inner}{mark}</td>'
+
+
+def pct_cell(p: Decimal | None, note: str = "") -> str:
+    if p is None:
+        return f'<td class="nr">{html.escape(note or "n/a")}</td>'
+    return f"<td>{html.escape(str(p))} %</td>"
+
+
+CSS = """
+body { font-family: system-ui, sans-serif; margin: 1.5em; color: #222; }
+table { border-collapse: collapse; font-size: 0.85em; }
+th, td { border: 1px solid #ccc; padding: 0.25em 0.5em; text-align: right; white-space: nowrap; }
+th { background: #f0f0f0; position: sticky; top: 0; }
+td.name { text-align: left; }
+td.nr { color: #999; }
+a { color: inherit; }
+.meta { color: #555; }
+"""
+CSP = "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+COLUMNS = (
+    "Revenue",
+    "Revenue, year -1",
+    "Revenue, year -2",
+    "Growth",
+    "Growth, year -1",
+    "Op. margin",
+    "Op. margin, year -1",
+    "Op. margin, year -2",
+    "Net income",
+    "Net margin",
+    "Op. cash flow",
+    "Cash",
+    "LT debt",
+    "Equity",
+    "LT debt / equity",
+)
+
+
+def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int) -> str:
+    out = io.StringIO()
+    w = out.write
+    w('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n')
+    # No script and no request of its own: only the inline style
+    w(f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n')
+    w('<meta name="referrer" content="no-referrer">\n')
+    w(f"<title>AetherSpark screen, as known on {html.escape(as_of)}</title>\n")
+    w(f"<style>{CSS}</style></head><body>\n")
+    w("<h1>Screen</h1>\n")
+    w(
+        f'<p class="meta">Figures as known on {html.escape(as_of)} (UTC), each from the filing '
+        "named in its tooltip; a click opens the filing on sec.gov. Values in USD millions. "
+        "A figure marked * comes from a second item: its tooltip says what it includes.</p>\n"
+    )
+    w(
+        '<p class="meta">The companies are those loaded today, with today\'s names and tickers: '
+        "a screen as of an earlier date shows each company's figures as known then, not the "
+        "companies one would have chosen from then (companies that left or were renamed).</p>\n"
+    )
+    w('<p class="meta">Criteria: ' + "; ".join(html.escape(d) for d in k.describe()) + ".</p>\n")
+    w(f'<p class="meta">{len(rows)} of {known} companies pass, sorted by {html.escape(sort)}.')
+    w("</p>\n")
+    w("<table><thead><tr><th>Company</th><th>CIK</th><th>Ticker</th><th>FY end</th>")
+    for label in COLUMNS:
+        w(f"<th>{html.escape(label)}</th>")
+    w("</tr></thead><tbody>\n")
+    for r in rows:
+        c = r.company
+        newest = r.years[0] if r.years else ""
+        w(f'<tr><td class="name">{html.escape(c.name)}</td><td>{c.cik}</td>')
+        w(f"<td>{html.escape(c.tickers)}</td><td>{html.escape(newest)}</td>")
+        for i in range(YEARS):
+            w(cell(c.cik, r.values.get(("revenue", i))))
+        for g, note in zip(r.growth, r.growth_notes, strict=True):
+            w(pct_cell(g, note))
+        for m in r.margin:
+            w(pct_cell(m))
+        w(cell(c.cik, r.values.get(("net income", 0))))
+        w(pct_cell(r.net_margin))
+        w(cell(c.cik, r.values.get(("operating cash flow", 0))))
+        for figure in INSTANT_FIGURES:
+            w(cell(c.cik, r.values.get((figure, 0))))
+        w(pct_cell(r.de, r.de_note) if r.de is None else f"<td>{r.de}</td>")
+        w("</tr>\n")
+    w("</tbody></table>\n</body></html>\n")
+    return out.getvalue()
+
+
+CSV_HEADER = ["cik", "name", "tickers", "fiscal_year_end"]
+for _i in range(YEARS):
+    CSV_HEADER += [f"revenue_y{_i}", f"operating_income_y{_i}"]
+CSV_HEADER += [
+    "growth_y0_pct",
+    "growth_y1_pct",
+    "operating_margin_y0_pct",
+    "operating_margin_y1_pct",
+    "operating_margin_y2_pct",
+    "net_income_y0",
+    "net_margin_y0_pct",
+    "operating_cash_flow_y0",
+    "cash_y0",
+    "long_term_debt_y0",
+    "equity_y0",
+    "debt_to_equity_y0",
+    "revenue_y0_source",
+]
+
+
+def text_cell(text: str) -> str:
+    """Filer text in a spreadsheet: a cell starting with = + - @ would be read as a formula when the
+    file is opened in Excel, so it starts with an apostrophe instead (shown as text)."""
+    return "'" + text if text[:1] in ("=", "+", "-", "@") else text
+
+
+def report_csv(rows: list[Row]) -> str:
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(CSV_HEADER)
+
+    def val(f: Fact | None) -> str:
+        return "" if f is None else str(f.value)
+
+    for r in rows:
+        line = [
+            str(r.company.cik),
+            text_cell(r.company.name),
+            text_cell(r.company.tickers),
+            r.years[0] if r.years else "",
+        ]
+        for i in range(YEARS):
+            line += [val(r.values.get(("revenue", i))), val(r.values.get(("operating income", i)))]
+        line += ["" if g is None else str(g) for g in r.growth]
+        line += ["" if m is None else str(m) for m in r.margin]
+        line += [
+            val(r.values.get(("net income", 0))),
+            "" if r.net_margin is None else str(r.net_margin),
+            val(r.values.get(("operating cash flow", 0))),
+        ]
+        line += [val(r.values.get((f, 0))) for f in INSTANT_FIGURES]
+        line += ["" if r.de is None else str(r.de)]
+        rev = r.values.get(("revenue", 0))
+        line += [f"{rev.form} {rev.accession}" if rev else ""]
+        w.writerow(line)
+    return out.getvalue()
+
+
+def write_private(path: Path, text: str) -> None:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+def decimal_arg(text: str) -> Decimal:
+    if not re.fullmatch(r"-?\d{1,15}(\.\d{1,4})?", text):
+        raise argparse.ArgumentTypeError(f"not a number: {text!r}")
+    return Decimal(text)
+
+
+def read_fd(fd: int) -> list[str]:
+    with os.fdopen(fd, "r", encoding="utf-8", errors="strict", newline="\n") as f:
+        return f.read().split("\n")
+
+
+def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
+    p = argparse.ArgumentParser(prog="screen.py")
+    p.add_argument("--facts-fd", type=int, required=True)
+    p.add_argument("--names-fd", type=int, required=True)
+    p.add_argument("--as-of", required=True)
+    p.add_argument("--out-dir", type=Path, required=True)
+    p.add_argument("--revenue", type=decimal_arg)
+    p.add_argument("--growth", type=decimal_arg)
+    p.add_argument("--margin", type=decimal_arg)
+    p.add_argument("--de", type=decimal_arg)
+    p.add_argument("--sort", choices=SORTS, default="revenue")
+    a = p.parse_args(argv)
+    if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
+        print("screen: not a moment", file=sys.stderr)
+        return 2
+    k = Criteria(a.revenue, a.growth, a.margin, a.de)
+    try:
+        companies = parse_facts(read_fd(a.facts_fd))
+        parse_names(read_fd(a.names_fd), companies)
+    except (Refused, UnicodeDecodeError) as exc:
+        print(f"screen: refused: {exc}", file=sys.stderr)
+        return 1
+    rows = [derive(c) for c in companies.values()]
+    passed = sorted((r for r in rows if not failures(r, k)), key=sort_key(a.sort))
+    a.out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
+    base = a.out_dir / f"screen-{a.as_of[:10]}-{stamp}"
+    page, table = base.with_suffix(".html"), base.with_suffix(".csv")
+    if a.out_dir.stat().st_mode & 0o077:
+        print(f"screen: {a.out_dir} is readable by others: chmod 700 it", file=sys.stderr)
+    try:
+        write_private(table, report_csv(passed))
+        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows)))
+    except FileExistsError:
+        print("screen: a report of this second exists already: run it again", file=sys.stderr)
+        return 1
+    counts: dict[str, int] = {}
+    for r in rows:
+        for reason in failures(r, k):
+            counts[reason] = counts.get(reason, 0) + 1
+    print(f"screen: {len(rows)} companies known, {len(passed)} pass", file=out)
+    for reason, n in sorted(counts.items()):
+        print(f"screen: {n} do not pass on {reason}", file=out)
+    print(f"screen: report {page}", file=out)
+    print(f"screen: table  {table}", file=out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

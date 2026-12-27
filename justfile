@@ -124,6 +124,14 @@ check-consistency:
 brief who when="":
     bash deploy/compose/stack/brief.sh {{ if who =~ '^[A-Za-z0-9.-]{1,10}$' { quote(who) } else { error("brief: not a CIK or a ticker") } }} {{ if when == "" { "" } else if when =~ '^[0-9TZ:.-]{1,30}$' { quote(when) } else { error("brief: not a date or a moment") } }}
 
+# Every company's standard figures as known on a date, growth, margins and debt-to-equity, filtered
+# by criteria given as name=value (asof, revenue, growth, margin, de, sort), into a report in your
+# own folder, never the repository (screener.md; the report is the owner's only, ADR-0015). The
+# criteria's characters are checked here too, before any shell sees them (screen.sh checks each)
+[unix]
+screen *criteria:
+    bash deploy/compose/stack/screen.sh {{ if criteria == "" { "" } else if criteria =~ '^[a-z]{2,7}=[A-Za-z0-9.-]{1,20}( [a-z]{2,7}=[A-Za-z0-9.-]{1,20}){0,6}$' { criteria } else { error("screen: criteria are name=value, for example growth=5 margin=15") } }}
+
 # The golden set's excerpt tool in the hardened pipeline image (data-plane.md, 5c): `survey`, or
 # `excerpt <contracts file> [case ...]`; it parses untrusted filings, never outside that image
 [unix]
@@ -243,6 +251,13 @@ check-consistency:
 [windows]
 brief who when="":
     {{ wsl }} brief {{ if who =~ '^[A-Za-z0-9.-]{1,10}$' { quote(who) } else { error("brief: not a CIK or a ticker") } }} {{ if when == "" { "" } else if when =~ '^[0-9TZ:.-]{1,30}$' { quote(when) } else { error("brief: not a date or a moment") } }}
+
+# The screener, in WSL2 (screener.md; the owner's only, ADR-0015): the criteria's characters are
+# checked here, before PowerShell and WSL's shell see the line. The report lands in your WSL home;
+# the command prints the folder's address for Firefox
+[windows]
+screen *criteria:
+    {{ wsl }} screen {{ if criteria == "" { "" } else if criteria =~ '^[a-z]{2,7}=[A-Za-z0-9.-]{1,20}( [a-z]{2,7}=[A-Za-z0-9.-]{1,20}){0,6}$' { criteria } else { error("screen: criteria are name=value, for example growth=5 margin=15") } }}
 
 # The golden set's excerpt tool, in WSL2 (data-plane.md, 5c; a contracts file path relative to the
 # repository, with forward slashes)

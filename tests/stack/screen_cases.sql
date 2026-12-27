@@ -1,0 +1,82 @@
+-- The screener (WP4b.2, docs/architecture/screener.md): made-up facts, one company per case, CIKs
+-- 7654390 to 7654395. Inserted and removed by tests/stack/run.sh as the migration owner, with
+-- screen_cases_pg.sql's companies and tickers; the expected tables are in tests/stack/screen/,
+-- written by hand from these rows. Times are UTC; a date given to the screener means the end of
+-- that day in New York.
+INSERT INTO research.facts
+    (cik, accession_no, form, concept, unit, value, decimals, period_start, period_end, dimensions,
+     known_at, filed_date, fiscal_year, fiscal_period, fact_hash)
+SELECT cik, accession_no, form, concept, unit, value, -6, period_start, period_end, [], known_at,
+       toDate(known_at), fiscal_year, fiscal_period,
+       lower(hex(SHA256(concat(toString(cik), accession_no, concept, unit, toString(period_start), toString(period_end)))))
+FROM values(
+    'cik UInt32, accession_no String, form String, concept String, unit String, value Decimal(38, 6),
+     period_start Date, period_end Date, known_at DateTime64(3, \'UTC\'), fiscal_year UInt16,
+     fiscal_period String',
+    -- 7654390, the grower: the 10-K for 2023 (2022 beside it), then the 10-K for 2024 (2023 beside
+    -- it); 2022's operating income only in the first. Revenue +20 % twice, margins 15 %
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 1200000000, '2023-01-01', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 1000000000, '2022-01-01', '2022-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 180000000, '2023-01-01', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 150000000, '2022-01-01', '2022-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 120000000, '2023-01-01', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivities', 'iso4217:USD', 150000000, '2023-01-01', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 200000000, '2023-12-31', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 500000000, '2023-12-31', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-24-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 1000000000, '2023-12-31', '2023-12-31', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 1440000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 1200000000, '2023-01-01', '2023-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 216000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 180000000, '2023-01-01', '2023-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 150000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivities', 'iso4217:USD', 170000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 250000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 500000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 1100000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    -- 7654391, the shrinker: one 10-K with three years; net margin 1.25 % (half-even: 1.2)
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 800000000, '2024-01-01', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 900000000, '2023-01-01', '2023-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 1000000000, '2022-01-01', '2022-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 40000000, '2024-01-01', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 90000000, '2023-01-01', '2023-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 120000000, '2022-01-01', '2022-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivities', 'iso4217:USD', 60000000, '2024-01-01', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 50000000, '2024-12-31', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 900000000, '2024-12-31', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 600000000, '2024-12-31', '2024-12-31', '2025-03-03 21:00:00.000', 2024, 'FY'),
+    -- 7654392, a restated year: the 10-K for 2023 states Revenues; the 10-K for 2024 states 2023
+    -- again under RevenueFromContract... with another value, and its operating income too
+    (7654392, '0007654392-24-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 500000000, '2023-01-01', '2023-12-31', '2024-02-20 21:00:00.000', 2023, 'FY'),
+    (7654392, '0007654392-24-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 450000000, '2022-01-01', '2022-12-31', '2024-02-20 21:00:00.000', 2023, 'FY'),
+    (7654392, '0007654392-24-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 50000000, '2023-01-01', '2023-12-31', '2024-02-20 21:00:00.000', 2023, 'FY'),
+    (7654392, '0007654392-24-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 45000000, '2022-01-01', '2022-12-31', '2024-02-20 21:00:00.000', 2023, 'FY'),
+    (7654392, '0007654392-25-000001', '10-K', 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax', 'iso4217:USD', 600000000, '2024-01-01', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654392, '0007654392-25-000001', '10-K', 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax', 'iso4217:USD', 520000000, '2023-01-01', '2023-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654392, '0007654392-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 60000000, '2024-01-01', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654392, '0007654392-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 52000000, '2023-01-01', '2023-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    -- 7654393, negative equity: two years only, so one year of growth
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 300000000, '2024-01-01', '2024-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 250000000, '2023-01-01', '2023-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 30000000, '2024-01-01', '2024-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 25000000, '2023-01-01', '2023-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 400000000, '2024-12-31', '2024-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    (7654393, '0007654393-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', -50000000, '2024-12-31', '2024-12-31', '2025-02-24 21:00:00.000', 2024, 'FY'),
+    -- 7654394, the second items (each marked in the report), flat revenue; before it, a 10-Q's
+    -- trailing twelve months and a 10-K's four-month stub, neither a fiscal year
+    (7654394, '0007654394-24-000001', '10-Q', 'us-gaap:SalesRevenueNet', 'iso4217:USD', 999000000, '2023-10-01', '2024-09-30', '2024-11-05 21:00:00.000', 2024, 'Q3'),
+    (7654394, '0007654394-24-000002', '10-K', 'us-gaap:SalesRevenueNet', 'iso4217:USD', 33000000, '2024-09-01', '2024-12-31', '2025-01-15 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:SalesRevenueNet', 'iso4217:USD', 100000000, '2024-01-01', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:SalesRevenueNet', 'iso4217:USD', 100000000, '2023-01-01', '2023-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:SalesRevenueNet', 'iso4217:USD', 100000000, '2022-01-01', '2022-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 10000000, '2023-01-01', '2023-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 10000000, '2022-01-01', '2022-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:ProfitLoss', 'iso4217:USD', 8000000, '2024-01-01', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations', 'iso4217:USD', 9000000, '2024-01-01', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents', 'iso4217:USD', 5000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:LongTermDebtNoncurrent', 'iso4217:USD', 20000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    (7654394, '0007654394-25-000001', '10-K', 'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'iso4217:USD', 40000000, '2024-12-31', '2024-12-31', '2025-02-26 21:00:00.000', 2024, 'FY'),
+    -- 7654395, a hostile name (screen_cases_pg.sql): revenue only
+    (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2023-01-01', '2023-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'));
