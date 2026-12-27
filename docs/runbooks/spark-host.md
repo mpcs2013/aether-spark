@@ -134,15 +134,20 @@ Check mode means something only after the role has been applied once (step 5); b
 git -c http.proxy=http://172.30.20.2:3128 fetch --tags
 git checkout <new tag>
 git -c gpg.ssh.allowedSignersFile=/etc/aetherspark/allowed_signers verify-tag <new tag>
+```
+
+`verify-tag` must print `Good "git" signature …`; anything else: stop, and run nothing from this checkout (a block pasted whole would run the next lines anyway, so they come only after the check; the security review of 2026-12-27). Then:
+
+```bash
 deploy/ansible/run.sh                      # twice: failed=0, then changed=0
 bash deploy/compose/stack/build.sh         # pulls and builds through the proxy, then removes it
 systemctl restart aetherspark-stack
 systemctl status aetherspark-stack --no-pager
 ```
 
-`verify-tag` must print `Good "git" signature …`; anything else: stop. The restart stops the stack (its volumes stay) and starts it with the new images and settings; it ends `active (exited)`, and `docker ps` shows every container healthy. The build is a heavy job for the home infrastructure (exchange A-012): the equipment room's door open, stopped at 28 °C at the intake.
+The restart stops the stack (its volumes stay) and starts it with the new images and settings; it ends `active (exited)`, and `docker ps` shows every container healthy. The build is a heavy job for the home infrastructure (exchange A-012): the equipment room's door open, stopped at 28 °C at the intake.
 
-**A new release tag over SSH, without the role's run.** When the release changes nothing the role writes, the session needs no console. In the same root shell, after `verify-tag`, run the role in check mode instead:
+**A new release tag over SSH, without the role's run.** When the release changes nothing the role writes, the session needs no console. In the same root shell, after a good `verify-tag` (never in the same pasted block), run the role in check mode instead:
 
 ```bash
 deploy/ansible/run.sh --check --diff
@@ -152,7 +157,7 @@ Go on over SSH only if it ends with `changed=0 failed=0`, or with `failed=0` and
 
 *Deferred from the release with cutover stage 2's PR 2b (2026-12-19) until the stage 2 session at the console:* the role's run that switches swap off and installs the nightly backup. Until then check mode over SSH shows, and may show, exactly these as changes: `/etc/fstab`'s swap line and `/swap.img` (both to be removed), the two files `aetherspark-backup.service` and `aetherspark-backup.timer`, and, if `host.yml` names the NAS's address, one new line in `stack.env` (`AETHERSPARK_BACKUP_TARGET_ADDRESS`). They are harmless to defer: nothing runs the backup before the session, and the swap assertion and the timer's assertion wait for them ([cutover.md](../architecture/cutover.md), stage 2, decisions 5 and 13).
 
-*Deferred as well from the release with cutover stage 2's PR 4b (2026-12-23, first tagged in `v0.2.8`), until the same session:* the role's run that puts the consistency check and the health check on their timers and admits the NAS's alerts through the host firewall. Until then check mode over SSH may also show exactly these as changes: the four files `aetherspark-consistency.service`, `aetherspark-consistency.timer`, `aetherspark-health.service` and `aetherspark-health.timer`; the host firewall's script `/usr/local/sbin/aetherspark-egress-rules` (its one new line admits the NAS's address to 443); and, if `host.yml` names the NAS's address, a second new line in `stack.env` (`AETHERSPARK_NAS_SOURCE`). They are harmless to defer: nothing runs either check on a timer before the session (your own `check-consistency.sh` runs as before), the NAS sends no alerts before the session sets up its webhook, and without that `stack.env` line ntfy's NAS route admits only a documentation address (`192.0.2.1/32`) that no machine has. The timers' assertion waits for them in check mode ([cutover.md](../architecture/cutover.md), stage 2, decision 10). The assertion that `host.yml` and `egress-rules.env` name the same NAS address is not deferred: if check mode fails on it, stop and send back its line.
+*Deferred as well from the release with cutover stage 2's PR 4b (2026-12-23, first tagged in `v0.2.8`), until the same session:* the role's run that puts the consistency check and the health check on their timers and admits the NAS's alerts through the host firewall. Until then check mode over SSH may also show exactly these as changes: the four files `aetherspark-consistency.service`, `aetherspark-consistency.timer`, `aetherspark-health.service` and `aetherspark-health.timer`; the task "Install and apply the rules in host mode" (the host firewall's script, whose one new line admits the NAS's address to 443; check mode shows the task, not a diff of the file); and, if `host.yml` names the NAS's address, a second new line in `stack.env` (`AETHERSPARK_NAS_SOURCE`). They are harmless to defer: nothing runs either check on a timer before the session (your own `check-consistency.sh` runs as before), the NAS sends no alerts before the session sets up its webhook, and without that `stack.env` line ntfy's NAS route admits only a documentation address (`192.0.2.1/32`) that no machine has. The timers' assertion waits for them in check mode ([cutover.md](../architecture/cutover.md), stage 2, decision 10). The assertion that `host.yml` and `egress-rules.env` name the same NAS address is not deferred: if check mode fails on it, stop and send back its line.
 
 Anything else in check mode still waits for the console.
 
