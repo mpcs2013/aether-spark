@@ -14,6 +14,7 @@ research values stay in the report (ADR-0015).
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import datetime as dt
 import html
@@ -21,6 +22,7 @@ import io
 import os
 import re
 import sys
+import urllib.parse
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
@@ -31,6 +33,12 @@ YEAR_FIGURES = ("revenue", "operating income", "net income", "operating cash flo
 INSTANT_FIGURES = ("cash", "long-term debt", "equity")
 FIGURES = YEAR_FIGURES + INSTANT_FIGURES
 YEARS = 3  # the newest three fiscal years: two years of growth
+# A company passes only if its newest fiscal year ended within this many months before the moment
+# (the owner's choice of 2026-12-27): a 10-K comes at most about 90 days after the year's end, so a
+# company still filing always has one; an older newest year is a company that stopped filing
+# (acquired, merged, gone private), whose figures would otherwise pass as if current
+RECENT_MONTHS = 18
+STALE = f"no fiscal year in the last {RECENT_MONTHS} months"
 MAX_LINES = 2_000_000
 MAX_NAME = 80
 ITEMS = {
@@ -260,14 +268,29 @@ class Criteria:
             out.append(f"operating margin at least {self.margin} % in the newest fiscal year")
         if self.de is not None:
             out.append(f"long-term debt to equity at most {self.de} at the newest year's end")
-        return out or ["none: every company with a fiscal year known"]
+        return out or ["none"]
 
 
-def failures(r: Row, k: Criteria) -> list[str]:
-    """Why a company does not pass, one reason per criterion; a figure not reported fails it."""
+def months_before(day: dt.date, months: int) -> dt.date:
+    """The same day of the month that many months earlier (or the month's last day, if shorter)."""
+    year, month = divmod(day.year * 12 + day.month - 1 - months, 12)
+    month += 1
+    return dt.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+
+
+def recent_since(as_of: str) -> str:
+    """The earliest end a company's newest fiscal year may have, as of the moment (ISO date)."""
+    return months_before(dt.date.fromisoformat(as_of[:10]), RECENT_MONTHS).isoformat()
+
+
+def failures(r: Row, k: Criteria, since: str) -> list[str]:
+    """Why a company does not pass: no fiscal year, or none since `since` (recent_since), alone;
+    otherwise one reason per criterion, a figure not reported failing it."""
     out = []
     if not r.years:
         return ["no fiscal year known"]
+    if r.years[0] < since:
+        return [STALE]
     rev = r.values.get(("revenue", 0))
     if k.revenue is not None and (rev is None or rev.value < k.revenue):
         out.append("revenue")
@@ -365,7 +388,7 @@ COLUMNS = (
 )
 
 
-def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int) -> str:
+def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int, since: str) -> str:
     out = io.StringIO()
     w = out.write
     w('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n')
@@ -384,6 +407,10 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int)
         '<p class="meta">The companies are those loaded today, with today\'s names and tickers: '
         "a screen as of an earlier date shows each company's figures as known then, not the "
         "companies one would have chosen from then (companies that left or were renamed).</p>\n"
+    )
+    w(
+        f'<p class="meta">Only companies still filing: the newest fiscal year ended on or after '
+        f"{html.escape(since)} ({RECENT_MONTHS} months before).</p>\n"
     )
     w('<p class="meta">Criteria: ' + "; ".join(html.escape(d) for d in k.describe()) + ".</p>\n")
     w(f'<p class="meta">{len(rows)} of {known} companies pass, sorted by {html.escape(sort)}.')
@@ -484,6 +511,18 @@ def decimal_arg(text: str) -> Decimal:
     return Decimal(text)
 
 
+def wsl_distro_arg(text: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", text):
+        raise argparse.ArgumentTypeError("not a WSL distribution's name")
+    return text
+
+
+def wsl_link(distro: str, page: Path) -> str:
+    """The page as Firefox on Windows opens it from WSL: a file on another host takes five slashes
+    (with two, Firefox drops the host and looks on the local disk; the owner's first run)."""
+    return f"file://///wsl.localhost/{distro}{urllib.parse.quote(page.as_posix())}"
+
+
 def read_fd(fd: int) -> list[str]:
     with os.fdopen(fd, "r", encoding="utf-8", errors="strict", newline="\n") as f:
         return f.read().split("\n")
@@ -500,6 +539,7 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p.add_argument("--margin", type=decimal_arg)
     p.add_argument("--de", type=decimal_arg)
     p.add_argument("--sort", choices=SORTS, default="revenue")
+    p.add_argument("--wsl-distro", type=wsl_distro_arg)
     a = p.parse_args(argv)
     if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
         print("screen: not a moment", file=sys.stderr)
@@ -512,7 +552,8 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
         print(f"screen: refused: {exc}", file=sys.stderr)
         return 1
     rows = [derive(c) for c in companies.values()]
-    passed = sorted((r for r in rows if not failures(r, k)), key=sort_key(a.sort))
+    since = recent_since(a.as_of)
+    passed = sorted((r for r in rows if not failures(r, k, since)), key=sort_key(a.sort))
     a.out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     base = a.out_dir / f"screen-{a.as_of[:10]}-{stamp}"
@@ -521,19 +562,21 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
         print(f"screen: {a.out_dir} is readable by others: chmod 700 it", file=sys.stderr)
     try:
         write_private(table, report_csv(passed))
-        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows)))
+        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows), since))
     except FileExistsError:
         print("screen: a report of this second exists already: run it again", file=sys.stderr)
         return 1
     counts: dict[str, int] = {}
     for r in rows:
-        for reason in failures(r, k):
+        for reason in failures(r, k, since):
             counts[reason] = counts.get(reason, 0) + 1
     print(f"screen: {len(rows)} companies known, {len(passed)} pass", file=out)
     for reason, n in sorted(counts.items()):
         print(f"screen: {n} do not pass on {reason}", file=out)
     print(f"screen: report {page}", file=out)
     print(f"screen: table  {table}", file=out)
+    if a.wsl_distro:
+        print(f"screen: in Firefox, open {wsl_link(a.wsl_distro, page)}", file=out)
     return 0
 
 

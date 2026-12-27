@@ -1116,8 +1116,20 @@ screen_is() { # the expected table's name, then the screener's arguments
     [ "$(screen_cases "$got")" = "$(cat "$repo/tests/stack/screen/$name.csv")" ] ||
         { diff <(screen_cases "$got") "$repo/tests/stack/screen/$name.csv" | head -8; return 1; }
 }
-check "screen: every case's figures, growth, margins and debt to equity as written by hand" screen_is all
-check "screen: growth=10 margin=10 de=1 lets only the grower through" screen_is criteria growth=10 margin=10 de=1
+# The cases' newest fiscal year ends 2024-12-31 and nothing of theirs is accepted after 2025-03-27:
+# as known on 2025-12-31 they are what they are today, with their newest year inside the 18 months
+check "screen: every case's figures, growth, margins and debt to equity as written by hand" screen_is all asof=2025-12-31
+check "screen: growth=10 margin=10 de=1 lets only the grower through" screen_is criteria growth=10 margin=10 de=1 asof=2025-12-31
+screen_stale() { # today, more than 18 months after the cases' newest year: none passes, each counted
+    local out="$work/screen-stale"
+    rm -rf "$out"
+    screen_ "$out" >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
+    [ "$(screen_cases "$(ls "$out"/screen-*.csv | head -1)")" = "$(head -1 "$repo/tests/stack/screen/all.csv")" ] ||
+        { echo "a case passed"; return 1; }
+    grep -qE '^screen: [0-9]+ do not pass on no fiscal year in the last 18 months$' "$out.log" ||
+        { tail -8 "$out.log"; return 1; }
+}
+check "screen: today, a company whose newest fiscal year ended more than 18 months ago does not pass" screen_stale
 check "screen: as known on 2024-12-31, nothing filed later counts (the restated year as first stated)" screen_is asof-2024-12-31 asof=2024-12-31
 screen_page_safe() {
     local page

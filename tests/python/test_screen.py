@@ -25,7 +25,9 @@ screen = importlib.util.module_from_spec(_spec)
 sys.modules["screen"] = screen
 _spec.loader.exec_module(screen)
 
-MOMENT = "2026-12-27 12:00:00.000"
+# The cases' newest fiscal year ends 2024-12-31: the moment a year later, within the 18 months
+MOMENT = "2025-12-31 12:00:00.000"
+SINCE = "2024-06-30"  # recent_since(MOMENT)
 
 
 def fy(cik: int, end: str, start: str) -> str:
@@ -126,8 +128,10 @@ def test_growth_over_years_that_are_not_adjacent_has_no_value() -> None:
     assert r.years == ["2024-12-31", "2023-06-30"]
     assert r.growth == [None, None]
     assert r.growth_notes[0] == "years not adjacent"
-    assert screen.failures(r, screen.Criteria(growth=Decimal(-100))) == ["growth"]
-    assert "years not adjacent" in screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1)
+    assert screen.failures(r, screen.Criteria(growth=Decimal(-100)), SINCE) == ["growth"]
+    assert "years not adjacent" in screen.report_html(
+        [r], screen.Criteria(), MOMENT, "revenue", 1, SINCE
+    )
 
 
 def test_per_cents_round_half_to_even() -> None:
@@ -184,17 +188,73 @@ def test_growth_and_margin_need_positive_revenue() -> None:
 def test_criteria_a_figure_not_reported_never_passes() -> None:
     r = screen.derive(company(GROWER))
     all_met = screen.Criteria(growth=Decimal(20), margin=Decimal(15), de=Decimal("0.45"))
-    assert screen.failures(r, screen.Criteria()) == []
-    assert screen.failures(r, all_met) == []
-    assert screen.failures(r, screen.Criteria(growth=Decimal("20.1"))) == ["growth"]
-    assert screen.failures(r, screen.Criteria(revenue=Decimal(1440000001))) == ["revenue"]
-    assert screen.failures(r, screen.Criteria(de=Decimal("0.44"))) == ["debt to equity"]
+    assert screen.failures(r, screen.Criteria(), SINCE) == []
+    assert screen.failures(r, all_met, SINCE) == []
+    assert screen.failures(r, screen.Criteria(growth=Decimal("20.1")), SINCE) == ["growth"]
+    assert screen.failures(r, screen.Criteria(revenue=Decimal(1440000001)), SINCE) == ["revenue"]
+    assert screen.failures(r, screen.Criteria(de=Decimal("0.44")), SINCE) == ["debt to equity"]
     two_years = screen.derive(company(GROWER[:2] + GROWER[3:5]))
-    assert screen.failures(two_years, screen.Criteria(growth=Decimal(-100))) == ["growth"]
+    assert screen.failures(two_years, screen.Criteria(growth=Decimal(-100)), SINCE) == ["growth"]
     no_debt = screen.derive(company([line for line in GROWER if "LongTermDebt" not in line]))
-    assert screen.failures(no_debt, screen.Criteria(de=Decimal(100))) == ["debt to equity"]
+    assert screen.failures(no_debt, screen.Criteria(de=Decimal(100)), SINCE) == ["debt to equity"]
     nothing = screen.derive(screen.Company(9))
-    assert screen.failures(nothing, screen.Criteria()) == ["no fiscal year known"]
+    assert screen.failures(nothing, screen.Criteria(), SINCE) == ["no fiscal year known"]
+
+
+@pytest.mark.parametrize(
+    ("as_of", "since"),
+    [
+        ("2025-12-31 12:00:00.000", "2024-06-30"),
+        ("2026-12-27 20:14:25.311", "2025-06-27"),
+        ("2026-08-31 00:00:00", "2025-02-28"),  # the month is shorter: its last day
+        ("2028-08-30 00:00:00", "2027-02-28"),
+        ("2025-06-15 00:00:00", "2023-12-15"),  # back across a year's turn
+    ],
+)
+def test_recent_since_is_18_months_before_the_moment(as_of: str, since: str) -> None:
+    assert screen.recent_since(as_of) == since
+
+
+def test_a_company_whose_newest_year_is_older_than_18_months_never_passes() -> None:
+    # a company that stopped filing (the owner's first run: a 2019 year passed as current)
+    r = screen.derive(company(GROWER))
+    assert screen.failures(r, screen.Criteria(), "2024-12-31") == []  # the day itself still counts
+    stale = screen.failures(r, screen.Criteria(), "2025-01-01")
+    assert stale == ["no fiscal year in the last 18 months"]
+    # alone: the other criteria are not counted for it
+    assert screen.failures(r, screen.Criteria(growth=Decimal(99)), "2025-01-01") == stale
+
+
+def test_main_counts_a_stale_company_and_writes_only_those_that_pass(tmp_path: Path) -> None:
+    facts = ("\n".join(GROWER) + "\n").encode()
+    code, text = run_main(facts, b"", "2026-12-27 12:00:00", tmp_path / "r")
+    assert code == 0
+    assert "screen: 1 companies known, 0 pass" in text
+    assert "screen: 1 do not pass on no fiscal year in the last 18 months" in text
+    page = next((tmp_path / "r").glob("*.html")).read_text(encoding="utf-8")
+    assert "the newest fiscal year ended on or after 2025-06-27 (18 months before)" in page
+
+
+def test_in_wsl_the_page_s_link_is_the_one_firefox_on_windows_opens(tmp_path: Path) -> None:
+    # five slashes: with two, Firefox drops the host (the owner's first run)
+    page = Path("/home/x/aetherspark-reports/screen-2026-12-27-20261227T201458Z.html")
+    assert screen.wsl_link("Ubuntu-24.04", page) == (
+        "file://///wsl.localhost/Ubuntu-24.04/home/x/aetherspark-reports/"
+        "screen-2026-12-27-20261227T201458Z.html"
+    )
+    assert (
+        screen.wsl_link("U", Path("/home/a b/r.html"))
+        == "file://///wsl.localhost/U/home/a%20b/r.html"
+    )
+    facts = ("\n".join(GROWER) + "\n").encode()
+    _, text = run_main(facts, b"", MOMENT, tmp_path / "r", "--wsl-distro", "Ubuntu-24.04")
+    link = text.splitlines()[-1]
+    assert link.startswith("screen: in Firefox, open file://///wsl.localhost/Ubuntu-24.04")
+    assert link.endswith(next((tmp_path / "r").glob("*.html")).name)
+    _, text = run_main(facts, b"", MOMENT, tmp_path / "s")
+    assert "in Firefox" not in text
+    with pytest.raises(SystemExit):
+        run_main(facts, b"", MOMENT, tmp_path / "t", "--wsl-distro", "x/../y")
 
 
 def test_the_order() -> None:
@@ -283,7 +343,7 @@ def test_the_report_escapes_filer_text_and_runs_nothing() -> None:
     companies = screen.parse_facts(GROWER)
     screen.parse_names(['1\t<script>alert("x")</script> & "Co"\t'], companies)
     rows = [screen.derive(companies[1])]
-    page = screen.report_html(rows, screen.Criteria(), MOMENT, "revenue", 1)
+    page = screen.report_html(rows, screen.Criteria(), MOMENT, "revenue", 1, SINCE)
     assert "<script" not in page.lower()
     assert "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &quot;Co&quot;" in page
     assert "default-src 'none'" in page  # no script, no request of its own

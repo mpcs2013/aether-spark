@@ -11,6 +11,9 @@
 #   de=X                  long-term debt to equity at the newest year's end, at most
 #   sort=revenue|growth|margin|de|name
 #
+# Whatever the criteria, a company passes only while its newest fiscal year ended at most 18 months
+# before the moment (screen.py's RECENT_MONTHS): one that stopped filing never passes as current.
+#
 # ClickHouse is read as its migration owner, read-only (--readonly 1), with limits for an owner
 # command, through screen.sql only, the moment passed as a query parameter (never built into the
 # SQL); the data Postgres as the backup reader inside a read-only transaction, for the companies'
@@ -125,10 +128,8 @@ names="$(docker exec "$pg" bash -c '
         -v ON_ERROR_STOP=1 -v VERBOSITY=terse -v SHOW_CONTEXT=never -f "$dir/names.sql"' _ "$NAMES_SQL" 2> >(clean_err))" \
     || { echo "screen: the data Postgres did not give the names" >&2; exit 1; }
 
-status=0
-python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --out-dir "$out_dir" "${args[@]}" \
-    3< <(printf '%s\n' "$facts") 4< <(printf '%s\n' "$names") || status=$?
-[ "$status" -eq 0 ] || exit "$status"
-if [ -n "${WSL_DISTRO_NAME:-}" ]; then
-    echo "screen: in Firefox, open file://wsl.localhost/$WSL_DISTRO_NAME$out_dir/ and the newest screen-….html"
-fi
+# In WSL, the program also prints the new page's link as Firefox on Windows opens it
+wsl=()
+[ -z "${WSL_DISTRO_NAME:-}" ] || wsl=(--wsl-distro "$WSL_DISTRO_NAME")
+python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --out-dir "$out_dir" "${args[@]}" "${wsl[@]}" \
+    3< <(printf '%s\n' "$facts") 4< <(printf '%s\n' "$names")
