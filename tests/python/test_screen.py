@@ -231,6 +231,28 @@ def test_input_screen_sh_never_sends_is_refused(line: str) -> None:
         screen.parse_facts([line])
 
 
+@pytest.mark.parametrize("form", ["10-K", "10-Q", "10-K/A", "10-Q/A", "?"])
+def test_every_form_the_query_sends_is_read_the_amended_ones_too(form: str) -> None:
+    # the first real run (2026-12-27) was refused on a 10-K/A: the pattern had no "A"
+    line = fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1").replace("10-K", form)
+    assert company([line]).facts[("revenue", "2024-12-31")].form == form
+
+
+@pytest.mark.parametrize(
+    "value", ["99999999999999999999999999999999.999999", "-99999999999999999999999999999999.999999"]
+)
+def test_the_largest_values_the_store_holds_are_read(value: str) -> None:
+    # Decimal(38, 6): 32 digits before the point, 6 after
+    line = fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", value)
+    assert company([line]).facts[("revenue", "2024-12-31")].value == Decimal(value)
+
+
+@pytest.mark.parametrize("value", ["1" * 33, "1.1234567"])
+def test_a_value_the_store_cannot_hold_is_refused(value: str) -> None:
+    with pytest.raises(screen.Refused):
+        screen.parse_facts([fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", value)])
+
+
 def test_a_figure_or_year_given_twice_is_refused() -> None:
     with pytest.raises(screen.Refused, match="twice"):
         screen.parse_facts([GROWER[3], GROWER[3]])

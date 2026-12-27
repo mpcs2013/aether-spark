@@ -67,10 +67,14 @@ ITEM_NOTES = {
 }
 FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 DATE = r"\d{4}-\d{2}-\d{2}"
+# The query's forms exactly (the amended ones too), or '?'
+FORM = "|".join(re.escape(f) for f in FORMS) + r"|\?"
+# Any value research.facts can hold: Decimal(38, 6), at most 32 digits before the point, 6 after
+VALUE = r"-?\d{1,32}(?:\.\d{1,6})?"
 FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{6}}")
 FACT_LINE = re.compile(
     rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
-    rf"\t(-?\d{{1,30}}(?:\.\d{{1,10}})?)\t([0-9KQ/-]{{4,6}}|\?)\t(\d{{10}}-\d{{2}}-\d{{6}}|\?)"
+    rf"\t({VALUE})\t({FORM})\t(\d{{10}}-\d{{2}}-\d{{6}}|\?)"
     rf"\t({DATE} \d{{2}}:\d{{2}}:\d{{2}})"
 )
 NAME_LINE = re.compile(r"(\d{1,10})\t([^\t]*)\t([A-Z0-9.,-]{0,200})")
