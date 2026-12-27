@@ -44,6 +44,11 @@ Thumbs.db
 .local.ops/
 .local.docs/
 ops.local/
+# The screener's reports (screener.md) are the owner's and never enter the repository; screen.sh
+# refuses a folder inside one, and these catch a copy put here by hand
+screen-*.html
+screen-*.csv
+aetherspark-reports/
 # Every other local-only folder of that naming (N-016), at the top level: for example the owner's
 # Norma notice checker (.local.norma-check/, N-025) or a later capture folder
 /.local.*/

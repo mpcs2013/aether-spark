@@ -1092,6 +1092,59 @@ brief_removed() {
         owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
+# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654395 (screen_cases.sql,
+# screen_cases_pg.sql), inserted by the owner and removed after. Each expected table
+# (tests/stack/screen/) was written by hand from the cases, never from the command's output; other
+# companies the stores hold at this point are left out of the comparison (the cases' CIKs only).
+check "screen: the owner inserts the cases' facts" owner_ch "$(cat "$repo/tests/stack/screen_cases.sql")"
+check "screen: the owner inserts the cases' companies and tickers" owner_sql "$(cat "$repo/tests/stack/screen_cases_pg.sql")"
+screen_() { # a report folder of its own, then the screener's arguments
+    local out=$1
+    shift
+    mkdir -p "$out"
+    AETHERSPARK_REPORTS_DIR="$out" bash "$repo/deploy/compose/stack/screen.sh" "$@"
+}
+screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654395)' "$1"; }
+screen_is() { # the expected table's name, then the screener's arguments
+    local name=$1 out got
+    shift
+    out="$work/screen-$name"
+    rm -rf "$out"
+    screen_ "$out" "$@" >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
+    got="$(ls "$out"/screen-*.csv 2>/dev/null | head -1)"
+    [ -n "$got" ] || { echo "no table written"; return 1; }
+    [ "$(screen_cases "$got")" = "$(cat "$repo/tests/stack/screen/$name.csv")" ] ||
+        { diff <(screen_cases "$got") "$repo/tests/stack/screen/$name.csv" | head -8; return 1; }
+}
+check "screen: every case's figures, growth, margins and debt to equity as written by hand" screen_is all
+check "screen: growth=10 margin=10 de=1 lets only the grower through" screen_is criteria growth=10 margin=10 de=1
+check "screen: as known on 2024-12-31, nothing filed later counts (the restated year as first stated)" screen_is asof-2024-12-31 asof=2024-12-31
+screen_page_safe() {
+    local page
+    page="$(ls "$work/screen-all"/screen-*.html | head -1)"
+    grep -qF '&lt;script&gt;alert(1)&lt;/script&gt;?[31m Co' "$page" && ! grep -qiF '<script' "$page"
+}
+check "screen: the report escapes a hostile name and holds no script" screen_page_safe
+screen_private() {
+    local f
+    for f in "$work/screen-all"/screen-*; do [ "$(stat -c %a "$f")" = 600 ] || { echo "$f is not 0600"; return 1; }; done
+}
+check "screen: the report and the table are the owner's only (0600)" screen_private
+check "screen: the terminal gets counts and file names, no research value" bash -c "! grep -qE '1440000000|1,440' '$work/screen-all.log'"
+refuse "screen: a criterion it does not know is refused" screen_ "$work/screen-bad" price=1
+refuse "screen: an impossible date is refused" screen_ "$work/screen-bad" asof=2025-02-30
+screen_in_repo() { AETHERSPARK_REPORTS_DIR="$1" bash "$repo/deploy/compose/stack/screen.sh"; }
+refuse "screen: a report folder inside the repository is refused" screen_in_repo "$repo/reports"
+ln -sfn "$repo" "$work/repo-link"
+refuse "screen: ... also reached through a link to it" screen_in_repo "$work/repo-link/reports"
+refuse "screen: ... or through '..'" screen_in_repo "$repo/deploy/../reports"
+check "screen: ... and nothing was written there" [ ! -e "$repo/reports" ]
+screen_removed() {
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654395 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654395" &&
+        owner_sql "delete from ref.tickers where cik between 7654390 and 7654396; delete from ref.issuers where cik between 7654390 and 7654396"
+}
+check "screen: the cases' facts, companies and tickers are removed" screen_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
 check "the pipeline inserts and reads a fact" chc_is 1 pipeline pipeline \
     "INSERT INTO research.facts (cik, value, period_start, period_end, known_at, filed_date, fiscal_year, fact_hash) VALUES (4294967295, 1.5, '2024-01-01', '2024-12-31', now64(3), today(), 2024, repeat('0', 64)); SELECT count() FROM research.facts WHERE cik = 4294967295"
