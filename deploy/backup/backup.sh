@@ -22,6 +22,9 @@
 #                     (restore_data). Refuses volumes that are not empty; --replace keeps
 #                     them aside as <volume>-before-restore. Counts as the day's snapshot, so
 #                     the `just up` that follows adds none. Then `just up`.
+#   restore-undo      the stack down: puts back what a `restore --replace` kept aside, from the
+#                     list it wrote (each kept volume from its copy, each one that was empty emptied
+#                     again); the way back of the Spark's drill. The copies stay. Then `just up`.
 #
 # Other arguments are added to every Compose call, as up.sh does (the tests add their overlay with
 # -f, relative to the repository). Every value comes from a file in the in-memory secrets folder;
@@ -110,6 +113,10 @@ marker="${AETHERSPARK_BACKUP_MARKER:-${HOME:?HOME is not set: set AETHERSPARK_BA
 # restore writes it too), and over TLS the end date of the certificate the target serves
 ok_file="$(dirname "$marker")/backup-last-ok"
 cert_end_file="$(dirname "$marker")/backup-target-cert-end"
+# What a `restore --replace` kept aside and what was empty, one line each ("kept <volume>",
+# "empty <volume>"), for restore-undo (the drill's way back, cutover.md, stage 2, the session's
+# step 5). On disk next to the marker, so a reboot does not lose it
+kept_list="$(dirname "$marker")/restore-kept-aside"
 paths=(/backup/ca /backup/keycloak /backup/sealed /backup/feed)
 [ "$data" = 1 ] && paths+=(/backup/postgres-data /backup/clickhouse /backup/taxonomies)
 
@@ -736,9 +743,27 @@ restore() {
         includes+=(--include /backup/postgres-data --include /backup/clickhouse)
     fi
     id="$(choose restic_)"
+    if [ "$replace" = 1 ]; then
+        # For restore-undo: no copy of an earlier restore may be left (set_aside would stop half
+        # way), then the list of what this one keeps aside, written as it goes, so a restore that
+        # stops part-way lists only what it really set aside
+        local p
+        p="$(project)"
+        for v in "${vols[@]}"; do
+            if docker volume inspect "${p}_$v-before-restore" >/dev/null 2>&1; then
+                say "${p}_$v-before-restore exists already: keep or remove it (docker volume rm ${p}_$v-before-restore), then try again" >&2
+                exit 1
+            fi
+        done
+        mkdir -p "$(dirname "$kept_list")"
+        : > "$kept_list"
+    fi
     for v in "${vols[@]}"; do
-        volume_empty "$v" && continue
-        if [ "$replace" = 1 ]; then set_aside "$v"; else
+        if volume_empty "$v"; then
+            [ "$replace" = 1 ] && echo "empty $v" >> "$kept_list"
+            continue
+        fi
+        if [ "$replace" = 1 ]; then set_aside "$v"; echo "kept $v" >> "$kept_list"; else
             say "the volume $v is not empty: a restore never writes over live data; --replace keeps it aside" >&2
             exit 1
         fi
@@ -782,10 +807,64 @@ restore() {
     say "next: just up"
 }
 
+# --- restore-undo (cutover.md, stage 2, the session's step 5: the drill's way back) -------------
+# Puts back what a `restore --replace` kept aside, from the list it wrote: each volume it kept comes
+# back from its copy, each one that was empty before is removed again (`just up` makes it empty).
+# Nothing changes unless the list is there, no container of the stack exists (a volume a container
+# holds, even a stopped one, cannot be replaced; a failed restore leaves step-ca and postgres-auth
+# running), and every copy the list names is there. The copies stay; the list goes.
+undo_volumes="step-ca postgres-auth-data postgres-data-data clickhouse-data clickhouse-backup"
+restore_undo() {
+    [ -s "$kept_list" ] || { say "nothing to undo: no restore --replace left its list ($kept_list)" >&2; exit 1; }
+    take_lock
+    local p left line kind v
+    p="$(project)"
+    [ -n "$p" ] || { say "the stack's Compose project has no name: nothing put back" >&2; exit 1; }
+    left="$(dc --profile '*' ps -a --services 2>/dev/null | grep -vx backup-standin || true)"
+    [ -z "$left" ] || { say "containers of the stack still exist ($(printf '%s' "$left" | tr '\n' ' ')): just down first (on the Spark: bash deploy/compose/stack/down.sh)" >&2; exit 1; }
+    local entries=()
+    while IFS= read -r line || [ -n "$line" ]; do
+        kind="${line%% *}"
+        v="${line#* }"
+        case " $undo_volumes " in *" $v "*) ;; *) kind=bad ;; esac
+        case "$kind" in
+            kept)
+                docker volume inspect "${p}_$v-before-restore" >/dev/null 2>&1 \
+                    || { say "the copy ${p}_$v-before-restore is gone: nothing put back" >&2; exit 1; } ;;
+            empty) ;;
+            *) say "$kept_list holds a line this job never writes: nothing put back" >&2; exit 1 ;;
+        esac
+        entries+=("$kind $v")
+    done < "$kept_list"
+    for line in "${entries[@]}"; do
+        kind="${line%% *}"
+        v="${line#* }"
+        if docker volume inspect "${p}_$v" >/dev/null 2>&1; then
+            docker volume rm "${p}_$v" >/dev/null \
+                || { say "${p}_$v cannot be removed: stopped there; the copies are untouched" >&2; exit 1; }
+        fi
+        if [ "$kind" = kept ]; then
+            # As ca.py makes the stack's volumes: Compose's labels, so `just up` takes it as its own
+            docker volume create --label "com.docker.compose.project=$p" \
+                --label "com.docker.compose.volume=$v" "${p}_$v" >/dev/null
+            docker run --rm --network none -v "${p}_$v-before-restore:/from:ro" -v "${p}_$v:/to" \
+                --entrypoint sh aetherspark/restic:local -c 'cp -a /from/. /to/' \
+                || { say "${p}_$v could not be put back: stopped there; its copy is untouched" >&2; exit 1; }
+            say "${p}_$v put back from ${p}_$v-before-restore"
+        else
+            say "${p}_$v was empty before the restore: left empty"
+        fi
+    done
+    rm -f "$kept_list"
+    say "the copies stay as <volume>-before-restore until you remove them (docker volume rm), once the stack has run"
+    say "next: just up"
+}
+
 case $cmd in
     run) run ;;
     restore-secrets) restore_secrets ;;
     restore) restore ;;
+    restore-undo) restore_undo ;;
     key-add)
         ready || { say "enter the backup login first (just secrets enter)" >&2; exit 1; }
         staged
@@ -810,5 +889,5 @@ case $cmd in
             | python3 -I -c 'import json, sys; s = json.load(sys.stdin); print(s[-1]["id"] if s else "")')"
         [ -n "$latest" ] || { say "no snapshot of host $host and tag $tag yet" >&2; exit 1; }
         python3 -I "$repo/deploy/backup/append_only.py" "$secrets_dir/backup-repository" "$latest" ;;
-    *) echo "usage: backup.sh run [--if-due] | init | key-add | keys | snapshots | prove-append-only | restore-secrets | restore [options] [compose files]" >&2; exit 2 ;;
+    *) echo "usage: backup.sh run [--if-due] | init | key-add | keys | snapshots | prove-append-only | restore-secrets | restore [options] | restore-undo [compose files]" >&2; exit 2 ;;
 esac

@@ -3164,6 +3164,66 @@ not_over_live() {
 }
 check "B6: ... and by default the newest real one is chosen, but never over live volumes" not_over_live
 
+echo "--- B10: the drill's way back (cutover.md, stage 2, the session's step 5)"
+# The Spark's drill restores over its live volumes with --replace, and restore-undo is its way
+# back. A marker in each live volume, which no snapshot holds, shows which state came back: gone
+# after the restore, there again after the undo, with every row and the same root. restore-undo
+# refuses while the restore's own step-ca and postgres-auth still exist (a volume a container holds
+# cannot be replaced); the stand-in backup server is not the stack.
+b10_vols=(step-ca postgres-auth-data postgres-data-data clickhouse-data)
+kept_list="$(dirname "$AETHERSPARK_BACKUP_MARKER")/restore-kept-aside"
+in_volume() { # volume suffix, command: run in the job's image (root) with the volume at /v
+    docker run --rm --network none -v "${COMPOSE_PROJECT_NAME}_$1:/v" --entrypoint sh aetherspark/restic:local -c "$2"
+}
+stack_down() { # every container of the stack removed, the volumes kept; the stand-in back up
+    dc --profile '*' down >/dev/null 2>&1
+    [ -n "${AETHERSPARK_STANDIN_CTL:-}" ] || dc --profile standin up -d backup-standin >/dev/null 2>&1
+}
+mark_live() {
+    local v
+    for v in "${b10_vols[@]}"; do in_volume "$v" 'echo b10 > /v/.b10-marker' || return 1; done
+}
+markers() { # yes or no: the marker in every volume, or in none
+    local v n=0 want=0
+    for v in "${b10_vols[@]}"; do in_volume "$v" 'test -f /v/.b10-marker' && n=$((n + 1)); done
+    [ "$1" = yes ] && want="${#b10_vols[@]}"
+    [ "$n" = "$want" ] || { echo "$n of ${#b10_vols[@]} volumes hold the marker, $want expected"; return 1; }
+}
+stack_down
+check "B10: a marker in each live volume, which no snapshot holds" mark_live
+replace_restore() {
+    bk restore --replace --expect-root "$fp_before" >"$work/replace.log" 2>&1 || { tail -12 "$work/replace.log"; return 1; }
+}
+check "B10: restore --replace over the live volumes" replace_restore
+listed_kept() {
+    local v
+    for v in "${b10_vols[@]}"; do
+        grep -qxF "kept $v" "$kept_list" || { echo "the list does not name $v as kept:"; cat "$kept_list"; return 1; }
+        grep -qF "is kept as volume ${COMPOSE_PROJECT_NAME}_$v-before-restore" "$work/replace.log" || { echo "no copy of $v reported"; return 1; }
+    done
+}
+check "B10: ... it kept the four live volumes aside and listed them for restore-undo" listed_kept
+check "B10: ... and the restored volumes hold the snapshot's state, without the markers" markers no
+refuse "B10: restore-undo refuses while the restore's own step-ca and postgres-auth exist" bk restore-undo
+check "B10: ... and kept its list for the next try" [ -s "$kept_list" ]
+check "B10: ... and put nothing back then (still no marker)" markers no
+stack_down
+undo() { bk restore-undo >"$work/undo.log" 2>&1 || { tail -12 "$work/undo.log"; return 1; }; }
+check "B10: restore-undo puts the kept volumes back" undo
+check "B10: ... every marker is back" markers yes
+check "B10: ... its list is gone" [ ! -e "$kept_list" ]
+refuse "B10: ... so a second restore-undo finds nothing to undo" bk restore-undo
+check "B10: just up after the undo reaches healthy" up
+check "B10: the data Postgres's rows are as before the restore, table by table" same_rows "rows" "$pg_rows_before" "$(pg_counts_live | LC_ALL=C sort)"
+check "B10: ClickHouse's rows are as before the restore, table by table" same_rows "rows" "$ch_rows_before" "$(ch_counts_live | LC_ALL=C sort)"
+check "B10: the root CA is the same" [ "$(root_fp)" = "$fp_before" ]
+check "B10: a user made before the backup still signs in (password and app code)" oidc "$work/user" stack-test-user
+remove_copies() {
+    docker volume ls -q --filter "name=${COMPOSE_PROJECT_NAME}_" | grep -- '-before-restore$' | xargs -r docker volume rm >/dev/null
+    [ -z "$(docker volume ls -q --filter "name=${COMPOSE_PROJECT_NAME}_" | grep -- '-before-restore$')" ]
+}
+check "B10: the copies kept aside are removed, as the runbook's step 6 does" remove_copies
+
 # Last, the stop as the boot service's ExecStop does it (down.sh, the same way as the setup's
 # start): containers removed, volumes kept, the in-memory secrets emptied. Nothing runs after it: a
 # container that mounts a secret file while the folder is empty makes Docker put a root-owned
