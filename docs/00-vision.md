@@ -25,6 +25,7 @@ Quantitative financial research and AI-assisted software engineering currently d
 | UC-07 | Sourced company brief: a company's core figures as known on a chosen date, each with its unit, period, filing and the time it became public *(added 2026-12-12)* | Researcher, agent | ClickHouse (`facts_as_of`), Postgres |
 | UC-08 | Valuation: price ratios against the company's own history and its peers first; an intrinsic model with scenarios later *(added 2026-12-12)* | Researcher, agent | Prices, ClickHouse, Polars |
 | UC-09 | Company events from 8-K filings, dated and linked to their source *(added 2026-12-12)* | Pipeline, agent | EDGAR ingester, Postgres |
+| UC-10 | The owner's portfolio beside the research: allocation against the owner's targets, each held company's figures and valuation, and a dated memo of each decision *(added 2026-12-27, roadmap P4c)* | Researcher, agent | Local holdings file, ClickHouse, Prices |
 
 ## Data sources (the owner, 2026-12-12)
 | Source | Status | Why |
@@ -32,6 +33,7 @@ Quantitative financial research and AI-assisted software engineering currently d
 | SEC filings: 10-K, 10-Q and their amendments (XBRL facts, text) | In use | The base: official, free, point in time |
 | Prices and corporate actions | Next (roadmap Q4: Sharadar, after a free proof of concept) | Needed for every valuation and backtest |
 | SEC 8-K filings | Planned (P4b) | Official company news (results, management changes, deals), from the same SEC hosts: no new outbound host |
+| The owner's holdings and target weights *(added 2026-12-27)* | Planned (P4c) | Decisions also depend on what is already held. Private: entered by hand, no broker connection, never in git or a cloud prompt |
 | General news | Later, a decision of its own | A licence, new outbound hosts, and untrusted text that can carry instructions aimed at the AI |
 | Analyst opinions and estimates | Not in v1 | Usually licensed and costly; ratings are weak evidence |
 | Social-media sentiment | Out of scope | A short-term signal (see the horizon); paid or restricted access, noisy, easy to manipulate |
@@ -46,6 +48,7 @@ Quantitative financial research and AI-assisted software engineering currently d
 - Model training / full fine-tuning (LoRA experiments allowed, not production).
 - Live trading / order execution. Platform is **research-only**.
 - Short-term trading signals and social-media sentiment (long-term horizon, see Goal); analyst opinions and estimates (Data sources).
+- Personal finance (budget, pensions, retirement, property) and tax calculation: a separate project, if built *(2026-12-27, roadmap P4c)*.
 - Public internet exposure of any service.
 
 ## Explicit exceptions to "zero cloud"

@@ -10,7 +10,7 @@
 
 | Track | Starts | Contains | Blocked by Spark? |
 |---|---|---|---|
-| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P4b** first research results, **P5a** intelligence-plane code against a tiny CPU model | No |
+| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P4b** first research results, **P4c** my portfolio, **P5a** intelligence-plane code against a tiny CPU model | No |
 | **B — On arrival** | D | P6 cutover, **P5b** model serving + tuning + evals, P7 hardening | Yes |
 
 ```mermaid
@@ -120,6 +120,27 @@ Why: the goal is investment decisions ([00-vision.md](00-vision.md), Goal), and 
 - WP4b.5 **The advisor's first slice** *(added 2026-12-26, the owner's decisions A–C: put the Spark's model to work on the stored figures now, beside cutover stage 2, instead of after P5a)*: on the Spark, the owner names a company and a date and asks questions about the brief's figures; the chat's model answers from them only. The model gets no tools and every session is started and attended by the owner, so cutover decision 14's reason (refused actions must reach the owner) does not reach it (the dated note under that decision); the program computes every derived value, and every number of an answer is checked against the figures its sentence names before it is shown, a stand-in until WP5a.3's verifier. Design: [advisor-slice.md](architecture/advisor-slice.md); ADR-0006 note 3. *Done when:* every number shown passes the check, each figure carries its filing, and the owner's question set on the Spark is recorded against a bar set before its first run (counts only). *Planned:* the design by 2026-12-30, the build in the first half of January 2027, in use in late January after the brief's first real run. WP4b.2 follows right after it (decision C): each standard item it adds reaches the advisor by the same path.
 - **Later, not in P4b:** an intrinsic valuation model with scenarios (assumptions visible and changeable, sensitivity shown, a range rather than one number; after P5a); general news (a decision of its own: licence, outbound hosts, untrusted text). **Not in v1:** analyst opinions and social-media sentiment ([00-vision.md](00-vision.md), Data sources).
 - No gate of its own: the owner checks each work package's *Done when*, and G5v applies to every data-pipeline PR as in P4a.
+
+### P4c — My portfolio *(added 2026-12-27, the owner; dates planned at its start)*
+Why: P4b answers "is this a good company?". The goal ([00-vision.md](00-vision.md), Goal) is the owner's own decisions, and those also depend on what is already held. P4c sets the holdings beside the research (UC-10). It advises; it never trades.
+
+**Order:** after WP4b.3 (prices). WP4c.1 and WP4c.2 do not need prices (values are entered by hand, each with its date), so they can move forward if WP4b.3 slips.
+
+**Rules for the whole phase**
+- **Private data, unlike the public filings:** real holdings, targets, memos and reports never enter git, CI, logs, the exchange or a cloud prompt (ADR-0004, ADR-0015). Development and tests use made-up portfolios; the development agent never runs the commands on real data or reads their output.
+- **The program computes, the model explains:** every figure comes from tested code, in decimal.
+- **Entered by the owner:** no broker connection, no account credentials or numbers, no new outbound host.
+- **Every comparison names its yardstick:** a figure is within or outside a named target, never "good" or "bad"; without one it says "no target set".
+
+**Work packages**
+- WP4c.0 **Design and privacy decisions:** where the data lives, encryption at rest, a backup with its own key, deletion, the agent's deny rules; amendments to ADR-0013 and ADR-0015 and a new threat in the [threat model](02-threat-model.md). Architect and security reviews (a new kind of data, so not the screener's lighter process). *Done when:* accepted by the owner, before any real holding is entered.
+- WP4c.1 **Holdings file and checks:** one local file (security, quantity, cost, value, currency, value date) and dated exchange rates. Seven checks run before any calculation: dates, implausible values, sums, reconciliation with the stated total, missing fields, stale values, duplicates. *Done when:* each check catches its planted error, and an error that would falsify a result blocks it.
+- WP4c.2 **Allocation against target:** the owner's target weights and tolerance bands; actual weight, drift and concentration in one base currency, as a local report. Holdings with no SEC figures count by value and are marked "no company figures". *Done when:* made-up portfolios give exactly their hand-worked results.
+- WP4c.3 **Holdings beside the research:** for each held company that files with the SEC, its brief and screener figures (WP4b.1, WP4b.2) and its valuation ratios (WP4b.3), each with its source. *Done when:* every figure traces to its filing or price, and a holding without data shows as missing.
+- WP4c.4 **Decision memo:** a local, dated record of the trigger, the figures as known that day, the reasons, costs, risks, alternatives and what would change the decision. The program fills in the figures; reasons are the owner's, and empty ones stay marked "owner to complete". *Done when:* a past memo still shows what was known on its date.
+- WP4c.5 **The advisor explains the portfolio:** the local model answers from the tables of WP4c.2 and WP4c.3, under WP4b.5's rules (no tools, the owner present, every number checked). *Done when:* a question set on made-up portfolios meets a bar set before its first run.
+- **Not in P4c:** orders or trading, broker connections, tax calculation, and personal finance (budget, pensions, retirement, property). Personal finance would be a separate project with its own data and backups, using the local model through the gateway (WP5b.2).
+- No gate of its own: the owner checks each work package's *Done when*.
 
 ### P5a — Intelligence plane, build against stub *(≈ 10 Nov – 8 Dec, desktop)* — **moved forward**
 Deterministic parts don't need a real model:
