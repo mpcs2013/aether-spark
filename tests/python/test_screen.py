@@ -6,6 +6,8 @@ real stores through screen.sh."""
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import importlib.util
 import io
 import os
@@ -31,17 +33,24 @@ SINCE = "2024-06-30"  # recent_since(MOMENT)
 
 
 def fy(cik: int, end: str, start: str) -> str:
-    return "\t".join(["fy", str(cik), end, start] + [""] * 6)
+    return "\t".join(["fy", str(cik), end, start] + [""] * 7)
 
 
-TENK = "\t".join(["tenk", "1"] + [""] * 8)  # company 1 filed a 10-K in the recent months
+TENK = "\t".join(["tenk", "1"] + [""] * 9)  # company 1 filed a 10-K in the recent months
+
+
+def fact_hash(cik: int, figure: str, end: str) -> str:
+    return hashlib.sha256(f"{cik} {figure} {end}".encode()).hexdigest()
 
 
 def fact(cik: int, figure: str, start: str, end: str, item: str, value: str, acc: str = "") -> str:
     acc = acc or f"{cik:010d}-25-000001"
-    return "\t".join(
-        ["fact", str(cik), figure, start, end, item, value, "10-K", acc, "2025-02-10 21:00:00"]
-    )
+    accepted, h = "2025-02-10 21:00:00", fact_hash(cik, figure, end)
+    return "\t".join(["fact", str(cik), figure, start, end, item, value, "10-K", acc, accepted, h])
+
+
+ACC = "0000000001-25-000001"  # fact()'s accession number for company 1
+CHECKED = b"checked\t1\n"  # screen.sh's answer for company 1: its flags looked for, none found
 
 
 def company(lines: list[str]) -> Any:  # screen.Company: loaded from its path, so mypy sees Any
@@ -57,10 +66,20 @@ def pipe(data: bytes) -> int:
     return r
 
 
-def run_main(facts: bytes, names: bytes, as_of: str, out_dir: Path, *extra: str) -> tuple[int, str]:
+def run_main(
+    facts: bytes,
+    names: bytes,
+    as_of: str,
+    out_dir: Path,
+    *extra: str,
+    flags: bytes | None = CHECKED,
+) -> tuple[int, str]:
+    """screen.py's second step (the report), with `flags` as its third stream; with flags=None,
+    its first step (--flags-wanted)."""
     out = io.StringIO()
     args = ["--facts-fd", str(pipe(facts)), "--names-fd", str(pipe(names))]
     args += ["--as-of", as_of, "--out-dir", str(out_dir), *extra]
+    args += ["--flags-wanted"] if flags is None else ["--flags-fd", str(pipe(flags))]
     return screen.main(args, out=out), out.getvalue()
 
 
@@ -244,7 +263,7 @@ def test_without_a_recent_year_a_recent_10k_means_items_not_read_yet() -> None:
 
 def test_main_counts_a_stale_company_and_writes_only_those_that_pass(tmp_path: Path) -> None:
     facts = ("\n".join(GROWER) + "\n" + TENK.replace("\t1\t", "\t2\t", 1) + "\n").encode()
-    code, text = run_main(facts, b"", "2026-12-27 12:00:00", tmp_path / "r")
+    code, text = run_main(facts, b"", "2026-12-27 12:00:00", tmp_path / "r", flags=b"")
     assert code == 0
     assert "screen: 2 companies known, 0 pass" in text
     assert "screen: 1 do not pass on no fiscal year and no 10-K in the last 18 months" in text
@@ -302,8 +321,9 @@ def test_the_order() -> None:
         fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1").replace("10-K", "8-K"),
         "drop table\t1",
         "tenk\t1",  # too few fields
-        "\t".join(["tenk", "1", "x"] + [""] * 7),  # a value where none belongs
+        "\t".join(["tenk", "1", "x"] + [""] * 8),  # a value where none belongs
         fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1") + "\textra",
+        fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1")[:-1] + "G",  # not hex
     ],
 )
 def test_input_screen_sh_never_sends_is_refused(line: str) -> None:
@@ -403,3 +423,149 @@ def test_main_refuses_a_bad_moment_and_bad_input(tmp_path: Path) -> None:
     assert run_main(b"", b"", "now", tmp_path)[0] == 2
     assert run_main(b"not a line\n", b"", "2026-12-27 12:00:00", tmp_path / "x")[0] == 1
     assert not (tmp_path / "x").exists()
+
+
+# The flags (decision 10)
+
+
+def flag(label: str, rule: str, detail: str = "", rn: int = 1, acc: str = ACC) -> str:
+    return "\t".join(["flag", "1", label, str(rn), rule, acc, detail])
+
+
+def flagged(lines: list[str]) -> Any:  # GROWER's row, with these flags as screen.sh gives them
+    r = screen.derive(company(GROWER))
+    screen.parse_flags(["checked\t1", *lines], [r])
+    return r
+
+
+def test_the_flags_are_asked_for_the_figures_the_report_uses() -> None:
+    r = screen.derive(company(GROWER))
+    request = screen.flags_request(r)
+    labels = [t.split("','")[0].lstrip("('[") for t in request.split("),(")]
+    assert labels == [
+        "revenue y0",
+        "operating income y0",
+        "revenue y1",
+        "operating income y1",
+        "revenue y2",
+        "net income y0",
+        "long-term debt y0",
+        "equity y0",
+    ]
+    h = fact_hash(1, "revenue", "2024-12-31")
+    assert request.startswith(f"[('revenue y0','{h}','{ACC}'),")
+    assert request.endswith("')]")
+
+
+def test_the_first_step_prints_the_requests_and_writes_nothing(tmp_path: Path) -> None:
+    facts = ("\n".join(GROWER) + "\n").encode()
+    code, text = run_main(facts, b"", MOMENT, tmp_path / "r", flags=None)
+    assert code == 0
+    cik, request = text.rstrip("\n").split("\t")
+    assert cik == "1" and request == screen.flags_request(screen.derive(company(GROWER)))
+    assert not (tmp_path / "r").exists()
+    # a company that does not pass is not asked
+    _, text = run_main(facts, b"", MOMENT, tmp_path / "r", "--growth", "21", flags=None)
+    assert text == ""
+
+
+def test_a_figure_s_flags_are_beside_it_in_the_page_and_the_table() -> None:
+    r = flagged(
+        [
+            flag("revenue y0", "negative-value"),
+            flag("revenue y0", "form-period", "10-K states Q4", rn=2),
+            flag("operating income y0", "form-period", "10-K states Q4"),
+        ]
+    )
+    page = screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1, SINCE)
+    # the revenue's cell: marked, its tooltip names both
+    assert "1,440.0</a>!</td>" in page
+    assert "negative-value: a value that is never negative is negative, filing " + ACC in page
+    assert "form-period: the filing&#x27;s form and fiscal period disagree (10-K states Q4)" in page
+    # the operating income's, beside its margin; the others are not marked
+    assert 'title="operating income flags: form-period' in page and "15.0 %!</td>" in page
+    assert "1,200.0</a></td>" in page
+    # the Flags column: two distinct flags
+    assert ">2!</td>" in page
+    header, line = csv.reader(io.StringIO(screen.report_csv([r])))
+    assert header[-2:] == ["revenue_y0_source", "flags"]
+    assert line[-1] == (
+        f"negative-value {ACC}: revenue y0; "
+        f"form-period {ACC} (10-K states Q4): revenue y0, operating income y0"
+    )
+
+
+def test_without_flags_the_column_says_none() -> None:
+    r = flagged([])
+    assert '<td class="nr">none</td>' in screen.report_html(
+        [r], screen.Criteria(), MOMENT, "revenue", 1, SINCE
+    )
+    assert screen.report_csv([r]).splitlines()[1].endswith(",10-K " + ACC + ",")
+
+
+def test_more_than_twenty_flags_end_in_one_line_that_counts_them() -> None:
+    lines = [flag("revenue y0", "scale", f"x {n}", rn=n) for n in range(1, 21)]
+    r = flagged([*lines, "flag\t1\trevenue y0\t21\tmore\t\t3 more"])
+    assert screen.flag_text(r.flags["revenue y0"][-1]) == "3 more"
+    assert len(r.flags["revenue y0"]) == 21
+
+
+def test_a_flag_s_detail_is_unescaped_cleaned_and_escaped_in_the_page() -> None:
+    # ClickHouse's TSV escapes a backslash and a quote; the query's detail is printable ASCII
+    r = flagged([flag("revenue y0", "form-period", "10-K states <b>\\\\x\\'" + "y" * 200)])
+    detail = r.flags["revenue y0"][0].detail
+    assert detail.startswith("10-K states <b>\\x'y") and len(detail) == screen.MAX_DETAIL
+    page = screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1, SINCE)
+    assert "<b>" not in page and "&lt;b&gt;" in page
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [],  # asked, not answered
+        ["checked\t1", "checked\t1"],  # answered twice
+        ["checked\t2"],  # not asked
+        [flag("revenue y0", "scale"), "checked\t1"],  # a flag before its company's answer
+        ["unchecked\t1", flag("revenue y0", "scale")],  # flags for one not checked
+        ["checked\t1", flag("net income y1", "scale")],  # a figure not shown
+        ["checked\t1", flag("revenue y0", "made-up-rule")],
+        ["checked\t1", flag("revenue y0", "scale", acc="")],  # a flag without its filing
+        ["checked\t1", flag("revenue y0", "more")],  # "more" with a filing
+        ["checked\t1", flag("revenue y0", "scale", "a\tb")],  # a tab the query never sends
+        ["checked\t1", flag("revenue y0", "scale", "\x1b[31m")],  # not printable
+        ["checked\t1", "drop table"],
+    ],
+)
+def test_flags_screen_sh_never_sends_are_refused(lines: list[str]) -> None:
+    with pytest.raises(screen.Refused):
+        screen.parse_flags(lines, [screen.derive(company(GROWER))])
+
+
+def test_flags_not_checked_are_said_in_the_report_and_the_exit(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    facts = ("\n".join(GROWER) + "\n").encode()
+    code, _ = run_main(facts, b"", MOMENT, tmp_path / "r", flags=b"unchecked\t1\n")
+    assert code == 1  # the report is written, and the exit says it is incomplete
+    assert "screen: flags not checked for 1 of those that pass" in capsys.readouterr().err
+    page = next((tmp_path / "r").glob("*.html")).read_text(encoding="utf-8")
+    assert "not checked" in page
+    table = next((tmp_path / "r").glob("*.csv")).read_text(encoding="utf-8")
+    assert table.splitlines()[1].endswith(",not checked")
+    # a figure whose fact hash has not its shape: never asked, so never silently without flags
+    no_hash = [
+        line.rsplit("\t", 1)[0] + "\t" if "\tRevenues\t1440" in line else line for line in GROWER
+    ]
+    r = screen.derive(company(no_hash))
+    assert screen.flags_request(r) is None
+    screen.parse_flags([], [r])
+    assert not r.flags_checked
+
+
+def test_the_terminal_counts_the_flagged_companies_without_their_flags(tmp_path: Path) -> None:
+    facts = ("\n".join(GROWER) + "\n").encode()
+    answer = ("checked\t1\n" + flag("revenue y0", "negative-value") + "\n").encode()
+    code, text = run_main(facts, b"", MOMENT, tmp_path / "r", flags=answer)
+    assert code == 0
+    assert "screen: 1 of those that pass have flags" in text
+    assert "negative-value" not in text and ACC not in text

@@ -7,7 +7,7 @@ select cik, name, now(), now()
                (7654392, 'Screen Restated Co'), (7654393, 'Screen Negative Equity Co'),
                (7654394, 'Screen Second Items Co'),
                (7654395, E'<script>alert(1)</script>\x1b[31m Co'),
-               (7654396, 'Screen No Facts Co')) as c (cik, name);
+               (7654396, 'Screen No Facts Co'), (7654398, 'Screen Flagged Co')) as c (cik, name);
 insert into ref.tickers (cik, symbol, exchange, valid_from, valid_to) values
     (7654390, 'SCRG', 'Nasdaq', '2026-11-21', null),
     (7654392, 'SCRR', 'NYSE', '2026-11-21', null),

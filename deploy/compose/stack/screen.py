@@ -1,10 +1,13 @@
 """The screener (docs/architecture/screener.md; WP4b.2, first part): every company's standard
 figures as known at one moment, the values derived from them, the owner's criteria, and a report.
 
-Run by deploy/compose/stack/screen.sh, which reads the stores and hands this program two streams:
+Run by deploy/compose/stack/screen.sh, which reads the stores and hands this program its streams:
 the figures (screen.sql's lines) on one file descriptor and the companies' names and tickers on
-another. Standard library only, run with `python3 -I`. Nothing is computed by a model: growth,
-margins and debt-to-equity are computed here in decimal, from the figures as stated.
+another. Twice: first with --flags-wanted, printing for each company that passes the figures whose
+flags to look for; then with the flags screen.sh found (brief-flags.sql, per company) on a third
+descriptor, writing the report. Standard library only, run with `python3 -I`. Nothing is computed
+by a model: growth, margins and debt-to-equity are computed here in decimal, from the figures as
+stated.
 
 The report is written to a folder of the owner's (never the repository), as an HTML page and a CSV
 file, readable by the owner only (0600). The terminal gets counts and the files' names only: the
@@ -89,13 +92,42 @@ DATE = r"\d{4}-\d{2}-\d{2}"
 FORM = "|".join(re.escape(f) for f in FORMS) + r"|\?"
 # Any value research.facts can hold: Decimal(38, 6), at most 32 digits before the point, 6 after
 VALUE = r"-?\d{1,32}(?:\.\d{1,6})?"
-TENK_LINE = re.compile(r"tenk\t(\d{1,10})(?:\t){8}")
-FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{6}}")
+ACCESSION = r"\d{10}-\d{2}-\d{6}"
+HASH = r"[0-9a-f]{64}"
+TENK_LINE = re.compile(r"tenk\t(\d{1,10})(?:\t){9}")
+FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{7}}")
 FACT_LINE = re.compile(
     rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
-    rf"\t({VALUE})\t({FORM})\t(\d{{10}}-\d{{2}}-\d{{6}}|\?)"
-    rf"\t({DATE} \d{{2}}:\d{{2}}:\d{{2}})"
+    rf"\t({VALUE})\t({FORM})\t({ACCESSION}|\?)"
+    rf"\t({DATE} \d{{2}}:\d{{2}}:\d{{2}})\t({HASH}|)"
 )
+# The flags (decision 10): the rules of research.anomalies_as_of, as brief-flags.sql gives them
+# for one company and its shown figures, at most 20 per figure, then one line "n more"
+RULES = (
+    "balance-identity",
+    "negative-value",
+    "scale",
+    "form-period",
+    "fiscal-year-label",
+    "repeated-period",
+)
+RULE_TEXT = {
+    "balance-identity": "assets differ from liabilities and equity",
+    "negative-value": "a value that is never negative is negative",
+    "scale": "a later filing states it 1,000 or 1,000,000 times larger or smaller",
+    "form-period": "the filing's form and fiscal period disagree",
+    "fiscal-year-label": "the filing's fiscal year is labelled unlike the company's others",
+    "repeated-period": "more than one original filing states this fiscal period",
+}
+LABEL = r"[a-z -]{1,24} y[0-2]"
+# The program sends no tab in a label; the query's detail is printable ASCII, at most 120
+# characters, which ClickHouse's TSV may lengthen by escaping each backslash
+FLAG_LINE = re.compile(
+    rf"flag\t(\d{{1,10}})\t({LABEL})\t(\d{{1,2}})\t({'|'.join(RULES)}|more)"
+    rf"\t({ACCESSION}|\?|)\t([ -~]{{0,240}})"
+)
+CHECKED_LINE = re.compile(r"(checked|unchecked)\t(\d{1,10})")
+MAX_DETAIL = 120
 NAME_LINE = re.compile(r"(\d{1,10})\t([^\t]*)\t([A-Z0-9.,-]{0,200})")
 SORTS = ("revenue", "growth", "margin", "de", "name")
 PCT_Q = Decimal("0.1")
@@ -117,6 +149,14 @@ class Fact:
     form: str
     accession: str
     accepted: str
+    hash: str = ""  # research.facts' fact_hash, or empty when it has not its shape
+
+
+@dataclass(frozen=True)
+class Flag:
+    rule: str  # one of RULES, or "more"
+    accession: str  # the flagged filing, '?' or empty (the "more" line)
+    detail: str  # cleaned
 
 
 @dataclass
@@ -166,7 +206,7 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
             key = (figure, end)
             if key in c.facts:
                 raise Refused(f"line {n}: a figure given twice for one period")
-            c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9])
+            c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9], m[10])
             continue
         raise Refused(f"line {n}: not a line of the screener's query")
     return companies
@@ -226,6 +266,8 @@ class Row:
     net_margin: Decimal | None
     de: Decimal | None
     de_note: str
+    flags: dict[str, list[Flag]] = field(default_factory=dict)  # label (shown) -> its flags
+    flags_checked: bool = True
 
 
 def derive(c: Company) -> Row:
@@ -322,6 +364,96 @@ def failures(r: Row, k: Criteria, since: str) -> list[str]:
     return out
 
 
+def shown(r: Row) -> dict[str, Fact]:
+    """The figures the report uses, by label (the CSV's column names, as "revenue y0"): revenue
+    and operating income of each year, the newest year's other figures. Their flags are shown."""
+    out: dict[str, Fact] = {}
+    for i in range(len(r.years)):
+        for figure in ("revenue", "operating income"):
+            if f := r.values.get((figure, i)):
+                out[f"{figure} y{i}"] = f
+    for figure in ("net income", "operating cash flow", *INSTANT_FIGURES):
+        if f := r.values.get((figure, 0)):
+            out[f"{figure} y0"] = f
+    return out
+
+
+def flags_request(r: Row) -> str | None:
+    """brief-flags.sql's `shown` parameter for a company that passes: per shown figure its label,
+    fact hash and accession number. None when a figure lacks either (its flags cannot be found, so
+    the company's are "not checked", never silently none); empty when nothing is shown."""
+    figures = shown(r)
+    if any(
+        not re.fullmatch(HASH, f.hash) or not re.fullmatch(ACCESSION, f.accession)
+        for f in figures.values()
+    ):
+        return None
+    return "[" + ",".join(f"('{k}','{f.hash}','{f.accession}')" for k, f in figures.items()) + "]"
+
+
+def unescape_tsv(text: str) -> str:
+    """A ClickHouse TSV field as stated: a backslash or a quote comes escaped (anything else
+    escaped cannot be in the query's printable detail, and becomes '?')."""
+    return re.sub(r"\\(.)", lambda m: m[1] if m[1] in "\\'" else "?", text)
+
+
+def parse_flags(lines: list[str], rows: list[Row]) -> None:
+    """The flags screen.sh found for the companies that pass (`rows`), as asked by
+    flags_request: per company "checked" or "unchecked", then its flag lines. Anything else, a
+    company asked but not answered, or flags for one not asked or for a figure not shown, is
+    refused."""
+    asked: dict[int, Row] = {}
+    for r in rows:
+        request = flags_request(r)
+        if request is None:
+            r.flags_checked = False
+        elif request:
+            asked[r.company.cik] = r
+    status: dict[int, str] = {}
+    for n, line in enumerate(lines, 1):
+        if not line:
+            continue
+        if m := CHECKED_LINE.fullmatch(line):
+            cik = int(m[2])
+            if cik not in asked or cik in status:
+                raise Refused(f"flags, line {n}: a company not asked, or answered twice")
+            status[cik] = m[1]
+            continue
+        m = FLAG_LINE.fullmatch(line)
+        if not m:
+            raise Refused(f"flags, line {n}: not a line of the flags' query")
+        cik, label, rule, accession = int(m[1]), m[2], m[4], m[5]
+        if status.get(cik) != "checked" or label not in shown(asked[cik]):
+            raise Refused(f"flags, line {n}: a flag for a figure not shown")
+        if (rule == "more") != (accession == ""):
+            raise Refused(f"flags, line {n}: a flag without its filing")
+        detail = clean(unescape_tsv(m[6]), MAX_DETAIL)
+        asked[cik].flags.setdefault(label, []).append(Flag(rule, accession, detail))
+    if missing := set(asked) - set(status):
+        raise Refused(f"flags not given for {len(missing)} companies")
+    for cik, s in status.items():
+        if s == "unchecked":
+            asked[cik].flags_checked = False
+
+
+def flag_text(f: Flag) -> str:
+    if f.rule == "more":
+        return f.detail
+    detail = f" ({f.detail})" if f.detail else ""
+    return f"{f.rule}: {RULE_TEXT[f.rule]}{detail}, filing {f.accession}"
+
+
+def row_flags(r: Row) -> dict[Flag, list[str]]:
+    """Each distinct flag of a company, with the labels of the shown figures it concerns (a
+    filing's flag concerns every figure from that filing), in the report's order of the figures
+    (the query sorts them by label)."""
+    out: dict[Flag, list[str]] = {}
+    for label in shown(r):
+        for f in r.flags.get(label, []):
+            out.setdefault(f, []).append(label)
+    return out
+
+
 def sort_key(sort: str) -> Callable[[Row], tuple[Any, ...]]:
     low = Decimal("-1e30")
 
@@ -361,20 +493,50 @@ def filing_url(cik: int, f: Fact) -> str | None:
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{f.accession.replace('-', '')}/"
 
 
-def cell(cik: int, f: Fact | None) -> str:
+FLAG_MARK = "!"
+
+
+def flags_title(flags: list[Flag]) -> str:
+    return "flags: " + " | ".join(flag_text(f) for f in flags)
+
+
+def cell(cik: int, f: Fact | None, flags: list[Flag] | None = None) -> str:
     if f is None:
         return '<td class="nr">not reported</td>'
     text = html.escape(millions(f.value))
     url = filing_url(cik, f)
     inner = f'<a href="{html.escape(url)}">{text}</a>' if url else text
     mark = "*" if f.item in ITEM_NOTES else ""
-    return f'<td title="{html.escape(source(f))}">{inner}{mark}</td>'
+    title = source(f)
+    if flags:
+        mark += FLAG_MARK
+        title += "; " + flags_title(flags)
+    cls = ' class="fl"' if flags else ""
+    return f'<td{cls} title="{html.escape(title)}">{inner}{mark}</td>'
 
 
-def pct_cell(p: Decimal | None, note: str = "") -> str:
-    if p is None:
-        return f'<td class="nr">{html.escape(note or "n/a")}</td>'
-    return f"<td>{html.escape(str(p))} %</td>"
+def pct_cell(p: Decimal | None, note: str = "", flags: list[Flag] | None = None) -> str:
+    """A derived value; `flags` are those of the figure it is computed from that has no cell of
+    its own (operating income, beside its margin)."""
+    classes = ["nr"] if p is None else []
+    title, mark = "", ""
+    if flags:
+        classes.append("fl")
+        title = f' title="{html.escape("operating income " + flags_title(flags))}"'
+        mark = FLAG_MARK
+    text = html.escape(note or "n/a") if p is None else f"{html.escape(str(p))} %"
+    cls = f' class="{" ".join(classes)}"' if classes else ""
+    return f"<td{cls}{title}>{text}{mark}</td>"
+
+
+def flags_cell(r: Row) -> str:
+    if not r.flags_checked:
+        return '<td class="nr fl">not checked</td>'
+    flags = row_flags(r)
+    if not flags:
+        return '<td class="nr">none</td>'
+    title = " | ".join(f"{flag_text(f)} ({', '.join(labels)})" for f, labels in flags.items())
+    return f'<td class="fl" title="{html.escape(title)}">{len(flags)}{FLAG_MARK}</td>'
 
 
 CSS = """
@@ -384,6 +546,7 @@ th, td { border: 1px solid #ccc; padding: 0.25em 0.5em; text-align: right; white
 th { background: #f0f0f0; position: sticky; top: 0; }
 td.name { text-align: left; }
 td.nr { color: #999; }
+td.fl { background: #fff3cd; }
 a { color: inherit; }
 .meta { color: #555; }
 """
@@ -404,6 +567,7 @@ COLUMNS = (
     "LT debt",
     "Equity",
     "LT debt / equity",
+    "Flags",
 )
 
 
@@ -421,6 +585,11 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int,
         f'<p class="meta">Figures as known on {html.escape(as_of)} (UTC), each from the filing '
         "named in its tooltip; a click opens the filing on sec.gov. Values in USD millions. "
         "A figure marked * comes from a second item: its tooltip says what it includes.</p>\n"
+    )
+    w(
+        f'<p class="meta">A figure marked {FLAG_MARK} has flags from the store\'s quality checks '
+        "as known at the same moment, named in its tooltip and in the Flags column (an operating "
+        "income's beside its margin): a reason to look at the filing, not a correction.</p>\n"
     )
     w(
         '<p class="meta">The companies are those loaded today, with today\'s names and tickers: '
@@ -444,17 +613,24 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int,
         w(f'<tr><td class="name">{html.escape(c.name)}</td><td>{c.cik}</td>')
         w(f"<td>{html.escape(c.tickers)}</td><td>{html.escape(newest)}</td>")
         for i in range(YEARS):
-            w(cell(c.cik, r.values.get(("revenue", i))))
+            w(cell(c.cik, r.values.get(("revenue", i)), r.flags.get(f"revenue y{i}")))
         for g, note in zip(r.growth, r.growth_notes, strict=True):
             w(pct_cell(g, note))
-        for m in r.margin:
-            w(pct_cell(m))
-        w(cell(c.cik, r.values.get(("net income", 0))))
+        for i, m in enumerate(r.margin):
+            w(pct_cell(m, flags=r.flags.get(f"operating income y{i}")))
+        w(cell(c.cik, r.values.get(("net income", 0)), r.flags.get("net income y0")))
         w(pct_cell(r.net_margin))
-        w(cell(c.cik, r.values.get(("operating cash flow", 0))))
+        w(
+            cell(
+                c.cik,
+                r.values.get(("operating cash flow", 0)),
+                r.flags.get("operating cash flow y0"),
+            )
+        )
         for figure in INSTANT_FIGURES:
-            w(cell(c.cik, r.values.get((figure, 0))))
+            w(cell(c.cik, r.values.get((figure, 0)), r.flags.get(f"{figure} y0")))
         w(pct_cell(r.de, r.de_note) if r.de is None else f"<td>{r.de}</td>")
+        w(flags_cell(r))
         w("</tr>\n")
     w("</tbody></table>\n</body></html>\n")
     return out.getvalue()
@@ -477,6 +653,7 @@ CSV_HEADER += [
     "equity_y0",
     "debt_to_equity_y0",
     "revenue_y0_source",
+    "flags",
 ]
 
 
@@ -484,6 +661,22 @@ def text_cell(text: str) -> str:
     """Filer text in a spreadsheet: a cell starting with = + - @ would be read as a formula when the
     file is opened in Excel, so it starts with an apostrophe instead (shown as text)."""
     return "'" + text if text[:1] in ("=", "+", "-", "@") else text
+
+
+def csv_flags(r: Row) -> str:
+    """The company's flags in one cell: per flag its rule, filing and detail, then the figures it
+    concerns; "not checked" when they could not be found."""
+    if not r.flags_checked:
+        return "not checked"
+    parts = []
+    for f, labels in row_flags(r).items():
+        what = (
+            f.detail
+            if f.rule == "more"
+            else f"{f.rule} {f.accession}" + (f" ({f.detail})" if f.detail else "")
+        )
+        parts.append(f"{what}: {', '.join(labels)}")
+    return "; ".join(parts)
 
 
 def report_csv(rows: list[Row]) -> str:
@@ -514,6 +707,7 @@ def report_csv(rows: list[Row]) -> str:
         line += ["" if r.de is None else str(r.de)]
         rev = r.values.get(("revenue", 0))
         line += [f"{rev.form} {rev.accession}" if rev else ""]
+        line += [text_cell(csv_flags(r))]
         w.writerow(line)
     return out.getvalue()
 
@@ -559,6 +753,10 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p.add_argument("--de", type=decimal_arg)
     p.add_argument("--sort", choices=SORTS, default="revenue")
     p.add_argument("--wsl-distro", type=wsl_distro_arg)
+    # Two steps (decision 10): which flags to look for, then the report with the flags found
+    step = p.add_mutually_exclusive_group(required=True)
+    step.add_argument("--flags-wanted", action="store_true")
+    step.add_argument("--flags-fd", type=int)
     a = p.parse_args(argv)
     if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
         print("screen: not a moment", file=sys.stderr)
@@ -573,6 +771,17 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     rows = [derive(c) for c in companies.values()]
     since = recent_since(a.as_of)
     passed = sorted((r for r in rows if not failures(r, k, since)), key=sort_key(a.sort))
+    if a.flags_wanted:
+        # One line per company that passes: its CIK and brief-flags.sql's `shown` parameter
+        for r in passed:
+            if request := flags_request(r):
+                print(f"{r.company.cik}\t{request}", file=out)
+        return 0
+    try:
+        parse_flags(read_fd(a.flags_fd), passed)
+    except (Refused, UnicodeDecodeError) as exc:
+        print(f"screen: refused: {exc}", file=sys.stderr)
+        return 1
     a.out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     base = a.out_dir / f"screen-{a.as_of[:10]}-{stamp}"
@@ -592,11 +801,17 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     print(f"screen: {len(rows)} companies known, {len(passed)} pass", file=out)
     for reason, n in sorted(counts.items()):
         print(f"screen: {n} do not pass on {reason}", file=out)
+    flagged = sum(1 for r in passed if r.flags_checked and r.flags)
+    unchecked = sum(1 for r in passed if not r.flags_checked)
+    print(f"screen: {flagged} of those that pass have flags", file=out)
+    if unchecked:
+        print(f"screen: flags not checked for {unchecked} of those that pass", file=sys.stderr)
     print(f"screen: report {page}", file=out)
     print(f"screen: table  {table}", file=out)
     if a.wsl_distro:
         print(f"screen: in Firefox, open {wsl_link(a.wsl_distro, page)}", file=out)
-    return 0
+    # A missing check is never silent: the report is written, and the exit says it is incomplete
+    return 1 if unchecked else 0
 
 
 if __name__ == "__main__":

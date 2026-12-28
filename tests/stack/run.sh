@@ -1092,7 +1092,7 @@ brief_removed() {
         owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
-# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654397 (screen_cases.sql,
+# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398 (screen_cases.sql,
 # screen_cases_pg.sql), inserted by the owner and removed after. Each expected table
 # (tests/stack/screen/) was written by hand from the cases, never from the command's output; other
 # companies the stores hold at this point are left out of the comparison (the cases' CIKs only).
@@ -1104,7 +1104,7 @@ screen_() { # a report folder of its own, then the screener's arguments
     mkdir -p "$out"
     AETHERSPARK_REPORTS_DIR="$out" bash "$repo/deploy/compose/stack/screen.sh" "$@"
 }
-screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654397)' "$1"; }
+screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654398)' "$1"; }
 screen_is() { # the expected table's name, then the screener's arguments
     local name=$1 out got
     shift
@@ -1139,6 +1139,17 @@ screen_page_safe() {
     grep -qF '&lt;script&gt;alert(1)&lt;/script&gt;?[31m Co' "$page" && ! grep -qiF '<script' "$page"
 }
 check "screen: the report escapes a hostile name and holds no script" screen_page_safe
+# The flags (decision 10), through the brief's flags query: 7654398's filing flag beside each of its
+# figures and its negative cash beside the cash only, as the expected table says; in the page, the
+# cash's tooltip names both
+screen_page_flags() {
+    local page
+    page="$(ls "$work/screen-all"/screen-*.html | head -1)"
+    grep -qF 'form-period: the filing&#x27;s form and fiscal period disagree (10-K states Q4), filing 0007654398-25-000001 | negative-value: a value that is never negative is negative, filing 0007654398-25-000001' "$page"
+}
+check "screen: a flagged figure is marked, its tooltip naming its flags" screen_page_flags
+check "screen: the terminal counts the companies with flags, none unchecked" bash -c \
+    "grep -qE '^screen: [0-9]+ of those that pass have flags\$' '$work/screen-all.log' && ! grep -q 'flags not checked' '$work/screen-all.log'"
 screen_private() {
     local f
     for f in "$work/screen-all"/screen-*; do [ "$(stat -c %a "$f")" = 600 ] || { echo "$f is not 0600"; return 1; }; done
@@ -1154,9 +1165,9 @@ refuse "screen: ... also reached through a link to it" screen_in_repo "$work/rep
 refuse "screen: ... or through '..'" screen_in_repo "$repo/deploy/../reports"
 check "screen: ... and nothing was written there" [ ! -e "$repo/reports" ]
 screen_removed() {
-    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654397 SETTINGS lightweight_deletes_sync = 2" &&
-        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654397" &&
-        owner_sql "delete from ref.tickers where cik between 7654390 and 7654396; delete from ref.issuers where cik between 7654390 and 7654396"
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398" &&
+        owner_sql "delete from ref.tickers where cik between 7654390 and 7654398; delete from ref.issuers where cik between 7654390 and 7654398"
 }
 check "screen: the cases' facts, companies and tickers are removed" screen_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world

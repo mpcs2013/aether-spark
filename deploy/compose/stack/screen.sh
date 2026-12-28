@@ -15,11 +15,12 @@
 # before the moment (screen.py's RECENT_MONTHS): one that stopped filing never passes as current.
 #
 # ClickHouse is read as its migration owner, read-only (--readonly 1), with limits for an owner
-# command, through screen.sql only, the moment passed as a query parameter (never built into the
-# SQL); the data Postgres as the backup reader inside a read-only transaction, for the companies'
-# names and today's tickers only. Both streams reach screen.py through file descriptors; nothing
-# from the stores is written anywhere but the report. Exit 0 the report written, 1 refused, 2 a
-# wrong call or a store not running.
+# command, through screen.sql and, for the companies that pass, the brief's brief-flags.sql only,
+# their values passed as query parameters (never built into the SQL); the data Postgres as the
+# backup reader inside a read-only transaction, for the companies' names and today's tickers only.
+# The streams reach screen.py through file descriptors; nothing from the stores is written anywhere
+# but the report. Exit 0 the report written, 1 refused or the report written with flags not
+# checked for some company, 2 a wrong call or a store not running.
 set -euo pipefail
 export LC_ALL=C
 repo="$(cd "$(dirname "$0")/../../.." && pwd -P)"
@@ -128,8 +129,39 @@ names="$(docker exec "$pg" bash -c '
         -v ON_ERROR_STOP=1 -v VERBOSITY=terse -v SHOW_CONTEXT=never -f "$dir/names.sql"' _ "$NAMES_SQL" 2> >(clean_err))" \
     || { echo "screen: the data Postgres did not give the names" >&2; exit 1; }
 
+screen_py() {
+    python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --out-dir "$out_dir" "${args[@]}" "$@" \
+        3< <(printf '%s\n' "$facts") 4< <(printf '%s\n' "$names")
+}
+
+# The flags beside the figures (screener.md, decision 10), only for the companies that pass: the
+# program names each one's shown figures (label, fact hash, accession number), and the brief's
+# flags query (brief-flags.sql, unchanged) finds theirs through the one-company view, the moment
+# and the figures passed as query parameters. Each line is checked here before it becomes one. A
+# company whose query is refused (over its limits) is "unchecked": the report says so and the
+# exit is 1, so a missing check is never silent
+wanted="$(screen_py --flags-wanted)" || exit 1
+flags_sql="$(cat "$here/clickhouse/queries/brief-flags.sql")"
+tab=$'\t'
+figure="\('[a-z -]{1,24} y[0-2]','[0-9a-f]{64}','[0-9]{10}-[0-9]{2}-[0-9]{6}'\)"
+request="^([0-9]{1,10})${tab}(\[${figure}(,${figure})*\])\$"
+flags=""
+while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    [[ "$line" =~ $request ]] || { echo "screen: the program asked for flags in a form it never sends" >&2; exit 1; }
+    cik="${BASH_REMATCH[1]}" shown="${BASH_REMATCH[2]}"
+    if found="$(owner_ch --param_cik="$cik" --param_as_of="$moment" --param_shown="$shown" \
+            --max_result_rows 1000 --result_overflow_mode throw --format TSV -q "$flags_sql" 2> >(clean_err))"; then
+        flags+="checked${tab}${cik}"$'\n'
+        while IFS= read -r f; do
+            [ -z "$f" ] || flags+="flag${tab}${cik}${tab}${f}"$'\n'
+        done <<<"$found"
+    else
+        flags+="unchecked${tab}${cik}"$'\n'
+    fi
+done <<<"$wanted"
+
 # In WSL, the program also prints the new page's link as Firefox on Windows opens it
 wsl=()
 [ -z "${WSL_DISTRO_NAME:-}" ] || wsl=(--wsl-distro "$WSL_DISTRO_NAME")
-python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --out-dir "$out_dir" "${args[@]}" "${wsl[@]}" \
-    3< <(printf '%s\n' "$facts") 4< <(printf '%s\n' "$names")
+screen_py --flags-fd 5 "${wsl[@]}" 5< <(printf '%s' "$flags")

@@ -4,6 +4,8 @@
 -- original that a 10-K/A replaced is not listed beside the amended value); a filing-level rule (no
 -- fact) belongs to every shown fact of its filing. At most 20 per figure, then one line "n more".
 -- A separate query from brief.sql, so the figures are printed even when this one reaches its limit.
+-- Also run by screen.sh, once per company that passes (screener.md, decision 10), with labels such
+-- as "revenue y0": a change here changes the screener's flags too.
 -- Parameters: {cik:UInt32}, {as_of:DateTime64(3, 'UTC')}, and {shown:Array(Tuple(String, String,
 -- String))}: per shown figure its label, fact hash and accession number, as brief.sql printed them.
 -- Lines, tab-separated: label, rule, accession number, detail. The accession number is printed only

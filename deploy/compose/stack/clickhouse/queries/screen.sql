@@ -12,8 +12,10 @@
 --   fy    cik  period_end  period_start          a fiscal year (its earliest start), from the
 --                                                 revenue and operating-income items, as the brief
 --   fact  cik  figure  period_start  period_end  item  value  form  accession  accepted (UTC)
+--         fact_hash (for the flags beside the figure, decision 10)
 -- Strings are this file's constants or have their exact shape (the accession number and the form
--- only when they match it, otherwise '?'); values are the stored decimals, unformatted.
+-- only when they match it, otherwise '?'; the fact hash only when it is 64 hex digits, otherwise
+-- empty); values are the stored decimals, unformatted.
 WITH
     items AS (
         SELECT * FROM values('figure String, kind String, rank UInt8, concept String',
@@ -39,7 +41,8 @@ WITH
     known AS (
         SELECT f.cik AS cik, f.accession_no AS accession_no, f.form AS form, f.concept AS concept,
                f.value AS value, f.period_start AS period_start, f.period_end AS period_end,
-               f.known_at AS known_at, i.figure AS figure, i.kind AS kind, i.rank AS rank
+               f.known_at AS known_at, f.fact_hash AS fact_hash, i.figure AS figure,
+               i.kind AS kind, i.rank AS rank
         FROM research.facts_as_of(as_of = {as_of:DateTime64(3, 'UTC')}) AS f
         INNER JOIN items AS i ON f.concept = i.concept
         WHERE empty(f.dimensions) AND f.unit = 'iso4217:USD'
@@ -88,17 +91,18 @@ WITH
     )
 SELECT * FROM (
     SELECT 'tenk' AS kind, cik, '' AS a, '' AS b, '' AS c, '' AS d, '' AS e, '' AS f, '' AS g,
-           '' AS h
+           '' AS h, '' AS i
     FROM recent_10k
     UNION ALL
-    SELECT 'fy', cik, toString(period_end), toString(period_start), '', '', '', '', '', ''
+    SELECT 'fy', cik, toString(period_end), toString(period_start), '', '', '', '', '', '', ''
     FROM fiscal
     UNION ALL
     SELECT 'fact', cik, figure, toString(period_start), toString(period_end),
            replaceOne(concept, 'us-gaap:', ''), toString(value),
            if(form IN ('10-K', '10-Q', '10-K/A', '10-Q/A'), form, '?'),
            if(match(accession_no, '^[0-9]{10}-[0-9]{2}-[0-9]{6}$'), accession_no, '?'),
-           formatDateTime(known_at, '%Y-%m-%d %H:%i:%S', 'UTC')
+           formatDateTime(known_at, '%Y-%m-%d %H:%i:%S', 'UTC'),
+           if(match(fact_hash, '^[0-9a-f]{64}$'), toString(fact_hash), '')
     FROM chosen
 )
 ORDER BY kind DESC, cik, a, b, c
