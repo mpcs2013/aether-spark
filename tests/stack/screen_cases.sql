@@ -1,5 +1,5 @@
 -- The screener (WP4b.2, docs/architecture/screener.md): made-up facts, one company per case, CIKs
--- 7654390 to 7654395. Inserted and removed by tests/stack/run.sh as the migration owner, with
+-- 7654390 to 7654395 and 7654397. Inserted and removed by tests/stack/run.sh as the migration owner, with
 -- screen_cases_pg.sql's companies and tickers; the expected tables are in tests/stack/screen/,
 -- written by hand from these rows. Times are UTC; a date given to the screener means the end of
 -- that day in New York.
@@ -81,4 +81,10 @@ FROM values(
     -- 2024 again, unchanged, so the amendment is the source (the first real run was refused on one)
     (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
     (7654395, '0007654395-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2023-01-01', '2023-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
-    (7654395, '0007654395-25-000002', '10-K/A', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-03-27 21:00:00.000', 2024, 'FY'));
+    (7654395, '0007654395-25-000002', '10-K/A', 'us-gaap:Revenues', 'iso4217:USD', 10000000, '2024-01-01', '2024-12-31', '2025-03-27 21:00:00.000', 2024, 'FY'),
+    -- 7654397, still filing under an item not read yet (as a bank does): its revenue for 2022 under
+    -- Revenues, for 2024 only under interest income. As known on 2025-12-31 its newest year read is
+    -- too old but its 10-K is recent (items not read yet); today neither is (no 10-K either). In
+    -- no table: it never passes
+    (7654397, '0007654397-23-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 900000000, '2022-01-01', '2022-12-31', '2023-02-15 21:00:00.000', 2022, 'FY'),
+    (7654397, '0007654397-25-000001', '10-K', 'us-gaap:InterestAndDividendIncomeOperating', 'iso4217:USD', 950000000, '2024-01-01', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'FY'));

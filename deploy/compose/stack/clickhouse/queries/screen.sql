@@ -6,7 +6,9 @@
 -- accession number), and within it the first item in the list. Balance-sheet figures are taken at
 -- the fiscal years' ends, from any form (a later 10-Q's comparative column restates them too).
 -- Parameter: {as_of:DateTime64(3, 'UTC')}. Run by deploy/compose/stack/screen.sh.
--- Two kinds of line, tab-separated, sorted:
+-- Three kinds of line, tab-separated, sorted:
+--   tenk  cik                                     a 10-K or 10-K/A accepted in the 18 months up to
+--                                                 the moment, whatever its items
 --   fy    cik  period_end  period_start          a fiscal year (its earliest start), from the
 --                                                 revenue and operating-income items, as the brief
 --   fact  cik  figure  period_start  period_end  item  value  form  accession  accepted (UTC)
@@ -73,10 +75,23 @@ WITH
         SELECT * FROM (SELECT * FROM years UNION ALL SELECT * FROM instants)
         ORDER BY cik, figure, period_end, known_at DESC, accession_no DESC, rank, period_start
         LIMIT 1 BY cik, figure, period_end
+    ),
+    -- The companies with a 10-K or 10-K/A accepted in the 18 months up to the moment, whatever its
+    -- items (screener.md, decision 8): one without a recent fiscal year but with such a filing
+    -- still files, under items the screener does not read yet. Read from research.facts, bounded by
+    -- known_at as the view is: only which companies filed, never a value
+    recent_10k AS (
+        SELECT DISTINCT cik FROM research.facts
+        WHERE form IN ('10-K', '10-K/A')
+          AND known_at <= {as_of:DateTime64(3, 'UTC')}
+          AND known_at > subtractMonths({as_of:DateTime64(3, 'UTC')}, 18)
     )
 SELECT * FROM (
-    SELECT 'fy' AS kind, cik, toString(period_end) AS a, toString(period_start) AS b,
-           '' AS c, '' AS d, '' AS e, '' AS f, '' AS g, '' AS h
+    SELECT 'tenk' AS kind, cik, '' AS a, '' AS b, '' AS c, '' AS d, '' AS e, '' AS f, '' AS g,
+           '' AS h
+    FROM recent_10k
+    UNION ALL
+    SELECT 'fy', cik, toString(period_end), toString(period_start), '', '', '', '', '', ''
     FROM fiscal
     UNION ALL
     SELECT 'fact', cik, figure, toString(period_start), toString(period_end),

@@ -1092,7 +1092,7 @@ brief_removed() {
         owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
-# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654395 (screen_cases.sql,
+# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654397 (screen_cases.sql,
 # screen_cases_pg.sql), inserted by the owner and removed after. Each expected table
 # (tests/stack/screen/) was written by hand from the cases, never from the command's output; other
 # companies the stores hold at this point are left out of the comparison (the cases' CIKs only).
@@ -1104,7 +1104,7 @@ screen_() { # a report folder of its own, then the screener's arguments
     mkdir -p "$out"
     AETHERSPARK_REPORTS_DIR="$out" bash "$repo/deploy/compose/stack/screen.sh" "$@"
 }
-screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654395)' "$1"; }
+screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654397)' "$1"; }
 screen_is() { # the expected table's name, then the screener's arguments
     local name=$1 out got
     shift
@@ -1126,10 +1126,12 @@ screen_stale() { # today, more than 18 months after the cases' newest year: none
     screen_ "$out" >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
     [ "$(screen_cases "$(ls "$out"/screen-*.csv | head -1)")" = "$(head -1 "$repo/tests/stack/screen/all.csv")" ] ||
         { echo "a case passed"; return 1; }
-    grep -qE '^screen: [0-9]+ do not pass on no fiscal year in the last 18 months$' "$out.log" ||
+    grep -qE '^screen: [0-9]+ do not pass on no fiscal year and no 10-K in the last 18 months$' "$out.log" ||
         { tail -8 "$out.log"; return 1; }
 }
 check "screen: today, a company whose newest fiscal year ended more than 18 months ago does not pass" screen_stale
+check "screen: as known on 2025-12-31, one without a recent year read but with a recent 10-K is counted apart (items not read yet)" \
+    grep -qE '^screen: [0-9]+ do not pass on no fiscal year in the last 18 months, but a 10-K in them \(items not read yet\)$' "$work/screen-all.log"
 check "screen: as known on 2024-12-31, nothing filed later counts (the restated year as first stated)" screen_is asof-2024-12-31 asof=2024-12-31
 screen_page_safe() {
     local page
@@ -1152,8 +1154,8 @@ refuse "screen: ... also reached through a link to it" screen_in_repo "$work/rep
 refuse "screen: ... or through '..'" screen_in_repo "$repo/deploy/../reports"
 check "screen: ... and nothing was written there" [ ! -e "$repo/reports" ]
 screen_removed() {
-    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654395 SETTINGS lightweight_deletes_sync = 2" &&
-        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654395" &&
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654397 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654397" &&
         owner_sql "delete from ref.tickers where cik between 7654390 and 7654396; delete from ref.issuers where cik between 7654390 and 7654396"
 }
 check "screen: the cases' facts, companies and tickers are removed" screen_removed
