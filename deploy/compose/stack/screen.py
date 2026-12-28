@@ -38,7 +38,17 @@ YEARS = 3  # the newest three fiscal years: two years of growth
 # company still filing always has one; an older newest year is a company that stopped filing
 # (acquired, merged, gone private), whose figures would otherwise pass as if current
 RECENT_MONTHS = 18
-STALE = f"no fiscal year in the last {RECENT_MONTHS} months"
+# Why a company has no recent fiscal year, by whether it filed a 10-K or 10-K/A in the same months
+# (the owner's choice of 2026-12-28): one that did still files, under items not read yet (the house
+# mapping, WP4b.2's next part); one that did not stopped filing, or its filings are not loaded
+STALE_UNREAD = (
+    f"no fiscal year in the last {RECENT_MONTHS} months, but a 10-K in them (items not read yet)"
+)
+STALE = f"no fiscal year and no 10-K in the last {RECENT_MONTHS} months"
+NO_YEAR_UNREAD = (
+    f"no fiscal year known, but a 10-K in the last {RECENT_MONTHS} months (items not read yet)"
+)
+NO_YEAR = "no fiscal year known"
 MAX_LINES = 2_000_000
 MAX_NAME = 80
 ITEMS = {
@@ -79,6 +89,7 @@ DATE = r"\d{4}-\d{2}-\d{2}"
 FORM = "|".join(re.escape(f) for f in FORMS) + r"|\?"
 # Any value research.facts can hold: Decimal(38, 6), at most 32 digits before the point, 6 after
 VALUE = r"-?\d{1,32}(?:\.\d{1,6})?"
+TENK_LINE = re.compile(r"tenk\t(\d{1,10})(?:\t){8}")
 FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{6}}")
 FACT_LINE = re.compile(
     rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
@@ -115,6 +126,7 @@ class Company:
     tickers: str = ""
     fiscal: dict[str, str] = field(default_factory=dict)  # end -> earliest start
     facts: dict[tuple[str, str], Fact] = field(default_factory=dict)  # (figure, end) -> fact
+    recent_10k: bool = False  # a 10-K or 10-K/A accepted in the RECENT_MONTHS up to the moment
 
 
 def clean(text: str, cap: int) -> str:
@@ -128,6 +140,12 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
     companies: dict[int, Company] = {}
     for n, line in enumerate(lines, 1):
         if not line:
+            continue
+        if m := TENK_LINE.fullmatch(line):
+            c = companies.setdefault(int(m[1]), Company(int(m[1])))
+            if c.recent_10k:
+                raise Refused(f"line {n}: a company's recent 10-K given twice")
+            c.recent_10k = True
             continue
         if m := FY_LINE.fullmatch(line):
             cik, end, start = int(m[1]), m[2], m[3]
@@ -284,13 +302,14 @@ def recent_since(as_of: str) -> str:
 
 
 def failures(r: Row, k: Criteria, since: str) -> list[str]:
-    """Why a company does not pass: no fiscal year, or none since `since` (recent_since), alone;
-    otherwise one reason per criterion, a figure not reported failing it."""
+    """Why a company does not pass: no fiscal year, or none since `since` (recent_since), alone,
+    split by whether it filed a 10-K in the same months; otherwise one reason per criterion, a
+    figure not reported failing it."""
     out = []
     if not r.years:
-        return ["no fiscal year known"]
+        return [NO_YEAR_UNREAD if r.company.recent_10k else NO_YEAR]
     if r.years[0] < since:
-        return [STALE]
+        return [STALE_UNREAD if r.company.recent_10k else STALE]
     rev = r.values.get(("revenue", 0))
     if k.revenue is not None and (rev is None or rev.value < k.revenue):
         out.append("revenue")

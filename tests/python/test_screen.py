@@ -34,6 +34,9 @@ def fy(cik: int, end: str, start: str) -> str:
     return "\t".join(["fy", str(cik), end, start] + [""] * 6)
 
 
+TENK = "\t".join(["tenk", "1"] + [""] * 8)  # company 1 filed a 10-K in the recent months
+
+
 def fact(cik: int, figure: str, start: str, end: str, item: str, value: str, acc: str = "") -> str:
     acc = acc or f"{cik:010d}-25-000001"
     return "\t".join(
@@ -216,21 +219,36 @@ def test_recent_since_is_18_months_before_the_moment(as_of: str, since: str) -> 
 
 
 def test_a_company_whose_newest_year_is_older_than_18_months_never_passes() -> None:
-    # a company that stopped filing (the owner's first run: a 2019 year passed as current)
+    # a company that stopped filing (the owner's second run: one passed as if current)
     r = screen.derive(company(GROWER))
     assert screen.failures(r, screen.Criteria(), "2024-12-31") == []  # the day itself still counts
     stale = screen.failures(r, screen.Criteria(), "2025-01-01")
-    assert stale == ["no fiscal year in the last 18 months"]
+    assert stale == ["no fiscal year and no 10-K in the last 18 months"]
     # alone: the other criteria are not counted for it
     assert screen.failures(r, screen.Criteria(growth=Decimal(99)), "2025-01-01") == stale
 
 
+def test_without_a_recent_year_a_recent_10k_means_items_not_read_yet() -> None:
+    # a bank or a REIT still filing, its recent years under items the screener does not read yet
+    r = screen.derive(company([TENK, *GROWER]))
+    assert screen.failures(r, screen.Criteria(), "2025-01-01") == [
+        "no fiscal year in the last 18 months, but a 10-K in them (items not read yet)"
+    ]
+    assert screen.failures(r, screen.Criteria(), "2024-12-31") == []  # a recent year: as before
+    only = screen.derive(company([TENK]))
+    assert only.company.recent_10k and not only.years
+    assert screen.failures(only, screen.Criteria(), SINCE) == [
+        "no fiscal year known, but a 10-K in the last 18 months (items not read yet)"
+    ]
+
+
 def test_main_counts_a_stale_company_and_writes_only_those_that_pass(tmp_path: Path) -> None:
-    facts = ("\n".join(GROWER) + "\n").encode()
+    facts = ("\n".join(GROWER) + "\n" + TENK.replace("\t1\t", "\t2\t", 1) + "\n").encode()
     code, text = run_main(facts, b"", "2026-12-27 12:00:00", tmp_path / "r")
     assert code == 0
-    assert "screen: 1 companies known, 0 pass" in text
-    assert "screen: 1 do not pass on no fiscal year in the last 18 months" in text
+    assert "screen: 2 companies known, 0 pass" in text
+    assert "screen: 1 do not pass on no fiscal year and no 10-K in the last 18 months" in text
+    assert "screen: 1 do not pass on no fiscal year known, but a 10-K in the last 18 months" in text
     page = next((tmp_path / "r").glob("*.html")).read_text(encoding="utf-8")
     assert "the newest fiscal year ended on or after 2025-06-27 (18 months before)" in page
 
@@ -283,6 +301,8 @@ def test_the_order() -> None:
         fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1e9"),  # not a plain number
         fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1").replace("10-K", "8-K"),
         "drop table\t1",
+        "tenk\t1",  # too few fields
+        "\t".join(["tenk", "1", "x"] + [""] * 7),  # a value where none belongs
         fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "1") + "\textra",
     ],
 )
@@ -318,6 +338,8 @@ def test_a_figure_or_year_given_twice_is_refused() -> None:
         screen.parse_facts([GROWER[3], GROWER[3]])
     with pytest.raises(screen.Refused, match="twice"):
         screen.parse_facts([GROWER[0], GROWER[0]])
+    with pytest.raises(screen.Refused, match="twice"):
+        screen.parse_facts([TENK, TENK])
 
 
 def test_too_many_lines_are_refused_but_empty_ones_do_not_count() -> None:
