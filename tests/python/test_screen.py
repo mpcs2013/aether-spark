@@ -487,9 +487,8 @@ def test_a_figure_s_flags_are_beside_it_in_the_page_and_the_table() -> None:
     assert "1,200.0</a></td>" in page
     # the Flags column: two distinct flags
     assert ">2!</td>" in page
-    header, line = csv.reader(io.StringIO(screen.report_csv([r])))
-    assert header[-2:] == ["revenue_y0_source", "flags"]
-    assert line[-1] == (
+    row = next(csv.DictReader(io.StringIO(screen.report_csv([r]))))
+    assert row["flags"] == (
         f"negative-value {ACC}: revenue y0; "
         f"form-period {ACC} (10-K states Q4): revenue y0, operating income y0"
     )
@@ -500,7 +499,8 @@ def test_without_flags_the_column_says_none() -> None:
     assert '<td class="nr">none</td>' in screen.report_html(
         [r], screen.Criteria(), MOMENT, "revenue", 1, SINCE
     )
-    assert screen.report_csv([r]).splitlines()[1].endswith(",10-K " + ACC + ",")
+    row = next(csv.DictReader(io.StringIO(screen.report_csv([r]))))
+    assert row["revenue_y0_source"] == "10-K " + ACC and row["flags"] == ""
 
 
 def test_more_than_twenty_flags_end_in_one_line_that_counts_them() -> None:
@@ -551,7 +551,7 @@ def test_flags_not_checked_are_said_in_the_report_and_the_exit(
     page = next((tmp_path / "r").glob("*.html")).read_text(encoding="utf-8")
     assert "not checked" in page
     table = next((tmp_path / "r").glob("*.csv")).read_text(encoding="utf-8")
-    assert table.splitlines()[1].endswith(",not checked")
+    assert next(csv.DictReader(io.StringIO(table)))["flags"] == "not checked"
     # a figure whose fact hash has not its shape: never asked, so never silently without flags
     no_hash = [
         line.rsplit("\t", 1)[0] + "\t" if "\tRevenues\t1440" in line else line for line in GROWER
@@ -569,3 +569,95 @@ def test_the_terminal_counts_the_flagged_companies_without_their_flags(tmp_path:
     assert code == 0
     assert "screen: 1 of those that pass have flags" in text
     assert "negative-value" not in text and ACC not in text
+
+
+# Membership on the date (decision 11)
+
+
+def member(cik: int, flag: str, value: str = "900000000", acc: str = ACC) -> str:
+    return "\t".join(["member", str(cik), "2024", value, flag, "2024-06-30", acc, "", "", "", ""])
+
+
+def test_membership_is_read_and_attached_to_a_known_company_only() -> None:
+    companies = screen.parse_facts([member(1, "1"), member(9, "1"), *GROWER])
+    m = companies[1].member
+    assert m == screen.Member("2024", Decimal(900000000), True, "2024-06-30", ACC)
+    # a company named only by its float is not known: the counts do not change
+    assert 9 not in companies
+    assert screen.parse_facts(GROWER)[1].member is None
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        member(1, "2"),  # neither 1 nor 0
+        member(1, "1", value="1e9"),
+        member(1, "1", acc="0000000001-25-00001"),
+        member(1, "1").replace("2024-06-30", "2024-6-30"),
+        member(1, "1") + "\t",
+        member(1, "1")[:-1],
+    ],
+)
+def test_a_membership_line_screen_sql_never_sends_is_refused(line: str) -> None:
+    with pytest.raises(screen.Refused):
+        screen.parse_facts([line, *GROWER])
+
+
+def test_a_membership_given_twice_is_refused() -> None:
+    with pytest.raises(screen.Refused, match="membership given twice"):
+        screen.parse_facts([member(1, "1"), member(1, "0"), *GROWER])
+
+
+def test_members_only_lets_through_members_on_the_date_only() -> None:
+    k = screen.Criteria(members_only=True)
+    assert screen.failures(screen.derive(company([member(1, "1"), *GROWER])), k, SINCE) == []
+    not_member = screen.derive(company([member(1, "0", value="650000000"), *GROWER]))
+    assert screen.failures(not_member, k, SINCE) == ["not a member on the date"]
+    no_float = screen.derive(company(GROWER))
+    assert screen.failures(no_float, k, SINCE) == ["not a member on the date"]
+    # without the criterion, membership is shown only
+    assert screen.failures(not_member, screen.Criteria(), SINCE) == []
+    # a company that stopped filing is still counted alone
+    assert screen.failures(not_member, k, "2025-01-01") == [
+        "no fiscal year and no 10-K in the last 18 months"
+    ]
+    assert k.describe()[0].startswith("only members on the date (a public float of USD 700")
+
+
+def test_the_member_column_in_the_page_and_the_table() -> None:
+    rows = [
+        screen.derive(company([member(1, "1"), *GROWER])),
+        screen.derive(company([member(1, "0", value="650000000"), *GROWER])),
+        screen.derive(company(GROWER)),
+    ]
+    page = screen.report_html(rows, screen.Criteria(), MOMENT, "revenue", 3, SINCE)
+    assert "<th>FY end</th><th>Member</th>" in page
+    assert (
+        'title="public float USD 900,000,000 at 2024-06-30, fiscal year 2024, filing '
+        f'{ACC}; a member with a public float of USD 700 million or more">'
+        '<a href="https://www.sec.gov/Archives/edgar/data/1/000000000125000001/">yes</a></td>'
+    ) in page
+    assert ">no</a></td>" in page
+    assert '<td class="nr">no float stated</td>' in page
+    table = list(csv.DictReader(io.StringIO(screen.report_csv(rows))))
+    assert [
+        (t["member"], t["public_float"], t["float_date"], t["float_source"]) for t in table
+    ] == [
+        ("yes", "900000000", "2024-06-30", ACC),
+        ("no", "650000000", "2024-06-30", ACC),
+        ("no float stated", "", "", ""),
+    ]
+
+
+def test_main_takes_members_only_and_counts_the_members_that_pass(tmp_path: Path) -> None:
+    facts = ("\n".join([member(1, "1"), *GROWER]) + "\n").encode()
+    code, text = run_main(facts, b"", MOMENT, tmp_path / "r", "--members-only")
+    assert code == 0
+    assert "screen: 1 companies known, 1 pass" in text
+    assert "screen: 1 of those that pass are members on the date" in text
+    assert "900" not in text  # the float stays in the report
+    facts = ("\n".join([member(1, "0", value="650000000"), *GROWER]) + "\n").encode()
+    code, text = run_main(facts, b"", MOMENT, tmp_path / "s", "--members-only", flags=b"")
+    assert code == 0
+    assert "screen: 1 do not pass on not a member on the date" in text
+    assert "screen: 0 of those that pass are members on the date" in text

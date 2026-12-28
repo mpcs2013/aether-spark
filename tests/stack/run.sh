@@ -1120,6 +1120,10 @@ screen_is() { # the expected table's name, then the screener's arguments
 # as known on 2025-12-31 they are what they are today, with their newest year inside the 18 months
 check "screen: every case's figures, growth, margins and debt to equity as written by hand" screen_is all asof=2025-12-31
 check "screen: growth=10 margin=10 de=1 lets only the grower through" screen_is criteria growth=10 margin=10 de=1 asof=2025-12-31
+# Membership on the date (decision 11): the grower's float crosses USD 700 M in its 10-K for 2024
+check "screen: members=only keeps the members on the date (the grower, by its 10-K for 2024)" screen_is members members=only asof=2025-12-31
+check "screen: ... and as known on 2024-12-31, by its 10-K for 2023, none" screen_is members-2024-12-31 members=only asof=2024-12-31
+refuse "screen: members= other than only is refused" screen_ "$work/screen-bad" members=all
 screen_stale() { # today, more than 18 months after the cases' newest year: none passes, each counted
     local out="$work/screen-stale"
     rm -rf "$out"

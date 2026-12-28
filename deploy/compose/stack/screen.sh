@@ -9,6 +9,8 @@
 #   growth=PCT            revenue growth in each of the last two fiscal years, at least
 #   margin=PCT            the newest fiscal year's operating margin, at least
 #   de=X                  long-term debt to equity at the newest year's end, at most
+#   members=only          only members of the universe on the date (a public float of USD 700
+#                         million or more in the newest annual report known; screener.md, 11)
 #   sort=revenue|growth|margin|de|name
 #
 # Whatever the criteria, a company passes only while its newest fiscal year ended at most 18 months
@@ -26,7 +28,7 @@ export LC_ALL=C
 repo="$(cd "$(dirname "$0")/../../.." && pwd -P)"
 here="$repo/deploy/compose/stack"
 
-usage() { echo "usage: just screen [asof=YYYY-MM-DD] [revenue=USD] [growth=PCT] [margin=PCT] [de=X] [sort=revenue|growth|margin|de|name]" >&2; exit 2; }
+usage() { echo "usage: just screen [asof=YYYY-MM-DD] [revenue=USD] [growth=PCT] [margin=PCT] [de=X] [members=only] [sort=revenue|growth|margin|de|name]" >&2; exit 2; }
 number='^-?[0-9]{1,15}(\.[0-9]{1,4})?$'
 asof="" args=()
 for arg in "$@"; do
@@ -40,6 +42,9 @@ for arg in "$@"; do
         revenue | growth | margin | de)
             [[ "$value" =~ $number ]] || usage
             args+=("--$name" "$value") ;;
+        members)
+            [ "$value" = only ] || usage
+            args+=(--members-only) ;;
         sort)
             case "$value" in revenue | growth | margin | de | name) args+=(--sort "$value") ;; *) usage ;; esac ;;
         *) usage ;;
