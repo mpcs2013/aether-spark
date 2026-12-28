@@ -95,6 +95,13 @@ VALUE = r"-?\d{1,32}(?:\.\d{1,6})?"
 ACCESSION = r"\d{10}-\d{2}-\d{6}"
 HASH = r"[0-9a-f]{64}"
 TENK_LINE = re.compile(r"tenk\t(\d{1,10})(?:\t){9}")
+MEMBER_LINE = re.compile(
+    rf"member\t(\d{{1,10}})\t(\d{{4}})\t({VALUE})\t([01])\t({DATE})\t({ACCESSION}|\?)(?:\t){{4}}"
+)
+# Membership on the date (decision 11): the universe's rule (data-plane.md 4c, ADR-0020), as the
+# view research.membership_as_of applies it
+MEMBER_FLOAT = "a public float of USD 700 million or more"
+NOT_MEMBER = "not a member on the date"
 FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{7}}")
 FACT_LINE = re.compile(
     rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
@@ -159,6 +166,17 @@ class Flag:
     detail: str  # cleaned
 
 
+@dataclass(frozen=True)
+class Member:
+    """The company's newest fiscal year in research.membership_as_of at the moment."""
+
+    fiscal_year: str
+    public_float: Decimal
+    member: bool
+    float_date: str
+    accession: str
+
+
 @dataclass
 class Company:
     cik: int
@@ -167,6 +185,7 @@ class Company:
     fiscal: dict[str, str] = field(default_factory=dict)  # end -> earliest start
     facts: dict[tuple[str, str], Fact] = field(default_factory=dict)  # (figure, end) -> fact
     recent_10k: bool = False  # a 10-K or 10-K/A accepted in the RECENT_MONTHS up to the moment
+    member: Member | None = None  # None: no float stated in a 10-K known at the moment
 
 
 def clean(text: str, cap: int) -> str:
@@ -178,6 +197,9 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
     if sum(1 for line in lines if line) > MAX_LINES:
         raise Refused(f"more than {MAX_LINES} lines of figures")
     companies: dict[int, Company] = {}
+    # A company's membership alone does not make it known: it is attached to the companies the
+    # other lines name, after them
+    members: dict[int, Member] = {}
     for n, line in enumerate(lines, 1):
         if not line:
             continue
@@ -186,6 +208,11 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
             if c.recent_10k:
                 raise Refused(f"line {n}: a company's recent 10-K given twice")
             c.recent_10k = True
+            continue
+        if m := MEMBER_LINE.fullmatch(line):
+            if int(m[1]) in members:
+                raise Refused(f"line {n}: a company's membership given twice")
+            members[int(m[1])] = Member(m[2], Decimal(m[3]), m[4] == "1", m[5], m[6])
             continue
         if m := FY_LINE.fullmatch(line):
             cik, end, start = int(m[1]), m[2], m[3]
@@ -209,6 +236,9 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
             c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9], m[10])
             continue
         raise Refused(f"line {n}: not a line of the screener's query")
+    for cik, member in members.items():
+        if cik in companies:
+            companies[cik].member = member
     return companies
 
 
@@ -317,9 +347,14 @@ class Criteria:
     growth: Decimal | None = None  # revenue growth in each of the last two years, at least (%)
     margin: Decimal | None = None  # the newest year's operating margin, at least (%)
     de: Decimal | None = None  # long-term debt to equity at the newest year's end, at most
+    members_only: bool = False  # only members of the universe on the date (decision 11)
 
     def describe(self) -> list[str]:
         out = []
+        if self.members_only:
+            out.append(
+                f"only members on the date ({MEMBER_FLOAT} in the newest annual report known)"
+            )
         if self.revenue is not None:
             out.append(f"revenue in the newest fiscal year at least USD {self.revenue:,}")
         if self.growth is not None:
@@ -352,6 +387,8 @@ def failures(r: Row, k: Criteria, since: str) -> list[str]:
         return [NO_YEAR_UNREAD if r.company.recent_10k else NO_YEAR]
     if r.years[0] < since:
         return [STALE_UNREAD if r.company.recent_10k else STALE]
+    if k.members_only and not (r.company.member and r.company.member.member):
+        out.append(NOT_MEMBER)
     rev = r.values.get(("revenue", 0))
     if k.revenue is not None and (rev is None or rev.value < k.revenue):
         out.append("revenue")
@@ -487,10 +524,10 @@ def source(f: Fact) -> str:
     )
 
 
-def filing_url(cik: int, f: Fact) -> str | None:
-    if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", f.accession):
+def filing_url(cik: int, accession: str) -> str | None:
+    if not re.fullmatch(ACCESSION, accession):
         return None
-    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{f.accession.replace('-', '')}/"
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/"
 
 
 FLAG_MARK = "!"
@@ -504,7 +541,7 @@ def cell(cik: int, f: Fact | None, flags: list[Flag] | None = None) -> str:
     if f is None:
         return '<td class="nr">not reported</td>'
     text = html.escape(millions(f.value))
-    url = filing_url(cik, f)
+    url = filing_url(cik, f.accession)
     inner = f'<a href="{html.escape(url)}">{text}</a>' if url else text
     mark = "*" if f.item in ITEM_NOTES else ""
     title = source(f)
@@ -527,6 +564,20 @@ def pct_cell(p: Decimal | None, note: str = "", flags: list[Flag] | None = None)
     text = html.escape(note or "n/a") if p is None else f"{html.escape(str(p))} %"
     cls = f' class="{" ".join(classes)}"' if classes else ""
     return f"<td{cls}{title}>{text}{mark}</td>"
+
+
+def member_cell(c: Company) -> str:
+    m = c.member
+    if m is None:
+        return '<td class="nr">no float stated</td>'
+    title = (
+        f"public float USD {m.public_float:,} at {m.float_date}, fiscal year {m.fiscal_year}, "
+        f"filing {m.accession}; a member with {MEMBER_FLOAT}"
+    )
+    url = filing_url(c.cik, m.accession)
+    text = "yes" if m.member else "no"
+    inner = f'<a href="{html.escape(url)}">{text}</a>' if url else text
+    return f'<td title="{html.escape(title)}">{inner}</td>'
 
 
 def flags_cell(r: Row) -> str:
@@ -592,9 +643,16 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int,
         "income's beside its margin): a reason to look at the filing, not a correction.</p>\n"
     )
     w(
+        '<p class="meta">Member: whether the company was in the universe on the date, '
+        f"{html.escape(MEMBER_FLOAT)} in the newest annual report (10-K or 10-K/A) known then (its "
+        "tooltip names the float "
+        "and the filing). A criterion only with members=only.</p>\n"
+    )
+    w(
         '<p class="meta">The companies are those loaded today, with today\'s names and tickers: '
         "a screen as of an earlier date shows each company's figures as known then, not the "
-        "companies one would have chosen from then (companies that left or were renamed).</p>\n"
+        "companies one would have chosen from then (companies that left or were renamed); "
+        "members=only keeps those that were members of the universe then.</p>\n"
     )
     w(
         f'<p class="meta">Only companies still filing: the newest fiscal year ended on or after '
@@ -604,6 +662,7 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int,
     w(f'<p class="meta">{len(rows)} of {known} companies pass, sorted by {html.escape(sort)}.')
     w("</p>\n")
     w("<table><thead><tr><th>Company</th><th>CIK</th><th>Ticker</th><th>FY end</th>")
+    w("<th>Member</th>")
     for label in COLUMNS:
         w(f"<th>{html.escape(label)}</th>")
     w("</tr></thead><tbody>\n")
@@ -612,6 +671,7 @@ def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int,
         newest = r.years[0] if r.years else ""
         w(f'<tr><td class="name">{html.escape(c.name)}</td><td>{c.cik}</td>')
         w(f"<td>{html.escape(c.tickers)}</td><td>{html.escape(newest)}</td>")
+        w(member_cell(c))
         for i in range(YEARS):
             w(cell(c.cik, r.values.get(("revenue", i)), r.flags.get(f"revenue y{i}")))
         for g, note in zip(r.growth, r.growth_notes, strict=True):
@@ -654,6 +714,10 @@ CSV_HEADER += [
     "debt_to_equity_y0",
     "revenue_y0_source",
     "flags",
+    "member",
+    "public_float",
+    "float_date",
+    "float_source",
 ]
 
 
@@ -708,6 +772,12 @@ def report_csv(rows: list[Row]) -> str:
         rev = r.values.get(("revenue", 0))
         line += [f"{rev.form} {rev.accession}" if rev else ""]
         line += [text_cell(csv_flags(r))]
+        m = r.company.member
+        if m is None:
+            line += ["no float stated", "", "", ""]
+        else:
+            line += ["yes" if m.member else "no", str(m.public_float), m.float_date]
+            line += [m.accession]
         w.writerow(line)
     return out.getvalue()
 
@@ -751,6 +821,7 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p.add_argument("--growth", type=decimal_arg)
     p.add_argument("--margin", type=decimal_arg)
     p.add_argument("--de", type=decimal_arg)
+    p.add_argument("--members-only", action="store_true")
     p.add_argument("--sort", choices=SORTS, default="revenue")
     p.add_argument("--wsl-distro", type=wsl_distro_arg)
     # Two steps (decision 10): which flags to look for, then the report with the flags found
@@ -761,7 +832,7 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
         print("screen: not a moment", file=sys.stderr)
         return 2
-    k = Criteria(a.revenue, a.growth, a.margin, a.de)
+    k = Criteria(a.revenue, a.growth, a.margin, a.de, a.members_only)
     try:
         companies = parse_facts(read_fd(a.facts_fd))
         parse_names(read_fd(a.names_fd), companies)
@@ -804,6 +875,8 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     flagged = sum(1 for r in passed if r.flags_checked and r.flags)
     unchecked = sum(1 for r in passed if not r.flags_checked)
     print(f"screen: {flagged} of those that pass have flags", file=out)
+    members = sum(1 for r in passed if r.company.member and r.company.member.member)
+    print(f"screen: {members} of those that pass are members on the date", file=out)
     if unchecked:
         print(f"screen: flags not checked for {unchecked} of those that pass", file=sys.stderr)
     print(f"screen: report {page}", file=out)

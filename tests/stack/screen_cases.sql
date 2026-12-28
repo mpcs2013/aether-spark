@@ -94,4 +94,10 @@ FROM values(
     -- the cash only). 7654394's two original 10-Ks for 2024 are flagged too (repeated-period)
     (7654398, '0007654398-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 500000000, '2024-01-01', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
     (7654398, '0007654398-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 50000000, '2024-01-01', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
-    (7654398, '0007654398-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', -1000000, '2024-12-31', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'));
+    (7654398, '0007654398-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', -1000000, '2024-12-31', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
+    -- Membership on the date (decision 11), the floats of two cases' 10-Ks: 7654390 is not a member
+    -- by its 10-K for 2023 (USD 650 M), a member by its 10-K for 2024 (USD 900 M), so as known on
+    -- 2024-12-31 not and on 2025-12-31 yes; 7654391 is not (USD 300 M); the others state none
+    (7654390, '0007654390-24-000001', '10-K', 'dei:EntityPublicFloat', 'iso4217:USD', 650000000, '2023-06-30', '2023-06-30', '2024-02-12 21:00:00.000', 2023, 'FY'),
+    (7654390, '0007654390-25-000001', '10-K', 'dei:EntityPublicFloat', 'iso4217:USD', 900000000, '2024-06-28', '2024-06-28', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654391, '0007654391-25-000001', '10-K', 'dei:EntityPublicFloat', 'iso4217:USD', 300000000, '2024-06-28', '2024-06-28', '2025-03-03 21:00:00.000', 2024, 'FY'));

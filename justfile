@@ -125,9 +125,10 @@ brief who when="":
     bash deploy/compose/stack/brief.sh {{ if who =~ '^[A-Za-z0-9.-]{1,10}$' { quote(who) } else { error("brief: not a CIK or a ticker") } }} {{ if when == "" { "" } else if when =~ '^[0-9TZ:.-]{1,30}$' { quote(when) } else { error("brief: not a date or a moment") } }}
 
 # Every company's standard figures as known on a date, growth, margins and debt-to-equity, filtered
-# by criteria given as name=value (asof, revenue, growth, margin, de, sort), into a report in your
-# own folder, never the repository (screener.md; the report is the owner's only, ADR-0015). The
-# criteria's characters are checked here too, before any shell sees them (screen.sh checks each)
+# by criteria given as name=value (asof, revenue, growth, margin, de, members, sort), into a report
+# in your own folder, never the repository (screener.md; the report is the owner's only,
+# ADR-0015). The criteria's characters are checked here too, before any shell sees them (screen.sh
+# checks each)
 [unix]
 screen *criteria:
     bash deploy/compose/stack/screen.sh {{ if criteria == "" { "" } else if criteria =~ '^[a-z]{2,7}=[A-Za-z0-9.-]{1,20}( [a-z]{2,7}=[A-Za-z0-9.-]{1,20}){0,6}$' { criteria } else { error("screen: criteria are name=value, for example growth=5 margin=15") } }}

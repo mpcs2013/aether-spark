@@ -6,9 +6,13 @@
 -- accession number), and within it the first item in the list. Balance-sheet figures are taken at
 -- the fiscal years' ends, from any form (a later 10-Q's comparative column restates them too).
 -- Parameter: {as_of:DateTime64(3, 'UTC')}. Run by deploy/compose/stack/screen.sh.
--- Three kinds of line, tab-separated, sorted:
+-- Four kinds of line, tab-separated, sorted:
 --   tenk  cik                                     a 10-K or 10-K/A accepted in the 18 months up to
 --                                                 the moment, whatever its items
+--   member  cik  fiscal_year  public_float  member (1 or 0)  float_date  accession
+--                                                 membership on the date (decision 11): the row of
+--                                                 research.membership_as_of at the moment for the
+--                                                 company's newest fiscal year
 --   fy    cik  period_end  period_start          a fiscal year (its earliest start), from the
 --                                                 revenue and operating-income items, as the brief
 --   fact  cik  figure  period_start  period_end  item  value  form  accession  accepted (UTC)
@@ -88,11 +92,25 @@ WITH
         WHERE form IN ('10-K', '10-K/A')
           AND known_at <= {as_of:DateTime64(3, 'UTC')}
           AND known_at > subtractMonths({as_of:DateTime64(3, 'UTC')}, 18)
+    ),
+    -- Membership on the date (screener.md, decision 11): the universe's own rule and view
+    -- (data-plane.md 4c, ADR-0020), for each company its newest fiscal year's row as known at the
+    -- moment (ties: the one accepted later)
+    members AS (
+        SELECT cik,
+               argMax((fiscal_year, public_float, member, float_date, accession_no),
+                      (fiscal_year, known_at)) AS m
+        FROM research.membership_as_of(as_of = {as_of:DateTime64(3, 'UTC')})
+        GROUP BY cik
     )
 SELECT * FROM (
     SELECT 'tenk' AS kind, cik, '' AS a, '' AS b, '' AS c, '' AS d, '' AS e, '' AS f, '' AS g,
            '' AS h, '' AS i
     FROM recent_10k
+    UNION ALL
+    SELECT 'member', cik, toString(m.1), toString(m.2), toString(toUInt8(m.3)), toString(m.4),
+           if(match(m.5, '^[0-9]{10}-[0-9]{2}-[0-9]{6}$'), m.5, '?'), '', '', '', ''
+    FROM members
     UNION ALL
     SELECT 'fy', cik, toString(period_end), toString(period_start), '', '', '', '', '', '', ''
     FROM fiscal
