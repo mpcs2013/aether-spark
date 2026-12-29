@@ -169,6 +169,7 @@ cleanup() {
     [ -n "${events_pid:-}" ] && kill "$events_pid" 2>/dev/null
     if [ "${AS_STACK_KEEP:-0}" = 1 ]; then echo "kept: project $COMPOSE_PROJECT_NAME, $work"; return; fi
     docker rm -f "$COMPOSE_PROJECT_NAME-foreign" >/dev/null 2>&1
+    dc unpause keycloak >/dev/null 2>&1  # if the run ended inside the early check's pause (O-060)
     dc --profile '*' down -v >/dev/null 2>&1
     python3 -I "$repo/deploy/secret-store/secret_store.py" clear >/dev/null
     rm -f "$(dirname "$AETHERSPARK_SECRETS_DIR")/stack.lock"
@@ -2641,6 +2642,176 @@ check "the back channel (auth-edge): discovery with the public issuer, keys, cli
     on_net auth-edge python3 -I /test/backchannel.py works auth-backchannel.aether.localhost
 check "the back channel refuses a caller on edge (another network than auth-edge)" \
     on_net edge python3 -I /test/backchannel.py refused 172.30.63.2
+
+echo "--- O-060: Ostium.ServiceAccounts 0.8.0 against our Keycloak (the early check, tests/dotnet/AetherSpark.ServiceAccounts.Check)"
+# The check program, built with no network from a folder of the locked Ostium packages: the
+# owner's local folder feed on the desktop (docs/runbooks/ostium-packages.md, step 4), in CI the
+# folder the ostium-packages job made. The restore is in locked mode, so every package must have
+# the committed lock file's hash. The SDK is the ingester's build image; the check runs in the
+# ingester's image (ASP.NET Core 10.0.16, as the agent host will), on auth-edge like a service.
+sa_feed="${AETHERSPARK_OSTIUM_FEED:-$HOME/.aetherspark/packages}"
+sa_project=tests/dotnet/AetherSpark.ServiceAccounts.Check
+cat >"$work/sa_feed.py" <<'EOF'
+import shutil, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1] + "/deploy/packages")
+import local_feed as lf
+source, target = Path(sys.argv[2]), Path(sys.argv[3])
+target.mkdir()
+for item in lf.locked_ostium(Path(sys.argv[1])):
+    found = source / item.file_name
+    if not found.is_file():
+        sys.exit(f"{item.file_name} is not in {source} (just ostium-feed local-sync)")
+    if lf.sha512(found) != item.content_hash:
+        sys.exit(f"{item.file_name} in {source} differs from the lock file's hash")
+    shutil.copyfile(found, target / item.file_name)
+    if lf.sha512(target / item.file_name) != item.content_hash:
+        sys.exit(f"{item.file_name}: the copy differs from the lock file's hash")
+EOF
+sa_build() {
+    local sdk src="$work/sa-src"
+    sdk="$(sed -n 's/^FROM \(mcr\.microsoft\.com\/dotnet\/sdk:[^ ]*@sha256:[0-9a-f]*\) AS build$/\1/p' "$repo/src/dotnet/AetherSpark.Ingester/Dockerfile")"
+    [ -n "$sdk" ] || { echo "no pinned SDK image in the ingester's Dockerfile"; return 1; }
+    ls "$sa_feed"/ostium.serviceaccounts.*.nupkg >/dev/null 2>&1 \
+        || { echo "no Ostium.ServiceAccounts package in $sa_feed (just ostium-feed local-sync)"; return 1; }
+    rm -rf "$src" "$work/sa-out" "$work/sa-feed"
+    mkdir -p "$src/tests/dotnet" "$work/sa-out" || return 1
+    # Only the packages the lock files name, each with its hash, into a fresh folder: nothing else
+    # in the given folder (older versions, or a file the lock files do not cover) reaches the build
+    python3 -I "$work/sa_feed.py" "$repo" "$sa_feed" "$work/sa-feed" || return 1
+    cp "$repo/global.json" "$repo/.editorconfig" "$repo/Directory.Build.props" "$repo/Directory.Packages.props" "$src/" || return 1
+    cp -r "$repo/$sa_project" "$src/tests/dotnet/" && rm -rf "$src/$sa_project/bin" "$src/$sa_project/obj" || return 1
+    printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration>' '  <packageSources>' '    <clear />' \
+        '    <add key="ostium-folder" value="/feed" />' '  </packageSources>' '</configuration>' >"$src/nuget.config"
+    chmod -R a+rwX "$src" "$work/sa-out"
+    docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true \
+        --user "$AETHERSPARK_UID:$AETHERSPARK_GID" --tmpfs /tmp:exec -e HOME=/tmp -e NUGET_PACKAGES=/tmp/nuget \
+        -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 -e DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE=1 \
+        -e NUGET_CERT_REVOCATION_MODE=offline -v "$src:/src" -v "$work/sa-feed:/feed:ro" -v "$work/sa-out:/out" -w /src \
+        "$sdk" dotnet publish "$sa_project" -c Release -o /out -p:RestoreLockedMode=true --disable-build-servers \
+        || return 1
+    [ -f "$work/sa-out/AetherSpark.ServiceAccounts.Check.dll" ] || { echo "no program after the publish"; return 1; }
+}
+check "the check builds with no network, its Ostium packages from the folder, each with the lock file's hash" sa_build
+# Two test clients and two test audiences, as the block's README sets them up: a confidential
+# client per agent with service accounts only and full scope off; a client scope per resource
+# server with an audience mapper, assigned as optional only. agent2 has a's audience only.
+cat >"$work/service_accounts.py" <<'EOF'
+import json, os, secrets, sys
+sys.path.insert(0, sys.argv[1] + "/deploy/keycloak")
+import admin as kc
+out = sys.argv[2]
+a = kc.admin_route()
+kc.sign_in_config(a)
+R = "/admin/realms/aetherspark"
+def post(path, body):
+    status, _ = a.call("POST", R + path, body)
+    if status != 201:
+        sys.exit(f"{path}: HTTP {status}")
+for s in ("a", "b"):
+    post("/client-scopes", {
+        "name": f"stack-test-audience-{s}", "protocol": "openid-connect",
+        "attributes": {"include.in.token.scope": "true", "display.on.consent.screen": "false"},
+        "protocolMappers": [{"name": "audience", "protocol": "openid-connect",
+                             "protocolMapper": "oidc-audience-mapper",
+                             "config": {"included.custom.audience": f"stack-test-{s}",
+                                        "access.token.claim": "true", "id.token.claim": "false",
+                                        "introspection.token.claim": "true"}}]})
+_, found = a.call("GET", R + "/client-scopes")
+scope = {s: next(x["id"] for x in found if x["name"] == f"stack-test-audience-{s}") for s in ("a", "b")}
+secret = {}
+for n, assigned in (("1", ("a", "b")), ("2", ("a",))):
+    secret[n] = secrets.token_urlsafe(32)
+    post("/clients", {
+        "clientId": f"stack-test-agent-{n}", "enabled": True, "publicClient": False,
+        "clientAuthenticatorType": "client-secret", "secret": secret[n],
+        "serviceAccountsEnabled": True, "standardFlowEnabled": False, "implicitFlowEnabled": False,
+        "directAccessGrantsEnabled": False, "fullScopeAllowed": False,
+        "attributes": {"oauth2.device.authorization.grant.enabled": "false",
+                       "oidc.ciba.grant.enabled": "false", "access.token.lifespan": "300"}})
+    _, found = a.call("GET", R + f"/clients?clientId=stack-test-agent-{n}")
+    for s in assigned:
+        status, _ = a.call("PUT", R + f"/clients/{found[0]['id']}/optional-client-scopes/{scope[s]}")
+        if status != 204:
+            sys.exit(f"optional scope {s} for agent {n}: HTTP {status}")
+endpoint = "https://auth-backchannel.aether.localhost:9443/realms/aetherspark/protocol/openid-connect/token"
+names = ("TokenAcquired", "TokenRenewed", "TokenFailed", "IdentityProviderUnreachable")
+instruments = ("TokenRequests", "CacheHits", "CacheMisses", "RenewalFailures", "TokenRequestDuration")
+def write(mode, token_endpoint, secrets_, retry=None):
+    accounts = {
+        "TokenEndpoint": token_endpoint, "TrustedRootPath": "/test/root.crt",
+        "Clients": {f"agent{n}": {"ClientId": f"stack-test-agent-{n}", "Authentication": "ClientSecret"} for n in ("1", "2")},
+        "ResourceServers": {"a": {"Scope": "stack-test-audience-a", "Resource": "https://a.stack-test.aether.localhost/mcp"},
+                            "b": {"Scope": "stack-test-audience-b", "Resource": "https://b.stack-test.aether.localhost:8443/api"}},
+        "Events": {e: {"Name": f"aetherspark.check.{e.lower()}", "Id": 7001 + i} for i, e in enumerate(names)},
+        "Metrics": {m: f"aetherspark.check.{m.lower()}" for m in instruments}}
+    if retry:
+        accounts["Retry"] = retry
+    with open(os.path.join(out, f"{mode}.json"), "w") as f:
+        json.dump({"ServiceAccounts": accounts, "Check": {"Audiences": {"a": "stack-test-a", "b": "stack-test-b"}}}, f)
+    os.mkdir(os.path.join(out, f"secrets-{mode}"))
+    for n, value in secrets_.items():
+        with open(os.path.join(out, f"secrets-{mode}", f"ServiceAccounts__Clients__agent{n}__ClientSecret"), "w") as f:
+            f.write(value)
+quick = {"Attempts": 2, "AttemptTimeoutSeconds": 5, "FirstBackoffSeconds": 1}
+write("works", endpoint, secret)
+write("wrong-secret", endpoint, {"1": secrets.token_urlsafe(32), "2": secret["2"]})
+write("unreachable", endpoint.replace(":9443/", ":9444/"), secret, quick)  # no entrypoint there
+write("paused", endpoint, secret, quick)
+EOF
+sa_setup() {
+    rm -rf "$work/pg/sa" && mkdir "$work/pg/sa" || return 1
+    ( umask 077; python3 -I "$work/service_accounts.py" "$repo" "$work/pg/sa" ) || return 1
+    chmod -R a+rX "$work/pg/sa"
+}
+check "two test clients and two test audiences (client scopes, optional only), as the block's README sets them up" sa_setup
+sa_secrets() { local f; for f in "$work"/pg/sa/secrets-*/*; do [ -f "$f" ] && { cat "$f"; echo; }; done; }
+sa_leaks() { # text: a client secret, or anything shaped like a JWT, in it (never shown)
+    if printf '%s' "$1" | grep -qF -f <(sa_secrets); then echo "a client secret in the output (not shown)"; return 0; fi
+    if printf '%s' "$1" | grep -qE 'eyJ[A-Za-z0-9_-]{20,}\.'; then echo "a token in the output (not shown)"; return 0; fi
+    return 1
+}
+sa_docker() { # docker run options...: the check's container, then its mode follows
+    docker run --network "${COMPOSE_PROJECT_NAME}_auth-edge" --read-only --tmpfs /tmp --cap-drop ALL \
+        --security-opt no-new-privileges:true --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+        -v "$work/sa-out:/check:ro" -v "$work/pg:/test:ro" --entrypoint dotnet "$@"
+}
+sa_run() { # mode: the check's lines; it fails on a failed check, or on a secret in its output
+    local out rc=0
+    out="$(sa_docker --rm aetherspark/ingester:local /check/AetherSpark.ServiceAccounts.Check.dll "$1" /test/sa 2>&1)" || rc=$?
+    sa_leaks "$out" && return 1
+    printf '%s\n' "$out" | tee "$work/sa-lines-$1.txt"
+    return "$rc"
+}
+check "the block: tokens with one audience each, the cache, renewal, a refused scope, requests outside a Resource refused, no secret or token in a Trace log" \
+    sa_run works
+check "the block: a wrong client secret is refused once, not retried" sa_run wrong-secret
+check "the block: a token endpoint nothing listens on is unreachable, retried within the bound" sa_run unreachable
+# Keycloak paused, not stopped: a stopped Keycloak's name is unknown to Docker's resolver, which
+# then asks upstream from Traefik's network, and the egress rules drop that (E14). Paused, it keeps
+# its name and address and answers nothing, as a hung identity provider would.
+sa_paused() { # the old token until it expires while Keycloak answers nothing; Keycloak again afterwards
+    local sig="$work/sa-signal" id out rc
+    rm -rf "$sig" && mkdir "$sig" && chmod 0777 "$sig" || return 1
+    id="$(sa_docker -d -v "$sig:/signal" aetherspark/ingester:local /check/AetherSpark.ServiceAccounts.Check.dll paused /test/sa /signal)" \
+        || return 1
+    for _ in $(seq 1 60); do [ -f "$sig/ready" ] && break; sleep 1; done
+    [ -f "$sig/ready" ] && dc pause keycloak >/dev/null 2>&1
+    touch "$sig/paused"
+    rc="$(timeout 120 docker wait "$id")" || rc=124
+    out="$(docker logs "$id" 2>&1)"
+    docker rm -f "$id" >/dev/null 2>&1
+    dc unpause keycloak >/dev/null 2>&1
+    sa_leaks "$out" && return 1
+    printf '%s\n' "$out" | tee "$work/sa-lines-paused.txt"
+    [ "$rc" = 0 ]
+}
+check "the block with Keycloak paused: the old token until it expires, then no token and Timeout, within the bound" sa_paused
+check "... and Keycloak answers again" answers 200 "$auth" /realms/aetherspark/.well-known/openid-configuration
+# The check's own lines, for the report in O-060 (checked for the secrets above; no token is printed)
+for m in works wrong-secret unreachable paused; do
+    [ -f "$work/sa-lines-$m.txt" ] && sed "s/^/      $m: /" "$work/sa-lines-$m.txt"
+done
 
 echo "--- C11: name constraints, per client (a test CA made with the real templates)"
 c11="$work/c11"
