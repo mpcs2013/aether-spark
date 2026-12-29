@@ -5,9 +5,11 @@ Run by deploy/compose/stack/screen.sh, which reads the stores and hands this pro
 the figures (screen.sql's lines) on one file descriptor and the companies' names and tickers on
 another. Twice: first with --flags-wanted, printing for each company that passes the figures whose
 flags to look for; then with the flags screen.sh found (brief-flags.sql, per company) on a third
-descriptor, writing the report. Standard library only, run with `python3 -I`. Nothing is computed
-by a model: growth, margins and debt-to-equity are computed here in decimal, from the figures as
-stated.
+descriptor, writing the report. Which items count as each figure, and what each includes, is the
+house mapping's (research.standard_items, decision 12), sent with the figures; with --gaps-fd it
+prints instead what the mapping misses (screen-gaps.sql's counts, decision 13) and writes nothing.
+Standard library only, run with `python3 -I`. Nothing is computed by a model: growth, margins and
+debt-to-equity are computed here in decimal, from the figures as stated.
 
 The report is written to a folder of the owner's (never the repository), as an HTML page and a CSV
 file, readable by the owner only (0600). The terminal gets counts and the files' names only: the
@@ -42,8 +44,9 @@ YEARS = 3  # the newest three fiscal years: two years of growth
 # (acquired, merged, gone private), whose figures would otherwise pass as if current
 RECENT_MONTHS = 18
 # Why a company has no recent fiscal year, by whether it filed a 10-K or 10-K/A in the same months
-# (the owner's choice of 2026-12-28): one that did still files, under items not read yet (the house
-# mapping, WP4b.2's next part); one that did not stopped filing, or its filings are not loaded
+# (the owner's choice of 2026-12-28): one that did still files, under items the house mapping does
+# not hold yet (gaps=only counts them); one that did not stopped filing, or its filings are not
+# loaded
 STALE_UNREAD = (
     f"no fiscal year in the last {RECENT_MONTHS} months, but a 10-K in them (items not read yet)"
 )
@@ -54,38 +57,6 @@ NO_YEAR_UNREAD = (
 NO_YEAR = "no fiscal year known"
 MAX_LINES = 2_000_000
 MAX_NAME = 80
-ITEMS = {
-    "revenue": (
-        "Revenues",
-        "RevenueFromContractWithCustomerExcludingAssessedTax",
-        "SalesRevenueNet",
-    ),
-    "operating income": ("OperatingIncomeLoss",),
-    "net income": ("NetIncomeLoss", "ProfitLoss"),
-    "operating cash flow": (
-        "NetCashProvidedByUsedInOperatingActivities",
-        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
-    ),
-    "cash": (
-        "CashAndCashEquivalentsAtCarryingValue",
-        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
-    ),
-    "long-term debt": ("LongTermDebt", "LongTermDebtNoncurrent"),
-    "equity": (
-        "StockholdersEquity",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
-    ),
-}
-# What an item other than the first means for the reader
-ITEM_NOTES = {
-    "ProfitLoss": "includes noncontrolling interests",
-    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": "continuing operations only",
-    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": "includes restricted cash",
-    "LongTermDebtNoncurrent": "non-current only",
-    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": (
-        "includes noncontrolling interests"
-    ),
-}
 FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 DATE = r"\d{4}-\d{2}-\d{2}"
 # The query's forms exactly (the amended ones too), or '?'
@@ -103,8 +74,16 @@ MEMBER_LINE = re.compile(
 MEMBER_FLOAT = "a public float of USD 700 million or more"
 NOT_MEMBER = "not a member on the date"
 FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{7}}")
+# The house mapping's rows (decision 12; migration 0006): figure, kind, rank, item, what it
+# includes when it is not the plain figure, and the mapping's version (its migration's number)
+FIGURE = "|".join(re.escape(f) for f in YEAR_FIGURES + INSTANT_FIGURES)
+ITEM = r"[A-Za-z]{1,120}"
+ITEM_LINE = re.compile(
+    rf"item\t0\t({FIGURE})\t(year|instant)\t(\d{{1,2}})\t({ITEM})\t([a-z ,()-]{{0,80}})"
+    rf"\t(\d{{4}})(?:\t){{3}}"
+)
 FACT_LINE = re.compile(
-    rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t([A-Za-z]{{1,120}})"
+    rf"fact\t(\d{{1,10}})\t([a-z -]{{1,24}})\t({DATE})\t({DATE})\t({ITEM})"
     rf"\t({VALUE})\t({FORM})\t({ACCESSION}|\?)"
     rf"\t({DATE} \d{{2}}:\d{{2}}:\d{{2}})\t({HASH}|)"
 )
@@ -134,6 +113,11 @@ FLAG_LINE = re.compile(
     rf"\t({ACCESSION}|\?|)\t([ -~]{{0,240}})"
 )
 CHECKED_LINE = re.compile(r"(checked|unchecked)\t(\d{1,10})")
+# What the house mapping misses (decision 13; screen-gaps.sql): counts and item names only
+FILERS_LINE = re.compile(r"filers\t(\d{1,7})\t(\d{4})\t")
+MISSING_LINE = re.compile(rf"missing\t({FIGURE})\t(\d{{1,7}})\t")
+GAP_LINE = re.compile(rf"gap\t({FIGURE})\t(\d{{1,7}})\t({ITEM})")
+MAX_GAPS = 20  # candidates per figure, as the query gives them
 MAX_DETAIL = 120
 NAME_LINE = re.compile(r"(\d{1,10})\t([^\t]*)\t([A-Z0-9.,-]{0,200})")
 SORTS = ("revenue", "growth", "margin", "de", "name")
@@ -157,6 +141,19 @@ class Fact:
     accession: str
     accepted: str
     hash: str = ""  # research.facts' fact_hash, or empty when it has not its shape
+    note: str = ""  # what the item includes when it is not the plain figure (the mapping's)
+
+
+@dataclass(frozen=True)
+class Mapping:
+    """The house mapping as the query sent it: per figure its items in order, with their notes."""
+
+    version: str
+    items: dict[str, list[tuple[str, str]]]  # figure -> [(item, note)], in rank order
+
+    def note(self, figure: str, item: str) -> str | None:
+        """The item's note, or None when the mapping does not count it as this figure."""
+        return next((n for i, n in self.items.get(figure, []) if i == item), None)
 
 
 @dataclass(frozen=True)
@@ -193,15 +190,44 @@ def clean(text: str, cap: int) -> str:
     return "".join(c if " " <= c <= "~" else "?" for c in text[:cap])
 
 
-def parse_facts(lines: list[str]) -> dict[int, Company]:
+def parse_mapping(lines: list[str]) -> Mapping:
+    """The house mapping's lines: every figure's items, each kind the figure's, ranks 1, 2, ...
+    in order, one version. Anything else is refused: the query always sends the whole view."""
+    rows: dict[str, dict[int, tuple[str, str]]] = {}
+    versions = set()
+    for n, line in enumerate(lines, 1):
+        if not line.startswith("item\t"):
+            continue
+        m = ITEM_LINE.fullmatch(line)
+        if not m:
+            raise Refused(f"line {n}: not a line of the house mapping")
+        figure, kind, rank, item, note, version = m[1], m[2], int(m[3]), m[4], m[5], m[6]
+        if kind != ("year" if figure in YEAR_FIGURES else "instant"):
+            raise Refused(f"line {n}: a mapping row of the wrong kind")
+        ranks = rows.setdefault(figure, {})
+        if rank in ranks or any(i == item for i, _ in ranks.values()):
+            raise Refused(f"line {n}: a mapping row given twice")
+        ranks[rank] = (item, note)
+        versions.add(version)
+    if set(rows) != set(FIGURES) or len(versions) != 1:
+        raise Refused("the house mapping is not whole (a figure without items, or two versions)")
+    for figure, ranks in rows.items():
+        if sorted(ranks) != list(range(1, len(ranks) + 1)):
+            raise Refused(f"the house mapping's ranks for {figure} are not 1 to {len(ranks)}")
+    items = {f: [ranks[r] for r in sorted(ranks)] for f, ranks in rows.items()}
+    return Mapping(versions.pop(), items)
+
+
+def parse_lines(lines: list[str]) -> tuple[Mapping, dict[int, Company]]:
     if sum(1 for line in lines if line) > MAX_LINES:
         raise Refused(f"more than {MAX_LINES} lines of figures")
+    mapping = parse_mapping(lines)
     companies: dict[int, Company] = {}
     # A company's membership alone does not make it known: it is attached to the companies the
     # other lines name, after them
     members: dict[int, Member] = {}
     for n, line in enumerate(lines, 1):
-        if not line:
+        if not line or line.startswith("item\t"):
             continue
         if m := TENK_LINE.fullmatch(line):
             c = companies.setdefault(int(m[1]), Company(int(m[1])))
@@ -223,8 +249,9 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
             continue
         if m := FACT_LINE.fullmatch(line):
             cik, figure, start, end, item = int(m[1]), m[2], m[3], m[4], m[5]
-            if figure not in ITEMS or item not in ITEMS[figure]:
-                raise Refused(f"line {n}: an item the query does not choose")
+            note = mapping.note(figure, item)
+            if note is None:
+                raise Refused(f"line {n}: an item the house mapping does not count as {figure}")
             try:
                 value = Decimal(m[6])
             except InvalidOperation as exc:
@@ -233,13 +260,17 @@ def parse_facts(lines: list[str]) -> dict[int, Company]:
             key = (figure, end)
             if key in c.facts:
                 raise Refused(f"line {n}: a figure given twice for one period")
-            c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9], m[10])
+            c.facts[key] = Fact(figure, start, end, item, value, m[7], m[8], m[9], m[10], note)
             continue
         raise Refused(f"line {n}: not a line of the screener's query")
     for cik, member in members.items():
         if cik in companies:
             companies[cik].member = member
-    return companies
+    return mapping, companies
+
+
+def parse_facts(lines: list[str]) -> dict[int, Company]:
+    return parse_lines(lines)[1]
 
 
 def parse_names(lines: list[str], companies: dict[int, Company]) -> None:
@@ -535,10 +566,9 @@ def millions(value: Decimal) -> str:
 
 
 def source(f: Fact) -> str:
-    note = ITEM_NOTES.get(f.item)
     period = f"{f.start} to {f.end}" if f.start != f.end else f"at {f.end}"
     return (
-        f"{f.item}{' (' + note + ')' if note else ''}; {period}; {f.form} {f.accession}, "
+        f"{f.item}{' (' + f.note + ')' if f.note else ''}; {period}; {f.form} {f.accession}, "
         f"accepted {f.accepted} UTC; exact value USD {f.value:,}"
     )
 
@@ -562,7 +592,7 @@ def cell(cik: int, f: Fact | None, flags: list[Flag] | None = None) -> str:
     text = html.escape(millions(f.value))
     url = filing_url(cik, f.accession)
     inner = f'<a href="{html.escape(url)}">{text}</a>' if url else text
-    mark = "*" if f.item in ITEM_NOTES else ""
+    mark = "*" if f.note else ""
     title = source(f)
     if flags:
         mark += FLAG_MARK
@@ -642,9 +672,17 @@ COLUMNS = (
 
 
 def report_html(
-    rows: list[Row], k: Criteria, as_of: str, sort: str, known: int, since: str, day: str = ""
+    rows: list[Row],
+    k: Criteria,
+    as_of: str,
+    sort: str,
+    known: int,
+    since: str,
+    day: str = "",
+    version: str = "",
 ) -> str:
-    """The page; `day` is the moment's date in New York (screen.sh), shown beside the moment."""
+    """The page; `day` is the moment's date in New York (screen.sh), shown beside the moment;
+    `version` the house mapping's."""
     out = io.StringIO()
     w = out.write
     w('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n')
@@ -658,8 +696,14 @@ def report_html(
     w(
         f'<p class="meta">Figures as known on {html.escape(known_on)}, each from the filing '
         "named in its tooltip; a click opens the filing on sec.gov. Values in USD millions. "
-        "A figure marked * comes from a second item: its tooltip says what it includes.</p>\n"
+        "A figure marked * comes from an item that is not the plain figure: its tooltip says "
+        "what it includes.</p>\n"
     )
+    if version:
+        w(
+            f'<p class="meta">Which items count as each figure: the house mapping, version '
+            f"{html.escape(version)} (today's, also for an earlier date).</p>\n"
+        )
     w(
         f'<p class="meta">A figure marked {FLAG_MARK} has flags from the store\'s quality checks '
         "as known at the same moment, named in its tooltip and in the Flags column (an operating "
@@ -805,6 +849,73 @@ def report_csv(rows: list[Row]) -> str:
     return out.getvalue()
 
 
+@dataclass
+class Gaps:
+    """What the house mapping misses (decision 13): companies with a recent 10-K or 10-K/A, and per
+    figure how many of their newest ones state none of its items, with the items they do state
+    whose names look like it (item, companies)."""
+
+    filers: int
+    version: str
+    missing: dict[str, int]
+    candidates: dict[str, list[tuple[str, int]]]
+
+
+def parse_gaps(lines: list[str]) -> Gaps:
+    """screen-gaps.sql's lines: one filers line, every figure's missing line, at most MAX_GAPS
+    candidates a figure, each counting no more companies than miss the figure. Anything else is
+    refused."""
+    filers: tuple[int, str] | None = None
+    missing: dict[str, int] = {}
+    candidates: dict[str, list[tuple[str, int]]] = {}
+    for n, line in enumerate(lines, 1):
+        if not line:
+            continue
+        if m := FILERS_LINE.fullmatch(line):
+            if filers is not None:
+                raise Refused(f"gaps, line {n}: the filers given twice")
+            filers = (int(m[1]), m[2])
+        elif m := MISSING_LINE.fullmatch(line):
+            if m[1] in missing:
+                raise Refused(f"gaps, line {n}: a figure given twice")
+            missing[m[1]] = int(m[2])
+        elif m := GAP_LINE.fullmatch(line):
+            found = candidates.setdefault(m[1], [])
+            if any(item == m[3] for item, _ in found) or len(found) >= MAX_GAPS:
+                raise Refused(f"gaps, line {n}: an item given twice, or too many")
+            found.append((m[3], int(m[2])))
+        else:
+            raise Refused(f"gaps, line {n}: not a line of the gaps' query")
+    if filers is None or set(missing) != set(FIGURES):
+        raise Refused("gaps: the filers or a figure's count not given")
+    for figure, found in candidates.items():
+        if any(k > missing.get(figure, 0) for _, k in found):
+            raise Refused(f"gaps: more companies state an item than miss {figure}")
+    if any(k > filers[0] for k in missing.values()):
+        raise Refused("gaps: more companies miss a figure than filed")
+    return Gaps(filers[0], filers[1], missing, candidates)
+
+
+def gaps_report(g: Gaps, day: str) -> list[str]:
+    """The terminal's lines: counts and US-GAAP item names only, never a company or a value."""
+    out = [
+        f"screen: as known on {day} in New York, {g.filers} companies filed a 10-K or 10-K/A in "
+        f"the last {RECENT_MONTHS} months (house mapping {g.version})"
+    ]
+    for figure in FIGURES:
+        n = g.missing[figure]
+        if n == 0:
+            out.append(f"screen: {figure}: the newest of each states one of its items")
+            continue
+        out.append(f"screen: {figure}: the newest of {n} states none of its items")
+        found = sorted(g.candidates.get(figure, []), key=lambda c: (-c[1], c[0]))
+        if not found:
+            out.append("screen:   no other item by a name like it")
+        for item, k in found:
+            out.append(f"screen:   {item}: stated by {k} of them")
+    return out
+
+
 def write_private(path: Path, text: str) -> None:
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
@@ -836,11 +947,11 @@ def read_fd(fd: int) -> list[str]:
 
 def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p = argparse.ArgumentParser(prog="screen.py")
-    p.add_argument("--facts-fd", type=int, required=True)
-    p.add_argument("--names-fd", type=int, required=True)
+    p.add_argument("--facts-fd", type=int)
+    p.add_argument("--names-fd", type=int)
     p.add_argument("--as-of", required=True)
     p.add_argument("--day", type=day_arg, required=True)  # the moment's date in New York
-    p.add_argument("--out-dir", type=Path, required=True)
+    p.add_argument("--out-dir", type=Path)
     p.add_argument("--revenue", type=decimal_arg)
     p.add_argument("--growth", type=decimal_arg)
     p.add_argument("--margin", type=decimal_arg)
@@ -848,10 +959,12 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p.add_argument("--members-only", action="store_true")
     p.add_argument("--sort", choices=SORTS, default="revenue")
     p.add_argument("--wsl-distro", type=wsl_distro_arg)
-    # Two steps (decision 10): which flags to look for, then the report with the flags found
+    # Two steps (decision 10): which flags to look for, then the report with the flags found; or,
+    # alone, what the house mapping misses (decision 13)
     step = p.add_mutually_exclusive_group(required=True)
     step.add_argument("--flags-wanted", action="store_true")
     step.add_argument("--flags-fd", type=int)
+    step.add_argument("--gaps-fd", type=int)
     a = p.parse_args(argv)
     if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
         print("screen: not a moment", file=sys.stderr)
@@ -859,9 +972,21 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     if not day_of(a.as_of, a.day):
         print("screen: the date is not the moment's in New York", file=sys.stderr)
         return 2
+    if a.gaps_fd is not None:
+        try:
+            gaps = parse_gaps(read_fd(a.gaps_fd))
+        except (Refused, UnicodeDecodeError) as exc:
+            print(f"screen: refused: {exc}", file=sys.stderr)
+            return 1
+        for line in gaps_report(gaps, a.day):
+            print(line, file=out)
+        return 0
+    if a.facts_fd is None or a.names_fd is None or a.out_dir is None:
+        print("screen: --facts-fd, --names-fd and --out-dir are needed", file=sys.stderr)
+        return 2
     k = Criteria(a.revenue, a.growth, a.margin, a.de, a.members_only)
     try:
-        companies = parse_facts(read_fd(a.facts_fd))
+        mapping, companies = parse_lines(read_fd(a.facts_fd))
         parse_names(read_fd(a.names_fd), companies)
     except (Refused, UnicodeDecodeError) as exc:
         print(f"screen: refused: {exc}", file=sys.stderr)
@@ -888,7 +1013,10 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
         print(f"screen: {a.out_dir} is readable by others: chmod 700 it", file=sys.stderr)
     try:
         write_private(table, report_csv(passed))
-        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows), since, a.day))
+        page_text = report_html(
+            passed, k, a.as_of, a.sort, len(rows), since, a.day, mapping.version
+        )
+        write_private(page, page_text)
     except FileExistsError:
         print("screen: a report of this second exists already: run it again", file=sys.stderr)
         return 1

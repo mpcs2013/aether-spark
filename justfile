@@ -127,8 +127,9 @@ brief who when="":
 # Every company's standard figures as known on a date, growth, margins and debt-to-equity, filtered
 # by criteria given as name=value (asof, revenue, growth, margin, de, members, sort), into a report
 # in your own folder, never the repository (screener.md; the report is the owner's only,
-# ADR-0015). The criteria's characters are checked here too, before any shell sees them (screen.sh
-# checks each)
+# ADR-0015); `just screen gaps=only` counts instead what the house mapping misses, on the terminal.
+# The criteria's characters are checked here too, before any shell sees them (screen.sh checks
+# each)
 [unix]
 screen *criteria:
     bash deploy/compose/stack/screen.sh {{ if criteria == "" { "" } else if criteria =~ '^[a-z]{2,7}=[A-Za-z0-9.-]{1,20}( [a-z]{2,7}=[A-Za-z0-9.-]{1,20}){0,6}$' { criteria } else { error("screen: criteria are name=value, for example growth=5 margin=15") } }}

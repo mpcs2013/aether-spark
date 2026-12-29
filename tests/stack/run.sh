@@ -800,7 +800,11 @@ users_match() { # users.xml admits the pipeline from exactly the ingest network'
 }
 check "users.xml admits the pipeline from the ingest network's subnet, nothing wider" users_match
 check "the migrations are applied and recorded with their SHA-256" \
-    owner_ch "SELECT throwIf(count() != 5) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql', '0005_company_anomalies_as_of.sql') AND length(sha256) = 64"
+    owner_ch "SELECT throwIf(count() != 6) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql', '0005_company_anomalies_as_of.sql', '0006_standard_items.sql') AND length(sha256) = 64"
+# The house mapping (migration 0006, screener.md decision 12): every figure has its items, ranked
+# 1, 2, ... without a gap, one version, each item once a figure
+check "the house mapping holds the seven figures, each ranked from 1 without a gap, one version" \
+    owner_ch "SELECT throwIf(uniqExact(figure) != 7 OR uniqExact(version) != 1 OR countIf(n != r) > 0 OR count() != uniqExact((figure, concept))) FROM (SELECT figure, concept, version, rank AS r, row_number() OVER (PARTITION BY figure ORDER BY rank) AS n FROM research.standard_items)"
 check "the as-of view exists (migration 0002) and the owner reads it" \
     owner_ch "SELECT count() FROM research.facts_as_of(as_of = '2000-01-01 00:00:00.000')"
 # D14 (4c2b): membership as known on a moment, through the view (migration 0003), on made-up float
@@ -1092,10 +1096,11 @@ brief_removed() {
         owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
-# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398 (screen_cases.sql,
-# screen_cases_pg.sql), inserted by the owner and removed after. Each expected table
-# (tests/stack/screen/) was written by hand from the cases, never from the command's output; other
-# companies the stores hold at this point are left out of the comparison (the cases' CIKs only).
+# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398, 7654400 and 7654401
+# (screen_cases.sql, screen_cases_pg.sql), inserted by the owner and removed after. Each expected
+# table (tests/stack/screen/) was written by hand from the cases, never from the command's output;
+# other companies the stores hold at this point are left out of the comparison (the cases' CIKs
+# only).
 check "screen: the owner inserts the cases' facts" owner_ch "$(cat "$repo/tests/stack/screen_cases.sql")"
 check "screen: the owner inserts the cases' companies and tickers" owner_sql "$(cat "$repo/tests/stack/screen_cases_pg.sql")"
 screen_() { # a report folder of its own, then the screener's arguments
@@ -1104,7 +1109,7 @@ screen_() { # a report folder of its own, then the screener's arguments
     mkdir -p "$out"
     AETHERSPARK_REPORTS_DIR="$out" bash "$repo/deploy/compose/stack/screen.sh" "$@"
 }
-screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654398)' "$1"; }
+screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654398) || $1 == 7654400 || $1 == 7654401' "$1"; }
 screen_is() { # the expected table's name, then the screener's arguments
     local name=$1 out got
     shift
@@ -1152,6 +1157,34 @@ screen_page_safe() {
     grep -qF '&lt;script&gt;alert(1)&lt;/script&gt;?[31m Co' "$page" && ! grep -qiF '<script' "$page"
 }
 check "screen: the report escapes a hostile name and holds no script" screen_page_safe
+# The house mapping (decision 12): the bank's revenue net of interest expense and its long-term
+# debt with finance leases are marked, their tooltips saying what they include; the page names the
+# mapping's version
+screen_page_mapping() {
+    local page
+    page="$(ls "$work/screen-all"/screen-*.html | head -1)"
+    grep -qF 'title="RevenuesNetOfInterestExpense (net of interest expense); 2024-01-01 to 2024-12-31; 10-K 0007654400-25-000001' "$page" &&
+        grep -qF 'title="LongTermDebtAndCapitalLeaseObligations (non-current only, includes finance leases); at 2024-12-31; 10-K 0007654400-25-000001' "$page" &&
+        grep -qF 'the house mapping, version 0006' "$page"
+}
+check "screen: a bank's revenue net of interest expense and its debt with finance leases are marked, the mapping named" screen_page_mapping
+# What the mapping misses (decision 13), as known on 2025-12-31: 7654397's newest 10-K states its
+# revenue only as gross interest income and the insurer's only as premiums (the bank's gross
+# interest income is not counted: its revenue is mapped); counts and item names only, nothing
+# written
+screen_gaps() {
+    local out="$work/screen-gaps"
+    rm -rf "$out"
+    screen_ "$out" gaps=only asof=2025-12-31 >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
+    grep -qE '^screen: as known on 2025-12-31 in New York, [0-9]+ companies filed a 10-K or 10-K/A in the last 18 months \(house mapping 0006\)$' "$out.log" &&
+        grep -qE '^screen: revenue: the newest of [0-9]+ states none of its items$' "$out.log" &&
+        grep -qxF 'screen:   InterestAndDividendIncomeOperating: stated by 1 of them' "$out.log" &&
+        grep -qxF 'screen:   PremiumsEarnedNet: stated by 1 of them' "$out.log" &&
+        ! grep -qE 'Screen|[0-9]{7,}' "$out.log" && [ -z "$(ls -A "$out")" ] ||
+        { cat "$out.log"; return 1; }
+}
+check "screen: gaps=only counts what the mapping misses, by item name only, and writes nothing" screen_gaps
+refuse "screen: gaps=only with a criterion is refused" screen_ "$work/screen-bad" gaps=only growth=5
 # The flags (decision 10), through the brief's flags query: 7654398's filing flag beside each of its
 # figures and its negative cash beside the cash only, as the expected table says; in the page, the
 # cash's tooltip names both
@@ -1178,9 +1211,9 @@ refuse "screen: ... also reached through a link to it" screen_in_repo "$work/rep
 refuse "screen: ... or through '..'" screen_in_repo "$repo/deploy/../reports"
 check "screen: ... and nothing was written there" [ ! -e "$repo/reports" ]
 screen_removed() {
-    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 SETTINGS lightweight_deletes_sync = 2" &&
-        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398" &&
-        owner_sql "delete from ref.tickers where cik between 7654390 and 7654398; delete from ref.issuers where cik between 7654390 and 7654398"
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik IN (7654400, 7654401) SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik IN (7654400, 7654401)" &&
+        owner_sql "delete from ref.tickers where cik between 7654390 and 7654398 or cik in (7654400, 7654401); delete from ref.issuers where cik between 7654390 and 7654398 or cik in (7654400, 7654401)"
 }
 check "screen: the cases' facts, companies and tickers are removed" screen_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
@@ -1889,6 +1922,20 @@ golden_store_fill() {
         && golden_jobs store "$golden" "$work/taxonomies"
 }
 check "the taxonomy store holds the closure's 130 files, each with its size and SHA-256, and the committed manifest, nothing else and no link" golden_store_fill
+# The house mapping (decision 12): each of its items is a US-GAAP element of the stored taxonomies,
+# of the period type its kind says (a year's amount over a duration, a balance at an instant)
+mapping_in_taxonomy() {
+    local rows kind item want
+    rows="$(owner_ch "SELECT kind, replaceOne(concept, 'us-gaap:', '') FROM research.standard_items ORDER BY figure, rank")" || return 1
+    [ -n "$rows" ] || { echo "no mapping"; return 1; }
+    while IFS=$'\t' read -r kind item; do
+        if [ "$kind" = year ]; then want=duration; else want=instant; fi
+        [[ "$item" =~ ^[A-Za-z]+$ ]] || { echo "not an item: $item"; return 1; }
+        grep -rqsE "name='${item}' [^>]*xbrli:periodType='${want}'" --include='us-gaap-*.xsd' "$work/taxonomies" \
+            || { echo "$item ($want) is in no stored US-GAAP taxonomy"; return 1; }
+    done <<<"$rows"
+}
+check "the house mapping's items are US-GAAP elements of the stored taxonomies, of their kind's period type" mapping_in_taxonomy
 golden_accs="$(golden_jobs accessions "$golden")"
 golden_ciks="$(golden_jobs ciks "$golden")"
 golden_lists() {

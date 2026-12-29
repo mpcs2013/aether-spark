@@ -6,24 +6,19 @@
 -- Parameters: {cik:UInt32}, {as_of:DateTime64(3, 'UTC')}; with join_use_nulls = 0 (the server's
 -- default; brief.sh sets it beside its limits): an unmatched join gives defaults ('' and 0), which
 -- the final SELECT reads as "no value". Run by deploy/compose/stack/brief.sh;
--- WP5a.1's fundamentals tools start from this file. When WP4b.2's mapping view exists, `items`
--- comes from it.
+-- WP5a.1's fundamentals tools start from this file. Its items, in order, and what each includes
+-- come from the house mapping (research.standard_items, migration 0006; screener.md, decision 12),
+-- as the screener's do, so the rule exists once.
 -- One line per figure and period, tab-separated: order, figure, period, value, unit, item, note,
 -- form, accession number, acceptance time (UTC), fact hash. A figure with no value has an empty
--- value and its reason in the note. Every string is either one of this file's constants or cleaned
--- here: an accession number or form only when it has its exact shape, a unit cut to 32 characters
--- with each character outside printable ASCII made '?'.
+-- value and its reason in the note. Every string is either one of this file's or the mapping's
+-- constants or cleaned here: an accession number or form only when it has its exact shape, a unit
+-- cut to 32 characters with each character outside printable ASCII made '?'.
 WITH
+    -- The brief's four figures' rows of the house mapping
     items AS (
-        SELECT * FROM values('figure String, kind String, rank UInt8, concept String',
-            ('revenue', 'year', 1, 'us-gaap:Revenues'),
-            ('revenue', 'year', 2, 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'),
-            ('revenue', 'year', 3, 'us-gaap:SalesRevenueNet'),
-            ('operating income', 'year', 1, 'us-gaap:OperatingIncomeLoss'),
-            ('cash', 'instant', 1, 'us-gaap:CashAndCashEquivalentsAtCarryingValue'),
-            ('cash', 'instant', 2, 'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents'),
-            ('long-term debt', 'instant', 1, 'us-gaap:LongTermDebt'),
-            ('long-term debt', 'instant', 2, 'us-gaap:LongTermDebtNoncurrent'))
+        SELECT figure, kind, rank, concept, note FROM research.standard_items
+        WHERE figure IN ('revenue', 'operating income', 'cash', 'long-term debt')
     ),
     -- The company's facts as known at the moment, for the whole company (no dimensions)
     known AS (
@@ -32,12 +27,7 @@ WITH
                f.known_at AS known_at, f.fact_hash AS fact_hash
         FROM research.facts_as_of(as_of = {as_of:DateTime64(3, 'UTC')}) AS f
         WHERE f.cik = {cik:UInt32} AND empty(f.dimensions)
-          AND f.concept IN ('us-gaap:Assets', 'us-gaap:Revenues',
-                            'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax',
-                            'us-gaap:SalesRevenueNet', 'us-gaap:OperatingIncomeLoss',
-                            'us-gaap:CashAndCashEquivalentsAtCarryingValue',
-                            'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents',
-                            'us-gaap:LongTermDebt', 'us-gaap:LongTermDebtNoncurrent')
+          AND (f.concept = 'us-gaap:Assets' OR f.concept IN (SELECT concept FROM items))
     ),
     -- A fiscal year: a duration of 350 to 380 days stated in an annual report (a 10-Q's trailing
     -- twelve months do not count), in any unit (the unit is judged per figure below)
@@ -132,9 +122,7 @@ SELECT
     multiIf(c.accession_no = '' AND o.other_unit != '',
             concat('not reported (unit ', replaceRegexpAll(substringUTF8(toValidUTF8(o.other_unit), 1, 32), '[^ -~]', '?'), ')'),
             c.accession_no = '', 'not reported',
-            c.concept = 'us-gaap:LongTermDebtNoncurrent', 'non-current only',
-            c.concept = 'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents', 'includes restricted cash',
-            '') AS note_item,
+            t.note) AS note_item,
     if(m.figure != '' AND c.accession_no != '', 'items differ between the two dates', '') AS note_mixed,
     if(c.form IN ('10-K', '10-Q', '10-K/A', '10-Q/A'), c.form, if(c.accession_no = '', '', '?')) AS form,
     if(match(c.accession_no, '^[0-9]{10}-[0-9]{2}-[0-9]{6}$'), c.accession_no, if(c.accession_no = '', '', '?')) AS accession,
@@ -142,6 +130,8 @@ SELECT
     if(match(c.fact_hash, '^[0-9a-f]{64}$'), c.fact_hash, '') AS fact_hash
 FROM slots AS s
 LEFT JOIN chosen AS c ON s.figure = c.figure AND s.period_end = c.period_end
+-- What the chosen item includes, when it is not the plain figure (the mapping's note)
+LEFT JOIN items AS t ON c.figure = t.figure AND c.concept = t.concept
 LEFT JOIN other_units AS o ON s.figure = o.figure AND s.period_end = o.period_end
 LEFT JOIN mixed AS m ON s.figure = m.figure
 ORDER BY ord
