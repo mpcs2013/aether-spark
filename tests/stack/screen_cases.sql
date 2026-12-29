@@ -1,5 +1,5 @@
 -- The screener (WP4b.2, docs/architecture/screener.md): made-up facts, one company per case, CIKs
--- 7654390 to 7654395, 7654397, 7654398, 7654400 and 7654401. Inserted and removed by
+-- 7654390 to 7654395, 7654397, 7654398 and 7654400 to 7654402. Inserted and removed by
 -- tests/stack/run.sh as the migration owner, with screen_cases_pg.sql's companies and tickers;
 -- the expected tables are in tests/stack/screen/, written by hand from these rows. Times are UTC; a date given to the
 -- screener means the end of that day in New York.
@@ -114,6 +114,19 @@ FROM values(
     (7654401, '0007654401-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 250000000, '2023-01-01', '2023-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
     (7654401, '0007654401-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 500000000, '2024-12-31', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
     (7654401, '0007654401-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 2000000000, '2024-12-31', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
+    -- 7654402, a partnership (the house mapping's version 0007): its equity as partners' capital,
+    -- without and with noncontrolling interests (the first is taken, marked *); its long-term debt
+    -- only as senior notes, an item the mapping does not hold, beside debt securities it owns and
+    -- its repayment schedule, which gaps=only does not list. Growth +12.0 %, net margin 10 %, no
+    -- operating income, its debt and debt to equity "not reported"
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 700000000, '2024-01-01', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 625000000, '2023-01-01', '2023-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 70000000, '2024-01-01', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:PartnersCapital', 'iso4217:USD', 800000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest', 'iso4217:USD', 900000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:SeniorNotes', 'iso4217:USD', 400000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:AvailableForSaleSecuritiesDebtSecurities', 'iso4217:USD', 50000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo', 'iso4217:USD', 100000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
     -- Membership on the date (decision 11), the floats of two cases' 10-Ks: 7654390 is not a member
     -- by its 10-K for 2023 (USD 650 M), a member by its 10-K for 2024 (USD 900 M), so as known on
     -- 2024-12-31 not and on 2025-12-31 yes; 7654391 is not (USD 300 M); the others state none

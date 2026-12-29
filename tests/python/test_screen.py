@@ -60,10 +60,14 @@ def item(figure: str, kind: str, rank: int, concept: str, note: str, version: st
     return "\t".join(["item", "0", figure, kind, str(rank), concept, note, version, "", "", ""])
 
 
-# The house mapping's rows as migration 0006 writes them, so these tests read the real mapping
-_MIGRATION = (
-    ROOT / "deploy" / "compose" / "stack" / "clickhouse" / "migrations" / "0006_standard_items.sql"
-).read_text(encoding="utf-8")
+# The house mapping's rows as the newest migration that replaces the view writes them (0006, then
+# each later one whole), so these tests read the real mapping
+_MAPPINGS = sorted(
+    p
+    for p in (ROOT / "deploy" / "compose" / "stack" / "clickhouse" / "migrations").glob("*.sql")
+    if "CREATE OR REPLACE VIEW research.standard_items " in p.read_text(encoding="utf-8")
+)
+_MIGRATION = _MAPPINGS[-1].read_text(encoding="utf-8")
 VERSION = re.search(r"'(\d{4})' AS version", _MIGRATION)[1]  # type: ignore[index]
 ROWS = re.findall(
     r"\('([a-z -]+)', '(year|instant)', (\d+), 'us-gaap:([A-Za-z]+)', '([^']*)'\)", _MIGRATION
@@ -760,7 +764,8 @@ BANK = [
 
 def test_the_mapping_is_the_migration_s_and_starts_with_the_brief_s_lists() -> None:
     mapping = screen.parse_mapping(MAPPING)
-    assert mapping.version == VERSION == "0006"
+    assert [p.name[:4] for p in _MAPPINGS] == ["0006", "0007"]
+    assert mapping.version == VERSION == _MAPPINGS[-1].name[:4]  # each version its migration's
     assert set(mapping.items) == set(screen.FIGURES)
     assert [i for i, _ in mapping.items["revenue"]][:3] == [
         "Revenues",
@@ -794,7 +799,40 @@ def test_a_mapped_item_s_note_marks_its_value_and_says_what_it_includes() -> Non
         "LongTermDebtAndCapitalLeaseObligations (non-current only, includes finance leases)" in page
     )
     assert ">500.0</a></td>" in page  # NetIncomeLoss, the plain figure: no mark
-    assert "the house mapping, version 0006" in page
+    assert "the house mapping, version 0007" in page
+
+
+# Version 0007: a partnership states its equity as partners' capital
+PARTNERSHIP = [
+    fy(1, "2024-12-31", "2024-01-01"),
+    fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "700000000"),
+    fact(1, "net income", "2024-01-01", "2024-12-31", "NetIncomeLoss", "70000000"),
+    fact(1, "long-term debt", "2024-12-31", "2024-12-31", "LongTermDebt", "400000000"),
+    fact(1, "equity", "2024-12-31", "2024-12-31", "PartnersCapital", "800000000"),
+]
+
+
+def test_a_partnership_s_capital_is_its_equity_marked_as_such() -> None:
+    mapping = screen.parse_mapping(MAPPING)
+    assert [i for i, _ in mapping.items["equity"]] == [
+        "StockholdersEquity",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+        "PartnersCapital",
+        "PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest",
+    ]
+    assert (
+        mapping.note(
+            "equity", "PartnersCapitalIncludingPortionAttributableToNoncontrollingInterest"
+        )
+        == "partners capital, includes noncontrolling interests"
+    )
+    assert mapping.note("equity", "LimitedPartnersCapitalAccount") is None  # a part: never
+    r = screen.derive(company(PARTNERSHIP))
+    assert r.de == Decimal("0.50") and r.net_margin == Decimal("10.0")
+    page = screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1, SINCE, "", VERSION)
+    assert 'title="PartnersCapital (partners capital); at 2024-12-31' in page
+    assert ">800.0</a>*</td>" in page
+    assert ">400.0</a></td>" in page  # LongTermDebt, the plain figure: no mark
 
 
 def test_an_item_the_mapping_does_not_count_as_the_figure_is_refused() -> None:
@@ -817,7 +855,7 @@ def _without(lines: list[str], figure: str) -> list[str]:
     [
         [],  # no mapping at all
         _without(MAPPING, "equity"),  # a figure without items
-        [*MAPPING, item("cash", "instant", 3, "Cash", "", "0007")],  # two versions
+        [*MAPPING, item("cash", "instant", 3, "Cash", "", "0099")],  # two versions
         [*MAPPING, item("cash", "instant", 4, "Cash", "", VERSION)],  # a gap in the ranks
         [*MAPPING, item("cash", "instant", 1, "Cash", "", VERSION)],  # a rank twice
         [
@@ -871,7 +909,7 @@ def test_the_gaps_are_counted_by_figure_with_item_names_only() -> None:
     report = screen.gaps_report(screen.parse_gaps(GAPS), "2025-12-31")
     assert report == [
         "screen: as known on 2025-12-31 in New York, 20 companies filed a 10-K or 10-K/A in the "
-        "last 18 months (house mapping 0006)",
+        "last 18 months (house mapping 0007)",
         "screen: revenue: the newest of 4 states none of its items",
         "screen:   InterestAndDividendIncomeOperating: stated by 2 of them",  # the most first
         "screen:   PremiumsEarnedNet: stated by 1 of them",

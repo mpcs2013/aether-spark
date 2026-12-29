@@ -7,7 +7,7 @@
 -- default; brief.sh sets it beside its limits): an unmatched join gives defaults ('' and 0), which
 -- the final SELECT reads as "no value". Run by deploy/compose/stack/brief.sh;
 -- WP5a.1's fundamentals tools start from this file. Its items, in order, and what each includes
--- come from the house mapping (research.standard_items, migration 0006; screener.md, decision 12),
+-- come from the house mapping (research.standard_items, migrations 0006 on; screener.md, decision 12),
 -- as the screener's do, so the rule exists once.
 -- One line per figure and period, tab-separated: order, figure, period, value, unit, item, note,
 -- form, accession number, acceptance time (UTC), fact hash. A figure with no value has an empty
