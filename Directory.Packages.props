@@ -19,6 +19,7 @@
     <!-- Only the AppHost references it, to raise what Aspire.Hosting brings (its csproj says why) -->
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
 
-        <PackageVersion Include="Ostium.Keycloak.Realm" Version="[0.7.0]" />
+    <PackageVersion Include="Ostium.Keycloak.Realm" Version="[0.8.0]" />
+    <PackageVersion Include="Ostium.ServiceAccounts" Version="[0.8.0]" />
   </ItemGroup>
 </Project>

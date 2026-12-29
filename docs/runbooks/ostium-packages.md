@@ -1,7 +1,9 @@
 # Ostium's packages
 How AetherSpark gets Ostium's private packages on the owner's Windows machine, and how a version is pinned and checked (ADR-0009 amendments 1 and 2, ADR-0010's developer credentials). CI needs nothing from you: its jobs use their own read-only token.
 
-Today one package: `Ostium.Keycloak.Realm`, in the test project `tests/dotnet/AetherSpark.Realm.Tests` only (the realm file's checks and the realm guard).
+Today three packages, all at 0.8.0, in test code only:
+- `Ostium.Keycloak.Realm`, in the test project `tests/dotnet/AetherSpark.Realm.Tests` (the realm file's checks and the realm guard);
+- `Ostium.ServiceAccounts`, with `Ostium.Backchannel` that it depends on, in `tests/dotnet/AetherSpark.ServiceAccounts.Check`: the early check of the block against our own Keycloak, which the stack test runs (exchange O-060). Nothing deploys it. The agent host takes the block in WP5a.2.
 
 ## Concepts
 - **The feed.** Ostium publishes its packages to a private GitHub Packages feed. `nuget.config` names it as the source `ostium` and sends every `Ostium.*` package there and nowhere else (source mapping), and every other package to nuget.org only. So nobody can slip a fake `Ostium.*` package in through nuget.org.
@@ -94,6 +96,8 @@ In PowerShell, in the repository. The feed is in WSL2, so WSL2 (`Ubuntu-24.04`, 
    Expected: `local-feed: removed: Ostium.Keycloak.Realm 0.4.0`. Older snapshots still hold it; a restore never brings a file back over the feed's own files, but it does bring back missing ones, so after a restore run this command again for every withdrawn version.
 
 CI runs the same proof on every change (`just local-feed-proof`): it fills a fresh feed from the packages its own restore fetched, then restores from that feed alone.
+
+**The stack test builds from it.** The early check of `Ostium.ServiceAccounts` is built inside the stack test with no network, in the ingester's pinned SDK image, from this folder alone, in locked mode (so each package must have the lock file's hash). On the desktop the stack test reads `~/.aetherspark/packages` (or the folder in `AETHERSPARK_OSTIUM_FEED`); with no `Ostium.ServiceAccounts` package there it fails with `just ostium-feed local-sync`, so run step 1 after every pin before the stack test. In CI the job `ostium-packages` restores with the job's read-only token, fills a fresh folder with `local_feed.py sync` and hands it to the stack jobs through the cache; the stack jobs themselves have no access to Ostium's feed.
 
 ## What is not here yet
 - The token for the production builds on the Spark, passed as a build secret (WP6.4).

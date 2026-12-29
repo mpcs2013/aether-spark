@@ -7,6 +7,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/dotnet/AetherSpark.Ingester.Tests/AetherSpark.Ingester.Tests.csproj" />
     <Project Path="tests/dotnet/AetherSpark.Realm.Tests/AetherSpark.Realm.Tests.csproj" />
+    <Project Path="tests/dotnet/AetherSpark.ServiceAccounts.Check/AetherSpark.ServiceAccounts.Check.csproj" />
     <Project Path="tests/dotnet/AetherSpark.ServiceDefaults.Tests/AetherSpark.ServiceDefaults.Tests.csproj" />
   </Folder>
 </Solution>
