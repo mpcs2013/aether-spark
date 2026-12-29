@@ -1,9 +1,8 @@
 -- The screener (WP4b.2, docs/architecture/screener.md): made-up facts, one company per case, CIKs
--- 7654390 to 7654395, 7654397 and 7654398. Inserted and removed by tests/stack/run.sh as the
--- migration owner, with screen_cases_pg.sql's companies and tickers; the expected tables are in
--- tests/stack/screen/,
--- written by hand from these rows. Times are UTC; a date given to the screener means the end of
--- that day in New York.
+-- 7654390 to 7654395, 7654397, 7654398, 7654400 and 7654401. Inserted and removed by
+-- tests/stack/run.sh as the migration owner, with screen_cases_pg.sql's companies and tickers;
+-- the expected tables are in tests/stack/screen/, written by hand from these rows. Times are UTC; a date given to the
+-- screener means the end of that day in New York.
 INSERT INTO research.facts
     (cik, accession_no, form, concept, unit, value, decimals, period_start, period_end, dimensions,
      known_at, filed_date, fiscal_year, fiscal_period, fact_hash)
@@ -95,6 +94,26 @@ FROM values(
     (7654398, '0007654398-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 500000000, '2024-01-01', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
     (7654398, '0007654398-25-000001', '10-K', 'us-gaap:OperatingIncomeLoss', 'iso4217:USD', 50000000, '2024-01-01', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
     (7654398, '0007654398-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', -1000000, '2024-12-31', '2024-12-31', '2025-02-14 21:00:00.000', 2024, 'Q4'),
+    -- 7654400, a bank (the house mapping, decision 12): revenue only net of interest expense, no
+    -- operating income, long-term debt with finance leases; its gross interest income is not
+    -- revenue. Its fiscal years come from revenue and net income; its revenue and debt are marked *,
+    -- its margins "not reported", growth +11.1 %, net margin 25 %, debt to equity 0.25
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:RevenuesNetOfInterestExpense', 'iso4217:USD', 2000000000, '2024-01-01', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:RevenuesNetOfInterestExpense', 'iso4217:USD', 1800000000, '2023-01-01', '2023-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:InterestAndDividendIncomeOperating', 'iso4217:USD', 3000000000, '2024-01-01', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 500000000, '2024-01-01', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 450000000, '2023-01-01', '2023-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 300000000, '2024-12-31', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:LongTermDebtAndCapitalLeaseObligations', 'iso4217:USD', 1000000000, '2024-12-31', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    (7654400, '0007654400-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 4000000000, '2024-12-31', '2024-12-31', '2025-02-20 21:00:00.000', 2024, 'FY'),
+    -- 7654401, an insurer: net income, but its revenue only as premiums, an item the mapping does
+    -- not hold. Its fiscal years come from net income alone (decision 12), so it is in the report,
+    -- its revenue "not reported"; gaps=only names the premiums
+    (7654401, '0007654401-25-000001', '10-K', 'us-gaap:PremiumsEarnedNet', 'iso4217:USD', 5000000000, '2024-01-01', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
+    (7654401, '0007654401-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 300000000, '2024-01-01', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
+    (7654401, '0007654401-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 250000000, '2023-01-01', '2023-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
+    (7654401, '0007654401-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 500000000, '2024-12-31', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
+    (7654401, '0007654401-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 2000000000, '2024-12-31', '2024-12-31', '2025-02-25 21:00:00.000', 2024, 'FY'),
     -- Membership on the date (decision 11), the floats of two cases' 10-Ks: 7654390 is not a member
     -- by its 10-K for 2023 (USD 650 M), a member by its 10-K for 2024 (USD 900 M), so as known on
     -- 2024-12-31 not and on 2025-12-31 yes; 7654391 is not (USD 300 M); the others state none

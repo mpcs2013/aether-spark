@@ -12,12 +12,16 @@
 #   members=only          only members of the universe on the date (a public float of USD 700
 #                         million or more in the newest annual report known; screener.md, 11)
 #   sort=revenue|growth|margin|de|name
+#   gaps=only             no report: what the house mapping misses, counted (screener.md, 13);
+#                         with asof= only. Counts and US-GAAP item names, never a company or a value
 #
-# Whatever the criteria, a company passes only while its newest fiscal year ended at most 18 months
+# Which items count as each figure is the house mapping's (research.standard_items, screener.md,
+# 12). Whatever the criteria, a company passes only while its newest fiscal year ended at most 18 months
 # before the moment (screen.py's RECENT_MONTHS): one that stopped filing never passes as current.
 #
 # ClickHouse is read as its migration owner, read-only (--readonly 1), with limits for an owner
-# command, through screen.sql and, for the companies that pass, the brief's brief-flags.sql only,
+# command, through screen.sql (or screen-gaps.sql alone, gaps=only) and, for the companies that
+# pass, the brief's brief-flags.sql only,
 # their values passed as query parameters (never built into the SQL); the data Postgres as the
 # backup reader inside a read-only transaction, for the companies' names and today's tickers only.
 # The streams reach screen.py through file descriptors; nothing from the stores is written anywhere
@@ -28,9 +32,9 @@ export LC_ALL=C
 repo="$(cd "$(dirname "$0")/../../.." && pwd -P)"
 here="$repo/deploy/compose/stack"
 
-usage() { echo "usage: just screen [asof=YYYY-MM-DD] [revenue=USD] [growth=PCT] [margin=PCT] [de=X] [members=only] [sort=revenue|growth|margin|de|name]" >&2; exit 2; }
+usage() { echo "usage: just screen [asof=YYYY-MM-DD] [revenue=USD] [growth=PCT] [margin=PCT] [de=X] [members=only] [sort=revenue|growth|margin|de|name], or just screen gaps=only [asof=YYYY-MM-DD]" >&2; exit 2; }
 number='^-?[0-9]{1,15}(\.[0-9]{1,4})?$'
-asof="" args=()
+asof="" args=() gaps=""
 for arg in "$@"; do
     name="${arg%%=*}" value="${arg#*=}"
     [ "$name" != "$arg" ] || usage
@@ -47,9 +51,14 @@ for arg in "$@"; do
             args+=(--members-only) ;;
         sort)
             case "$value" in revenue | growth | margin | de | name) args+=(--sort "$value") ;; *) usage ;; esac ;;
+        gaps)
+            [ "$value" = only ] || usage
+            gaps=1 ;;
         *) usage ;;
     esac
 done
+# The gaps' count takes the date alone: a criterion would change nothing in it
+[ -z "$gaps" ] || [ "${#args[@]}" = 0 ] || usage
 
 # The report's folder: never a repository (the repository is public, ADR-0004) and never a Windows
 # drive from WSL (/mnt/..., where the files' 0600 does not hold). Resolved first (links, `..`), then
@@ -110,6 +119,15 @@ fi
 [[ "$moment" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?$ ]] \
     || { echo "screen: ClickHouse gave no moment" >&2; exit 1; }
 [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "screen: ClickHouse gave no date" >&2; exit 1; }
+
+# What the house mapping misses (gaps=only, screener.md, decision 13): the counts alone, on the
+# terminal; no report, no names, no flags
+if [ -n "$gaps" ]; then
+    found="$(owner_ch --param_as_of="$moment" --max_result_rows 1000 --result_overflow_mode throw \
+        --format TSV -q "$(cat "$here/clickhouse/queries/screen-gaps.sql")" 2> >(clean_err))" \
+        || { echo "screen: the gaps' query was refused (over its limits? its memory is AETHERSPARK_SCREEN_MAX_MEMORY, now $max_memory bytes)" >&2; exit 1; }
+    exec python3 -I "$here/screen.py" --gaps-fd 3 --as-of "$moment" --day "$day" 3< <(printf '%s\n' "$found")
+fi
 
 # The query's text, unchanged, as an argument (the file is in this checkout, not in the container)
 facts="$(owner_ch --param_as_of="$moment" --max_result_rows 2000000 --result_overflow_mode throw \

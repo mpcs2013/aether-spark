@@ -11,7 +11,9 @@ import hashlib
 import importlib.util
 import io
 import os
+import re
 import sys
+import tempfile
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -53,17 +55,40 @@ ACC = "0000000001-25-000001"  # fact()'s accession number for company 1
 CHECKED = b"checked\t1\n"  # screen.sh's answer for company 1: its flags looked for, none found
 
 
+def item(figure: str, kind: str, rank: int, concept: str, note: str, version: str) -> str:
+    """A house mapping line, as screen.sql sends research.standard_items' rows."""
+    return "\t".join(["item", "0", figure, kind, str(rank), concept, note, version, "", "", ""])
+
+
+# The house mapping's rows as migration 0006 writes them, so these tests read the real mapping
+_MIGRATION = (
+    ROOT / "deploy" / "compose" / "stack" / "clickhouse" / "migrations" / "0006_standard_items.sql"
+).read_text(encoding="utf-8")
+VERSION = re.search(r"'(\d{4})' AS version", _MIGRATION)[1]  # type: ignore[index]
+ROWS = re.findall(
+    r"\('([a-z -]+)', '(year|instant)', (\d+), 'us-gaap:([A-Za-z]+)', '([^']*)'\)", _MIGRATION
+)
+MAPPING = [item(f, k, int(r), c, n, VERSION) for f, k, r, c, n in ROWS]
+
+
+def parse(lines: list[str]) -> Any:  # screen.parse_facts, after the mapping's lines
+    return screen.parse_facts([*MAPPING, *lines])
+
+
 def company(lines: list[str]) -> Any:  # screen.Company: loaded from its path, so mypy sees Any
-    companies = screen.parse_facts(lines)
+    companies = parse(lines)
     assert len(companies) == 1
     return next(iter(companies.values()))
 
 
 def pipe(data: bytes) -> int:
-    r, w = os.pipe()
-    os.write(w, data)
-    os.close(w)
-    return r
+    """A file descriptor to read `data` from, as screen.sh's streams are (a temporary file, not a
+    pipe: a pipe's buffer, 4 KB on Windows, would block on the mapping's lines and the figures)."""
+    with tempfile.TemporaryFile() as f:
+        f.write(data)
+        f.flush()
+        f.seek(0)
+        return os.dup(f.fileno())
 
 
 def run_main(
@@ -77,9 +102,11 @@ def run_main(
 ) -> tuple[int, str]:
     """screen.py's second step (the report), with `flags` as its third stream; with flags=None,
     its first step (--flags-wanted). `day` is the moment's date in New York (default: its UTC
-    date, which is also one in New York for the moments used here)."""
+    date, which is also one in New York for the moments used here). The facts' stream starts with
+    the house mapping's lines, as screen.sql's does."""
     out = io.StringIO()
     day = day or (as_of[:10] if as_of[:4].isdigit() else "2025-01-01")
+    facts = ("\n".join(MAPPING) + "\n").encode() + facts
     args = ["--facts-fd", str(pipe(facts)), "--names-fd", str(pipe(names))]
     args += ["--as-of", as_of, "--day", day, "--out-dir", str(out_dir), *extra]
     args += ["--flags-wanted"] if flags is None else ["--flags-fd", str(pipe(flags))]
@@ -377,7 +404,7 @@ def test_the_order() -> None:
 )
 def test_input_screen_sh_never_sends_is_refused(line: str) -> None:
     with pytest.raises(screen.Refused):
-        screen.parse_facts([line])
+        parse([line])
 
 
 @pytest.mark.parametrize("form", ["10-K", "10-Q", "10-K/A", "10-Q/A", "?"])
@@ -399,27 +426,27 @@ def test_the_largest_values_the_store_holds_are_read(value: str) -> None:
 @pytest.mark.parametrize("value", ["1" * 33, "1.1234567"])
 def test_a_value_the_store_cannot_hold_is_refused(value: str) -> None:
     with pytest.raises(screen.Refused):
-        screen.parse_facts([fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", value)])
+        parse([fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", value)])
 
 
 def test_a_figure_or_year_given_twice_is_refused() -> None:
     with pytest.raises(screen.Refused, match="twice"):
-        screen.parse_facts([GROWER[3], GROWER[3]])
+        parse([GROWER[3], GROWER[3]])
     with pytest.raises(screen.Refused, match="twice"):
-        screen.parse_facts([GROWER[0], GROWER[0]])
+        parse([GROWER[0], GROWER[0]])
     with pytest.raises(screen.Refused, match="twice"):
-        screen.parse_facts([TENK, TENK])
+        parse([TENK, TENK])
 
 
 def test_too_many_lines_are_refused_but_empty_ones_do_not_count() -> None:
     with pytest.raises(screen.Refused, match="more than"):
-        screen.parse_facts(["x"] * (screen.MAX_LINES + 1))
+        parse(["x"] * (screen.MAX_LINES + 1))
     # the stream's last newline leaves an empty element: exactly the limit still passes the count
-    assert screen.parse_facts([""] * (screen.MAX_LINES + 1)) == {}
+    assert parse([""] * (screen.MAX_LINES + 1)) == {}
 
 
 def test_names_are_cleaned_and_unknown_companies_ignored() -> None:
-    companies = screen.parse_facts(GROWER)
+    companies = parse(GROWER)
     screen.parse_names(["1\tA\x1b[31mB" + "x" * 200 + "\tABC,XYZ", "7\tNot Loaded\t"], companies)
     c = companies[1]
     assert c.name == "A?[31mB" + "x" * 73
@@ -431,7 +458,7 @@ def test_names_are_cleaned_and_unknown_companies_ignored() -> None:
 
 
 def test_the_report_escapes_filer_text_and_runs_nothing() -> None:
-    companies = screen.parse_facts(GROWER)
+    companies = parse(GROWER)
     screen.parse_names(['1\t<script>alert("x")</script> & "Co"\t'], companies)
     rows = [screen.derive(companies[1])]
     page = screen.report_html(rows, screen.Criteria(), MOMENT, "revenue", 1, SINCE)
@@ -444,7 +471,7 @@ def test_the_report_escapes_filer_text_and_runs_nothing() -> None:
 
 @pytest.mark.parametrize("name", ["=HYPERLINK(1)", "+1", "-1+1", "@SUM(1)"])
 def test_a_name_a_spreadsheet_would_read_as_a_formula_is_text_in_the_csv(name: str) -> None:
-    companies = screen.parse_facts(GROWER)
+    companies = parse(GROWER)
     screen.parse_names([f"1\t{name}\t"], companies)
     table = screen.report_csv([screen.derive(companies[1])])
     assert table.splitlines()[1].split(",")[1] == "'" + name
@@ -628,12 +655,12 @@ def member(cik: int, flag: str, value: str = "900000000", acc: str = ACC) -> str
 
 
 def test_membership_is_read_and_attached_to_a_known_company_only() -> None:
-    companies = screen.parse_facts([member(1, "1"), member(9, "1"), *GROWER])
+    companies = parse([member(1, "1"), member(9, "1"), *GROWER])
     m = companies[1].member
     assert m == screen.Member("2024", Decimal(900000000), True, "2024-06-30", ACC)
     # a company named only by its float is not known: the counts do not change
     assert 9 not in companies
-    assert screen.parse_facts(GROWER)[1].member is None
+    assert parse(GROWER)[1].member is None
 
 
 @pytest.mark.parametrize(
@@ -649,12 +676,12 @@ def test_membership_is_read_and_attached_to_a_known_company_only() -> None:
 )
 def test_a_membership_line_screen_sql_never_sends_is_refused(line: str) -> None:
     with pytest.raises(screen.Refused):
-        screen.parse_facts([line, *GROWER])
+        parse([line, *GROWER])
 
 
 def test_a_membership_given_twice_is_refused() -> None:
     with pytest.raises(screen.Refused, match="membership given twice"):
-        screen.parse_facts([member(1, "1"), member(1, "0"), *GROWER])
+        parse([member(1, "1"), member(1, "0"), *GROWER])
 
 
 def test_members_only_lets_through_members_on_the_date_only() -> None:
@@ -710,3 +737,196 @@ def test_main_takes_members_only_and_counts_the_members_that_pass(tmp_path: Path
     assert code == 0
     assert "screen: 1 do not pass on not a member on the date" in text
     assert "screen: 0 of those that pass are members on the date" in text
+
+
+# The house mapping (decision 12): the items and what they include come with the figures
+BANK = [
+    fy(1, "2024-12-31", "2024-01-01"),
+    fy(1, "2023-12-31", "2023-01-01"),
+    fact(1, "revenue", "2024-01-01", "2024-12-31", "RevenuesNetOfInterestExpense", "2000000000"),
+    fact(1, "revenue", "2023-01-01", "2023-12-31", "RevenuesNetOfInterestExpense", "1800000000"),
+    fact(1, "net income", "2024-01-01", "2024-12-31", "NetIncomeLoss", "500000000"),
+    fact(
+        1,
+        "long-term debt",
+        "2024-12-31",
+        "2024-12-31",
+        "LongTermDebtAndCapitalLeaseObligations",
+        "1000000000",
+    ),
+    fact(1, "equity", "2024-12-31", "2024-12-31", "StockholdersEquity", "4000000000"),
+]
+
+
+def test_the_mapping_is_the_migration_s_and_starts_with_the_brief_s_lists() -> None:
+    mapping = screen.parse_mapping(MAPPING)
+    assert mapping.version == VERSION == "0006"
+    assert set(mapping.items) == set(screen.FIGURES)
+    assert [i for i, _ in mapping.items["revenue"]][:3] == [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet",
+    ]
+    assert mapping.note("revenue", "RevenuesNetOfInterestExpense") == "net of interest expense"
+    assert mapping.note("revenue", "Revenues") == ""  # the plain figure
+    assert mapping.note("revenue", "InterestAndDividendIncomeOperating") is None  # gross: never
+    assert (
+        mapping.note(
+            "operating income",
+            "IncomeLossFromContinuingOperationsBeforeIncomeTaxes"
+            "ExtraordinaryItemsNoncontrollingInterest",
+        )
+        is None
+    )
+
+
+def test_a_mapped_item_s_note_marks_its_value_and_says_what_it_includes() -> None:
+    r = screen.derive(company(BANK))
+    assert r.growth[0] == Decimal("11.1") and r.margin == [None] * 3  # no operating income
+    assert r.net_margin == Decimal("25.0") and r.de == Decimal("0.25")
+    page = screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1, SINCE, "", VERSION)
+    assert (
+        'title="RevenuesNetOfInterestExpense (net of interest expense); 2024-01-01 to 2024-12-31'
+        in page
+    )
+    assert ">2,000.0</a>*</td>" in page
+    assert (
+        "LongTermDebtAndCapitalLeaseObligations (non-current only, includes finance leases)" in page
+    )
+    assert ">500.0</a></td>" in page  # NetIncomeLoss, the plain figure: no mark
+    assert "the house mapping, version 0006" in page
+
+
+def test_an_item_the_mapping_does_not_count_as_the_figure_is_refused() -> None:
+    gross = fact(
+        1, "revenue", "2024-01-01", "2024-12-31", "InterestAndDividendIncomeOperating", "1"
+    )
+    with pytest.raises(screen.Refused, match="house mapping does not count"):
+        parse([gross])
+    other = fact(1, "revenue", "2024-01-01", "2024-12-31", "LongTermDebt", "1")  # another figure's
+    with pytest.raises(screen.Refused, match="house mapping does not count"):
+        parse([other])
+
+
+def _without(lines: list[str], figure: str) -> list[str]:
+    return [line for line in lines if line.split("\t")[2] != figure]
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [],  # no mapping at all
+        _without(MAPPING, "equity"),  # a figure without items
+        [*MAPPING, item("cash", "instant", 3, "Cash", "", "0007")],  # two versions
+        [*MAPPING, item("cash", "instant", 4, "Cash", "", VERSION)],  # a gap in the ranks
+        [*MAPPING, item("cash", "instant", 1, "Cash", "", VERSION)],  # a rank twice
+        [
+            *MAPPING,
+            item("cash", "instant", 3, "CashAndCashEquivalentsAtCarryingValue", "", VERSION),
+        ],
+        [*_without(MAPPING, "cash"), item("cash", "year", 1, "Cash", "", VERSION)],  # wrong kind
+        [*MAPPING, item("price", "year", 1, "Price", "", VERSION)],  # not a figure
+        [*MAPPING, item("cash", "instant", 3, "Cash", "Includes <b>", VERSION)],  # not a note
+        [*MAPPING, item("cash", "instant", 3, "Cash", "", "6")],  # not a version
+        [*MAPPING, item("cash", "instant", 3, "Cash", "", VERSION).replace("item\t0", "item\t1")],
+    ],
+)
+def test_a_mapping_screen_sql_never_sends_is_refused(lines: list[str]) -> None:
+    with pytest.raises(screen.Refused):
+        screen.parse_facts([*lines, *GROWER])
+
+
+def test_the_queries_take_their_items_from_the_mapping_only() -> None:
+    # The rule exists once (decision 12): no query names a figure's item but the brief's Assets,
+    # which dates the balance sheet and is no figure
+    queries = ROOT / "deploy" / "compose" / "stack" / "clickhouse" / "queries"
+    named = {
+        name: set(re.findall(r"'us-gaap:[A-Za-z]+'", (queries / name).read_text(encoding="utf-8")))
+        for name in ("screen.sql", "brief.sql", "screen-gaps.sql")
+    }
+    assert named == {
+        "screen.sql": set(),
+        "brief.sql": {"'us-gaap:Assets'"},
+        "screen-gaps.sql": set(),
+    }
+    for name in named:
+        assert "research.standard_items" in (queries / name).read_text(encoding="utf-8")
+
+
+# What the mapping misses (decision 13): screen-gaps.sql's counts, on the terminal only
+def gaps_lines(missing: dict[str, int], candidates: list[tuple[str, str, int]]) -> list[str]:
+    lines = ["\t".join(["filers", "20", VERSION, ""])]
+    lines += ["\t".join(["missing", f, str(missing.get(f, 0)), ""]) for f in screen.FIGURES]
+    lines += ["\t".join(["gap", f, str(n), i]) for f, i, n in candidates]
+    return lines
+
+
+GAPS = gaps_lines(
+    {"revenue": 4, "operating income": 11},
+    [("revenue", "PremiumsEarnedNet", 1), ("revenue", "InterestAndDividendIncomeOperating", 2)],
+)
+
+
+def test_the_gaps_are_counted_by_figure_with_item_names_only() -> None:
+    report = screen.gaps_report(screen.parse_gaps(GAPS), "2025-12-31")
+    assert report == [
+        "screen: as known on 2025-12-31 in New York, 20 companies filed a 10-K or 10-K/A in the "
+        "last 18 months (house mapping 0006)",
+        "screen: revenue: the newest of 4 states none of its items",
+        "screen:   InterestAndDividendIncomeOperating: stated by 2 of them",  # the most first
+        "screen:   PremiumsEarnedNet: stated by 1 of them",
+        "screen: operating income: the newest of 11 states none of its items",
+        "screen:   no other item by a name like it",
+        "screen: net income: the newest of each states one of its items",
+        "screen: operating cash flow: the newest of each states one of its items",
+        "screen: cash: the newest of each states one of its items",
+        "screen: long-term debt: the newest of each states one of its items",
+        "screen: equity: the newest of each states one of its items",
+    ]
+
+
+def test_main_with_gaps_prints_the_counts_and_writes_nothing(tmp_path: Path) -> None:
+    out = io.StringIO()
+    data = ("\n".join(GAPS) + "\n").encode()
+    args = ["--gaps-fd", str(pipe(data)), "--as-of", "2026-01-01 04:59:59.999"]
+    assert screen.main([*args, "--day", "2025-12-31"], out=out) == 0
+    assert (
+        out.getvalue().splitlines()[1]
+        == "screen: revenue: the newest of 4 states none of its items"
+    )
+    assert list(tmp_path.iterdir()) == []
+    bad = ("\n".join(GAPS[1:]) + "\n").encode()  # no filers line
+    args = [
+        "--gaps-fd",
+        str(pipe(bad)),
+        "--as-of",
+        "2026-01-01 04:59:59.999",
+        "--day",
+        "2025-12-31",
+    ]
+    assert screen.main(args, out=io.StringIO()) == 1
+
+
+def test_the_report_s_steps_still_need_their_streams(tmp_path: Path) -> None:
+    args = ["--as-of", MOMENT, "--day", MOMENT[:10], "--flags-wanted"]
+    assert screen.main(args, out=io.StringIO()) == 2
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        GAPS[1:],  # no filers
+        [GAPS[0], *GAPS],  # the filers twice
+        [line for line in GAPS if not line.startswith("missing\tcash")],  # a figure not counted
+        [*GAPS, GAPS[-1]],  # an item twice
+        [*GAPS, *[f"gap\tcash\t0\tCash{c}" for c in "ABCDEFGHIJKLMNOPQRSTU"]],  # more than 20
+        gaps_lines({"revenue": 1}, [("revenue", "PremiumsEarnedNet", 2)]),  # more than miss it
+        gaps_lines({"revenue": 21}, []),  # more miss it than filed
+        [*GAPS, "gap\trevenue\t1\tPremiums Earned"],  # not an item's name
+        [*GAPS, "gap\tprice\t1\tPrice"],  # not a figure
+        [*GAPS, "gap\trevenue\t1\tPremiums\tSCREEN BANK CO"],  # a company's name where none belongs
+    ],
+)
+def test_gaps_screen_gaps_sql_never_sends_are_refused(lines: list[str]) -> None:
+    with pytest.raises(screen.Refused):
+        screen.parse_gaps(lines)

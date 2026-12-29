@@ -3,45 +3,37 @@
 -- company brief's rules (research-brief.md): only research.facts_as_of, the whole company (no
 -- dimensions), dollars only; a fiscal year is a duration of 350 to 380 days stated in a 10-K or
 -- 10-K/A; for each figure and period the source is the filing accepted last (ties: the later
--- accession number), and within it the first item in the list. Balance-sheet figures are taken at
--- the fiscal years' ends, from any form (a later 10-Q's comparative column restates them too).
+-- accession number), and within it the first item in the house mapping's order. Balance-sheet
+-- figures are taken at the fiscal years' ends, from any form (a later 10-Q's comparative column
+-- restates them too).
 -- Parameter: {as_of:DateTime64(3, 'UTC')}. Run by deploy/compose/stack/screen.sh.
--- Four kinds of line, tab-separated, sorted:
+-- Five kinds of line, tab-separated, sorted:
 --   tenk  cik                                     a 10-K or 10-K/A accepted in the 18 months up to
 --                                                 the moment, whatever its items
 --   member  cik  fiscal_year  public_float  member (1 or 0)  float_date  accession
 --                                                 membership on the date (decision 11): the row of
 --                                                 research.membership_as_of at the moment for the
 --                                                 company's newest fiscal year
+--   item  0  figure  kind  rank  item  note  version
+--                                                 the house mapping's rows (decision 12), so the
+--                                                 program checks each figure's item and shows what
+--                                                 it includes
 --   fy    cik  period_end  period_start          a fiscal year (its earliest start), from the
---                                                 revenue and operating-income items, as the brief
+--                                                 revenue, operating-income and net-income items
 --   fact  cik  figure  period_start  period_end  item  value  form  accession  accepted (UTC)
 --         fact_hash (for the flags beside the figure, decision 10)
--- Strings are this file's constants or have their exact shape (the accession number and the form
--- only when they match it, otherwise '?'; the fact hash only when it is 64 hex digits, otherwise
--- empty); values are the stored decimals, unformatted.
+-- Strings are this file's or the mapping's constants or have their exact shape (the accession
+-- number and the form only when they match it, otherwise '?'; the fact hash only when it is 64 hex
+-- digits, otherwise empty); values are the stored decimals, unformatted.
 WITH
+    -- The house mapping (migration 0006, decision 12): which items count as each figure, in order
     items AS (
-        SELECT * FROM values('figure String, kind String, rank UInt8, concept String',
-            ('revenue', 'year', 1, 'us-gaap:Revenues'),
-            ('revenue', 'year', 2, 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'),
-            ('revenue', 'year', 3, 'us-gaap:SalesRevenueNet'),
-            ('operating income', 'year', 1, 'us-gaap:OperatingIncomeLoss'),
-            ('net income', 'year', 1, 'us-gaap:NetIncomeLoss'),
-            ('net income', 'year', 2, 'us-gaap:ProfitLoss'),
-            ('operating cash flow', 'year', 1, 'us-gaap:NetCashProvidedByUsedInOperatingActivities'),
-            ('operating cash flow', 'year', 2, 'us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'),
-            ('cash', 'instant', 1, 'us-gaap:CashAndCashEquivalentsAtCarryingValue'),
-            ('cash', 'instant', 2, 'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents'),
-            ('long-term debt', 'instant', 1, 'us-gaap:LongTermDebt'),
-            ('long-term debt', 'instant', 2, 'us-gaap:LongTermDebtNoncurrent'),
-            ('equity', 'instant', 1, 'us-gaap:StockholdersEquity'),
-            ('equity', 'instant', 2, 'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'))
+        SELECT figure, kind, rank, concept FROM research.standard_items
     ),
-    -- Every company's facts as known at the moment, whole company, in dollars, of these items only.
-    -- The filter names the view's own key columns (concept, unit, dimensions), so it reaches the
-    -- rows before the view sorts them, as the brief's company filter does, and the answer is the
-    -- same as filtering after it; the list is the items' list above, written out for that reason
+    -- Every company's facts as known at the moment, whole company, in dollars, of the mapping's
+    -- items only. The filter names the view's own key columns (concept, unit, dimensions), so it
+    -- reaches the rows before the view sorts them, as the brief's company filter does, and the
+    -- answer is the same as filtering after it (the volume test measures it with the mapping's set)
     known AS (
         SELECT f.cik AS cik, f.accession_no AS accession_no, f.form AS form, f.concept AS concept,
                f.value AS value, f.period_start AS period_start, f.period_end AS period_end,
@@ -50,27 +42,19 @@ WITH
         FROM research.facts_as_of(as_of = {as_of:DateTime64(3, 'UTC')}) AS f
         INNER JOIN items AS i ON f.concept = i.concept
         WHERE empty(f.dimensions) AND f.unit = 'iso4217:USD'
-          AND f.concept IN ('us-gaap:Revenues', 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax',
-                            'us-gaap:SalesRevenueNet', 'us-gaap:OperatingIncomeLoss',
-                            'us-gaap:NetIncomeLoss', 'us-gaap:ProfitLoss',
-                            'us-gaap:NetCashProvidedByUsedInOperatingActivities',
-                            'us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations',
-                            'us-gaap:CashAndCashEquivalentsAtCarryingValue',
-                            'us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents',
-                            'us-gaap:LongTermDebt', 'us-gaap:LongTermDebtNoncurrent',
-                            'us-gaap:StockholdersEquity',
-                            'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest')
+          AND f.concept IN (SELECT concept FROM research.standard_items)
     ),
     years AS (
         SELECT * FROM known
         WHERE kind = 'year' AND form IN ('10-K', '10-K/A')
           AND dateDiff('day', period_start, period_end) BETWEEN 350 AND 380
     ),
-    -- The fiscal years, as the brief finds them: the end dates of a revenue or operating-income
-    -- item, each with its earliest start (one end can have starts a day apart between filings)
+    -- The fiscal years: the end dates of a revenue, operating-income or net-income item, each with
+    -- its earliest start (one end can have starts a day apart between filings). Net income too
+    -- (decision 12): banks, insurers and REITs state it, often without the other two
     fiscal AS (
         SELECT cik, period_end, min(period_start) AS period_start FROM years
-        WHERE figure IN ('revenue', 'operating income')
+        WHERE figure IN ('revenue', 'operating income', 'net income')
         GROUP BY cik, period_end
     ),
     instants AS (
@@ -111,6 +95,10 @@ SELECT * FROM (
     SELECT 'member', cik, toString(m.1), toString(m.2), toString(toUInt8(m.3)), toString(m.4),
            if(match(m.5, '^[0-9]{10}-[0-9]{2}-[0-9]{6}$'), m.5, '?'), '', '', '', ''
     FROM members
+    UNION ALL
+    SELECT 'item', toUInt32(0), figure, kind, toString(rank), replaceOne(concept, 'us-gaap:', ''),
+           note, version, '', '', ''
+    FROM research.standard_items
     UNION ALL
     SELECT 'fy', cik, toString(period_end), toString(period_start), '', '', '', '', '', '', ''
     FROM fiscal
