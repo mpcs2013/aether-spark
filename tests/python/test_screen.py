@@ -764,7 +764,7 @@ BANK = [
 
 def test_the_mapping_is_the_migration_s_and_starts_with_the_brief_s_lists() -> None:
     mapping = screen.parse_mapping(MAPPING)
-    assert [p.name[:4] for p in _MAPPINGS] == ["0006", "0007"]
+    assert [p.name[:4] for p in _MAPPINGS] == ["0006", "0007", "0008"]
     assert mapping.version == VERSION == _MAPPINGS[-1].name[:4]  # each version its migration's
     assert set(mapping.items) == set(screen.FIGURES)
     assert [i for i, _ in mapping.items["revenue"]][:3] == [
@@ -799,7 +799,7 @@ def test_a_mapped_item_s_note_marks_its_value_and_says_what_it_includes() -> Non
         "LongTermDebtAndCapitalLeaseObligations (non-current only, includes finance leases)" in page
     )
     assert ">500.0</a></td>" in page  # NetIncomeLoss, the plain figure: no mark
-    assert "the house mapping, version 0007" in page
+    assert "the house mapping, version 0008" in page
 
 
 # Version 0007: a partnership states its equity as partners' capital
@@ -833,6 +833,45 @@ def test_a_partnership_s_capital_is_its_equity_marked_as_such() -> None:
     assert 'title="PartnersCapital (partners capital); at 2024-12-31' in page
     assert ">800.0</a>*</td>" in page
     assert ">400.0</a></td>" in page  # LongTermDebt, the plain figure: no mark
+
+
+# Version 0008: three more debt balances, after the three before them, each marked
+def test_long_term_debt_s_six_items_in_order() -> None:
+    mapping = screen.parse_mapping(MAPPING)
+    assert [i for i, _ in mapping.items["long-term debt"]] == [
+        "LongTermDebt",
+        "LongTermDebtNoncurrent",
+        "LongTermDebtAndCapitalLeaseObligations",
+        "DebtInstrumentCarryingAmount",
+        "DebtLongtermAndShorttermCombinedAmount",
+        "DebtAndCapitalLeaseObligations",
+    ]
+    for never in ("DebtCurrent", "LongTermDebtFairValue", "SecuredDebt", "SeniorNotes"):
+        assert mapping.note("long-term debt", never) is None  # not the balance, or a part
+
+
+@pytest.mark.parametrize(
+    ("debt_item", "note"),
+    [
+        ("DebtInstrumentCarryingAmount", "before discounts and issuance costs"),
+        ("DebtLongtermAndShorttermCombinedAmount", "includes short-term debt"),
+        ("DebtAndCapitalLeaseObligations", "includes short-term debt and finance leases"),
+    ],
+)
+def test_a_debt_balance_of_version_0008_gives_debt_to_equity_marked(
+    debt_item: str, note: str
+) -> None:
+    lines = [
+        fy(1, "2024-12-31", "2024-01-01"),
+        fact(1, "revenue", "2024-01-01", "2024-12-31", "Revenues", "450000000"),
+        fact(1, "long-term debt", "2024-12-31", "2024-12-31", debt_item, "300000000"),
+        fact(1, "equity", "2024-12-31", "2024-12-31", "StockholdersEquity", "600000000"),
+    ]
+    r = screen.derive(company(lines))
+    assert r.de == Decimal("0.50")
+    page = screen.report_html([r], screen.Criteria(), MOMENT, "revenue", 1, SINCE, "", VERSION)
+    assert f'title="{debt_item} ({note}); at 2024-12-31' in page
+    assert ">300.0</a>*</td>" in page
 
 
 def test_an_item_the_mapping_does_not_count_as_the_figure_is_refused() -> None:
@@ -909,7 +948,7 @@ def test_the_gaps_are_counted_by_figure_with_item_names_only() -> None:
     report = screen.gaps_report(screen.parse_gaps(GAPS), "2025-12-31")
     assert report == [
         "screen: as known on 2025-12-31 in New York, 20 companies filed a 10-K or 10-K/A in the "
-        "last 18 months (house mapping 0007)",
+        "last 18 months (house mapping 0008)",
         "screen: revenue: the newest of 4 states none of its items",
         "screen:   InterestAndDividendIncomeOperating: stated by 2 of them",  # the most first
         "screen:   PremiumsEarnedNet: stated by 1 of them",

@@ -1,5 +1,5 @@
 -- The screener (WP4b.2, docs/architecture/screener.md): made-up facts, one company per case, CIKs
--- 7654390 to 7654395, 7654397, 7654398 and 7654400 to 7654402. Inserted and removed by
+-- 7654390 to 7654395, 7654397, 7654398 and 7654400 to 7654405. Inserted and removed by
 -- tests/stack/run.sh as the migration owner, with screen_cases_pg.sql's companies and tickers;
 -- the expected tables are in tests/stack/screen/, written by hand from these rows. Times are UTC; a date given to the
 -- screener means the end of that day in New York.
@@ -127,6 +127,30 @@ FROM values(
     (7654402, '0007654402-25-000001', '10-K', 'us-gaap:SeniorNotes', 'iso4217:USD', 400000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
     (7654402, '0007654402-25-000001', '10-K', 'us-gaap:AvailableForSaleSecuritiesDebtSecurities', 'iso4217:USD', 50000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
     (7654402, '0007654402-25-000001', '10-K', 'us-gaap:LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo', 'iso4217:USD', 100000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    -- ... and (version 0008's leave-out list) its current debt, its unused credit line, its notes'
+    -- unamortized discount and their fair value: none the debt's balance, none listed
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:DebtCurrent', 'iso4217:USD', 20000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:LineOfCreditFacilityRemainingBorrowingCapacity', 'iso4217:USD', 150000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:DebtInstrumentUnamortizedDiscountPremiumAndDebtIssuanceCostsNet', 'iso4217:USD', 3000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    (7654402, '0007654402-25-000001', '10-K', 'us-gaap:LongTermDebtFairValue', 'iso4217:USD', 390000000, '2024-12-31', '2024-12-31', '2025-02-27 21:00:00.000', 2024, 'FY'),
+    -- 7654403 to 7654405 (the house mapping's version 0008): one company for each later debt
+    -- balance, marked, giving debt to equity. 7654403 states long-term debt before its discount and
+    -- costs and its total with short-term debt, and the first is taken (rank 4 before 5): growth
+    -- +12.5 %, debt to equity 0.50. 7654404: total debt with short-term debt, 0.0 %, 0.25. 7654405:
+    -- all debt with finance leases, -20.0 %, 0.75. None states operating or net income
+    (7654403, '0007654403-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 450000000, '2024-01-01', '2024-12-31', '2025-03-04 21:00:00.000', 2024, 'FY'),
+    (7654403, '0007654403-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 400000000, '2023-01-01', '2023-12-31', '2025-03-04 21:00:00.000', 2024, 'FY'),
+    (7654403, '0007654403-25-000001', '10-K', 'us-gaap:DebtInstrumentCarryingAmount', 'iso4217:USD', 300000000, '2024-12-31', '2024-12-31', '2025-03-04 21:00:00.000', 2024, 'FY'),
+    (7654403, '0007654403-25-000001', '10-K', 'us-gaap:DebtLongtermAndShorttermCombinedAmount', 'iso4217:USD', 350000000, '2024-12-31', '2024-12-31', '2025-03-04 21:00:00.000', 2024, 'FY'),
+    (7654403, '0007654403-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 600000000, '2024-12-31', '2024-12-31', '2025-03-04 21:00:00.000', 2024, 'FY'),
+    (7654404, '0007654404-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 350000000, '2024-01-01', '2024-12-31', '2025-03-05 21:00:00.000', 2024, 'FY'),
+    (7654404, '0007654404-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 350000000, '2023-01-01', '2023-12-31', '2025-03-05 21:00:00.000', 2024, 'FY'),
+    (7654404, '0007654404-25-000001', '10-K', 'us-gaap:DebtLongtermAndShorttermCombinedAmount', 'iso4217:USD', 250000000, '2024-12-31', '2024-12-31', '2025-03-05 21:00:00.000', 2024, 'FY'),
+    (7654404, '0007654404-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 1000000000, '2024-12-31', '2024-12-31', '2025-03-05 21:00:00.000', 2024, 'FY'),
+    (7654405, '0007654405-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 200000000, '2024-01-01', '2024-12-31', '2025-03-06 21:00:00.000', 2024, 'FY'),
+    (7654405, '0007654405-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 250000000, '2023-01-01', '2023-12-31', '2025-03-06 21:00:00.000', 2024, 'FY'),
+    (7654405, '0007654405-25-000001', '10-K', 'us-gaap:DebtAndCapitalLeaseObligations', 'iso4217:USD', 150000000, '2024-12-31', '2024-12-31', '2025-03-06 21:00:00.000', 2024, 'FY'),
+    (7654405, '0007654405-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 200000000, '2024-12-31', '2024-12-31', '2025-03-06 21:00:00.000', 2024, 'FY'),
     -- Membership on the date (decision 11), the floats of two cases' 10-Ks: 7654390 is not a member
     -- by its 10-K for 2023 (USD 650 M), a member by its 10-K for 2024 (USD 900 M), so as known on
     -- 2024-12-31 not and on 2025-12-31 yes; 7654391 is not (USD 300 M); the others state none

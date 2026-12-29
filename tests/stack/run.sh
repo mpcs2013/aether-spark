@@ -800,8 +800,8 @@ users_match() { # users.xml admits the pipeline from exactly the ingest network'
 }
 check "users.xml admits the pipeline from the ingest network's subnet, nothing wider" users_match
 check "the migrations are applied and recorded with their SHA-256" \
-    owner_ch "SELECT throwIf(count() != 7) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql', '0005_company_anomalies_as_of.sql', '0006_standard_items.sql', '0007_standard_items_partners.sql') AND length(sha256) = 64"
-# The house mapping (migrations 0006 and 0007, screener.md decision 12): every figure has its
+    owner_ch "SELECT throwIf(count() != 8) FROM meta.migrations WHERE name IN ('0001_facts.sql', '0002_facts_as_of.sql', '0003_membership_as_of.sql', '0004_anomalies_as_of.sql', '0005_company_anomalies_as_of.sql', '0006_standard_items.sql', '0007_standard_items_partners.sql', '0008_standard_items_debt.sql') AND length(sha256) = 64"
+# The house mapping (migrations 0006 to 0008, screener.md decision 12): every figure has its
 # items, ranked 1, 2, ... without a gap, one version, each item once a figure
 check "the house mapping holds the seven figures, each ranked from 1 without a gap, one version" \
     owner_ch "SELECT throwIf(uniqExact(figure) != 7 OR uniqExact(version) != 1 OR countIf(n != r) > 0 OR count() != uniqExact((figure, concept))) FROM (SELECT figure, concept, version, rank AS r, row_number() OVER (PARTITION BY figure ORDER BY rank) AS n FROM research.standard_items)"
@@ -1096,7 +1096,7 @@ brief_removed() {
         owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
-# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398 and 7654400 to 7654402
+# The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398 and 7654400 to 7654405
 # (screen_cases.sql, screen_cases_pg.sql), inserted by the owner and removed after. Each expected
 # table (tests/stack/screen/) was written by hand from the cases, never from the command's output;
 # other companies the stores hold at this point are left out of the comparison (the cases' CIKs
@@ -1109,7 +1109,7 @@ screen_() { # a report folder of its own, then the screener's arguments
     mkdir -p "$out"
     AETHERSPARK_REPORTS_DIR="$out" bash "$repo/deploy/compose/stack/screen.sh" "$@"
 }
-screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654398) || ($1 >= 7654400 && $1 <= 7654402)' "$1"; }
+screen_cases() { awk -F, 'NR == 1 || ($1 >= 7654390 && $1 <= 7654398) || ($1 >= 7654400 && $1 <= 7654405)' "$1"; }
 screen_is() { # the expected table's name, then the screener's arguments
     local name=$1 out got
     shift
@@ -1159,7 +1159,8 @@ screen_page_safe() {
 check "screen: the report escapes a hostile name and holds no script" screen_page_safe
 # The house mapping (decision 12): the bank's revenue net of interest expense and its long-term
 # debt with finance leases are marked, their tooltips saying what they include, and so is the
-# partnership's capital (version 0007, not the one with noncontrolling interests beside it); the
+# partnership's capital (version 0007, not the one with noncontrolling interests beside it), and
+# version 0008's three debt balances (7654403 also states rank 5's, and rank 4's is taken); the
 # page names the mapping's version
 screen_page_mapping() {
     local page
@@ -1167,25 +1168,30 @@ screen_page_mapping() {
     grep -qF 'title="RevenuesNetOfInterestExpense (net of interest expense); 2024-01-01 to 2024-12-31; 10-K 0007654400-25-000001' "$page" &&
         grep -qF 'title="LongTermDebtAndCapitalLeaseObligations (non-current only, includes finance leases); at 2024-12-31; 10-K 0007654400-25-000001' "$page" &&
         grep -qF 'title="PartnersCapital (partners capital); at 2024-12-31; 10-K 0007654402-25-000001' "$page" &&
-        grep -qF 'the house mapping, version 0007' "$page"
+        grep -qF 'title="DebtInstrumentCarryingAmount (before discounts and issuance costs); at 2024-12-31; 10-K 0007654403-25-000001' "$page" &&
+        grep -qF 'title="DebtLongtermAndShorttermCombinedAmount (includes short-term debt); at 2024-12-31; 10-K 0007654404-25-000001' "$page" &&
+        grep -qF 'title="DebtAndCapitalLeaseObligations (includes short-term debt and finance leases); at 2024-12-31; 10-K 0007654405-25-000001' "$page" &&
+        grep -qF 'the house mapping, version 0008' "$page"
 }
-check "screen: a bank's revenue net of interest expense, its debt with finance leases and a partnership's capital are marked, the mapping named" screen_page_mapping
+check "screen: a bank's revenue net of interest expense, its debt with finance leases, a partnership's capital and the three later debt balances are marked, the mapping named" screen_page_mapping
 # What the mapping misses (decision 13), as known on 2025-12-31: 7654397's newest 10-K states its
 # revenue only as gross interest income and the insurer's only as premiums (the bank's gross
 # interest income is not counted: its revenue is mapped); the partnership's long-term debt only as
-# senior notes, beside debt securities it owns and its repayment schedule, which only look like
-# debt and are not listed; counts and item names only, nothing written
+# senior notes, beside items that only look like debt and are not listed (debt securities it owns,
+# its repayment schedule, its current debt, its unused credit line, its discount, the notes' fair
+# value); counts and item names only, nothing written
 screen_gaps() {
-    local out="$work/screen-gaps"
+    local out="$work/screen-gaps" debt
     rm -rf "$out"
     screen_ "$out" gaps=only asof=2025-12-31 >"$out.log" 2>&1 || { tail -5 "$out.log"; return 1; }
-    grep -qE '^screen: as known on 2025-12-31 in New York, [0-9]+ companies filed a 10-K or 10-K/A in the last 18 months \(house mapping 0007\)$' "$out.log" &&
+    # long-term debt's lines, up to the next figure's
+    debt="$(awk '/^screen: long-term debt: /{on = 1; next} /^screen: [a-z]/{on = 0} on' "$out.log")"
+    grep -qE '^screen: as known on 2025-12-31 in New York, [0-9]+ companies filed a 10-K or 10-K/A in the last 18 months \(house mapping 0008\)$' "$out.log" &&
         grep -qE '^screen: revenue: the newest of [0-9]+ states none of its items$' "$out.log" &&
         grep -qxF 'screen:   InterestAndDividendIncomeOperating: stated by 1 of them' "$out.log" &&
         grep -qxF 'screen:   PremiumsEarnedNet: stated by 1 of them' "$out.log" &&
         grep -qE '^screen: long-term debt: the newest of [0-9]+ states none of its items$' "$out.log" &&
-        grep -qxF 'screen:   SeniorNotes: stated by 1 of them' "$out.log" &&
-        ! grep -qE 'AvailableForSale|Maturities' "$out.log" &&
+        [ "$debt" = 'screen:   SeniorNotes: stated by 1 of them' ] &&
         ! grep -qE 'Screen|[0-9]{7,}' "$out.log" && [ -z "$(ls -A "$out")" ] ||
         { cat "$out.log"; return 1; }
 }
@@ -1217,9 +1223,9 @@ refuse "screen: ... also reached through a link to it" screen_in_repo "$work/rep
 refuse "screen: ... or through '..'" screen_in_repo "$repo/deploy/../reports"
 check "screen: ... and nothing was written there" [ ! -e "$repo/reports" ]
 screen_removed() {
-    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik BETWEEN 7654400 AND 7654402 SETTINGS lightweight_deletes_sync = 2" &&
-        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik BETWEEN 7654400 AND 7654402" &&
-        owner_sql "delete from ref.tickers where cik between 7654390 and 7654398 or cik between 7654400 and 7654402; delete from ref.issuers where cik between 7654390 and 7654398 or cik between 7654400 and 7654402"
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik BETWEEN 7654400 AND 7654405 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654390 AND 7654398 OR cik BETWEEN 7654400 AND 7654405" &&
+        owner_sql "delete from ref.tickers where cik between 7654390 and 7654398 or cik between 7654400 and 7654405; delete from ref.issuers where cik between 7654390 and 7654398 or cik between 7654400 and 7654405"
 }
 check "screen: the cases' facts, companies and tickers are removed" screen_removed
 # D8: the pipeline gets rows of facts, never tables, other databases or the outside world
