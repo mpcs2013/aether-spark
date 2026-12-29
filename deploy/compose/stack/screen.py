@@ -373,9 +373,28 @@ def months_before(day: dt.date, months: int) -> dt.date:
     return dt.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
 
 
-def recent_since(as_of: str) -> str:
-    """The earliest end a company's newest fiscal year may have, as of the moment (ISO date)."""
-    return months_before(dt.date.fromisoformat(as_of[:10]), RECENT_MONTHS).isoformat()
+def recent_since(day: str) -> str:
+    """The earliest end a company's newest fiscal year may have, as of a date in New York (ISO;
+    screen.sh gives the moment's date there, never its UTC date: the end of a day in New York is
+    the next day in UTC)."""
+    return months_before(dt.date.fromisoformat(day[:10]), RECENT_MONTHS).isoformat()
+
+
+def day_arg(text: str) -> str:
+    if not re.fullmatch(DATE, text):
+        raise argparse.ArgumentTypeError(f"not a date: {text!r}")
+    try:
+        dt.date.fromisoformat(text)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"not a date: {text!r}") from exc
+    return text
+
+
+def day_of(moment: str, day: str) -> bool:
+    """Whether `day` can be the moment's date in New York: its UTC date, or the day before (New
+    York is four or five hours behind UTC)."""
+    behind = dt.date.fromisoformat(moment[:10]) - dt.date.fromisoformat(day)
+    return dt.timedelta(0) <= behind <= dt.timedelta(days=1)
 
 
 def failures(r: Row, k: Criteria, since: str) -> list[str]:
@@ -622,18 +641,22 @@ COLUMNS = (
 )
 
 
-def report_html(rows: list[Row], k: Criteria, as_of: str, sort: str, known: int, since: str) -> str:
+def report_html(
+    rows: list[Row], k: Criteria, as_of: str, sort: str, known: int, since: str, day: str = ""
+) -> str:
+    """The page; `day` is the moment's date in New York (screen.sh), shown beside the moment."""
     out = io.StringIO()
     w = out.write
     w('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n')
     # No script and no request of its own: only the inline style
     w(f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n')
     w('<meta name="referrer" content="no-referrer">\n')
-    w(f"<title>AetherSpark screen, as known on {html.escape(as_of)}</title>\n")
+    known_on = f"{day} in New York ({as_of} UTC)" if day else f"{as_of} (UTC)"
+    w(f"<title>AetherSpark screen, as known on {html.escape(day or as_of)}</title>\n")
     w(f"<style>{CSS}</style></head><body>\n")
     w("<h1>Screen</h1>\n")
     w(
-        f'<p class="meta">Figures as known on {html.escape(as_of)} (UTC), each from the filing '
+        f'<p class="meta">Figures as known on {html.escape(known_on)}, each from the filing '
         "named in its tooltip; a click opens the filing on sec.gov. Values in USD millions. "
         "A figure marked * comes from a second item: its tooltip says what it includes.</p>\n"
     )
@@ -816,6 +839,7 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     p.add_argument("--facts-fd", type=int, required=True)
     p.add_argument("--names-fd", type=int, required=True)
     p.add_argument("--as-of", required=True)
+    p.add_argument("--day", type=day_arg, required=True)  # the moment's date in New York
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--revenue", type=decimal_arg)
     p.add_argument("--growth", type=decimal_arg)
@@ -832,6 +856,9 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
     if not re.fullmatch(rf"{DATE} \d{{2}}:\d{{2}}:\d{{2}}(\.\d{{1,3}})?", a.as_of):
         print("screen: not a moment", file=sys.stderr)
         return 2
+    if not day_of(a.as_of, a.day):
+        print("screen: the date is not the moment's in New York", file=sys.stderr)
+        return 2
     k = Criteria(a.revenue, a.growth, a.margin, a.de, a.members_only)
     try:
         companies = parse_facts(read_fd(a.facts_fd))
@@ -840,7 +867,7 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
         print(f"screen: refused: {exc}", file=sys.stderr)
         return 1
     rows = [derive(c) for c in companies.values()]
-    since = recent_since(a.as_of)
+    since = recent_since(a.day)
     passed = sorted((r for r in rows if not failures(r, k, since)), key=sort_key(a.sort))
     if a.flags_wanted:
         # One line per company that passes: its CIK and brief-flags.sql's `shown` parameter
@@ -855,13 +882,13 @@ def main(argv: list[str] | None = None, out: TextIO = sys.stdout) -> int:
         return 1
     a.out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
-    base = a.out_dir / f"screen-{a.as_of[:10]}-{stamp}"
+    base = a.out_dir / f"screen-{a.day}-{stamp}"
     page, table = base.with_suffix(".html"), base.with_suffix(".csv")
     if a.out_dir.stat().st_mode & 0o077:
         print(f"screen: {a.out_dir} is readable by others: chmod 700 it", file=sys.stderr)
     try:
         write_private(table, report_csv(passed))
-        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows), since))
+        write_private(page, report_html(passed, k, a.as_of, a.sort, len(rows), since, a.day))
     except FileExistsError:
         print("screen: a report of this second exists already: run it again", file=sys.stderr)
         return 1

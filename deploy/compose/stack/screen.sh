@@ -93,16 +93,23 @@ owner_ch() {
         --join_use_nulls 0 "$@"
 }
 
-# The moment, in ClickHouse (as the brief: the end of the day in New York, or now), in UTC
+# The moment, in ClickHouse (as the brief: the end of the day in New York, or now), in UTC, and
+# the date in New York it belongs to (the report's name and the 18 months count from that date,
+# not from the UTC one: the end of 2024-12-31 in New York is 2025-01-01 in UTC; the owner's run of
+# 2026-12-28)
 if [ -n "$asof" ]; then
     moment="$(owner_ch --param_d="$asof" -q "SELECT toString(toTimeZone(toDateTime64(concat({d:String}, ' 23:59:59.999'), 3, 'America/New_York'), 'UTC'))" 2> >(clean_err))" \
         || { echo "screen: ClickHouse did not convert the date" >&2; exit 1; }
+    day="$asof"
 else
-    moment="$(owner_ch -q "SELECT toString(now64(3, 'UTC'))" 2> >(clean_err))" \
+    # One reading of the clock for both, so they cannot fall on two sides of midnight
+    now="$(owner_ch -q "SELECT toString(m), toString(toDate(m, 'America/New_York')) FROM (SELECT now64(3, 'UTC') AS m) FORMAT TSV" 2> >(clean_err))" \
         || { echo "screen: ClickHouse did not give the time" >&2; exit 1; }
+    moment="${now%%$'\t'*}" day="${now#*$'\t'}"
 fi
 [[ "$moment" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?$ ]] \
     || { echo "screen: ClickHouse gave no moment" >&2; exit 1; }
+[[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "screen: ClickHouse gave no date" >&2; exit 1; }
 
 # The query's text, unchanged, as an argument (the file is in this checkout, not in the container)
 facts="$(owner_ch --param_as_of="$moment" --max_result_rows 2000000 --result_overflow_mode throw \
@@ -135,7 +142,7 @@ names="$(docker exec "$pg" bash -c '
     || { echo "screen: the data Postgres did not give the names" >&2; exit 1; }
 
 screen_py() {
-    python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --out-dir "$out_dir" "${args[@]}" "$@" \
+    python3 -I "$here/screen.py" --facts-fd 3 --names-fd 4 --as-of "$moment" --day "$day" --out-dir "$out_dir" "${args[@]}" "$@" \
         3< <(printf '%s\n' "$facts") 4< <(printf '%s\n' "$names")
 }
 

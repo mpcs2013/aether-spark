@@ -73,12 +73,15 @@ def run_main(
     out_dir: Path,
     *extra: str,
     flags: bytes | None = CHECKED,
+    day: str = "",
 ) -> tuple[int, str]:
     """screen.py's second step (the report), with `flags` as its third stream; with flags=None,
-    its first step (--flags-wanted)."""
+    its first step (--flags-wanted). `day` is the moment's date in New York (default: its UTC
+    date, which is also one in New York for the moments used here)."""
     out = io.StringIO()
+    day = day or (as_of[:10] if as_of[:4].isdigit() else "2025-01-01")
     args = ["--facts-fd", str(pipe(facts)), "--names-fd", str(pipe(names))]
-    args += ["--as-of", as_of, "--out-dir", str(out_dir), *extra]
+    args += ["--as-of", as_of, "--day", day, "--out-dir", str(out_dir), *extra]
     args += ["--flags-wanted"] if flags is None else ["--flags-fd", str(pipe(flags))]
     return screen.main(args, out=out), out.getvalue()
 
@@ -235,6 +238,52 @@ def test_criteria_a_figure_not_reported_never_passes() -> None:
 )
 def test_recent_since_is_18_months_before_the_moment(as_of: str, since: str) -> None:
     assert screen.recent_since(as_of) == since
+
+
+def test_the_report_is_named_and_counted_by_the_date_in_new_york(tmp_path: Path) -> None:
+    # asof=2024-12-31 is the end of that day in New York, 2025-01-01 in UTC (the owner's run of
+    # 2026-12-28 named its report 2025-01-01, and counted the 18 months from that day)
+    moment, day = "2025-01-01 04:59:59.999", "2024-12-31"
+    # a newest year ending 2023-06-30 is exactly 18 months before 2024-12-31: it still counts
+    lines = [
+        fy(1, "2023-06-30", "2022-07-01"),
+        fact(1, "revenue", "2022-07-01", "2023-06-30", "Revenues", "100"),
+    ]
+    facts = ("\n".join(lines) + "\n").encode()
+    code, text = run_main(facts, b"", moment, tmp_path / "r", day=day)
+    assert code == 0
+    assert "screen: 1 companies known, 1 pass" in text
+    page = next((tmp_path / "r").glob("*.html"))
+    assert page.name.startswith("screen-2024-12-31-")
+    html_text = page.read_text(encoding="utf-8")
+    assert "the newest fiscal year ended on or after 2023-06-30" in html_text
+    assert "as known on 2024-12-31 in New York (2025-01-01 04:59:59.999 UTC)" in html_text
+    # counted from the UTC date, as before the fix, it would not have passed
+    assert screen.recent_since("2025-01-01") == "2023-07-01"
+
+
+@pytest.mark.parametrize(
+    ("moment", "day", "ok"),
+    [
+        ("2025-01-01 04:59:59.999", "2024-12-31", True),  # the end of a day in New York
+        ("2025-07-01 12:00:00", "2025-07-01", True),
+        ("2025-01-01 04:59:59.999", "2024-12-30", False),  # two days behind
+        ("2025-01-01 04:59:59.999", "2025-01-02", False),  # ahead of the moment
+    ],
+)
+def test_the_date_must_be_the_moment_s_in_new_york(
+    tmp_path: Path, moment: str, day: str, ok: bool
+) -> None:
+    assert screen.day_of(moment, day) is ok
+    if not ok:
+        assert run_main(b"", b"", moment, tmp_path / "r", day=day)[0] == 2
+        assert not (tmp_path / "r").exists()
+
+
+@pytest.mark.parametrize("day", ["2024-02-30", "2024-1-31", "today"])
+def test_a_date_that_is_not_one_is_refused(tmp_path: Path, day: str) -> None:
+    with pytest.raises(SystemExit):
+        run_main(b"", b"", "2024-03-01 12:00:00", tmp_path / "r", day=day)
 
 
 def test_a_company_whose_newest_year_is_older_than_18_months_never_passes() -> None:

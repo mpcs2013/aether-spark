@@ -1119,6 +1119,15 @@ screen_is() { # the expected table's name, then the screener's arguments
 # The cases' newest fiscal year ends 2024-12-31 and nothing of theirs is accepted after 2025-03-27:
 # as known on 2025-12-31 they are what they are today, with their newest year inside the 18 months
 check "screen: every case's figures, growth, margins and debt to equity as written by hand" screen_is all asof=2025-12-31
+# The end of 2025-12-31 in New York is 2026-01-01 in UTC: the report's name and the 18 months are
+# the date asked's (the owner's run of 2026-12-28 named its report by the UTC date)
+screen_day() {
+    local page
+    page="$(ls "$work/screen-all"/screen-2025-12-31-*.html 2>/dev/null | head -1)"
+    [ -n "$page" ] || { ls "$work/screen-all"; return 1; }
+    grep -qF 'the newest fiscal year ended on or after 2024-06-30 (18 months before)' "$page"
+}
+check "screen: the report is named by the date asked and counts the 18 months from it, not from its UTC date" screen_day
 check "screen: growth=10 margin=10 de=1 lets only the grower through" screen_is criteria growth=10 margin=10 de=1 asof=2025-12-31
 # Membership on the date (decision 11): the grower's float crosses USD 700 M in its 10-K for 2024
 check "screen: members=only keeps the members on the date (the grower, by its 10-K for 2024)" screen_is members members=only asof=2025-12-31
