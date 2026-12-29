@@ -45,7 +45,9 @@ WITH
     -- those that only look like it (`other`, empty for none). Long-term debt's leave out the debt
     -- securities a company owns (assets) and the repayment schedule (parts of the debt, never
     -- summed): on the owner's first count they filled the 20 places (the owner's approval of
-    -- 2026-12-29, decision 13)
+    -- 2026-12-29, decision 13); after the second, also what is never the debt's balance: current
+    -- amounts only, borrowing capacity, unamortized discounts and costs, fair value, face amount,
+    -- securitized borrowings (the same day's approval)
     patterns AS (
         SELECT * FROM values('figure String, pattern String, other String',
             ('revenue', 'Revenue|Sales|InterestAndDividendIncome|InterestIncome|NoninterestIncome|Premiums', ''),
@@ -53,7 +55,7 @@ WITH
             ('net income', 'NetIncome|ProfitLoss', ''),
             ('operating cash flow', 'OperatingActivities', ''),
             ('cash', 'Cash', ''),
-            ('long-term debt', 'Debt|Borrowing|NotesPayable|SeniorNotes', 'AvailableForSale|HeldToMaturity|Securities|Maturities'),
+            ('long-term debt', 'Debt|Borrowing|NotesPayable|SeniorNotes', 'AvailableForSale|HeldToMaturity|Securities|Maturities|Current|Capacity|Unamortized|FairValue|FaceAmount|TransfersAccountedFor'),
             ('equity', 'Equity|PartnersCapital|MembersCapital', ''))
     ),
     candidates AS (
