@@ -74,7 +74,7 @@ MEMBER_LINE = re.compile(
 MEMBER_FLOAT = "a public float of USD 700 million or more"
 NOT_MEMBER = "not a member on the date"
 FY_LINE = re.compile(rf"fy\t(\d{{1,10}})\t({DATE})\t({DATE})(?:\t){{7}}")
-# The house mapping's rows (decision 12; migration 0006): figure, kind, rank, item, what it
+# The house mapping's rows (decision 12; migrations 0006 on): figure, kind, rank, item, what it
 # includes when it is not the plain figure, and the mapping's version (its migration's number)
 FIGURE = "|".join(re.escape(f) for f in YEAR_FIGURES + INSTANT_FIGURES)
 ITEM = r"[A-Za-z]{1,120}"

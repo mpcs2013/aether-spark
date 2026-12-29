@@ -1,18 +1,18 @@
 -- What the house mapping misses (docs/architecture/screener.md, decision 13; WP4b.2): for each
 -- standard figure, how many companies' newest 10-K or 10-K/A (accepted in the 18 months up to the
--- moment) states none of its items (migration 0006), and which other items those filings state
--- whose names look like the figure's, with how many companies state each. Counts and US-GAAP item
--- names only: never a company, never a value, so the owner can pass them on; the mapping's next
--- rows are chosen from them. Read from research.facts bounded by known_at (which items a filing
--- states, not their values): the whole company (no dimensions), in dollars, an amount over 350 to
--- 380 days or one at a date, as the screener reads them.
+-- moment) states none of its items (the house mapping, research.standard_items), and which other
+-- items those filings state whose names look like the figure's, with how many companies state
+-- each. Counts and US-GAAP item names only: never a company, never a value, so the owner can pass
+-- them on; the mapping's next rows are chosen from them. Read from research.facts bounded by
+-- known_at (which items a filing states, not their values): the whole company (no dimensions), in
+-- dollars, an amount over 350 to 380 days or one at a date, as the screener reads them.
 -- Parameter: {as_of:DateTime64(3, 'UTC')}. Run by deploy/compose/stack/screen.sh (gaps=only).
 -- Three kinds of line, four tab-separated columns:
 --   filers   companies  version                   companies with such a filing; the mapping's version
 --   missing  figure  companies                    whose newest one states none of the figure's items
 --   gap      figure  companies  item              an item those filings state (at most 20 a figure,
 --                                                 the most stated first; its name matches the
---                                                 figure's pattern below)
+--                                                 figure's pattern below, and not its `other`)
 WITH
     -- Each company's newest 10-K or 10-K/A in the 18 months (ties: the later accession number)
     newest AS (
@@ -41,16 +41,20 @@ WITH
             SELECT s.cik, m.figure FROM stated AS s
             INNER JOIN research.standard_items AS m ON s.concept = m.concept AND s.kind = m.kind)
     ),
-    -- The names that look like each figure's (a bank's or an insurer's revenue, a REIT's debt)
+    -- The names that look like each figure's (a bank's or an insurer's revenue, a REIT's debt), and
+    -- those that only look like it (`other`, empty for none). Long-term debt's leave out the debt
+    -- securities a company owns (assets) and the repayment schedule (parts of the debt, never
+    -- summed): on the owner's first count they filled the 20 places (the owner's approval of
+    -- 2026-12-29, decision 13)
     patterns AS (
-        SELECT * FROM values('figure String, pattern String',
-            ('revenue', 'Revenue|Sales|InterestAndDividendIncome|InterestIncome|NoninterestIncome|Premiums'),
-            ('operating income', 'OperatingIncome|OperatingProfit|IncomeLossFromContinuingOperationsBefore'),
-            ('net income', 'NetIncome|ProfitLoss'),
-            ('operating cash flow', 'OperatingActivities'),
-            ('cash', 'Cash'),
-            ('long-term debt', 'Debt|Borrowing|NotesPayable|SeniorNotes'),
-            ('equity', 'Equity|PartnersCapital|MembersCapital'))
+        SELECT * FROM values('figure String, pattern String, other String',
+            ('revenue', 'Revenue|Sales|InterestAndDividendIncome|InterestIncome|NoninterestIncome|Premiums', ''),
+            ('operating income', 'OperatingIncome|OperatingProfit|IncomeLossFromContinuingOperationsBefore', ''),
+            ('net income', 'NetIncome|ProfitLoss', ''),
+            ('operating cash flow', 'OperatingActivities', ''),
+            ('cash', 'Cash', ''),
+            ('long-term debt', 'Debt|Borrowing|NotesPayable|SeniorNotes', 'AvailableForSale|HeldToMaturity|Securities|Maturities'),
+            ('equity', 'Equity|PartnersCapital|MembersCapital', ''))
     ),
     candidates AS (
         SELECT m.figure AS figure, replaceOne(s.concept, 'us-gaap:', '') AS item,
@@ -59,6 +63,7 @@ WITH
         INNER JOIN stated AS s ON s.cik = m.cik AND s.kind = m.kind
         INNER JOIN patterns AS p ON p.figure = m.figure
         WHERE match(replaceOne(s.concept, 'us-gaap:', ''), p.pattern)
+          AND (p.other = '' OR NOT match(replaceOne(s.concept, 'us-gaap:', ''), p.other))
           AND match(replaceOne(s.concept, 'us-gaap:', ''), '^[A-Za-z]{1,120}$')
         GROUP BY figure, item
         ORDER BY figure, companies DESC, item

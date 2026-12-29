@@ -26,7 +26,7 @@
 -- number and the form only when they match it, otherwise '?'; the fact hash only when it is 64 hex
 -- digits, otherwise empty); values are the stored decimals, unformatted.
 WITH
-    -- The house mapping (migration 0006, decision 12): which items count as each figure, in order
+    -- The house mapping (migrations 0006 on, decision 12): which items count as each figure, in order
     items AS (
         SELECT figure, kind, rank, concept FROM research.standard_items
     ),
