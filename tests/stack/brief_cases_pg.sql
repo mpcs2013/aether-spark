@@ -8,7 +8,7 @@ select cik, name, now(), now()
                (7654372, 'Brief Restated Co'), (7654373, 'Brief Weeks Co'),
                (7654374, 'Brief Year Change Co'), (7654375, 'Brief Footnote Co'),
                (7654376, 'Brief Negative Co'), (7654377, 'Brief Form Period Co'),
-               (7654378, 'Brief Euro Co'),
+               (7654378, 'Brief Euro Co'), (7654382, 'Brief Insurer Co'),
                (7654379, E'Hostile\x1b[31m Corp\r' || repeat('C', 10000))) as c (cik, name);
 -- BRFA: one company on two exchanges (one candidate); BRFB: ended, so no company has it today;
 -- BRFC: open for two companies (refused, naming both)

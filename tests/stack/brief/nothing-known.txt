@@ -1,5 +1,8 @@
 revenue no fiscal year known [not reported]
 operating income no fiscal year known [not reported]
+net income no fiscal year known [not reported]
+operating cash flow no fiscal year known [not reported]
 cash no balance sheet known [not reported]
 long-term debt no balance sheet known [not reported]
+equity no balance sheet known [not reported]
 flags: none (no figure shown)

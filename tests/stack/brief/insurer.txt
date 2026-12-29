@@ -1,0 +1,12 @@
+revenue FY ending 2024-12-31 [not reported]
+revenue FY ending 2023-12-31 [not reported]
+operating income FY ending 2024-12-31 [not reported]
+operating income FY ending 2023-12-31 [not reported]
+net income FY ending 2024-12-31 (from 2024-01-01) 45,000,000 USD NetIncomeLoss 10-K 0007654382-25-000001, accepted 2025-03-11 21:00:00 UTC
+net income FY ending 2023-12-31 (from 2023-01-01) 40,000,000 USD NetIncomeLoss 10-K 0007654382-25-000001, accepted 2025-03-11 21:00:00 UTC
+operating cash flow FY ending 2024-12-31 (from 2024-01-01) 70,000,000 USD NetCashProvidedByUsedInOperatingActivitiesContinuingOperations [continuing operations only] 10-K 0007654382-25-000001, accepted 2025-03-11 21:00:00 UTC
+operating cash flow FY ending 2023-12-31 [not reported]
+cash at 2024-12-31 [not reported]
+long-term debt at 2024-12-31 [not reported]
+equity at 2024-12-31 600,000,000 USD StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest [includes noncontrolling interests] 10-K 0007654382-25-000001, accepted 2025-03-11 21:00:00 UTC
+flags: none

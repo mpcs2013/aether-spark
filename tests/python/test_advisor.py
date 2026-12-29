@@ -231,6 +231,99 @@ def test_one_balance_sheet_date_gives_no_change_line() -> None:
     assert not any(line.what == "cash change" for line in lines)
 
 
+# The brief's seven figures (the screener's, WP4b.2), in brief.sql's order: F1 to F14
+NI, OCF, EQ = "NetIncomeLoss", "NetCashProvidedByUsedInOperatingActivities", "StockholdersEquity"
+SEVEN = [
+    fact("11", "revenue", FY24, "1,100,000,000"),
+    fact("12", "revenue", FY23, "1,000,000,000"),
+    fact("21", "operating income", FY24, "220,000,000", "OperatingIncomeLoss"),
+    fact("22", "operating income", FY23, "200,000,000", "OperatingIncomeLoss"),
+    fact("31", "net income", FY24, "110,000,000", NI),
+    fact("32", "net income", FY23, "80,000,000", NI),
+    fact("41", "operating cash flow", FY24, "150,000,000", OCF),
+    fact("42", "operating cash flow", FY23, "160,000,000", OCF),
+    fact("51", "cash", "at 2025-06-30", "50,000,000", CASH, "10-Q", ACC2),
+    fact("52", "cash", "at 2024-12-31", "40,000,000", CASH),
+    fact("61", "long-term debt", "at 2025-06-30", "300,000,000", "LongTermDebt", "10-Q", ACC2),
+    fact("62", "long-term debt", "at 2024-12-31", "310,000,000", "LongTermDebt"),
+    fact("71", "equity", "at 2025-06-30", "1,250,000,000", EQ, "10-Q", ACC2),
+    fact("72", "equity", "at 2024-12-31", "1,000,000,000", EQ),
+]
+DE = "long-term debt to equity (long-term debt / equity, a ratio)"
+
+
+def test_the_screener_s_figures_and_their_derived_values() -> None:
+    _, lines = brief_and_table(records(facts=SEVEN))
+    labels = {line.label: line for line in lines}
+    assert [labels[f"F{n}"].what for n in (5, 7, 13)] == [
+        "net income",
+        "operating cash flow",
+        "equity",
+    ]
+    d = _derived(lines)
+    # The first slice's lines first, with their labels (D1 to D10), then the new ones
+    assert d["revenue change F2 to F1"].label == "D1"
+    minus = "long-term debt minus cash (not net debt: short-term borrowings are not in it)"
+    assert d[f"{minus} F12 - F10"].label == "D10"
+    assert d["net income change F6 to F5"].text == "an increase of USD 30,000,000"
+    assert d["net income change in per cent F6 to F5"].text == "an increase of 37.5 %"
+    assert d["operating cash flow change F8 to F7"].text == "a decrease of USD 10,000,000"
+    # 6.25 % rounds half-even to 6.2 %
+    assert d["operating cash flow change in per cent F8 to F7"].text == "a decrease of 6.2 %"
+    assert d["net margin (net income / revenue) F5 / F1"].text == "10.0 %"
+    assert d["net margin (net income / revenue) F6 / F2"].text == "8.0 %"
+    assert d["equity change F14 to F13"].text == "an increase of USD 250,000,000"
+    first, second = d[f"{DE} F11 / F13"], d[f"{DE} F12 / F14"]
+    assert (first.text, first.kind, first.value) == ("0.24", "ratio", Decimal("0.24"))
+    assert (second.text, second.kind, second.value) == ("0.31", "ratio", Decimal("0.31"))
+    assert (first.label, second.label) == ("D18", "D19")
+
+
+def test_the_new_derived_values_not_computed() -> None:
+    facts = [
+        fact("11", "revenue", FY24, "0"),
+        fact("31", "net income", FY24, "5,000,000", NI),
+        fact("32", "net income", FY23, "-1,000,000", NI),
+        fact("41", "operating cash flow", FY24, "1,000,000", OCF),
+        fact("42", "operating cash flow", FY23),
+        fact("61", "long-term debt", "at 2025-06-30", "300", "LongTermDebt", "10-Q", ACC2),
+        fact("62", "long-term debt", "at 2024-12-31", "310", "LongTermDebt"),
+        fact("71", "equity", "at 2025-06-30", "-50", EQ, "10-Q", ACC2),
+        fact("72", "equity", "at 2024-12-31"),
+    ]
+    _, lines = brief_and_table(records(facts=facts))
+    d = _derived(lines)
+    assert d["net income change F3 to F2"].text == "an increase of USD 6,000,000"
+    assert d["net income change in per cent F3 to F2"].text == (
+        "not computed: the earlier value is not positive"
+    )
+    assert d["operating cash flow change F5 to F4"].text == "not computed: a value is not reported"
+    assert d["net margin (net income / revenue) F2 / F1"].text == (
+        "not computed: revenue is not positive"
+    )
+    assert d["equity change F9 to F8"].text == "not computed: a value is not reported"
+    assert d[f"{DE} F6 / F8"].text == "not computed: equity is not positive"
+    assert d[f"{DE} F7 / F9"].text == "not computed: a value is not reported"
+    assert not any(line.kind == "ratio" for line in lines)
+
+
+def test_the_rounding_steps_are_the_screener_s() -> None:
+    path = ROOT / "deploy" / "compose" / "stack" / "screen.py"
+    spec = importlib.util.spec_from_file_location("screen_for_advisor", path)
+    assert spec is not None and spec.loader is not None
+    screen = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = screen  # a dataclass looks its module up while the module loads
+    spec.loader.exec_module(screen)
+    assert A.RATIO_QUANTUM == screen.RATIO_Q and A.PCT_QUANTUM == screen.PCT_Q
+
+
+def test_a_ratio_line_in_the_model_s_table() -> None:
+    brief, lines = brief_and_table(records(facts=SEVEN))
+    table = A.table_for_model(brief, lines)
+    assert f"D18 | {DE} | F11 / F13 | 0.24 | computed" in table
+    assert "ratios to two" in table
+
+
 # --- the model's table -----------------------------------------------------------------------
 
 
@@ -324,6 +417,132 @@ def test_check_withholds(answer: str, reason: str) -> None:
     findings = _check(answer)
     assert findings, answer
     assert any(reason in f.reason for f in findings), [f.reason for f in findings]
+
+
+def _check7(text: str) -> list[Any]:
+    """The check on the seven figures' table (SEVEN): D18 and D19 are ratios."""
+    brief, lines = brief_and_table(records(facts=SEVEN))
+    return list(A.hidden(text)) + list(A.check(A.printable(text), brief, lines))
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Long-term debt to equity was 0.24 at 2025-06-30 (D18).",
+        "Long-term debt was 0.24 times equity (D18).",
+        "Long-term debt was 0.24 x equity (D18).",
+        "Long-term debt was 0.24 \u00d7 equity (D18).",
+        "The ratio fell from 0.31 to 0.24 (D19, D18).",
+        "Net margin was 10.0 % in the newer year (D15).",
+        "Equity rose by USD 250,000,000 (D17).",
+        "Net income was 110 million (F5), operating cash flow 150 million (F7).",
+    ],
+)
+def test_check_passes_the_new_lines_and_a_ratio_as_the_table_gives_it(answer: str) -> None:
+    assert _check7(answer) == [], _check7(answer)
+
+
+@pytest.mark.parametrize(
+    ("answer", "reason"),
+    [
+        ("Long-term debt to equity was 0.25 (D18).", "no label of its sentence has a value of"),
+        ("Long-term debt to equity was 0.31 (D18).", "no label of its sentence has a value of"),
+        ("Long-term debt to equity was 0.24.", "names no label"),
+        ("Long-term debt was 0.24 of the debt line (F11).", "fewer than three"),
+        ("Long-term debt to equity was 0.24 % (D18).", "no label of its sentence has a value of"),
+        ("Long-term debt was 1.2 times equity (D18).", "ratio"),
+        ("Long-term debt was 0.24 times equity (F11).", "ratio"),
+        ("Long-term debt to equity was USD 0.24 (D18).", "no label of its sentence has a value of"),
+        # Not as the table writes it (0.24, 0.31)
+        ("Long-term debt to equity was 0.240 (D18).", "no label of its sentence has a value of"),
+        ("At the year end it was 0.310 (D19).", "no label of its sentence has a value of"),
+        # The security review of 2026-12-29: a unit or scale the number pattern does not know
+        ("Equity was 0.24 bln (F13, D18).", ""),
+        ("Long-term debt was 0.24 dollars (F11, D18).", ""),
+        ("It was 0.24 USD (D18).", ""),
+        ("It was 0.24 \u20ac (D18).", ""),
+        ("It was 0.24$ (D18).", ""),
+        ("Net margin rose 0.24 percentage points (D15, D18).", ""),
+        ("It was 0.24 per share (D18).", ""),
+        ("It was 0.24 mln (D18).", ""),
+        ("It moved 0.24 pp (D18).", ""),
+        ("It moved 0.24 bps (D18).", ""),
+    ],
+)
+def test_check_withholds_a_ratio_that_is_not_the_table_s(answer: str, reason: str) -> None:
+    findings = _check7(answer)
+    assert findings, answer
+    assert any(reason in f.reason for f in findings), [f.reason for f in findings]
+
+
+def test_a_per_cent_without_its_sign_never_passes_as_an_equal_ratio() -> None:
+    # Net margin 2.4 % (24 / 1,000) and long-term debt to equity 2.40 (240 / 100) in one table
+    facts = [
+        fact("11", "revenue", FY24, "1,000"),
+        fact("31", "net income", FY24, "24", NI),
+        fact("61", "long-term debt", "at 2024-12-31", "240", "LongTermDebt"),
+        fact("71", "equity", "at 2024-12-31", "100", EQ),
+    ]
+    brief, lines = brief_and_table(records(facts=facts))
+    d = _derived(lines)
+    margin, ratio = d["net margin (net income / revenue) F2 / F1"], d[f"{DE} F3 / F4"]
+    assert (margin.text, ratio.text) == ("2.4 %", "2.40")
+    assert A.check(f"Long-term debt to equity was 2.40 ({ratio.label}).", brief, lines) == []
+    for answer in (
+        f"Net margin was 2.4 ({margin.label}, {ratio.label}).",
+        f"Net margin was 2.40 ({margin.label}, {ratio.label}).",
+    ):
+        assert A.check(answer, brief, lines), answer
+
+
+def test_a_derived_line_carries_its_inputs_notes() -> None:
+    # Long-term debt from an item that includes short-term debt (the house mapping's 0008)
+    combined = "DebtLongtermAndShorttermCombinedAmount"
+    note = ("includes short-term debt", "")
+    facts = [
+        fact("51", "cash", "at 2024-12-31", "40", CASH),
+        fact("61", "long-term debt", "at 2024-12-31", "300", combined, notes=note),
+        fact("71", "equity", "at 2024-12-31", "1,000", EQ),
+    ]
+    _, lines = brief_and_table(records(facts=facts))
+    d = _derived(lines)
+    minus = "long-term debt minus cash (not net debt) [F2: includes short-term debt] F2 - F1"
+    assert d[minus].text == "USD 260"
+    assert "short-term borrowings are not in it" not in " ".join(line.what for line in lines)
+    assert d[f"{DE} [F2: includes short-term debt] F2 / F3"].text == "0.30"
+
+
+def test_a_balance_s_change_between_two_items_is_not_computed() -> None:
+    differ = "items differ between the two dates"
+    facts = [
+        fact(
+            "61",
+            "long-term debt",
+            "at 2025-06-30",
+            "210",
+            "LongTermDebt",
+            "10-Q",
+            ACC2,
+            notes=("", differ),
+        ),
+        fact(
+            "62",
+            "long-term debt",
+            "at 2024-12-31",
+            "200",
+            "LongTermDebtNoncurrent",
+            notes=("non-current only", differ),
+        ),
+        fact("71", "equity", "at 2025-06-30", "1,250", EQ, "10-Q", ACC2),
+        fact("72", "equity", "at 2024-12-31", "1,000", EQ),
+    ]
+    _, lines = brief_and_table(records(facts=facts))
+    change = next(line for line in lines if line.what.startswith("long-term debt change"))
+    assert change.text == f"not computed: the {differ}" and change.kind == ""
+    assert "F2: non-current only; items differ between the two dates" in change.what
+    # Each date's own ratio is still computed (both of its inputs are of that date)
+    ratios = [line.text for line in lines if line.kind == "ratio"]
+    assert ratios == ["0.17", "0.20"]
 
 
 def test_rounding_needs_three_significant_digits() -> None:

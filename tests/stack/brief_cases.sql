@@ -1,5 +1,5 @@
 -- The company brief (WP4b.1, docs/architecture/research-brief.md): made-up facts, one company per
--- case, CIKs 7654370 to 7654381, for what the golden excerpts do not hold. Inserted and removed by
+-- case, CIKs 7654370 to 7654382, for what the golden excerpts do not hold. Inserted and removed by
 -- tests/stack/run.sh as the migration owner, with brief_cases_pg.sql's companies and tickers; the
 -- expected briefs are in tests/stack/brief/. Each fact gets its own hash (the flags are matched by
 -- it). Times are UTC; a date in a brief means the end of that day in New York.
@@ -22,10 +22,19 @@ FROM values(
     (7654370, '0007654370-25-000001', '10-K', 'us-gaap:Assets', 'iso4217:USD', 5000000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
     (7654370, '0007654370-25-000001', '10-K', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 50000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
     (7654370, '0007654370-25-000001', '10-K', 'us-gaap:LongTermDebt', 'iso4217:USD', 300000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    -- ... with the screener's other three figures (net income, operating cash flow, equity), and a
+    -- quarter's net income in the 10-Q, which is no fiscal year
+    (7654370, '0007654370-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 80000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654370, '0007654370-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 70000000, '2023-01-01', '2023-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654370, '0007654370-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivities', 'iso4217:USD', 150000000, '2024-01-01', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654370, '0007654370-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivities', 'iso4217:USD', 140000000, '2023-01-01', '2023-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
+    (7654370, '0007654370-25-000001', '10-K', 'us-gaap:StockholdersEquity', 'iso4217:USD', 1500000000, '2024-12-31', '2024-12-31', '2025-02-10 21:00:00.000', 2024, 'FY'),
     (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:Revenues', 'iso4217:USD', 260000000, '2025-01-01', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
     (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:Assets', 'iso4217:USD', 5100000000, '2025-03-31', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
     (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', 'iso4217:USD', 60000000, '2025-03-31', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
     (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:LongTermDebt', 'iso4217:USD', 310000000, '2025-03-31', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
+    (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 20000000, '2025-01-01', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
+    (7654370, '0007654370-25-000002', '10-Q', 'us-gaap:StockholdersEquity', 'iso4217:USD', 1550000000, '2025-03-31', '2025-03-31', '2025-05-05 20:00:00.000', 2025, 'Q1'),
     -- 7654371, the fallbacks: revenue as the second item (the third, in the same filing, is not
     -- taken), cash with restricted cash, long-term debt non-current only, no operating income
     (7654371, '0007654371-25-000001', '10-K', 'us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax', 'iso4217:USD', 700000000, '2024-01-01', '2024-12-31', '2025-02-11 21:00:00.000', 2024, 'FY'),
@@ -79,7 +88,15 @@ FROM values(
     (7654378, '0007654378-25-000001', '10-K', 'us-gaap:Assets', 'iso4217:USD', 600000000, '2024-12-31', '2024-12-31', '2025-03-06 21:00:00.000', 2024, 'FY'),
     -- 7654381, a company outside the universe (no ref.issuers row) with facts of its own
     (7654381, '0007654381-25-000001', '10-K', 'us-gaap:Revenues', 'iso4217:USD', 55000000, '2024-01-01', '2024-12-31', '2025-03-07 21:00:00.000', 2024, 'FY'),
-    (7654381, '0007654381-25-000001', '10-K', 'us-gaap:Assets', 'iso4217:USD', 400000000, '2024-12-31', '2024-12-31', '2025-03-07 21:00:00.000', 2024, 'FY')
+    (7654381, '0007654381-25-000001', '10-K', 'us-gaap:Assets', 'iso4217:USD', 400000000, '2024-12-31', '2024-12-31', '2025-03-07 21:00:00.000', 2024, 'FY'),
+    -- 7654382, an insurer: net income but no revenue or operating income item, so its fiscal years
+    -- come from net income (as the screener's do); operating cash flow from continuing operations
+    -- for the newer year only, and equity including noncontrolling interests, each with its note
+    (7654382, '0007654382-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 45000000, '2024-01-01', '2024-12-31', '2025-03-11 21:00:00.000', 2024, 'FY'),
+    (7654382, '0007654382-25-000001', '10-K', 'us-gaap:NetIncomeLoss', 'iso4217:USD', 40000000, '2023-01-01', '2023-12-31', '2025-03-11 21:00:00.000', 2024, 'FY'),
+    (7654382, '0007654382-25-000001', '10-K', 'us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations', 'iso4217:USD', 70000000, '2024-01-01', '2024-12-31', '2025-03-11 21:00:00.000', 2024, 'FY'),
+    (7654382, '0007654382-25-000001', '10-K', 'us-gaap:Assets', 'iso4217:USD', 3000000000, '2024-12-31', '2024-12-31', '2025-03-11 21:00:00.000', 2024, 'FY'),
+    (7654382, '0007654382-25-000001', '10-K', 'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'iso4217:USD', 600000000, '2024-12-31', '2024-12-31', '2025-03-11 21:00:00.000', 2024, 'FY')
 )
 UNION ALL
 -- 7654379, filer-written strings that must not reach a terminal as they are: a revenue in a unit
