@@ -2087,6 +2087,375 @@
       "issue": 31,
       "approved": "2026-12-30",
       "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "backup-standin",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). The backup stand-in (rest-server for the stack test) is Go and uses Go's TLS, on throwaway CI runners and the desktop only. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "backup-standin",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). The backup stand-in (rest-server for the stack test) is Go and uses Go's TLS, on throwaway CI runners and the desktop only. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "curlimages/curl",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Test client only (egress and stack tests, on throwaway CI runners and the desktop): its -k calls are egress probes that must find no route out, and its other calls reach the stack's own test servers. A newer curl image on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "curlimages/curl",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Test client only (egress and stack tests, on throwaway CI runners and the desktop): its -k calls are egress probes that must find no route out, and its other calls reach the stack's own test servers. A newer curl image on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "forward-auth",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). oauth2-proxy is Go and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "forward-auth",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). oauth2-proxy is Go and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "ntfy",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). ntfy is Go (its release binary) and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "ntfy",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). ntfy is Go (its release binary) and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "postgres-auth",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Keycloak's database: the server asks no client for a certificate (passwords over TLS), Keycloak connects with Java's TLS, and the clients inside the container validate with OpenSSL's default, which stops at the first error. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "postgres-auth",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Keycloak's database: the server asks no client for a certificate (passwords over TLS), Keycloak connects with Java's TLS, and the clients inside the container validate with OpenSSL's default, which stops at the first error. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "python",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.9 in Python's upstream image (Alpine 3.5.9-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Test client only (egress tests and stack-test probes, on throwaway CI runners and the desktop): Python's ssl validates by default, and the one probe that does not compares a certificate's fingerprint from the stack's own test server. A newer Python image on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "python",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.9 in Python's upstream image (Alpine 3.5.9-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). Test client only (egress tests and stack-test probes, on throwaway CI runners and the desktop): Python's ssl validates by default, and the one probe that does not compares a certificate's fingerprint from the stack's own test server. A newer Python image on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "step-ca",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). step-ca and the step CLI are Go and use Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "step-ca",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). step-ca and the step CLI are Go and use Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "whoami",
+      "package": "libcrypto3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). The test page behind forward-auth is Go and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-120664",
+      "target": "whoami",
+      "package": "libssl3",
+      "reason": "OpenSSL 3.5.10 (Alpine 3.5.10-r0): X.509 path validation can take about a minute of CPU on a crafted chain whose leaf repeats an address family in an RFC 3779 IPAddrBlocks extension, but only where validation goes on past its errors; the chain is still refused, nothing is corrupted or disclosed (OpenSSL's advisory of 2026-12-22, rated Low; fixed in 3.5.11, which Alpine 3.24 does not ship yet). The test page behind forward-auth is Go and uses Go's TLS, not the image's OpenSSL. A rebuild on a fixed package makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "backup-standin",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "backup-standin",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "backup-standin",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "busybox",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). The busybox image (1.37.0) is used only by the egress layer-3 test and the secrets' desktop proof, never as a service, and neither runs httpd or serves CGI. No fixed BusyBox release yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "curlimages/curl",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). curl's upstream image ships busybox 1.38.0-r9; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "curlimages/curl",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). curl's upstream image ships busybox 1.38.0-r9; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "curlimages/curl",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). curl's upstream image ships busybox 1.38.0-r9; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "forward-auth",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "forward-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "forward-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "ntfy",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "ntfy",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "ntfy",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "postgres-auth",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "postgres-auth",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "postgres-auth",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "python",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). Python's upstream image ships busybox 1.37.0-r31; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "python",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). Python's upstream image ships busybox 1.37.0-r31; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "python",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). Python's upstream image ships busybox 1.37.0-r31; test client only. No fixed BusyBox or Alpine package yet; a newer image on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "step-ca",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "step-ca",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "step-ca",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "whoami",
+      "package": "busybox",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "whoami",
+      "package": "busybox-binsh",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
+    },
+    {
+      "id": "CVE-2026-157324",
+      "target": "whoami",
+      "package": "ssl_client",
+      "reason": "BusyBox httpd 1.31.0 to 1.38.0: a Proxy request header sets HTTP_PROXY for its CGI scripts (Alpine's security tracker). No image of ours runs BusyBox's httpd or serves CGI; busybox-binsh and ssl_client are matched as parts of the busybox package, as for CVE-2026-140044 (approved 2026-12-02). No fixed BusyBox or Alpine package yet; a rebuild on one makes the scan report this entry as stale. Re-check by 2027-01-13.",
+      "issue": 31,
+      "approved": "2026-12-30",
+      "expires": "2027-01-13"
     }
   ]
 }
