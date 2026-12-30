@@ -125,5 +125,14 @@ The owner's decision S1 and the technical decisions 5–8, 11–13 of [cutover.m
 - The Spark has no swap or only encrypted swap (the staging folder holds Keycloak's dump during a run).
 - *Revisit:* the staging folder's size against the memory of `/run` as the data grows (0.7 GB on 2026-12-10).
 
+## Note (2026-12-30, proposed with WP4b.3's design) — licensed prices are never backed up
+The price provider's licence ([prices.md](../architecture/prices.md), "Facts") requires deleting every copy, backups included, within 30 days after the subscription ends, unless a Retained Copy applies. The append-only repositories cannot delete one item early, so the prices never enter them:
+- The ClickHouse database `prices` (ADR-0007 note of the same date) and the price raw folder are in no snapshot of the stack's backup, on the desktop or the Spark. The job's `BACKUP DATABASE research, DATABASE meta` already leaves `prices` out; a stack test keeps it so (prices.md, B-P1).
+- After a restore, the store's start applies the `prices` migrations from their own log; the restored log in `meta` applies none, as before. The price job then downloads the full history again.
+- A volume kept aside by `restore --replace` also holds prices; `just prices purge` names it and removes it.
+- Under NFR-OPS-02, `prices` counts as data downloaded again (no recovery point). A copy kept after the licence ends (the Retained Copy) is lost with its disk.
+- No copy outside this backup may take them in: the workstation backup (Amendment 5) lists no price raw folder, reports folder or disk image, and no system image or cloud sync covers the desktop's Docker or WSL disk images; the owner checks once (prices.md, section 6).
+- The price jobs' rows in the data Postgres (`price_ops.job_runs`) hold file names, SHA-256 and fixed reason codes, never a price, so the dump holds no licensed data; a stack test searches it for planted values.
+
 ## Revisit trigger
 The vendor ends security updates for the NAS operating system (dates in the local site file), either backup volume or the workstation folder quota goes above 80 %, or a co-hosted workload breaks its memory trigger.

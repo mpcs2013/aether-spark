@@ -38,6 +38,8 @@ Nothing in the design requires it (Wolverine keeps durable state in Postgres). A
 - the same files are then loaded again.
 No value changes, a restatement is still never an overwrite, and no running program may delete. Any other use needs a new dated note.
 
+*Note (2026-12-30, proposed with WP4b.3's design, [prices.md](../architecture/prices.md), decision 2):* licensed prices, corporate actions and the provider's security list live in a ClickHouse database of their own, **`prices`**, with every view that reads them; append-only like the facts, each row with the time it was fetched. A price's point-in-time key is the end of its trading day in New York, an action's the end of its date; the fetch time only orders versions. The facts stay in `research`. The database keeps its own migration log, so its empty tables and views come back at the next start after a restore or a deletion, and `meta.migrations` is untouched; no view in `research` or `meta` names a `prices` object. A separate database keeps the prices out of the backup (ADR-0013 note of the same date) and lets the owner delete them all at once when the licence ends: the migration owner may drop this database only (`just prices purge`, the only deletion besides 2026-12-03's).
+
 ### Migrations
 EF Core 10 migrations (Postgres); versioned SQL scripts (ClickHouse).
 

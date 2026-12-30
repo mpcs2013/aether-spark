@@ -89,3 +89,8 @@ The router does not answer time requests from the AetherSpark network, and the h
 - **Phone delivery of alerts** (the named flows of 2026-10-23): none yet (ADR-0011 note of 2026-12-10). Alerts are read in the admin desktop's browser through ntfy behind Traefik; a later phone app connects on the home network over TCP 443, with no outside relay.
 - **Ingress for alerts:** from the NAS's AetherSpark-network address, and from the Spark host (flow H12) for its health check ([cutover.md](../architecture/cutover.md), stage 2, decisions 9 and 10).
 - **The deleted-tables check** of "Fail closed" alerts through that health check.
+
+## Note (2026-12-30, proposed with WP4b.3's design, [prices.md](../architecture/prices.md), decision 9)
+- **The price provider's hosts:** besides its API host, the runtime list may hold one host that its bulk files redirect to, observed in an owner's run and fixed by name, only if the name is the provider's own (its domain, or a storage or CDN name that serves it alone). A host that serves any customer's storage is never on the runtime list; the price job then pages through the API.
+- **Per-client lists on the runtime proxy:** each client has a fixed address on `egress-runtime`, and the proxy allows it only its own hosts: the ingester the SEC's, the price job the provider's.
+- **The key in the address:** the provider takes its key only as a query parameter; the proxy sees only the host (`CONNECT`), and the price job writes no address to any log.
