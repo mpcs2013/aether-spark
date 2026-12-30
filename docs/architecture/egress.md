@@ -90,8 +90,8 @@ L2 compares each proxy's file with this table. Rows marked *to confirm* are redi
 |---|---|---|
 | runtime | `www.sec.gov` | EDGAR filings |
 | runtime | `data.sec.gov` | EDGAR JSON APIs |
-| runtime | price provider API host, *to confirm* | prices (ADR Q4) |
-| runtime | price provider bulk-export storage host, *to confirm, only if used* | bulk prices |
+| runtime | price provider API host: Sharadar's api.sharadar.com by its documentation, *to confirm* (in code quotes, which L2 reads as a listed host, only once confirmed and in the proxy's file) | prices (ADR Q4; [prices.md](prices.md), 2026-12-30) |
+| runtime | price provider bulk-export storage host, *to confirm* (the API redirects a bulk file to a time-limited address on a host its pages do not name); only if the name is the provider's own, never a storage service shared by any customer (ADR-0012 note of 2026-12-30); otherwise none, and the price job pages through the API | bulk prices ([prices.md](prices.md), decision 9) |
 | ops | `huggingface.co` | model metadata and files |
 | ops | `us.aws.cdn.hf.co` | model file redirects: the weight files of a pinned revision redirect here (observed 2026-11-07 from the home network; plain HTTPS downloads, so Hugging Face's Xet hosts are not used) |
 | ops | `nvcr.io`, `layers.nvcr.io` | NGC images: index and token on `nvcr.io`, layers redirected to `layers.nvcr.io` (observed 2026-11-07) |
