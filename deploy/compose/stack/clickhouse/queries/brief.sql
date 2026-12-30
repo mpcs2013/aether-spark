@@ -1,8 +1,10 @@
 -- The sourced company brief's figures (docs/architecture/research-brief.md; WP4b.1, UC-07): for one
--- company and one moment, revenue and operating income for the last two fiscal years, cash and
--- long-term debt at the latest balance-sheet date and at the newer fiscal year's end, each as known
--- at the moment, with its source. Read through research.facts_as_of, so the rule that keeps a brief
--- from seeing the future lives in one place; the company filter reaches the facts' primary key.
+-- company and one moment, the screener's seven standard figures (screener.md, decision 2): revenue,
+-- operating income, net income and operating cash flow for the last two fiscal years, cash,
+-- long-term debt and equity at the latest balance-sheet date and at the newer fiscal year's end,
+-- each as known at the moment, with its source. Read through research.facts_as_of, so the rule
+-- that keeps a brief from seeing the future lives in one place; the company filter reaches the
+-- facts' primary key.
 -- Parameters: {cik:UInt32}, {as_of:DateTime64(3, 'UTC')}; with join_use_nulls = 0 (the server's
 -- default; brief.sh sets it beside its limits): an unmatched join gives defaults ('' and 0), which
 -- the final SELECT reads as "no value". Run by deploy/compose/stack/brief.sh;
@@ -15,10 +17,11 @@
 -- constants or cleaned here: an accession number or form only when it has its exact shape, a unit
 -- cut to 32 characters with each character outside printable ASCII made '?'.
 WITH
-    -- The brief's four figures' rows of the house mapping
+    -- The brief's seven figures' rows of the house mapping (all of its figures)
     items AS (
         SELECT figure, kind, rank, concept, note FROM research.standard_items
-        WHERE figure IN ('revenue', 'operating income', 'cash', 'long-term debt')
+        WHERE figure IN ('revenue', 'operating income', 'net income', 'operating cash flow', 'cash',
+                         'long-term debt', 'equity')
     ),
     -- The company's facts as known at the moment, for the whole company (no dimensions)
     known AS (
@@ -37,11 +40,15 @@ WITH
         WHERE i.kind = 'year' AND k.form IN ('10-K', '10-K/A')
           AND dateDiff('day', k.period_start, k.period_end) BETWEEN 350 AND 380
     ),
+    -- The years are found from revenue, operating income and net income, as the screener finds them
+    -- (screener.md, decisions 1 and 12): a bank or insurer states net income, often without the
+    -- other two. Operating cash flow is read for those years, never used to find one.
+    fiscal AS (SELECT * FROM years WHERE figure IN ('revenue', 'operating income', 'net income')),
     -- The newer year: the latest such end date; the older: the latest end on or before the newer
     -- year's start, so the two never overlap (also after a change of fiscal year)
-    newer AS (SELECT maxOrNull(period_end) AS e FROM years),
-    newer_start AS (SELECT minOrNull(period_start) AS s FROM years WHERE period_end = (SELECT e FROM newer)),
-    older AS (SELECT maxOrNull(period_end) AS e FROM years WHERE period_end <= (SELECT s FROM newer_start)),
+    newer AS (SELECT maxOrNull(period_end) AS e FROM fiscal),
+    newer_start AS (SELECT minOrNull(period_start) AS s FROM fiscal WHERE period_end = (SELECT e FROM newer)),
+    older AS (SELECT maxOrNull(period_end) AS e FROM fiscal WHERE period_end <= (SELECT s FROM newer_start)),
     -- The latest balance-sheet date: the latest instant of Assets in dollars (a footnote's later date
     -- for one item does not count)
     sheet AS (
@@ -66,8 +73,9 @@ WITH
     ),
     figures AS (
         SELECT * FROM values('figure String, kind String, f UInt8',
-            ('revenue', 'year', 1), ('operating income', 'year', 2),
-            ('cash', 'instant', 3), ('long-term debt', 'instant', 4))
+            ('revenue', 'year', 1), ('operating income', 'year', 2), ('net income', 'year', 3),
+            ('operating cash flow', 'year', 4), ('cash', 'instant', 5), ('long-term debt', 'instant', 6),
+            ('equity', 'instant', 7))
     ),
     slots AS (
         SELECT g.figure AS figure, g.kind AS kind, g.f AS f, p.n AS n, p.period_end AS period_end

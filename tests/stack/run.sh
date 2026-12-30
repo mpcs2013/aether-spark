@@ -926,7 +926,7 @@ d9b_removed() {
         owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654350 AND 7654369"
 }
 check "D9b: the cases' facts are removed" d9b_removed
-# The company brief (WP4b.1, research-brief.md) on made-up companies 7654370 to 7654381
+# The company brief (WP4b.1, research-brief.md) on made-up companies 7654370 to 7654382
 # (brief_cases.sql, brief_cases_pg.sql), inserted by the owner and removed after. Each expected
 # brief (tests/stack/brief/) was written by hand from the case, never from the command's output;
 # the comparison keeps the figure and flag lines, spaces squeezed (brief_norm).
@@ -948,7 +948,7 @@ brief_says() { # expected exit status, a text its output must hold, then the bri
 }
 check "brief: the owner inserts the cases' facts" owner_ch "$(cat "$repo/tests/stack/brief_cases.sql")"
 check "brief: the owner inserts the cases' companies and tickers" owner_sql "$(cat "$repo/tests/stack/brief_cases_pg.sql")"
-check "brief: two fiscal years, cash and long-term debt at the 10-Q's date and the year end, each with its filing and acceptance time" \
+check "brief: the seven standard figures, two fiscal years and the balance sheet at the 10-Q's date and the year end, each with its filing and acceptance time; a quarter's net income is no year" \
     brief_is plain-2025-06-30 7654370 2025-06-30
 check "brief: before the 10-Q, one balance-sheet date" brief_is plain-2025-03-01 7654370 2025-03-01
 check "brief: a date in winter is the end of that day in New York, 05:00 UTC the next day" \
@@ -972,6 +972,8 @@ check "brief: a negative revenue with its negative-value flag" brief_is negative
 check "brief: a filing-level flag (form-period) beside its filing's figure" brief_is form-period 7654377 2025-06-30
 check "brief: revenue in euros only: not reported, its unit named" brief_is euro 7654378 2025-06-30
 check "brief: a company outside the universe with facts: its brief, so labelled" brief_is outside 7654381 2025-06-30
+check "brief: an insurer with net income only: its fiscal years from net income (as the screener's), the second items' notes" \
+    brief_is insurer 7654382 2025-06-30
 check "brief: ... its header" brief_says 0 "brief: (no name recorded) (CIK 7654381, not in the universe)" 7654381 2025-06-30
 check "brief: a ticker, lower case, one company on two exchanges: found once, today's" \
     brief_says 0 "brief: Brief Plain Co (CIK 7654370, ticker BRFA (today's))" brfa 2025-06-30
@@ -1036,7 +1038,7 @@ check "advisor: brief.sh --tsv gives exactly the values of each made-up brief's 
     brief_tsv_each "7654370 2025-06-30" "7654370 2025-03-01" "7654370 2025-02-09" "7654371 2025-06-30" \
     "7654372 2018-06-30" "7654372 2019-06-30" "7654373 2025-06-30" "7654373 2026-06-30" "7654374 2025-06-30" \
     "7654375 2025-06-30" "7654376 2025-06-30" "7654377 2025-06-30" "7654378 2025-06-30" "7654381 2025-06-30" \
-    "brfa 2025-06-30" "7654379 2025-06-30" "7654370 2025-06-30T21:00:00Z"
+    "7654382 2025-06-30" "brfa 2025-06-30" "7654379 2025-06-30" "7654370 2025-06-30T21:00:00Z"
 brief_tsv_refused() { # a refusal keeps the brief's exit status and gives no record at all
     local out status=0
     out="$(brief_ --tsv 7654389 2>/dev/null)" || status=$?
@@ -1064,6 +1066,8 @@ case "\$*" in
         echo call >> "$work/advisor-engine-calls"
         case "\$request" in
             *"please fail"*) echo '{"content": "Revenue was 999 billion (F1)."}' ;;
+            # The plain case's ratio at the 10-Q's date (310,000,000 / 1,550,000,000), as written
+            *"please ratio"*) echo '{"content": "Long-term debt to equity was 0.20 at 2025-03-31 (D18)."}' ;;
             *) echo '{"content": "F1 is the revenue of the newer fiscal year."}' ;;
         esac
         exit 0 ;;
@@ -1072,15 +1076,17 @@ esac
 exec "$real" "\$@"
 EOF
     chmod 755 "$bin/docker"
-    out="$(printf 'What does F1 show?\nplease fail\n/exit\n' |
+    out="$(printf 'What does F1 show?\nplease fail\nplease ratio\n/exit\n' |
         PATH="$bin:$PATH" bash "$repo/deploy/compose/stack/advisor.sh" 7654370 2025-06-30 2>&1)" ||
         { echo "exit $?: $out"; return 1; }
     [[ "$out" == *"model| F1 is the revenue of the newer fiscal year."* ]] || { echo "the shown answer: $out"; return 1; }
     [[ "$out" == *"answer withheld: 1 numbers are not the values"*"999 billion"* ]] || { echo "the withheld answer: $out"; return 1; }
-    [ "$(printf '%s\n' "$out" | grep -c '^checked: numbers only, not statements$')" = 2 ] || { echo "the checked lines: $out"; return 1; }
+    # The screener's figures reach the advisor: a ratio of the brief's long-term debt and equity
+    [[ "$out" == *"model| Long-term debt to equity was 0.20 at 2025-03-31 (D18)."* ]] || { echo "the ratio's answer: $out"; return 1; }
+    [ "$(printf '%s\n' "$out" | grep -c '^checked: numbers only, not statements$')" = 3 ] || { echo "the checked lines: $out"; return 1; }
     [[ "$out" == *"figures: Brief Plain Co (CIK 7654370)"* ]] || { echo "the header: $out"; return 1; }
     [[ "$out" != *"Revenue was 999 billion"* ]] || { echo "the withheld answer was shown: $out"; return 1; }
-    [ "$(wc -l <"$work/advisor-engine-calls")" = 3 ] || { echo "engine calls: $(wc -l <"$work/advisor-engine-calls")"; return 1; }
+    [ "$(wc -l <"$work/advisor-engine-calls")" = 4 ] || { echo "engine calls: $(wc -l <"$work/advisor-engine-calls")"; return 1; }
     # The brief's refusals keep their exit status, and the engine is never asked
     local status
     : >"$work/advisor-engine-calls"
@@ -1090,11 +1096,11 @@ EOF
     [ "$status" = 2 ] || { echo "impossible date: exit $status: $out"; return 1; }
     [ ! -s "$work/advisor-engine-calls" ] || { echo "the engine was asked after a refusal"; return 1; }
 }
-check "advisor: advisor.sh on a made-up company with a stand-in engine: an answer shown, one withheld after its retry, the figures printed; the brief's refusals keep their status, the engine not asked" advisor_stand_in
+check "advisor: advisor.sh on a made-up company with a stand-in engine: an answer shown, one withheld after its retry, a debt-to-equity ratio shown, the figures printed; the brief's refusals keep their status, the engine not asked" advisor_stand_in
 brief_removed() {
-    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381 SETTINGS lightweight_deletes_sync = 2" &&
-        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654370 AND 7654381" &&
-        owner_sql "delete from ref.tickers where cik between 7654370 and 7654381; delete from ref.issuers where cik between 7654370 and 7654381"
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654370 AND 7654382 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654370 AND 7654382" &&
+        owner_sql "delete from ref.tickers where cik between 7654370 and 7654382; delete from ref.issuers where cik between 7654370 and 7654382"
 }
 check "brief: the cases' facts, companies and tickers are removed" brief_removed
 # The screener (WP4b.2, screener.md) on made-up companies 7654390 to 7654398 and 7654400 to 7654405
