@@ -34,6 +34,10 @@ mkdir -p "$AETHERSPARK_RAW_DIR"
 # taxonomies into it (tests/stack/pipeline_jobs.py), so just up leaves the pipeline out at first
 export AETHERSPARK_TAXONOMY_DIR="$work/taxonomies"
 mkdir -p "$AETHERSPARK_TAXONOMY_DIR"
+# The price folder (prices.md, section 1): a throw-away one named prices, as the purge requires;
+# the price section writes made-up batches into it (tests/stack/price_jobs.py)
+export AETHERSPARK_PRICES_DIR="$work/prices"
+mkdir -p "$AETHERSPARK_PRICES_DIR"
 # The backup's day marker, set from the start as the Spark's settings set it (a service has no HOME)
 export AETHERSPARK_BACKUP_MARKER="$work/backup-last"
 overlay=(-f "$repo/tests/stack/compose.test.yaml")
@@ -636,7 +640,7 @@ user=$1 source=$2 conninfo=$3 sql=$4
 {
     printf '*:*:*:%s:' "$user"
     case $source in
-        ingester|pipeline|owner|superuser) cat "/run/secrets/postgres-data-$source-password" ;;
+        ingester|pipeline|owner|superuser|price-job) cat "/run/secrets/postgres-data-$source-password" ;;
         *) printf 'not-the-password' ;;
     esac
     printf '\n'
@@ -1805,6 +1809,98 @@ pipeline_secrets_hidden() { # as the ingester's C5, for both of its passwords
     done
 }
 check "no secret value in the worker's process environments, inspect output or log (C5)" pipeline_secrets_hidden
+
+echo "--- the price store and its loader (prices.md, decision 2, sections 1-3; PR 2 of the prices build; T22, T23)"
+# Made-up securities and prices only (tests/stack/price_jobs.py). The price job itself comes with
+# PR 3: here the batches are put in the price folder and queued by the migration owner, as the
+# price job will. Every bad row carries a planted value that nothing may ever repeat
+price_jobs() { python3 -I "$repo/tests/stack/price_jobs.py" "$@"; }
+sentinel="$(price_jobs sentinel)"
+price_files="$(find "$repo/deploy/compose/stack/clickhouse/migrations-prices" -name '*.sql' | wc -l)"
+check "the price store exists: its three tables and its own log, every file of migrations-prices/ in it" owner_ch \
+    "SELECT throwIf((SELECT count() FROM system.tables WHERE database = 'prices') != 4 OR (SELECT count() FROM prices.migrations) != $price_files)"
+check "... and the main log holds none of the price store's files" owner_ch \
+    "SELECT throwIf(count() != 0) FROM meta.migrations WHERE name IN (SELECT name FROM prices.migrations)"
+check "ClickHouse's start names the price store on a line of its own" bash -c \
+    "docker logs '$(dc ps -q clickhouse)' 2>&1 | grep -F 'clickhouse: the price store is current, ' >/dev/null"
+refuse "the migration owner cannot back up the price store (no BACKUP right on prices)" owner_ch \
+    "BACKUP DATABASE prices TO Disk('backups', 'stack-test-prices')"
+check "the pipeline reads a price table over TLS" chc_is 0 pipeline pipeline \
+    "SELECT count() FROM prices.daily WHERE batch_id = 'none'"
+refuse "the pipeline cannot read the price store's log" chc pipeline pipeline "SELECT count() FROM prices.migrations"
+check "the price job adds a batch over TLS from the ingest network (in a transaction rolled back)" pgdc price_job price-job "$pgd_tls" \
+    "begin; insert into price_ops.job_runs (batch_id, contract) values ('20000101T000000Z-00000000', '{}'); rollback"
+refuse "the price job cannot read the batches" pgdc price_job price-job "$pgd_tls" "select count(*) from price_ops.job_runs"
+refuse "the price job cannot read the filings' jobs" pgdc price_job price-job "$pgd_tls" "select count(*) from ingest_ops.job_runs"
+refuse "the price job cannot read ref" pgdc price_job price-job "$pgd_tls" "select count(*) from ref.issuers"
+refuse "the price job cannot set a batch's status" pgdc price_job price-job "$pgd_tls" \
+    "insert into price_ops.job_runs (batch_id, contract, status) values ('20000101T000000Z-00000001', '{}', 'done')"
+refuse "the ingester has nothing on price_ops" pgdc ingester ingester "$pgd_tls" "select count(*) from price_ops.job_runs"
+refuse "the database refuses a reason that quotes a value (its check)" owner_sql \
+    "insert into price_ops.job_runs (batch_id, contract, reason) values ('20000101T000000Z-00000002', '{}', 'value stocks.csv line 2 column close -1.5')"
+# Never the planted value itself: Postgres writes a refused row into its own log, which the
+# planted value's check below searches (the first run of PR 2 found this test's own row there)
+for quoted in "value 9876543.21" "date 2026-12-31" "ticker aapl" "file stocks.csv.zip"; do
+    refuse "the database refuses a reason that quotes data in place of a file name: $quoted" owner_sql \
+        "insert into price_ops.job_runs (batch_id, contract, reason) values ('20000101T000000Z-00000003', '{}', '$quoted')"
+done
+refuse "the database refuses a contract with a key of its own (it is in every backup)" owner_sql \
+    "insert into price_ops.job_runs (batch_id, contract) values ('20000101T000000Z-00000004', '{\"note\": \"anything\"}')"
+prices_queued() {
+    price_jobs prepare "$AETHERSPARK_PRICES_DIR" >"$work/price-jobs.sql" && owner_sql "$(cat "$work/price-jobs.sql")" >/dev/null
+}
+check "seven made-up batches are put in the price folder and queued" prices_queued
+prices_settled() { # every test batch has ended (the worker takes them when no filing waits)
+    local open
+    for _ in $(seq 1 90); do
+        open="$(owner_sql "select count(*) from price_ops.job_runs where batch_id like '2027010%' and status in ('queued', 'running')")" || return 1
+        [ "$open" = 0 ] && return 0
+        sleep 2
+    done
+    echo "batches still open: $open"
+    return 1
+}
+check "the worker ends every price batch" prices_settled
+prices_results() {
+    owner_sql "select batch_id || '|' || status || '|' || coalesce(reason, '') from price_ops.job_runs where batch_id like '2027010%' order by batch_id" \
+        >"$work/price-results.txt" && price_jobs check "$work/price-results.txt"
+}
+check "each batch ends as its case says: a full batch of zips and a CSV increment loaded with their counts; a negative close, a file changed after its hash, a zip of two files, a link and an unknown ticker refused by code, file, line and column" prices_results
+prices_stored() { # each batch's rows per table: as its case says, none for a refused batch
+    local batch table rows got
+    while IFS='|' read -r batch table rows; do
+        got="$(owner_ch "SELECT count() FROM $table WHERE batch_id = '$batch'")" || return 1
+        [ "$got" = "$rows" ] || { echo "$batch $table: $got rows, not $rows"; return 1; }
+    done < <(price_jobs stored)
+}
+check "the store holds each loaded batch's rows and nothing of a refused one" prices_stored
+check "the close as traded is stored apart from the provider's adjusted closes, exactly" owner_ch \
+    "SELECT throwIf(toString(close_as_traded) != '100.25' OR security_id != '901001') FROM prices.daily WHERE trade_date = '2024-06-03'"
+prices_again() { # the full batch run again: every part is there, so nothing is added
+    owner_sql "update price_ops.job_runs set status = 'queued', reason = null, attempts = 0, started_at = null, finished_at = null where batch_id = '20270104T050012Z-00000001'" >/dev/null \
+        && prices_settled \
+        && [ "$(owner_sql "select reason from price_ops.job_runs where batch_id = '20270104T050012Z-00000001'")" = "loaded tickers 2 actions 2 stocks 3 other 1 already 3" ] \
+        && prices_stored
+}
+check "a batch run again adds nothing: its parts are stored already" prices_again
+prices_quote_nothing() { # T22: the planted value in no reason and no container's log; no query log
+    local c t out half="${sentinel:0:8}"
+    [ "$(owner_sql "select count(*) from price_ops.job_runs where reason like '%$half%'")" = 0 ] || { echo "a reason"; return 1; }
+    for c in $(dc ps -aq); do # each log read whole first: with pipefail, grep's early exit would hide a match
+        out="$(docker logs "$c" 2>&1)" || { echo "the log of $c not read"; return 1; }
+        if [[ "$out" == *"$sentinel"* ]]; then echo "the log of $(docker inspect -f '{{.Name}}' "$c")"; return 1; fi
+    done
+    # ClickHouse keeps no table of queries or messages: config.xml, its only configuration, names
+    # no system log, so its console log, searched above, is its only log. Each table is asked for
+    # by name: one that exists but is not the owner's answers ACCESS_DENIED, an absent one
+    # UNKNOWN_TABLE. A system log added to config.xml fails here, to be searched for the value.
+    for t in query_log query_thread_log query_views_log text_log; do
+        out="$(owner_ch "SELECT 1 FROM system.$t LIMIT 1" 2>&1)"
+        [[ "$out" == *UNKNOWN_TABLE* ]] || { echo "ClickHouse keeps system.$t: search it for the planted value here"; return 1; }
+    done
+}
+check "the planted value is in no batch's reason and no container's log, and ClickHouse keeps no query or text log (B-P1)" prices_quote_nothing
+
 # D9c (5b): the consistency check (check-consistency.sh) on the loaded test filings. The worker is
 # stopped first: it sends a job stuck in running back to the queue at every poll, and the stuck-job
 # case below needs one to stay. D8's fact, inserted by the pipeline itself, names no filing: the
@@ -3111,6 +3207,59 @@ reader_only_local() { # backup_reader signs in on the socket only, and writes no
             -c "UPDATE ref.issuers SET name = name WHERE false" 2>&1 | grep -q "permission denied" || { echo "the reader could write"; exit 1; }'
 }
 check "B1: the backup reader signs in only on the socket and writes nothing" reader_only_local
+# B-P1 (prices.md, decision 2; ADR-0013 note of 2026-12-30): the licensed prices never enter a
+# snapshot. The price section's rows are still in the store here
+bp1_rows_live() { [ "$(owner_ch "SELECT count() FROM prices.daily")" -gt 0 ]; }
+check "B-P1: the price store holds rows while the snapshot is taken" bp1_rows_live
+bp1_no_prices() { # each list read whole first: a failed read fails, and no early exit hides a match
+    local checks paths
+    checks="$(snap_file /backup/clickhouse/checks.tsv)" && [ -n "$checks" ] || { echo "the snapshot's checks not read"; return 1; }
+    paths="$(restic_t ls "$snap")" && [ -n "$paths" ] || { echo "the snapshot's paths not read"; return 1; }
+    if grep -q '^prices\.' <<<"$checks"; then echo "a price table in the checks"; return 1; fi
+    if grep -qE '/clickhouse/backup/.*prices|/prices(/|$)' <<<"$paths"; then echo "a price path in the snapshot"; return 1; fi
+}
+check "B-P1: the snapshot holds no price table and no price file" bp1_no_prices
+bp1_dump_clean() { # the data Postgres's dump as plain SQL: the batches' rows, never a planted value
+    local sql
+    sql="$(snap_file /backup/postgres-data/research.dump | docker exec -i "$(dc ps -q postgres-data)" pg_restore -f -)" || return 1
+    grep -qF 'price_ops' <<<"$sql" || { echo "no price_ops in the dump"; return 1; }
+    ! grep -qF "$sentinel" <<<"$sql" || { echo "the planted value is in the dump"; return 1; }
+}
+check "B-P1: the data Postgres's dump holds the price batches' codes, never a planted value" bp1_dump_clean
+
+echo "--- prices purge (prices.md, decision 3): the store, the folder, a copy a restore set aside, the reports"
+purge_() { AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_REPORTS_DIR="$work/reports" bash "$repo/deploy/compose/stack/prices.sh" "$@"; }
+mkdir -p "$work/reports"
+printf 'a made-up report\n' >"$work/reports/valuation-stack-test.html"
+printf 'a made-up report\n' >"$work/reports/screen-stack-test.html"
+docker volume create "${COMPOSE_PROJECT_NAME}_clickhouse-data-before-restore" >/dev/null
+purge_unconfirmed() { # without --yes, on a folder that is not one of policy.json's: nothing deleted
+    local out code=0
+    out="$(setsid -w bash -c 'AETHERSPARK_LOG_DIR="$1" AETHERSPARK_REPORTS_DIR="$2" bash "$3" purge </dev/null' _ \
+        "$work/logs" "$work/reports" "$repo/deploy/compose/stack/prices.sh" 2>&1)" || code=$?
+    [ "$code" = 1 ] && grep -qF 'is not a price folder of deploy/compose/policy.json: nothing deleted' <<<"$out" \
+        && [ "$(owner_ch "SELECT count() FROM prices.daily")" -gt 0 ] || { echo "exit $code: $out"; return 1; }
+}
+check "the purge deletes nothing on a folder that is not a price folder, unless told it is the test's (--yes)" purge_unconfirmed
+refuse "just prices takes purge only" bash "$repo/deploy/compose/stack/prices.sh" drop
+purge_all() {
+    local out
+    out="$(purge_ purge --yes 2>&1)" || { echo "$out" | tail -12; return 1; }
+    grep -qF 'prices: purged; keep this record' <<<"$out" || { echo "$out" | tail -12; return 1; }
+    grep -qF '1 deleted' <<<"$out" || { echo "no report counted: $out"; return 1; }
+    ! grep -qF "$sentinel" <<<"$out" || { echo "the record quotes a planted value"; return 1; }
+}
+check "the purge, confirmed, ends with a dated record and names no value" purge_all
+purged() {
+    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] || { echo "the price store was not created again"; return 1; }
+    [ "$(owner_ch "SELECT count() FROM prices.daily") $(owner_ch "SELECT count() FROM prices.securities") $(owner_ch "SELECT count() FROM prices.actions")" = "0 0 0" ] || { echo "rows left"; return 1; }
+    [ -z "$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1)" ] || { echo "the price folder is not empty: $(find "$AETHERSPARK_PRICES_DIR" -mindepth 1 | head -5 | tr '\n' ' ')"; return 1; }
+    ls "$work"/logs/check-consistency-*.log >/dev/null 2>&1 || { echo "the earlier owner logs are gone"; return 1; }
+    ! docker volume inspect "${COMPOSE_PROJECT_NAME}_clickhouse-data-before-restore" >/dev/null 2>&1 || { echo "the set-aside volume is still there"; return 1; }
+    [ ! -e "$work/reports/valuation-stack-test.html" ] && [ -e "$work/reports/screen-stack-test.html" ] || { echo "the reports"; return 1; }
+    ls "$work"/logs/prices-purge-*.log >/dev/null 2>&1 || { echo "no record in $work/logs"; return 1; }
+}
+check "... the price store is empty again, the folder empty, the set-aside copy and the report with prices gone, other reports kept" purged
 b2() { # the job's settings name files only; no secret value in its rendered Compose or its output.
     # The login's name, the address and the path are not secret (the name is part of this project's)
     local config f
@@ -3477,6 +3626,12 @@ same_rows() { # label, before, now
 }
 check "B6: the data Postgres's rows are back, table by table" same_rows "rows" "$pg_rows_before" "$(pg_counts_live | LC_ALL=C sort)"
 check "B6: ClickHouse's rows are back, table by table" same_rows "rows" "$ch_rows_before" "$(ch_counts_live | LC_ALL=C sort)"
+prices_back_empty() { # B-P1: no snapshot holds prices, so the price store comes back from its own migrations, empty
+    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] \
+        && [ "$(owner_ch "SELECT count() FROM prices.migrations")" = "$price_files" ] \
+        && [ "$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")" = 0 ]
+}
+check "B6: the price store is back after the restore, from its own migrations, empty (B-P1)" prices_back_empty
 none_applied_at_up() {
     local s
     for s in postgres-data clickhouse; do

@@ -501,7 +501,12 @@ roles_work() { # the data Postgres's roles after the restore, in transactions ro
             -c "INSERT INTO ref.issuers (cik, name, first_seen_at, updated_at) VALUES (9999999999, '"'"'restore probe'"'"', now(), now())" \
             -c "SELECT count(*) FROM ingest_ops.job_runs" -c "ROLLBACK" >/dev/null
         p -c "BEGIN" -c "SET ROLE pipeline" -c "SELECT count(*) FROM ingest_ops.job_runs" \
-            -c "UPDATE ingest_ops.job_runs SET attempts = attempts WHERE false" -c "ROLLBACK" >/dev/null
+            -c "UPDATE ingest_ops.job_runs SET attempts = attempts WHERE false" \
+            -c "SELECT count(*) FROM price_ops.job_runs" \
+            -c "UPDATE price_ops.job_runs SET attempts = attempts WHERE false" -c "ROLLBACK" >/dev/null
+        p -c "BEGIN" -c "SET ROLE price_job" \
+            -c "INSERT INTO price_ops.job_runs (batch_id, contract) VALUES ('"'"'20000101T000000Z-00000000'"'"', '"'"'{}'"'"')" \
+            -c "ROLLBACK" >/dev/null
         if p -c "BEGIN" -c "SET ROLE backup_reader" -c "UPDATE ref.issuers SET name = name WHERE false" -c "ROLLBACK" >/dev/null 2>&1; then
             echo "the backup reader could write" >&2; exit 1
         fi'

@@ -722,6 +722,43 @@ def test_only_the_taxonomy_job_writes_and_the_pipeline_reads_the_taxonomy_store(
         assert any("the taxonomy store" in f for f in findings), findings
 
 
+@pytest.mark.parametrize(
+    ("role", "source", "read_only", "ok"),
+    [
+        ("price-job", "/srv/prices", False, True),
+        ("price-job", "/var/lib/aetherspark/prices", False, True),
+        ("pipeline", "/srv/prices", True, True),
+        ("pipeline", "/var/lib/aetherspark/prices", False, False),  # the reader writable
+        ("ingester", "/srv/prices", True, False),  # another role, even read-only
+        ("clickhouse", "/var/lib/aetherspark/prices", True, False),
+        ("price-job", "/var/lib/aetherspark", False, False),  # a folder above
+        ("price-job", "/srv/prices/20270104T050012Z-0a1b2c3d", False, False),  # a folder below
+    ],
+)
+def test_only_the_price_job_writes_and_the_pipeline_reads_the_price_folder(
+    role: str, source: str, read_only: bool, ok: bool
+) -> None:
+    project = _valid()
+    network = "egress-runtime" if role == "price-job" else "ingest"
+    project["services"]["probe"] = _service(
+        role,
+        network,
+        volumes=[{"type": "bind", "source": source, "target": "/prices", "read_only": read_only}],
+    )
+    findings = _findings(project)
+    assert (findings == []) is ok, findings
+    if not ok:
+        assert any("the price folder" in f or "reaches" in f for f in findings), findings
+
+
+def test_the_price_job_has_no_place_on_auth_ingest() -> None:
+    # prices.md, section 1: it calls no internal API, so it stays off Traefik's back channel
+    project = _valid()
+    project["networks"]["auth-ingest"] = _net("auth-ingest")
+    project["services"]["probe"] = _service("price-job", "auth-ingest")
+    assert any("auth-ingest" in f for f in _findings(project))
+
+
 def test_the_raw_folder_is_never_behind_a_named_volume() -> None:
     project = _valid()
     project["volumes"]["raw"] = {"driver_opts": {"type": "none", "o": "bind", "device": "/srv/raw"}}

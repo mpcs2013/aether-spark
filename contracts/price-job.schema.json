@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aetherspark:contracts:price-job",
+  "title": "PriceJob",
+  "description": "One batch of the price provider's files for the pipeline (ADR-0002 rules 1 and 2; prices.md, section 1). The price job writes it into price_ops.job_runs.contract after storing and hashing the files. It holds no paths: the pipeline reads each file at <price raw folder>/<batch_id>/<name> and hashes it again.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "batch_id", "source", "fetched_at", "files"],
+  "properties": {
+    "version": {
+      "description": "The contract's version; a change that a reader of the previous version cannot read raises it.",
+      "const": 1
+    },
+    "batch_id": {
+      "description": "The batch: its fetch time in UTC to the second and 8 random hex digits; also the batch's folder name.",
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$"
+    },
+    "source": {
+      "description": "The price provider (prices.md, decision 1).",
+      "type": "string",
+      "enum": ["sharadar"]
+    },
+    "fetched_at": {
+      "description": "When the batch was fetched, in UTC to the second; it orders versions of a row, never its point in time (prices.md, decision 4).",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "files": {
+      "description": "The batch's files, at most one per table.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/PriceFile" }
+    }
+  },
+  "$defs": {
+    "PriceFile": {
+      "description": "One stored file of the batch: a CSV, or a zip holding one CSV.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "name", "sha256", "size"],
+      "properties": {
+        "table": {
+          "description": "The provider's table it holds: tickers (TICKERS), actions (ACTIONS) or stocks (SEP).",
+          "type": "string",
+          "enum": ["tickers", "actions", "stocks"]
+        },
+        "name": {
+          "description": "The file name the price job gave it; never a path, never starting with a dot.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}[.](csv|zip)$"
+        },
+        "sha256": {
+          "description": "The SHA-256 of the stored bytes, lower-case hex.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size": {
+          "description": "The stored size in bytes, at most 1 GiB.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824
+        }
+      }
+    }
+  }
+}

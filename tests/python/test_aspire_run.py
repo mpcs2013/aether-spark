@@ -36,10 +36,10 @@ def test_the_development_pg_hba_differs_from_the_stacks_only_in_the_two_addresse
     changed = [(s, d) for s, d in zip(stack, dev, strict=True) if s != d]
     assert changed, "the stack's file names its ingest network; the development file cannot"
     for s, d in changed:
-        # Only the address of the ingester's and the pipeline's TLS rules: still hostssl, still
-        # scram-sha-256, the same database and role
+        # Only the address of the ingester's, the pipeline's and the price job's TLS rules
+        # (prices.md, section 1): still hostssl, still scram-sha-256, the same database and role
         assert s[0] == d[0] == "hostssl"
         assert s[1:3] == d[1:3] == ["research", s[2]]
-        assert s[2] in {"ingester", "pipeline"}
+        assert s[2] in {"ingester", "pipeline", "price_job"}
         assert d[3] == "0.0.0.0/0"
         assert s[4:] == d[4:] == ["scram-sha-256"]

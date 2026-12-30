@@ -86,6 +86,7 @@
       AETHERSPARK_PACKAGE_FEED=/srv/aetherspark/packages
       AETHERSPARK_RAW_DIR=/srv/raw
       AETHERSPARK_TAXONOMY_DIR=/srv/taxonomies
+      AETHERSPARK_PRICES_DIR=/srv/prices
       AETHERSPARK_BACKUP_HOST=aetherspark-spark
       AETHERSPARK_BACKUP_MARKER=/srv/aetherspark/backup-last
       {% if spark_host_nas_addr | length > 0 %}

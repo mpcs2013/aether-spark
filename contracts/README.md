@@ -6,6 +6,7 @@ source; the C# records and Pydantic models are generated from it and never edite
 | Schema | Generated C# | Generated Python |
 |---|---|---|
 | `filing-job.schema.json`: the ingester's job for the pipeline (data-plane.md, section 3) | `src/dotnet/AetherSpark.Ingester/Contracts/FilingJob.g.cs` | `aetherspark_common.contracts.filing_job` |
+| `price-job.schema.json`: the price job's batch for the pipeline (prices.md, section 1) | none yet: the price job comes with prices.md's PR 3 | `aetherspark_common.contracts.price_job` |
 
 ## Changing a contract
 

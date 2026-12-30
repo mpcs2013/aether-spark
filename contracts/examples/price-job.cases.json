@@ -1,0 +1,40 @@
+{
+  "description": "Cases the price job's contract must judge: Pydantic here (contracts/tests/test_contracts.py), and the price job's C# with PR 3. Made-up batches; the hashes are placeholders.",
+  "valid": {
+    "a first full batch: three zips": {
+      "version": 1,
+      "batch_id": "20270104T050012Z-0a1b2c3d",
+      "source": "sharadar",
+      "fetched_at": "2027-01-04T05:00:12Z",
+      "files": [
+        { "table": "tickers", "name": "tickers.zip", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size": 1048576 },
+        { "table": "actions", "name": "actions.zip", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "size": 2097152 },
+        { "table": "stocks", "name": "stocks.zip", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "size": 524288000 }
+      ]
+    },
+    "a daily increment: one CSV": {
+      "version": 1,
+      "batch_id": "20270105T050003Z-ffffffff",
+      "source": "sharadar",
+      "fetched_at": "2027-01-05T05:00:03Z",
+      "files": [
+        { "table": "stocks", "name": "stocks-page-1.csv", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1 }
+      ]
+    }
+  },
+  "invalid": {
+    "a path as the file name": { "field": "files", "value": [{ "table": "stocks", "name": "../stocks.csv", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1 }] },
+    "a name starting with a dot": { "field": "files", "value": [{ "table": "stocks", "name": ".stocks.csv", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1 }] },
+    "another file kind": { "field": "files", "value": [{ "table": "stocks", "name": "stocks.gz", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1 }] },
+    "an unknown table": { "field": "files", "value": [{ "table": "daily", "name": "daily.csv", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1 }] },
+    "an empty file": { "field": "files", "value": [{ "table": "stocks", "name": "stocks.csv", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 0 }] },
+    "a file over 1 GiB": { "field": "files", "value": [{ "table": "stocks", "name": "stocks.zip", "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "size": 1073741825 }] },
+    "an upper-case hash": { "field": "files", "value": [{ "table": "stocks", "name": "stocks.csv", "sha256": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD", "size": 1 }] },
+    "no files": { "field": "files", "value": [] },
+    "a batch id with a slash": { "field": "batch_id", "value": "20270104T050012Z/0a1b2c3d" },
+    "a batch id with a line end": { "field": "batch_id", "value": "20270104T050012Z-0a1b2c3d\n" },
+    "another provider": { "field": "source", "value": "nasdaq" },
+    "a fetch time with an offset": { "field": "fetched_at", "value": "2027-01-04T06:00:12+01:00" },
+    "version 2": { "field": "version", "value": 2 }
+  }
+}

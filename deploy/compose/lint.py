@@ -82,9 +82,14 @@ def host_path_hit(source: str, forbidden: Iterable[str]) -> str | None:
     return None
 
 
-# Host folders with writers and readers (policy.json): the raw folder (data-plane.md, decision 9)
-# and the taxonomy store (data-plane.md, section 4), each bound exactly, by its roles only
-STORES = (("raw_dirs", "the raw folder"), ("taxonomy_dirs", "the taxonomy store"))
+# Host folders with writers and readers (policy.json): the raw folder (data-plane.md, decision 9),
+# the taxonomy store (data-plane.md, section 4) and the price folder (prices.md, section 1), each
+# bound exactly, by its roles only
+STORES = (
+    ("raw_dirs", "the raw folder"),
+    ("taxonomy_dirs", "the taxonomy store"),
+    ("price_dirs", "the price folder"),
+)
 
 
 def _raw_findings(

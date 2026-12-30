@@ -4,9 +4,9 @@
 # debt and equity: the screener's seven) as known at a moment, each with its unit, period, filing
 # and acceptance time, and the flags that belong to them. Read-only: ClickHouse as its
 # migration owner with --readonly 1 and an interactive command's limits, the data Postgres inside a
-# read-only transaction. Nothing is written, and the script keeps no log of its own; the stores'
-# system logs (ClickHouse's query log, Postgres on a failed statement) and Docker's in-memory event
-# list may hold the CIK or ticker asked, never the figures.
+# read-only transaction. Nothing is written, and the script keeps no log of its own; Postgres's log
+# on a failed statement and Docker's in-memory event list may hold the CIK or ticker asked, never
+# the figures. ClickHouse keeps no query log (its config.xml names none).
 #
 #   brief.sh [--tsv] <CIK or ticker> [YYYY-MM-DD | YYYY-MM-DDTHH:MM:SS[.fff]Z]
 #
