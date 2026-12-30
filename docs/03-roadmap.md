@@ -10,7 +10,7 @@
 
 | Track | Starts | Contains | Blocked by Spark? |
 |---|---|---|---|
-| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P4b** first research results, **P4c** my portfolio, **P5a** intelligence-plane code against a tiny CPU model | No |
+| **A — Build now** | 2026-10-05 | P0–P2, P3n network, P3a platform-lite, P4a data plane (CPU, small universe), **P4b** first research results, **P4c** my portfolio, **P4d** the owner's web interface, **P5a** intelligence-plane code against a tiny CPU model | No |
 | **B — On arrival** | D | P6 cutover, **P5b** model serving + tuning + evals, P7 hardening | Yes |
 
 ```mermaid
@@ -140,6 +140,26 @@ Why: P4b answers "is this a good company?". The goal ([00-vision.md](00-vision.m
 - WP4c.4 **Decision memo:** a local, dated record of the trigger, the figures as known that day, the reasons, costs, risks, alternatives and what would change the decision. The program fills in the figures; reasons are the owner's, and empty ones stay marked "owner to complete". *Done when:* a past memo still shows what was known on its date.
 - WP4c.5 **The advisor explains the portfolio:** the local model answers from the tables of WP4c.2 and WP4c.3, under WP4b.5's rules (no tools, the owner present, every number checked). *Done when:* a question set on made-up portfolios meets a bar set before its first run.
 - **Not in P4c:** orders or trading, broker connections, tax calculation, and personal finance (budget, pensions, retirement, property). Personal finance would be a separate project with its own data and backups, using the local model through the gateway (WP5b.2).
+- No gate of its own: the owner checks each work package's *Done when*.
+
+### P4d — The owner's web interface *(added 2026-12-30, proposed; dates planned at its start)*
+Why: the results of P4b and the portfolio of P4c reach the owner in a terminal or as a page file, one question at a time. The goal ([00-vision.md](00-vision.md), Goal) needs one place to look across companies, years and holdings, and to enter holdings and targets. The owner signs in as a person, with a passkey; service accounts stay for programs (ADR-0009). Outline and the owner's choices: [web-interface.md](architecture/web-interface.md).
+
+**Order:** the design after WP4b.3 and beside WP4c.0; WP4d.3 only after WP4c.0 is accepted, before real holdings are entered.
+
+**Rules for the whole phase**
+- **The owner's only:** pages with research values, prices or holdings are the owner's, as the brief's output is (ADR-0015); the development agent never opens one with real data; development and tests use made-up data.
+- **The same numbers as the terminal:** a page shows exactly what the brief, the screener and the valuation compute for the same company and date, each figure with its source.
+- **Inside the home only:** no page is reachable from the internet; on the desktop only from the machine itself, on the Spark from the home network as the home infrastructure allows; no route out.
+- **Every page signed in** (NFR-SEC-02), with the realm's second factor.
+
+**Work packages**
+- WP4d.0 **Design and decisions:** the owner's choices in the outline (our own .NET application or a dashboard tool, pages made on the server, the sign-in through `Ostium.Bff` or the existing gate, where it runs, the advisor in a page, the first slice); one source for each number; ADR-0009 amendment 4, a note in ADR-0015, the threat model. Architect and security reviews (a new way into private data). *Done when:* accepted by the owner.
+- WP4d.1 **The first pages:** the brief and the screener, read-only, desktop first. *Done when:* for every made-up case the page's figures equal the terminal's, with their filings and flags; every page refuses a request without a session.
+- WP4d.2 **Valuation and history:** the valuation ratios and their history as charts (after WP4b.3's valuation pull request). *Done when:* each chart's values trace to their prices and filings, and nothing in it is later than its date.
+- WP4d.3 **The portfolio:** holdings and targets entered and checked in pages (WP4c.1's checks), allocation and decision memos (after WP4c.0 is accepted). *Done when:* made-up portfolios entered through the pages give WP4c.2's hand-worked results, and a planted error is refused.
+- WP4d.4 **The advisor in a page** (a decision of its own: it reverses "no chat page in AetherSpark" of 2026-11-08): on the Spark, under WP4b.5's rules. *Done when:* the question set meets its bar through the page, as in the terminal.
+- **Not in P4d:** operations dashboards (Grafana, ADR-0011); a phone app; a second user; orders or trading.
 - No gate of its own: the owner checks each work package's *Done when*.
 
 ### P5a — Intelligence plane, build against stub *(≈ 10 Nov – 8 Dec, desktop)* — **moved forward**
