@@ -51,8 +51,8 @@ _SETTINGS = {"wait_end_of_query": "1", "input_format_parallel_parsing": "0"}
 
 # The price store's tables and their columns (prices.md, section 2; migrations-prices/0001). A
 # batch's rows go in parts, each one insert and so one block (written whole or not at all); the
-# rows travel in the request's body, never in the query's text, so ClickHouse's query log holds
-# none (the security review's MUST 2)
+# rows travel in the request's body, never in the query's text, so a query log would hold none
+# (the security review's MUST 2); ClickHouse keeps none (config.xml names no system log)
 PRICE_COLUMNS: dict[str, tuple[str, ...]] = {
     "prices.securities": (
         "source", "security_id", "ticker", "name", "category", "is_delisted", "cik",

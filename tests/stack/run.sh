@@ -1883,23 +1883,23 @@ prices_again() { # the full batch run again: every part is there, so nothing is 
         && prices_stored
 }
 check "a batch run again adds nothing: its parts are stored already" prices_again
-prices_quote_nothing() { # T22: the planted value in no reason, no container's log, no query's text
-    local c half="${sentinel:0:8}"
+prices_quote_nothing() { # T22: the planted value in no reason and no container's log; no query log
+    local c t out half="${sentinel:0:8}"
     [ "$(owner_sql "select count(*) from price_ops.job_runs where reason like '%$half%'")" = 0 ] || { echo "a reason"; return 1; }
-    for c in $(dc ps -aq); do
-        if docker logs "$c" 2>&1 | grep -qF "$sentinel"; then echo "the log of $(docker inspect -f '{{.Name}}' "$c")"; return 1; fi
+    for c in $(dc ps -aq); do # each log read whole first: with pipefail, grep's early exit would hide a match
+        out="$(docker logs "$c" 2>&1)" || { echo "the log of $c not read"; return 1; }
+        if [[ "$out" == *"$sentinel"* ]]; then echo "the log of $(docker inspect -f '{{.Name}}' "$c")"; return 1; fi
     done
-    # The query log is written every 7.5 s; its text is searched in two halves, so this query
-    # never holds the whole value itself
-    sleep 8
-    [ "$(owner_ch "SELECT count() FROM system.query_log WHERE position(query, concat('${sentinel:0:8}', '${sentinel:8}')) > 0 OR position(exception, concat('${sentinel:0:8}', '${sentinel:8}')) > 0")" = 0 ] \
-        || { echo "ClickHouse's query log"; return 1; }
-    if [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'system' AND name = 'text_log'")" = 1 ]; then
-        [ "$(owner_ch "SELECT count() FROM system.text_log WHERE position(message, concat('${sentinel:0:8}', '${sentinel:8}')) > 0")" = 0 ] \
-            || { echo "ClickHouse's text log"; return 1; }
-    fi
+    # ClickHouse keeps no table of queries or messages: config.xml, its only configuration, names
+    # no system log, so its console log, searched above, is its only log. Each table is asked for
+    # by name: one that exists but is not the owner's answers ACCESS_DENIED, an absent one
+    # UNKNOWN_TABLE. A system log added to config.xml fails here, to be searched for the value.
+    for t in query_log query_thread_log query_views_log text_log; do
+        out="$(owner_ch "SELECT 1 FROM system.$t LIMIT 1" 2>&1)"
+        [[ "$out" == *UNKNOWN_TABLE* ]] || { echo "ClickHouse keeps system.$t: search it for the planted value here"; return 1; }
+    done
 }
-check "the planted value is in no batch's reason, no container's log and no query's text (B-P1)" prices_quote_nothing
+check "the planted value is in no batch's reason and no container's log, and ClickHouse keeps no query or text log (B-P1)" prices_quote_nothing
 
 # D9c (5b): the consistency check (check-consistency.sh) on the loaded test filings. The worker is
 # stopped first: it sends a job stuck in running back to the queue at every poll, and the stuck-job
@@ -3211,9 +3211,12 @@ check "B1: the backup reader signs in only on the socket and writes nothing" rea
 # snapshot. The price section's rows are still in the store here
 bp1_rows_live() { [ "$(owner_ch "SELECT count() FROM prices.daily")" -gt 0 ]; }
 check "B-P1: the price store holds rows while the snapshot is taken" bp1_rows_live
-bp1_no_prices() {
-    if snap_file /backup/clickhouse/checks.tsv | grep -q '^prices\.'; then echo "a price table in the checks"; return 1; fi
-    if restic_t ls "$snap" | grep -qE '/clickhouse/backup/.*prices|/prices(/|$)'; then echo "a price path in the snapshot"; return 1; fi
+bp1_no_prices() { # each list read whole first: a failed read fails, and no early exit hides a match
+    local checks paths
+    checks="$(snap_file /backup/clickhouse/checks.tsv)" && [ -n "$checks" ] || { echo "the snapshot's checks not read"; return 1; }
+    paths="$(restic_t ls "$snap")" && [ -n "$paths" ] || { echo "the snapshot's paths not read"; return 1; }
+    if grep -q '^prices\.' <<<"$checks"; then echo "a price table in the checks"; return 1; fi
+    if grep -qE '/clickhouse/backup/.*prices|/prices(/|$)' <<<"$paths"; then echo "a price path in the snapshot"; return 1; fi
 }
 check "B-P1: the snapshot holds no price table and no price file" bp1_no_prices
 bp1_dump_clean() { # the data Postgres's dump as plain SQL: the batches' rows, never a planted value

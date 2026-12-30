@@ -7,7 +7,7 @@ library only.
     price_jobs.py check RESULTS    compares the batches' end states (batch|status|reason per line)
                                    with each case's expected end
     price_jobs.py sentinel         prints the value planted in every refused row, which must never
-                                   appear in the dump, a table, the query log or a log
+                                   appear in the dump, a table or a log
 
 Every bad row carries SENTINEL, so a reason, a log line or a stored row that quoted it is found."""
 
