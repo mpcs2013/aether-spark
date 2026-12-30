@@ -141,6 +141,9 @@ Planned: the design by about 2027-01-05, PRs 2–4 in the first half of January 
   - **SHOULD 7:** the purge stops if the volumes or the reports folder cannot be listed, takes the stack's lock as well as the owner commands', names the reports folder it checked; `up.sh` makes only the price folder itself, where its parent exists.
   - **SHOULD 8:** `test_price_store.py`: no main migration names the price store, price migrations touch only it, the backup copies `research` and `meta` only, the migration owner has no BACKUP right there; the stack test also searches the query log's exceptions and the text log.
   - **MAY 9 (part):** tickers are indexed, and the heartbeat is touched once a part; a batch given back without end when ClickHouse keeps answering 5xx is left for PR 3 (the price job's own limits).
+- **The first CI run (2026-12-30) found two faults,** both fixed before the merge:
+  - **The purge emptied the wrong folder.** The owner log's helper (`owner_logged`) declares a local `dir`, its log folder, and bash lets the function it runs see that local, so the purge's `$dir` was the log folder: it deleted the owner logs and its own record, left the prices and printed "purged". The price folder's variable is now `price_dir`, its name is checked again where it is emptied, and `tests/python/test_prices_sh.py` (Linux, CI) runs the real script with a stand-in `docker` and fails on the old version. The stack test also checks that the earlier owner logs survive.
+  - **The planted value in Postgres's log** came from the stack test itself: one of its refused reasons used the planted value, and Postgres writes a refused row into its own log. That case now uses another number.
 
 ## Document changes (in this note's pull request)
 - [03-roadmap.md](../03-roadmap.md): WP4b.3 points here; Q4's row notes that the seller, host and key are Sharadar's own since its direct plans (this note, "Facts"); the cost table is unchanged.

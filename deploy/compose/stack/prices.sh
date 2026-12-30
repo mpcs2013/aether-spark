@@ -34,20 +34,23 @@ if [ "${1:-}" = --yes ]; then yes=1; shift; fi
 if [ -z "${AETHERSPARK_PRICES_DIR:-}" ]; then
     if [ -n "${WSL_DISTRO_NAME:-}" ]; then AETHERSPARK_PRICES_DIR=/var/lib/aetherspark/prices; else AETHERSPARK_PRICES_DIR=/srv/prices; fi
 fi
-dir="$(realpath -e -- "$AETHERSPARK_PRICES_DIR" 2>/dev/null)" || { echo "prices: the price folder $AETHERSPARK_PRICES_DIR does not exist" >&2; exit 1; }
-[ -d "$dir" ] && [ "$(basename "$dir")" = prices ] && [ "$dir" != / ] || { echo "prices: $dir is not a folder named prices: nothing deleted" >&2; exit 1; }
+# Named price_dir, never dir: owner_logged (owner-log.sh) runs the purge with a local dir of its
+# own, the log folder, and bash lets a called function see its caller's locals, so a plain $dir in
+# purge() would be the log folder (the stack test of PR 2 found the log folder emptied)
+price_dir="$(realpath -e -- "$AETHERSPARK_PRICES_DIR" 2>/dev/null)" || { echo "prices: the price folder $AETHERSPARK_PRICES_DIR does not exist" >&2; exit 1; }
+[ -d "$price_dir" ] && [ "$(basename "$price_dir")" = prices ] && [ "$price_dir" != / ] || { echo "prices: $price_dir is not a folder named prices: nothing deleted" >&2; exit 1; }
 # A real price folder is one of policy.json's price_dirs, and only the owner, typing yes, empties
 # it; --yes is for the stack test's own throw-away folder alone (the review of PR 2)
 real=0
 python3 -I -c 'import json, sys
 sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1], encoding="utf-8"))["price_dirs"]["dirs"] else 1)' \
-    "$repo/deploy/compose/policy.json" "$dir" && real=1
+    "$repo/deploy/compose/policy.json" "$price_dir" && real=1
 if [ "$real" = 1 ] && [ "$yes" = 1 ]; then
     echo "prices: --yes is for the stack test's folder only; on this machine you confirm each step: nothing deleted" >&2
     exit 1
 fi
 if [ "$real" = 0 ] && [ "$yes" = 0 ]; then
-    echo "prices: $dir is not a price folder of deploy/compose/policy.json: nothing deleted" >&2
+    echo "prices: $price_dir is not a price folder of deploy/compose/policy.json: nothing deleted" >&2
     exit 1
 fi
 reports="${AETHERSPARK_REPORTS_DIR:-$HOME/aetherspark-reports}"
@@ -71,7 +74,7 @@ confirm() { # question: true with --yes, or when the owner types yes on the term
 purge() {
     local paused="" batches left=0 v found=0 names count vols
     echo "prices purge, $(date -u +%Y-%m-%dT%H:%M:%SZ), on this machine"
-    confirm "Delete every licensed price on this machine: the price store and the files in $dir?" \
+    confirm "Delete every licensed price on this machine: the price store and the files in $price_dir?" \
         || { echo "prices: nothing deleted (not confirmed)"; return 1; }
     paused="$("${compose[@]}" ps -q --status running pipeline)" || return 1
     if [ -n "$paused" ]; then
@@ -84,11 +87,13 @@ purge() {
     else
         echo "- the price store: dropped; not created again yet (the next just up creates it)"
     fi
-    batches="$(find "$dir" -mindepth 1 -maxdepth 1 | wc -l)" || return 1
-    find "$dir" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + \
-        || { echo "prices: the price folder $dir was NOT emptied"; return 1; }
-    [ -z "$(find "$dir" -mindepth 1 -maxdepth 1)" ] || { echo "prices: the price folder $dir is not empty"; return 1; }
-    echo "- the price folder $dir: $batches entries deleted, now empty"
+    # The name and the policy are checked again here, in the function that deletes
+    [ "$(basename "$price_dir")" = prices ] || { echo "prices: $price_dir is not a folder named prices: NOT emptied"; return 1; }
+    batches="$(find "$price_dir" -mindepth 1 -maxdepth 1 | wc -l)" || return 1
+    find "$price_dir" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + \
+        || { echo "prices: the price folder $price_dir was NOT emptied"; return 1; }
+    [ -z "$(find "$price_dir" -mindepth 1 -maxdepth 1)" ] || { echo "prices: the price folder $price_dir is not empty"; return 1; }
+    echo "- the price folder $price_dir: $batches entries deleted, now empty"
     if [ -n "$paused" ]; then "${compose[@]}" start pipeline >/dev/null 2>&1 || echo "- the pipeline did not start again: just up starts it"; fi
 
     vols="$(docker volume ls -q)" || { echo "prices: the volumes could not be listed: NOT purged"; return 1; }

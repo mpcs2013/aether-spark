@@ -1838,7 +1838,9 @@ refuse "the price job cannot set a batch's status" pgdc price_job price-job "$pg
 refuse "the ingester has nothing on price_ops" pgdc ingester ingester "$pgd_tls" "select count(*) from price_ops.job_runs"
 refuse "the database refuses a reason that quotes a value (its check)" owner_sql \
     "insert into price_ops.job_runs (batch_id, contract, reason) values ('20000101T000000Z-00000002', '{}', 'value stocks.csv line 2 column close -1.5')"
-for quoted in "value 4242424242.424242" "date 2026-12-31" "ticker aapl" "file stocks.csv.zip"; do
+# Never the planted value itself: Postgres writes a refused row into its own log, which the
+# planted value's check below searches (the first run of PR 2 found this test's own row there)
+for quoted in "value 9876543.21" "date 2026-12-31" "ticker aapl" "file stocks.csv.zip"; do
     refuse "the database refuses a reason that quotes data in place of a file name: $quoted" owner_sql \
         "insert into price_ops.job_runs (batch_id, contract, reason) values ('20000101T000000Z-00000003', '{}', '$quoted')"
 done
@@ -3248,7 +3250,8 @@ check "the purge, confirmed, ends with a dated record and names no value" purge_
 purged() {
     [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] || { echo "the price store was not created again"; return 1; }
     [ "$(owner_ch "SELECT count() FROM prices.daily") $(owner_ch "SELECT count() FROM prices.securities") $(owner_ch "SELECT count() FROM prices.actions")" = "0 0 0" ] || { echo "rows left"; return 1; }
-    [ -z "$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1)" ] || { echo "the price folder is not empty"; return 1; }
+    [ -z "$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1)" ] || { echo "the price folder is not empty: $(find "$AETHERSPARK_PRICES_DIR" -mindepth 1 | head -5 | tr '\n' ' ')"; return 1; }
+    ls "$work"/logs/check-consistency-*.log >/dev/null 2>&1 || { echo "the earlier owner logs are gone"; return 1; }
     ! docker volume inspect "${COMPOSE_PROJECT_NAME}_clickhouse-data-before-restore" >/dev/null 2>&1 || { echo "the set-aside volume is still there"; return 1; }
     [ ! -e "$work/reports/valuation-stack-test.html" ] && [ -e "$work/reports/screen-stack-test.html" ] || { echo "the reports"; return 1; }
     ls "$work"/logs/prices-purge-*.log >/dev/null 2>&1 || { echo "no record in $work/logs"; return 1; }
