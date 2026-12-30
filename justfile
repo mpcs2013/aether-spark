@@ -116,6 +116,13 @@ reload list:
 check-consistency:
     bash deploy/compose/stack/check-consistency.sh
 
+# Every licensed price on this machine deleted, as the price licence asks at its end (prices.md,
+# decision 3; after `just up`): the price store, the price folder, a store copy a restore set aside
+# and the reports that show prices, each confirmed; a dated record in logs/
+[unix]
+prices command:
+    bash deploy/compose/stack/prices.sh {{ if command == "purge" { "purge" } else { error("prices: the command is purge") } }}
+
 # The arguments' characters are checked here too, before any shell sees them (brief.sh checks their
 # exact form). A CIK or today's ticker, and YYYY-MM-DD (the end of that day in New York) or nothing
 # (now); read-only, no log of its own; its output is the owner's only (ADR-0015).
@@ -247,6 +254,11 @@ reload list:
 [windows]
 check-consistency:
     {{ wsl }} check-consistency
+
+# Every licensed price on the desktop deleted, in WSL2 (prices.md, decision 3; after `just up`)
+[windows]
+prices command:
+    {{ wsl }} prices {{ if command == "purge" { "purge" } else { error("prices: the command is purge") } }}
 
 # The arguments' characters are checked here, before PowerShell and WSL's shell see the line.
 # One company's figures as known on a date, in WSL2 (research-brief.md; the owner's only, ADR-0015)

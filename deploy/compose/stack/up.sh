@@ -49,6 +49,20 @@ case "$AETHERSPARK_RAW_DIR" in /mnt/*) mkdir -p "$AETHERSPARK_RAW_DIR" ;; esac
     echo "up: the raw folder $AETHERSPARK_RAW_DIR must exist and be writable by the stack user" >&2
     exit 2
 }
+# The licensed prices' raw files (docs/architecture/prices.md, section 1; policy.json price_dirs),
+# read-only for the pipeline: inside WSL2 on the desktop, never on a Windows drive (the owner's
+# choice of 2026-12-30), /srv/prices on the Spark (its host role). Never in a backup (ADR-0013 note
+# of 2026-12-30). Never made here: on the desktop the owner makes it once (the message says how)
+if [ -z "${AETHERSPARK_PRICES_DIR:-}" ]; then
+    if [ -n "${WSL_DISTRO_NAME:-}" ]; then AETHERSPARK_PRICES_DIR=/var/lib/aetherspark/prices; else AETHERSPARK_PRICES_DIR=/srv/prices; fi
+fi
+export AETHERSPARK_PRICES_DIR
+[ -d "$AETHERSPARK_PRICES_DIR" ] || {
+    echo "up: the price folder $AETHERSPARK_PRICES_DIR must exist: on the desktop, once, in WSL:" >&2
+    echo "    sudo install -d -o \"\$(id -un)\" -g \"\$(id -gn)\" -m 0700 $AETHERSPARK_PRICES_DIR" >&2
+    echo "    (on the Spark its host role makes it)" >&2
+    exit 2
+}
 # The taxonomy store (policy.json taxonomy_dirs; docs/runbooks/taxonomies.md), read-only for the
 # pipeline: E: on the desktop, /srv/taxonomies on the Spark (its host role). Filled by `just taxonomies`
 if [ -z "${AETHERSPARK_TAXONOMY_DIR:-}" ]; then

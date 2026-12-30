@@ -34,6 +34,7 @@ class Target:
 
     schema: str
     python: str
+    # Empty while no .NET program reads the contract yet (the price job's, prices.md PR 3)
     csharp: str
     namespace: str
 
@@ -43,6 +44,12 @@ TARGETS = (
         schema="contracts/filing-job.schema.json",
         python="src/python/aetherspark-common/src/aetherspark_common/contracts/filing_job.py",
         csharp="src/dotnet/AetherSpark.Ingester/Contracts/FilingJob.g.cs",
+        namespace="AetherSpark.Contracts",
+    ),
+    Target(
+        schema="contracts/price-job.schema.json",
+        python="src/python/aetherspark-common/src/aetherspark_common/contracts/price_job.py",
+        csharp="",
         namespace="AetherSpark.Contracts",
     ),
 )
@@ -377,7 +384,8 @@ def outputs(repo: Path = REPO) -> dict[Path, str]:
         source = repo / target.schema
         models = parse(json.loads(source.read_text(encoding="utf-8")), target.schema)
         files[repo / target.python] = render_python(models, target.schema)
-        files[repo / target.csharp] = render_csharp(models, target.schema, target.namespace)
+        if target.csharp:
+            files[repo / target.csharp] = render_csharp(models, target.schema, target.namespace)
     return files
 
 

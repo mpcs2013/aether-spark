@@ -13,6 +13,7 @@ from typing import Any
 
 import pytest
 from aetherspark_common.contracts.filing_job import FilingJob
+from aetherspark_common.contracts.price_job import PriceJob
 from pydantic import ValidationError
 
 GENERATOR = Path(__file__).resolve().parents[1] / "generate.py"
@@ -116,3 +117,32 @@ def test_python_output_keeps_patterns_and_bounds() -> None:
     assert 'extra="forbid", frozen=True, strict=True' in text
     assert "Field(ge=1, le=9999999999)" in text
     assert "Field(min_length=1, max_length=64)" in text
+
+
+# The price job's contract (prices.md, section 1): no C# yet, its reader comes with PR 3
+PRICE_CASES: dict[str, Any] = json.loads(
+    (CASES.parent / "price-job.cases.json").read_text(encoding="utf-8")
+)
+PRICE_VALID = PRICE_CASES["valid"]["a first full batch: three zips"]
+
+
+def test_a_contract_without_a_dotnet_reader_generates_python_only() -> None:
+    price = next(t for t in gen.TARGETS if t.schema.endswith("price-job.schema.json"))
+    assert price.csharp == ""
+    names = {p.name for p in gen.outputs()}
+    assert "price_job.py" in names
+    assert not any(n.startswith("PriceJob") for n in names)
+
+
+@pytest.mark.parametrize("name", sorted(PRICE_CASES["valid"]))
+def test_the_price_contract_accepts_its_valid_cases(name: str) -> None:
+    job = PriceJob.model_validate_json(json.dumps(PRICE_CASES["valid"][name]))
+    assert job.files
+
+
+@pytest.mark.parametrize("name", sorted(PRICE_CASES["invalid"]))
+def test_the_price_contract_refuses_its_invalid_cases(name: str) -> None:
+    case = PRICE_CASES["invalid"][name]
+    changed = {**copy.deepcopy(PRICE_VALID), case["field"]: case["value"]}
+    with pytest.raises(ValidationError):
+        PriceJob.model_validate_json(json.dumps(changed))

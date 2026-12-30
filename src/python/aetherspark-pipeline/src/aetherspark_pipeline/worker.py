@@ -1,6 +1,7 @@
 """The worker's loop (data-plane.md, section 4): one job at a time, from claim to `done` or
 `failed`; stuck jobs recovered; a stop (SIGTERM) gives the job in hand back to the queue, and so
-does a fact store that does not answer (the job is not the cause)."""
+does a fact store that does not answer (the job is not the cause). When no filing waits, the
+oldest price batch is taken (prices.md, section 2; pricejobs.py)."""
 
 from __future__ import annotations
 
@@ -10,8 +11,8 @@ import time
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from . import facts, jobs
-from .clickhouse import StoreRefused, StoreUnavailable
+from . import facts, jobs, pricejobs
+from .clickhouse import ClickHouse, StoreRefused, StoreUnavailable
 from .jobfiles import JobRefused, copy_files, read_contract
 from .sandbox import Limits, Outcome, parse_job
 from .settings import Settings
@@ -81,6 +82,41 @@ def process(settings: Settings, job: jobs.Job, store: facts.FactStore) -> Outcom
         shutil.rmtree(home, ignore_errors=True)
 
 
+def price_batch(settings: Settings, conn: psycopg.Connection[Any], store: ClickHouse) -> bool:
+    """One price batch, if one waits: claimed, loaded (pricejobs.process), its end recorded.
+    Returns whether there was one. Its log line carries the batch id and the reason only, which
+    are codes and counts (pricejobs.py)."""
+    requeued, failed = pricejobs.recover_stuck(conn, settings.stuck_after)
+    if requeued or failed:
+        log.warning("stuck price batches: %d queued again, %d failed", requeued, failed)
+    batch = pricejobs.claim(conn)
+    if batch is None:
+        return False
+    try:
+        ok, reason = pricejobs.process(
+            settings, batch, store, alive=lambda: touch(settings.heartbeat_file)
+        )
+    except Stopping:
+        pricejobs.release(conn, batch, "stopped")
+        log.info("price batch %s given back: the worker is stopping", batch.batch_id)
+        raise
+    except StoreUnavailable:
+        pricejobs.release(conn, batch, "unavailable")
+        log.warning("price batch %s given back: ClickHouse did not answer", batch.batch_id)
+        time.sleep(settings.store_retry_seconds)
+        return True
+    pricejobs.finish(conn, batch, ok=ok, reason=reason)
+    touch(settings.heartbeat_file)
+    log.log(
+        logging.INFO if ok else logging.WARNING,
+        "price batch %s %s: %s",
+        batch.batch_id,
+        "done" if ok else "failed",
+        reason,
+    )
+    return True
+
+
 def run(settings: Settings, conn: psycopg.Connection[Any], store: facts.FactStore) -> None:
     """Works until stopped: recover stuck jobs, claim one, process it, record the outcome."""
     settings.job_dir.mkdir(mode=0o700, exist_ok=True)
@@ -91,6 +127,8 @@ def run(settings: Settings, conn: psycopg.Connection[Any], store: facts.FactStor
         job = jobs.claim(conn)
         touch(settings.heartbeat_file)
         if job is None:
+            if isinstance(store, ClickHouse) and price_batch(settings, conn, store):
+                continue
             time.sleep(settings.poll_seconds)
             continue
         try:

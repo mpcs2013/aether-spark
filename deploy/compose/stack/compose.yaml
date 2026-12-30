@@ -222,7 +222,7 @@ services:
       AETHERSPARK_PG_SHARED_BUFFERS: "256MB"
       # 1 only for backup.sh restore's own start of the service (run.sh, restore mode)
       AETHERSPARK_PG_RESTORE: "${AETHERSPARK_PG_RESTORE:-0}"
-    secrets: [postgres-data-superuser-password, postgres-data-owner-password, postgres-data-ingester-password, postgres-data-pipeline-password, postgres-data-backup-password]
+    secrets: [postgres-data-superuser-password, postgres-data-owner-password, postgres-data-ingester-password, postgres-data-pipeline-password, postgres-data-backup-password, postgres-data-price-job-password]
     tmpfs:
       - /tmp
       - "/var/run/postgresql:uid=${AETHERSPARK_UID:-1000},gid=${AETHERSPARK_GID:-1000},mode=0700"
@@ -365,6 +365,12 @@ services:
       - type: bind
         source: "${AETHERSPARK_TAXONOMY_DIR:-/srv/taxonomies}"
         target: /taxonomies
+        read_only: true
+        bind: { create_host_path: false }
+      # The licensed prices' raw files (prices.md, section 1): read-only, written by the price job
+      - type: bind
+        source: "${AETHERSPARK_PRICES_DIR:-/srv/prices}"
+        target: /prices
         read_only: true
         bind: { create_host_path: false }
     networks: [ingest]
@@ -923,6 +929,8 @@ secrets:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-pipeline-password"
   postgres-data-backup-password:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-backup-password"
+  postgres-data-price-job-password:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/postgres-data-price-job-password"
   step-ca-provisioner-clickhouse:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/step-ca-provisioner-clickhouse"
   clickhouse-owner-password:

@@ -35,6 +35,13 @@ class Settings:
     job_dir: Path = Path("/jobs")
     # The XBRL taxonomies, read-only, Arelle's offline cache (taxonomies.py)
     taxonomy_dir: Path = Path("/taxonomies")
+    # The price provider's files, read-only (prices.md, section 1), and the loader's limits: each
+    # file is at most 1 GiB (the contract's limit, and it is copied into /jobs); a zip's CSV is read
+    # as a stream, never held, up to this many bytes and rows; rows go into the store in parts
+    prices_dir: Path = Path("/prices")
+    price_max_unpacked_bytes: int = 16 * 1024 * MIB
+    price_max_rows: int = 200_000_000
+    price_part_rows: int = 100_000
     # Touched after each successful database round trip; the health check reads its age
     heartbeat_file: Path = Path("/tmp/heartbeat")  # noqa: S108 - the container's own tmpfs
     poll_seconds: float = 5.0

@@ -50,6 +50,8 @@ spark_host_checkout: /opt/aetherspark
 spark_host_stack_folders:
   - { path: /srv/raw, owner: "{{ spark_host_stack_user }}", mode: "0750" }
   - { path: /srv/taxonomies, owner: "{{ spark_host_stack_user }}", mode: "0750" }
+  # The licensed prices' raw files (prices.md, section 1): outside every backup path
+  - { path: /srv/prices, owner: "{{ spark_host_stack_user }}", mode: "0750" }
   - { path: /srv/aetherspark, owner: root, mode: "0755" }
   - { path: /srv/aetherspark/secrets, owner: root, mode: "0700" }
   - { path: /srv/aetherspark/packages, owner: root, mode: "0755" }

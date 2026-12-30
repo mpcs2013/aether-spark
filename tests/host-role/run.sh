@@ -142,6 +142,7 @@ breaks=(
     "the stack's account in another group|usermod -aG adm aetherspark|gpasswd -d aetherspark adm >/dev/null|the stack's account aetherspark has drifted"
     "the sealed store readable by all|chmod 0755 /srv/aetherspark/secrets|chmod 0700 /srv/aetherspark/secrets|/srv/aetherspark/secrets is missing or not root 0700"
     "the raw folder given to root|chown root:root /srv/raw|chown aetherspark:aetherspark /srv/raw|/srv/raw is missing or not aetherspark 0750"
+    "the price folder given to root|chown root:root /srv/prices|chown aetherspark:aetherspark /srv/prices|/srv/prices is missing or not aetherspark 0750"
     "the in-memory folder readable by all|chmod 0755 /run/aetherspark/secrets|chmod 0700 /run/aetherspark/secrets|/run/aetherspark/secrets is missing or not aetherspark 0700"
     "the stack not started at boot|systemctl disable -q aetherspark-stack.service|systemctl enable -q aetherspark-stack.service|aetherspark-stack.service is disabled"
     "the nightly backup off its timer|systemctl disable -q aetherspark-backup.timer|systemctl enable -q aetherspark-backup.timer|aetherspark-backup.timer is disabled"

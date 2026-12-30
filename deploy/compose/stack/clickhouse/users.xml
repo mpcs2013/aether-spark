@@ -15,6 +15,12 @@
        (docs/architecture/cutover.md, stage 2, decision 8): ClickHouse 26.8 asks for BACKUP on each
        and WRITE ON DISK, and READ ON DISK for the RESTORE, which it cannot limit to one disk;
        config.xml's backups.allowed_disk does (the backup disk only).
+     - The price store (docs/architecture/prices.md, decision 2, section 3): data_owner creates the
+       database prices, its tables and views from migrations-prices/, reads and writes its log, and
+       may drop the database for `just prices purge` (ClickHouse 26.8 asks for DROP TABLE and DROP
+       VIEW on what it holds, too; measured 2026-12-30); it has no BACKUP right there, so the licensed
+       prices cannot enter a backup even by mistake. The pipeline inserts and reads the three tables
+       (its duplicate check reads which parts of a batch are stored, and the ticker list).
      The rights live here, not in SQL: users from this file cannot be changed through SQL. -->
 <clickhouse>
     <profiles>
@@ -31,6 +37,7 @@
             <grants>
                 <query>GRANT CREATE DATABASE, CREATE TABLE, CREATE VIEW, ALTER TABLE, DROP TABLE, SELECT, INSERT, OPTIMIZE, BACKUP ON research.*</query>
                 <query>GRANT CREATE DATABASE, CREATE TABLE, SELECT, INSERT, BACKUP ON meta.*</query>
+                <query>GRANT CREATE DATABASE, CREATE TABLE, CREATE VIEW, SELECT, INSERT, DROP DATABASE, DROP TABLE, DROP VIEW ON prices.*</query>
                 <query>GRANT READ, WRITE ON DISK</query>
                 <query>GRANT SYSTEM RELOAD CONFIG ON *.*</query>
             </grants>
@@ -43,6 +50,9 @@
             <profile>default</profile>
             <grants>
                 <query>GRANT SELECT, INSERT ON research.facts</query>
+                <query>GRANT SELECT, INSERT ON prices.securities</query>
+                <query>GRANT SELECT, INSERT ON prices.daily</query>
+                <query>GRANT SELECT, INSERT ON prices.actions</query>
             </grants>
         </pipeline>
     </users>
