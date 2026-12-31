@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The price job (docs/architecture/prices.md, section 1): one-shot, no listener, no telemetry -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>AetherSpark.Prices</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Retries with backoff for the provider's API (PriceHttp.cs); the version the ingester uses -->
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <!-- For Npgsql only (one INSERT into price_ops.job_runs): Npgsql itself is not pinned on its own,
+         so the pinned provider brings it, and no package is added (packages are the owner's) -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+</Project>

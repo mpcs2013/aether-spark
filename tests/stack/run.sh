@@ -172,7 +172,7 @@ cleanup() {
     [ -n "${watch_pid:-}" ] && sudo -n kill "$watch_pid" 2>/dev/null
     [ -n "${events_pid:-}" ] && kill "$events_pid" 2>/dev/null
     if [ "${AS_STACK_KEEP:-0}" = 1 ]; then echo "kept: project $COMPOSE_PROJECT_NAME, $work"; return; fi
-    docker rm -f "$COMPOSE_PROJECT_NAME-foreign" >/dev/null 2>&1
+    docker rm -f "$COMPOSE_PROJECT_NAME-foreign" "$COMPOSE_PROJECT_NAME-price-stub" >/dev/null 2>&1
     dc unpause keycloak >/dev/null 2>&1  # if the run ended inside the early check's pause (O-060)
     dc --profile '*' down -v >/dev/null 2>&1
     python3 -I "$repo/deploy/secret-store/secret_store.py" clear >/dev/null
@@ -1901,6 +1901,126 @@ prices_quote_nothing() { # T22: the planted value in no reason and no container'
 }
 check "the planted value is in no batch's reason and no container's log, and ClickHouse keeps no query or text log (B-P1)" prices_quote_nothing
 
+echo "--- the price job (prices.md, section 1; PR 3): the owner's fetch against a stand-in API, the key in no log"
+# A made-up key of the api-key form; the stand-in gets only its SHA-256, so the key is in no
+# environment, and every log below is searched for it
+price_key="stack-test-key-$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+price_stub_name="${COMPOSE_PROJECT_NAME}-price-stub"
+mkdir -p "$work/price-stub"
+fetch_() {
+    AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_PRICES_STAND_IN=http://price-stub:8080/v1.0/data/ \
+        bash "$repo/deploy/compose/stack/prices.sh" fetch
+}
+price_stub_up() {
+    docker run -d --name "$price_stub_name" --network "${COMPOSE_PROJECT_NAME}_ingest" --network-alias price-stub \
+        --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+        -e STUB_KEY_SHA256="$(printf '%s' "$price_key" | sha256sum | cut -d' ' -f1)" \
+        -v "$repo/tests/stack/stub_prices.py:/stub/stub_prices.py:ro" -v "$work/price-stub:/log" \
+        "$py_image" python3 -I /stub/stub_prices.py >/dev/null || return 1
+    for _ in $(seq 1 30); do
+        docker logs "$price_stub_name" 2>&1 | grep -F 'price-stub listening' >/dev/null && return 0
+        sleep 1
+    done
+    docker logs "$price_stub_name" 2>&1 | tail -5
+    return 1
+}
+check "the price API's stand-in starts on ingest (made-up rows only)" price_stub_up
+fetch_without_key() {
+    local out rc=0
+    out="$(fetch_ 2>&1)" || rc=$?
+    [ "$rc" = 2 ] && grep -F 'just secrets enter price-api-key' <<<"$out" >/dev/null || { echo "exit $rc: $(tail -3 <<<"$out")"; return 1; }
+}
+check "without the key entered, just prices fetch names how to enter it and fetches nothing" fetch_without_key
+refuse "a key not of the api-key form is refused when entered" enter price-api-key "not a key&limit=1"
+price_key_in() { enter price-api-key "$price_key" && python3 -I "$repo/deploy/secret-store/secret_store.py" unseal >/dev/null; }
+check "the made-up key is entered and unsealed (kind api-key)" price_key_in
+price_rows() { owner_sql "select count(*) from price_ops.job_runs"; }
+price_batch_ends() { # batch, reason expected: the worker ends the job's batch with that reason
+    local state
+    for _ in $(seq 1 60); do
+        state="$(owner_sql "select status || '|' || coalesce(reason, '') from price_ops.job_runs where batch_id = '$1'")" || return 1
+        case "$state" in queued* | running* | "") sleep 2 ;; *) break ;; esac
+    done
+    [ "$state" = "done|$2" ] || { echo "$1: $state"; return 1; }
+}
+fetch_increment() { # the store holds the earlier batches, so the command asks for an increment
+    local out before batch
+    before="$(price_rows)" || return 1
+    out="$(fetch_ 2>&1)" || { tail -8 <<<"$out"; return 1; }
+    grep -F -- '- an increment: tickers updated from 2026-12-30, prices updated from 2026-12-30' <<<"$out" >/dev/null || { tail -8 <<<"$out"; return 1; }
+    grep -F 'queued, increment: tickers 2 rows in 1 requests, actions 1 rows in 1 requests, stocks 7 rows in' <<<"$out" >/dev/null || { tail -8 <<<"$out"; return 1; }
+    batch="$(grep -oE 'batch [0-9]{8}T[0-9]{6}Z-[0-9a-f]{8} queued' <<<"$out" | cut -d' ' -f2)"
+    [ -n "$batch" ] && [ "$(price_rows)" = $((before + 1)) ] || { echo "no new batch row"; return 1; }
+    printf '%s\n' "$batch" >"$work/price-job-batch"
+    price_batch_ends "$batch" "loaded tickers 1 actions 1 stocks 7 other 1"
+}
+check "just prices fetch runs the job: an increment from the store's dates, full windows split, one batch the worker loads" fetch_increment
+price_job_stored() {
+    local batch
+    batch="$(cat "$work/price-job-batch")" || return 1
+    [ "$(owner_ch "SELECT count() FROM prices.daily WHERE batch_id = '$batch'")" = 7 ] || { echo "the batch's prices"; return 1; }
+    owner_ch "SELECT throwIf(toString(close_as_traded) != '63') FROM prices.daily WHERE batch_id = '$batch' AND trade_date = '2026-12-30'" >/dev/null
+}
+check "... its rows are in the store, the close as traded as the stand-in gave it" price_job_stored
+price_job_files() { # the batch's own folder (0700) and files (0600), the stack user's, never overwritten
+    local batch modes
+    batch="$(cat "$work/price-job-batch")" || return 1
+    modes="$(stat -c '%a %u' "$AETHERSPARK_PRICES_DIR/$batch" "$AETHERSPARK_PRICES_DIR/$batch"/* | sort -u | tr '\n' ' ')"
+    [ "$modes" = "600 $AETHERSPARK_UID 700 $AETHERSPARK_UID " ] || { echo "modes: $modes"; return 1; }
+    [ "$(find "$AETHERSPARK_PRICES_DIR/$batch" -type f | wc -l)" = 3 ] || { echo "files: $(ls "$AETHERSPARK_PRICES_DIR/$batch")"; return 1; }
+}
+check "... in a folder of its own (0700) with three files (0600), the stack user's" price_job_files
+price_stub_requests() { # every request with the key, the columns, an explicit window and the limit
+    python3 -I - "$work/price-stub/requests.jsonl" <<'EOF'
+import json, sys
+seen = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8")]
+assert seen and all(s["key_ok"] for s in seen), "a request without the key"
+assert all(s.get("from") and s.get("to") and s.get("limit") == "4" for s in seen), "a request without its window"
+stocks = [s for s in seen if s["path"] == "stocks"]
+assert len(stocks) > 1, "no window was split"
+assert all(s.get("lastupdated.gte") == "2026-12-30" for s in stocks), "the prices' increment"
+assert all("lastupdated.gte" not in s for s in seen if s["path"] == "actions"), "an actions filter"
+assert all(s.get("table") == "stocks" for s in seen if s["path"] == "tickers"), "the tickers' table"
+EOF
+}
+check "... the stand-in saw the key, the columns, an explicit window and the limit in every request" price_stub_requests
+price_job_environment() { # .NET's query-string redaction stays on and no crash dump is written
+    local config env
+    config="$(dc --profile prices config --format json)" || return 1
+    env="$(python3 -I -c 'import json, sys; print(json.dumps(json.load(sys.stdin)["services"]["price-job"].get("environment", {})))' <<<"$config")$(docker image inspect -f '{{json .Config.Env}}' aetherspark/price-job:local)"
+    for v in DOTNET_SYSTEM_NET_HTTP_DISABLEURIREDACTION DOTNET_DbgEnableMiniDump COMPlus_DbgEnableMiniDump; do
+        if grep -F "$v" <<<"$env" >/dev/null; then echo "$v is set"; return 1; fi
+    done
+}
+check "the price job's environment sets neither the redaction switch nor crash dumps (its own check refuses both)" price_job_environment
+fetch_free_tier() { # an answer that is not the header asked for: refused whole, nothing left behind
+    local out rc=0 before folders
+    before="$(price_rows)" || return 1
+    folders="$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1 -maxdepth 1 | wc -l)"
+    printf 'free-tier\n' >"$work/price-stub/mode"
+    out="$(fetch_ 2>&1)" || rc=$?
+    rm -f "$work/price-stub/mode"
+    [ "$rc" = 1 ] && grep -F 'price job: refused: header tickers' <<<"$out" >/dev/null || { echo "exit $rc: $(tail -4 <<<"$out")"; return 1; }
+    ! grep -F 'Exceeds free tier' <<<"$out" >/dev/null || { echo "the answer is quoted"; return 1; }
+    [ "$(price_rows)" = "$before" ] && [ "$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1 -maxdepth 1 | wc -l)" = "$folders" ] \
+        || { echo "a row or a folder was left"; return 1; }
+}
+check "an answer other than the CSV asked for (the free tier's text) is refused whole: no row, no folder, the answer not quoted" fetch_free_tier
+price_key_nowhere() { # T22: the key in no container's log, owner log, job row or rendered configuration
+    local c out
+    for c in $(dc ps -aq) "$price_stub_name"; do
+        out="$(docker logs "$c" 2>&1)" || { echo "the log of $c not read"; return 1; }
+        if [[ "$out" == *"$price_key"* ]]; then echo "the log of $(docker inspect -f '{{.Name}}' "$c")"; return 1; fi
+        out="$(docker inspect "$c")" || return 1
+        if [[ "$out" == *"$price_key"* ]]; then echo "the inspect output of $(docker inspect -f '{{.Name}}' "$c")"; return 1; fi
+    done
+    out="$(cat "$work"/logs/* 2>/dev/null)$(cat "$work/price-stub/requests.jsonl")$(dc --profile prices config 2>/dev/null)"
+    if [[ "$out" == *"$price_key"* ]]; then echo "an owner log, the stand-in's record or the configuration"; return 1; fi
+    out="$(owner_sql "select string_agg(batch_id || coalesce(reason, '') || contract::text, ' ') from price_ops.job_runs")" || return 1
+    if [[ "$out" == *"$price_key"* ]]; then echo "a job row"; return 1; fi
+}
+check "the made-up key is in no container's log or inspect output, no owner log, no job row and no rendered configuration (T22)" price_key_nowhere
+
 # D9c (5b): the consistency check (check-consistency.sh) on the loaded test filings. The worker is
 # stopped first: it sends a job stuck in running back to the queue at every poll, and the stuck-job
 # case below needs one to stay. D8's fact, inserted by the pipeline itself, names no filing: the
@@ -3241,7 +3361,7 @@ purge_unconfirmed() { # without --yes, on a folder that is not one of policy.jso
         && [ "$(owner_ch "SELECT count() FROM prices.daily")" -gt 0 ] || { echo "exit $code: $out"; return 1; }
 }
 check "the purge deletes nothing on a folder that is not a price folder, unless told it is the test's (--yes)" purge_unconfirmed
-refuse "just prices takes purge only" bash "$repo/deploy/compose/stack/prices.sh" drop
+refuse "just prices takes fetch or purge only" bash "$repo/deploy/compose/stack/prices.sh" drop
 purge_all() {
     local out
     out="$(purge_ purge --yes 2>&1)" || { echo "$out" | tail -12; return 1; }
@@ -3260,6 +3380,31 @@ purged() {
     ls "$work"/logs/prices-purge-*.log >/dev/null 2>&1 || { echo "no record in $work/logs"; return 1; }
 }
 check "... the price store is empty again, the folder empty, the set-aside copy and the report with prices gone, other reports kept" purged
+fetch_full() { # the store is empty after the purge, so the command asks for the full history
+    local out batch
+    out="$(fetch_ 2>&1)" || { tail -8 <<<"$out"; return 1; }
+    grep -F -- '- the price store holds no prices: the full history' <<<"$out" >/dev/null || { tail -8 <<<"$out"; return 1; }
+    grep -F 'queued, full history: tickers 2 rows' <<<"$out" >/dev/null || { tail -8 <<<"$out"; return 1; }
+    batch="$(grep -oE 'batch [0-9]{8}T[0-9]{6}Z-[0-9a-f]{8} queued' <<<"$out" | cut -d' ' -f2)"
+    [ -n "$batch" ] || { echo "no batch"; return 1; }
+    printf '%s\n' "$batch" >"$work/price-full-batch"
+}
+check "after the purge, the next fetch starts over with the full history (decision 3)" fetch_full
+# The worker was removed after the golden cases, so it is started for this batch alone and removed
+# again: B8's snapshot must not hold a queued price batch, which B6's restore would bring back for
+# the worker that just up starts then (its files are still in the price folder)
+full_loaded() {
+    local batch status=0
+    batch="$(cat "$work/price-full-batch")" || return 1
+    dc up -d --wait pipeline >/dev/null 2>&1 || { echo "the worker did not start"; status=1; }
+    [ "$status" = 1 ] || price_batch_ends "$batch" "loaded tickers 1 actions 1 stocks 7 other 1" || status=1
+    [ "$status" = 1 ] || [ "$(owner_ch "SELECT count() FROM prices.daily")" = 7 ] || { echo "the store holds other rows"; status=1; }
+    dc rm -sf pipeline >/dev/null 2>&1
+    return "$status"
+}
+check "... the worker loads it into the empty store (and is removed again)" full_loaded
+check "... and no writer runs that did not before (now: $(writers))" [ "$(writers)" = "$writers_before" ]
+docker rm -f "$price_stub_name" >/dev/null 2>&1
 b2() { # the job's settings name files only; no secret value in its rendered Compose or its output.
     # The login's name, the address and the path are not secret (the name is part of this project's)
     local config f
@@ -3627,9 +3772,12 @@ same_rows() { # label, before, now
 check "B6: the data Postgres's rows are back, table by table" same_rows "rows" "$pg_rows_before" "$(pg_counts_live | LC_ALL=C sort)"
 check "B6: ClickHouse's rows are back, table by table" same_rows "rows" "$ch_rows_before" "$(ch_counts_live | LC_ALL=C sort)"
 prices_back_empty() { # B-P1: no snapshot holds prices, so the price store comes back from its own migrations, empty
-    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] \
-        && [ "$(owner_ch "SELECT count() FROM prices.migrations")" = "$price_files" ] \
-        && [ "$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")" = 0 ]
+    local tables migrations rows
+    tables="$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")"
+    migrations="$(owner_ch "SELECT count() FROM prices.migrations")"
+    rows="$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")"
+    [ "$tables $migrations $rows" = "4 $price_files 0" ] \
+        || { echo "tables $tables, migrations $migrations of $price_files, rows $rows"; return 1; }
 }
 check "B6: the price store is back after the restore, from its own migrations, empty (B-P1)" prices_back_empty
 none_applied_at_up() {

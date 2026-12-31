@@ -45,9 +45,11 @@ ACTIONS = frozenset(
 # The columns the price job asks for, in this order (PR 3 sets them with the API's `fields`); a
 # file with any other header is refused whole
 HEADERS: Mapping[str, tuple[str, ...]] = {
+    # In the provider's own column order (docs/tickers), as the price job asks for them (its
+    # fields), so the header is the same whether the API keeps the order asked or its own (PR 3)
     "tickers": (
-        "table", "permaticker", "ticker", "name", "category", "isdelisted", "siccode",
-        "secfilings", "firstpricedate", "lastpricedate", "lastupdated",
+        "table", "permaticker", "ticker", "name", "isdelisted", "category", "siccode",
+        "lastupdated", "firstpricedate", "lastpricedate", "secfilings",
     ),
     "actions": ("date", "action", "ticker", "name", "value", "contraticker", "contraname"),
     "stocks": ("ticker", "date", "close", "volume", "closeadj", "closeunadj", "lastupdated"),
@@ -59,7 +61,11 @@ SOURCE = "sharadar"
 
 _TICKER = re.compile(r"[A-Z0-9][A-Z0-9.\-]{0,11}")
 _PERMATICKER = re.compile(r"[1-9][0-9]{0,11}")
-_PROVIDER_TABLE = re.compile(r"[A-Z0-9]{1,10}")
+# The ticker list's `table` holds the modern names (stocks, fundamentals, holdings_investor; docs:
+# "legacy codes such as SF1 and SEP are aliases on the data routes, this field uses the modern
+# names"); SEP is still taken as the stocks table's alias
+_PROVIDER_TABLE = re.compile(r"[A-Za-z0-9_]{1,24}")
+STOCKS_TABLE = ("stocks", "SEP")
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _DECIMAL = re.compile(r"[0-9]{1,32}(\.[0-9]{1,6})?")
 _SIC = re.compile(r"[0-9]{1,4}")
@@ -276,7 +282,7 @@ def read_rows(
 ) -> Iterator[dict[str, Any]]:
     """The file's rows, checked one by one, in the store's columns (without batch_part). The ticker
     list's rows also go into `tickers`, so the batch's other files resolve against them; a ticker
-    list row of another provider table than SEP is skipped (counted by the caller)."""
+    list row of another provider table than the stocks table is skipped (counted by the caller)."""
     reader = csv.reader(_lines(text, name), strict=True)
     try:
         header = next(reader, None)
@@ -336,7 +342,7 @@ def _tickers_row(
     first = _date(row["firstpricedate"], name, line, "firstpricedate", empty=True)
     last = _date(row["lastpricedate"], name, line, "lastpricedate", empty=True)
     updated = _day(row["lastupdated"], name, line, "lastupdated")
-    if row["table"] != "SEP":
+    if row["table"] not in STOCKS_TABLE:
         return None
     tickers.add(Security(row["permaticker"], ticker, first, last))
     return {

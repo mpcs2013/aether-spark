@@ -30,4 +30,5 @@ services:
   backup: *spark-build
   egress-runtime: *spark-build
   ingester: *spark-build
+  price-job: *spark-build
   pipeline: *spark-build

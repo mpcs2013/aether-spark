@@ -413,6 +413,42 @@ services:
     depends_on:
       egress-ops: { condition: service_healthy }
 
+  # The price job (prices.md, section 1; PR 3): one-shot, started by the owner's `just prices
+  # fetch` (prices.sh), which reads the price store's newest dates and passes them as arguments,
+  # since the job has no store login. .NET, no listener, no telemetry. To the provider's API through
+  # the runtime proxy (its host on the list only once observed, decision 9); each table by date
+  # windows into a new batch folder in the price raw folder (read-write here only, read-only for the
+  # pipeline), then one row in price_ops.job_runs over verified TLS on ingest. The key is an entered
+  # secret (kind api-key) and travels in the address only, which is never printed
+  price-job:
+    <<: [*no-restart, *hardening]
+    profiles: [prices]
+    build:
+      context: ../../..
+      dockerfile: src/dotnet/AetherSpark.PriceJob/Dockerfile
+    image: aetherspark/price-job:local
+    labels: { aetherspark.role: price-job }
+    environment:
+      AETHERSPARK_PLACE: "${AETHERSPARK_PLACE:-localhost}"
+      Prices__Proxy: http://172.30.10.2:3128
+    secrets: [price-api-key, postgres-data-price-job-password]
+    tmpfs: [/tmp]
+    mem_limit: 512m
+    pids_limit: 100
+    # No core file: the host's core handler would keep the job's memory, the key and rows included,
+    # in a folder the purge never empties (the build's security review, finding 6)
+    ulimits: { core: 0 }
+    volumes:
+      - *ca-certs
+      - type: bind
+        source: "${AETHERSPARK_PRICES_DIR:-/srv/prices}"
+        target: /prices
+        bind: { create_host_path: false }
+    networks: [ingest, egress-runtime]
+    depends_on:
+      postgres-data: { condition: service_healthy }
+      egress-runtime: { condition: service_healthy }
+
   # Keycloak (compose-base.md, "Keycloak exposure"): built from Ostium's notice (deploy/keycloak),
   # production start, reached only by Traefik on auth-front; its database over verified TLS on
   # db-auth. Its two passwords come from one configuration file in the in-memory secrets folder
@@ -939,6 +975,8 @@ secrets:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/clickhouse-pipeline-password"
   sec-user-agent-contact:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/sec-user-agent-contact"
+  price-api-key:
+    file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/price-api-key"
   step-ca-provisioner-ntfy:
     file: "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR}/aetherspark/secrets}/step-ca-provisioner-ntfy"
   step-ca-provisioner-ntfy-auth:

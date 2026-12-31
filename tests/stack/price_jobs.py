@@ -25,10 +25,11 @@ from pathlib import Path
 
 SENTINEL = "4242424242.424242"
 SEC = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK="
+# As pricefiles.py's HEADERS, in the provider's column order (the price job asks for them so)
 HEADERS = {
     "tickers": (
-        "table", "permaticker", "ticker", "name", "category", "isdelisted", "siccode",
-        "secfilings", "firstpricedate", "lastpricedate", "lastupdated",
+        "table", "permaticker", "ticker", "name", "isdelisted", "category", "siccode",
+        "lastupdated", "firstpricedate", "lastpricedate", "secfilings",
     ),
     "actions": ("date", "action", "ticker", "name", "value", "contraticker", "contraname"),
     "stocks": ("ticker", "date", "close", "volume", "closeadj", "closeunadj", "lastupdated"),
@@ -54,7 +55,7 @@ def _zip(entries: dict[str, bytes]) -> bytes:
 
 def security(permaticker: str, ticker: str, cik: int, **change: str) -> dict[str, str]:
     row = {
-        "table": "SEP", "permaticker": permaticker, "ticker": ticker,
+        "table": "stocks", "permaticker": permaticker, "ticker": ticker,
         "name": f"Stack Test {ticker}", "category": "Domestic Common Stock", "isdelisted": "N",
         "siccode": "3571",
         "secfilings": f"{SEC}{cik:010d}", "firstpricedate": "2020-01-02", "lastpricedate": "",
@@ -75,7 +76,7 @@ TICKERS = [
     security("901001", "STKA", 7654390),
     security("901002", "STKB", 7654391, isdelisted="Y", lastpricedate="2025-06-30"),
     # Another provider table's row: checked, then left aside
-    {**security("901001", "STKA", 7654390), "table": "SF1"},
+    {**security("901001", "STKA", 7654390), "table": "fundamentals"},
 ]
 
 

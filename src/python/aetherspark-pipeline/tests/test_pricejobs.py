@@ -39,7 +39,7 @@ def _csv(table: str, *rows: dict[str, str]) -> bytes:
 
 
 TICKERS = {
-    "table": "SEP", "permaticker": "190001", "ticker": "MADE", "name": "Made Up Co",
+    "table": "stocks", "permaticker": "190001", "ticker": "MADE", "name": "Made Up Co",
     "category": "Domestic Common Stock", "isdelisted": "N", "siccode": "3571",
     "secfilings": SEC + "0007654390", "firstpricedate": "2015-01-02", "lastpricedate": "",
     "lastupdated": "2026-12-30",

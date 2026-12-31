@@ -1,9 +1,10 @@
 # Sourced by up.sh, build.sh, down.sh, taxonomies.sh and deploy/backup/backup.sh: the stack's services built from this repository. step (step-ca and
 # the step CLI, built from source; the first build takes minutes), postgres-auth's and Keycloak's,
 # the test pages', the alerts page's, the backup job's, the data stores', the runtime egress proxy's,
-# the ingester's and the pipeline's.
+# the ingester's, the price job's (a profile's one-shot service: Compose builds it when named) and
+# the pipeline's.
 # shellcheck disable=SC2034 # used by the scripts that source it
-stack_images=(step-ca postgres-auth keycloak forward-auth whoami ntfy backup postgres-data clickhouse egress-runtime ingester pipeline)
+stack_images=(step-ca postgres-auth keycloak forward-auth whoami ntfy backup postgres-data clickhouse egress-runtime ingester price-job pipeline)
 
 # The Spark's overlay (docs/architecture/cutover.md, decision 8) for every Compose call there
 stack_overlay() {

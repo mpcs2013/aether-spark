@@ -41,7 +41,7 @@ def _csv(table: str, *rows: list[str]) -> str:
 
 def ticker_row(**change: str) -> list[str]:
     row = {
-        "table": "SEP", "permaticker": "190001", "ticker": "MADE", "name": "Made Up Co",
+        "table": "stocks", "permaticker": "190001", "ticker": "MADE", "name": "Made Up Co",
         "category": "Domestic Common Stock", "isdelisted": "N", "siccode": "3571",
         "secfilings": SEC + "0007654390", "firstpricedate": "2015-01-02", "lastpricedate": "",
         "lastupdated": "2026-12-30",
@@ -106,11 +106,26 @@ def test_a_ticker_list_row_becomes_a_security_with_its_cik_and_sic() -> None:
     assert tickers.resolve("MADE", date(2026, 1, 2)) == "190001"
 
 
-def test_a_ticker_list_row_of_another_provider_table_is_checked_then_left_aside() -> None:
+@pytest.mark.parametrize("table", ["fundamentals", "holdings_investor", "SF1"])
+def test_a_ticker_list_row_of_another_provider_table_is_checked_then_left_aside(table: str) -> None:
     tickers = Tickers()
-    rows = read("tickers", _csv("tickers", ticker_row(table="SF1")), tickers)
+    rows = read("tickers", _csv("tickers", ticker_row(table=table)), tickers)
     assert rows == [{}]
     assert tickers.resolve("MADE", date(2026, 1, 2)) is None
+
+
+def test_the_stocks_tables_legacy_name_is_its_alias() -> None:
+    # The list uses the modern name (stocks); SEP, the data route's alias, is taken too
+    tickers = Tickers()
+    read("tickers", _csv("tickers", ticker_row(table="SEP")), tickers)
+    assert tickers.resolve("MADE", date(2026, 1, 2)) == "190001"
+
+
+def test_the_ticker_list_is_read_in_the_providers_column_order() -> None:
+    assert HEADERS["tickers"] == (
+        "table", "permaticker", "ticker", "name", "isdelisted", "category", "siccode",
+        "lastupdated", "firstpricedate", "lastpricedate", "secfilings",
+    )  # fmt: skip
 
 
 def test_no_cik_stated_is_zero() -> None:

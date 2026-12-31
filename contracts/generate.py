@@ -34,7 +34,7 @@ class Target:
 
     schema: str
     python: str
-    # Empty while no .NET program reads the contract yet (the price job's, prices.md PR 3)
+    # Empty while no .NET program reads a contract (the price job's had none until prices.md PR 3)
     csharp: str
     namespace: str
 
@@ -49,7 +49,7 @@ TARGETS = (
     Target(
         schema="contracts/price-job.schema.json",
         python="src/python/aetherspark-common/src/aetherspark_common/contracts/price_job.py",
-        csharp="",
+        csharp="src/dotnet/AetherSpark.PriceJob/Contracts/PriceJob.g.cs",
         namespace="AetherSpark.Contracts",
     ),
 )
