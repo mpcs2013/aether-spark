@@ -276,8 +276,9 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     # The step image compiles step-ca and the step CLI first; the builds before layer 3 took from
-    # 5 to 13 minutes on amd64 (#209, #214), and the golden cases' phase (5c2a) adds about 4
-    timeout-minutes: 50
+    # 5 to 13 minutes on amd64 (#209, #214), and the golden cases' phase (5c2a) adds about 4. The
+    # price job's image and its section (WP4b.3 PR 3) add about 3: #280 took 48.5 on amd64
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

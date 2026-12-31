@@ -3387,10 +3387,23 @@ fetch_full() { # the store is empty after the purge, so the command asks for the
     grep -F 'queued, full history: tickers 2 rows' <<<"$out" >/dev/null || { tail -8 <<<"$out"; return 1; }
     batch="$(grep -oE 'batch [0-9]{8}T[0-9]{6}Z-[0-9a-f]{8} queued' <<<"$out" | cut -d' ' -f2)"
     [ -n "$batch" ] || { echo "no batch"; return 1; }
-    price_batch_ends "$batch" "loaded tickers 1 actions 1 stocks 7 other 1" || return 1
-    [ "$(owner_ch "SELECT count() FROM prices.daily")" = 7 ] || { echo "the store holds other rows"; return 1; }
+    printf '%s\n' "$batch" >"$work/price-full-batch"
 }
 check "after the purge, the next fetch starts over with the full history (decision 3)" fetch_full
+# The worker was removed after the golden cases, so it is started for this batch alone and removed
+# again: B8's snapshot must not hold a queued price batch, which B6's restore would bring back for
+# the worker that just up starts then (its files are still in the price folder)
+full_loaded() {
+    local batch status=0
+    batch="$(cat "$work/price-full-batch")" || return 1
+    dc up -d --wait pipeline >/dev/null 2>&1 || { echo "the worker did not start"; status=1; }
+    [ "$status" = 1 ] || price_batch_ends "$batch" "loaded tickers 1 actions 1 stocks 7 other 1" || status=1
+    [ "$status" = 1 ] || [ "$(owner_ch "SELECT count() FROM prices.daily")" = 7 ] || { echo "the store holds other rows"; status=1; }
+    dc rm -sf pipeline >/dev/null 2>&1
+    return "$status"
+}
+check "... the worker loads it into the empty store (and is removed again)" full_loaded
+check "... and no writer runs that did not before (now: $(writers))" [ "$(writers)" = "$writers_before" ]
 docker rm -f "$price_stub_name" >/dev/null 2>&1
 b2() { # the job's settings name files only; no secret value in its rendered Compose or its output.
     # The login's name, the address and the path are not secret (the name is part of this project's)
@@ -3759,9 +3772,12 @@ same_rows() { # label, before, now
 check "B6: the data Postgres's rows are back, table by table" same_rows "rows" "$pg_rows_before" "$(pg_counts_live | LC_ALL=C sort)"
 check "B6: ClickHouse's rows are back, table by table" same_rows "rows" "$ch_rows_before" "$(ch_counts_live | LC_ALL=C sort)"
 prices_back_empty() { # B-P1: no snapshot holds prices, so the price store comes back from its own migrations, empty
-    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] \
-        && [ "$(owner_ch "SELECT count() FROM prices.migrations")" = "$price_files" ] \
-        && [ "$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")" = 0 ]
+    local tables migrations rows
+    tables="$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")"
+    migrations="$(owner_ch "SELECT count() FROM prices.migrations")"
+    rows="$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")"
+    [ "$tables $migrations $rows" = "4 $price_files 0" ] \
+        || { echo "tables $tables, migrations $migrations of $price_files, rows $rows"; return 1; }
 }
 check "B6: the price store is back after the restore, from its own migrations, empty (B-P1)" prices_back_empty
 none_applied_at_up() {
