@@ -58,6 +58,9 @@ ENTERED = {
     # An email address for a request header (the SEC's User-Agent): no space, quote or control
     # character, so it cannot end the header or add one
     "contact": re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(\.[A-Za-z0-9-]{1,63})+$"),
+    # A provider's API key, sent as a query value (the price job's, prices.md section 1): letters,
+    # digits, `_` and `-` only, so it needs no escaping and cannot add a parameter
+    "api-key": re.compile(r"^[A-Za-z0-9_-]{8,128}$"),
 }
 # Tests and CI give an entered value through this file descriptor instead of a terminal
 ENTER_FD = "AETHERSPARK_SECRETS_ENTER_FD"

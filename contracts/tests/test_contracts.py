@@ -119,19 +119,30 @@ def test_python_output_keeps_patterns_and_bounds() -> None:
     assert "Field(min_length=1, max_length=64)" in text
 
 
-# The price job's contract (prices.md, section 1): no C# yet, its reader comes with PR 3
+# The price job's contract (prices.md, section 1): written by the .NET price job (PR 3), read by
+# the pipeline
 PRICE_CASES: dict[str, Any] = json.loads(
     (CASES.parent / "price-job.cases.json").read_text(encoding="utf-8")
 )
 PRICE_VALID = PRICE_CASES["valid"]["a first full batch: three zips"]
 
 
-def test_a_contract_without_a_dotnet_reader_generates_python_only() -> None:
+def test_the_price_contract_generates_both_readers() -> None:
     price = next(t for t in gen.TARGETS if t.schema.endswith("price-job.schema.json"))
-    assert price.csharp == ""
+    assert price.csharp == "src/dotnet/AetherSpark.PriceJob/Contracts/PriceJob.g.cs"
+    names = {p.name for p in gen.outputs()}
+    assert {"price_job.py", "PriceJob.g.cs"} <= names
+
+
+def test_a_target_without_a_dotnet_reader_generates_python_only(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    price = gen.TARGETS[1]
+    only = gen.Target(schema=price.schema, python=price.python, csharp="", namespace="N")
+    monkeypatch.setattr(gen, "TARGETS", (only,))
     names = {p.name for p in gen.outputs()}
     assert "price_job.py" in names
-    assert not any(n.startswith("PriceJob") for n in names)
+    assert not any(n.endswith(".g.cs") for n in names)
 
 
 @pytest.mark.parametrize("name", sorted(PRICE_CASES["valid"]))

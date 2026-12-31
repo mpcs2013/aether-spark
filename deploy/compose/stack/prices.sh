@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# `just prices fetch` (docs/architecture/prices.md, section 1; PR 3): one run of the price job. The
+# price store's newest dates decide what it fetches, never its job rows: with no prices stored (the
+# first run, after a restore or a purge) the full history; otherwise an increment from the newest
+# stored last updates of the tickers and the prices and the newest action's date. They are read
+# here, read-only as the migration owner, since the job has no store login; dates and a count
+# only, never a price. The job's output (counts and codes) goes into the owner log. On the Spark,
+# `bash deploy/compose/stack/prices.sh fetch` in the root shell, its image built in an owner session.
+#
 # `just prices purge` (docs/architecture/prices.md, decision 3; ADR-0013 note of 2026-12-30): every
 # licensed price on this machine deleted, as the provider's licence asks within 30 days after the
 # subscription ends (unless a Retained Copy applies), or at any time. Run it on each machine that
@@ -16,18 +24,21 @@
 #      confirms (their contents are never read here);
 #   5. a dated record without data: what was deleted, kept in logs/prices-purge-<UTC time>.log.
 #
-# Exit status: 0 purged; 1 not purged (refused, or a copy left); 2 the stack is not running.
+# Exit status: fetch: 0 fetched (or nothing new), 1 refused, 2 the stack or the key is not ready;
+# purge: 0 purged; 1 not purged (refused, or a copy left); 2 the stack is not running.
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/../../.." && pwd -P)"
 # shellcheck source=deploy/compose/stack/owner-log.sh
 . "$repo/deploy/compose/stack/owner-log.sh"
+# shellcheck source=deploy/compose/stack/images.sh
+. "$repo/deploy/compose/stack/images.sh"
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
 
-usage() { echo "usage: just prices purge" >&2; exit 1; }
-[ "${1:-}" = purge ] || usage
-shift
+usage() { echo "usage: just prices fetch | just prices purge" >&2; exit 1; }
+command="${1:-}"
+case "$command" in fetch | purge) shift ;; *) usage ;; esac
 yes=0
-if [ "${1:-}" = --yes ]; then yes=1; shift; fi
+if [ "$command" = purge ] && [ "${1:-}" = --yes ]; then yes=1; shift; fi
 [ "$#" -eq 0 ] || usage
 
 # The price folder as up.sh picks it; only a folder named prices is ever emptied
@@ -39,23 +50,26 @@ fi
 # purge() would be the log folder (the stack test of PR 2 found the log folder emptied)
 price_dir="$(realpath -e -- "$AETHERSPARK_PRICES_DIR" 2>/dev/null)" || { echo "prices: the price folder $AETHERSPARK_PRICES_DIR does not exist" >&2; exit 1; }
 [ -d "$price_dir" ] && [ "$(basename "$price_dir")" = prices ] && [ "$price_dir" != / ] || { echo "prices: $price_dir is not a folder named prices: nothing deleted" >&2; exit 1; }
+# Compose binds this folder into the price job (read-write) and the pipeline (read-only)
+export AETHERSPARK_PRICES_DIR="$price_dir"
 # A real price folder is one of policy.json's price_dirs, and only the owner, typing yes, empties
 # it; --yes is for the stack test's own throw-away folder alone (the review of PR 2)
 real=0
 python3 -I -c 'import json, sys
 sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1], encoding="utf-8"))["price_dirs"]["dirs"] else 1)' \
     "$repo/deploy/compose/policy.json" "$price_dir" && real=1
-if [ "$real" = 1 ] && [ "$yes" = 1 ]; then
+if [ "$command" = purge ] && [ "$real" = 1 ] && [ "$yes" = 1 ]; then
     echo "prices: --yes is for the stack test's folder only; on this machine you confirm each step: nothing deleted" >&2
     exit 1
 fi
-if [ "$real" = 0 ] && [ "$yes" = 0 ]; then
+if [ "$command" = purge ] && [ "$real" = 0 ] && [ "$yes" = 0 ]; then
     echo "prices: $price_dir is not a price folder of deploy/compose/policy.json: nothing deleted" >&2
     exit 1
 fi
 reports="${AETHERSPARK_REPORTS_DIR:-$HOME/aetherspark-reports}"
 
-compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml")
+mapfile -t overlay < <(stack_overlay "$repo")
+compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${overlay[@]}")
 ch="$("${compose[@]}" ps -q clickhouse)"
 [ -n "$ch" ] || { echo "prices: ClickHouse is not running: just up first" >&2; exit 2; }
 project="$("${compose[@]}" config --format json | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["name"])')"
@@ -135,6 +149,68 @@ purge() {
     fi
     echo "prices: purged; keep this record"
 }
+
+# A store date as the job takes it: YYYY-MM-DD, from the provider's first trade date on (an empty
+# table reads as 1970-01-01)
+store_date() {
+    if [[ "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && [[ "$1" > 1997-12-30 ]]; then echo "$1"; else echo 1997-12-31; fi
+}
+
+# Each step checks its own result, as purge's (owner_logged, set -e)
+fetch() {
+    local state count tickers stocks actions status=0
+    local -a plan stand_in=()
+    echo "prices fetch, $(date -u +%Y-%m-%dT%H:%M:%SZ), on this machine"
+    # The stack test's stand-in API (plain HTTP on ingest, without the proxy, a small row limit so
+    # windows split): only with a folder that is not one of policy.json's, as purge's --yes, and
+    # with the test's own secrets folder, so the owner's real key never goes to a stand-in (the
+    # build's security review, finding 4)
+    if [ -n "${AETHERSPARK_PRICES_STAND_IN:-}" ]; then
+        [ "$real" = 0 ] || { echo "prices: a stand-in API is for the stack test's folder only: nothing fetched"; return 1; }
+        [ -n "${AETHERSPARK_SECRETS_DIR:-}" ] && [ "$AETHERSPARK_SECRETS_DIR" != "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets" ] \
+            || { echo "prices: a stand-in API needs the stack test's own secrets folder: nothing fetched"; return 1; }
+        stand_in=(-e "Prices__ApiBase=$AETHERSPARK_PRICES_STAND_IN" -e Prices__Proxy= -e Prices__RowLimit=4)
+    fi
+    state="$(docker exec "$ch" clickhouse-client --config-file /tmp/clickhouse/owner-client.xml --readonly 1 -q \
+        "SELECT (SELECT count() FROM prices.daily), (SELECT max(last_updated) FROM prices.securities), (SELECT max(last_updated) FROM prices.daily), (SELECT max(action_date) FROM prices.actions) FORMAT TSV")" \
+        || { echo "prices: the price store could not be read: nothing fetched"; return 1; }
+    read -r count tickers stocks actions <<<"$state"
+    [[ "$count" =~ ^[0-9]+$ ]] || { echo "prices: the price store's count could not be read: nothing fetched"; return 1; }
+    if [ "$count" = 0 ]; then
+        plan=(fetch full)
+        echo "- the price store holds no prices: the full history"
+    else
+        plan=(fetch since "$(store_date "$tickers")" "$(store_date "$stocks")" "$(store_date "$actions")")
+        echo "- an increment: tickers updated from ${plan[2]}, prices updated from ${plan[3]}, actions dated from ${plan[4]} less 31 days"
+    fi
+    "${compose[@]}" --profile prices run --rm "${stand_in[@]}" price-job "${plan[@]}" || status=$?
+    [ "$status" = 0 ] && echo "prices: fetched; the pipeline loads the batch" || echo "prices: NOT fetched (the job's exit status $status)"
+    return "$status"
+}
+
+if [ "$command" = fetch ]; then
+    secrets_dir="${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets}"
+    [ -f "$secrets_dir/price-api-key" ] || {
+        echo "prices: the price API key is not entered: just secrets enter price-api-key (docs/runbooks/secrets.md)" >&2
+        exit 2
+    }
+    # The job's image. The desktop builds it here; the Spark builds only in the owner's update
+    # session through the ops proxy (build.sh), as for the taxonomy job
+    if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
+        docker image inspect aetherspark/price-job:local >/dev/null 2>&1 || {
+            echo "prices: the price job's image is not on this machine; build it in an owner session (deploy/compose/stack/build.sh)" >&2
+            exit 2
+        }
+    else
+        "${compose[@]}" build -q price-job
+    fi
+    # The owner commands' lock (one for all of them, the backup job's included), so a fetch never
+    # overlaps a purge, a reload or a backup; a first full fetch with the paid plan may take an hour,
+    # so it is run away from the backup's time. Not the stack's lock: nothing is started or restored
+    owner_lock prices-fetch || exit $?
+    owner_logged prices-fetch fetch
+    exit $?
+fi
 
 owner_lock prices-purge || exit $?
 # And the stack's lock (up.sh, backup.sh): no start, backup or restore meanwhile, so no restore sets a

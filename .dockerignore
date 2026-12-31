@@ -1,6 +1,7 @@
 # For the images built from the repository root (src/dotnet/AetherSpark.Ingester/Dockerfile,
-# src/python/aetherspark-pipeline/Dockerfile): only what they compile or copy goes into the build
-# context; never .git, secrets, local folders or build output.
+# src/dotnet/AetherSpark.PriceJob/Dockerfile, src/python/aetherspark-pipeline/Dockerfile): only
+# what they compile or copy goes into the build context; never .git, secrets, local folders or
+# build output.
 *
 !global.json
 !nuget.config
@@ -8,6 +9,7 @@
 !Directory.Packages.props
 !src/dotnet/AetherSpark.ServiceDefaults/
 !src/dotnet/AetherSpark.Ingester/
+!src/dotnet/AetherSpark.PriceJob/
 !src/python/aetherspark-common/src/
 !src/python/aetherspark-pipeline/src/
 !src/python/aetherspark-pipeline/requirements.txt

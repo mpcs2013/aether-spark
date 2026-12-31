@@ -62,6 +62,7 @@ From PowerShell, `just secrets …` forwards to WSL2 (the distribution in `AETHE
 | `address` | `host:port`: a name or IPv4 address, then the port |
 | `path` | segments of letters, digits, `.`, `_`, `-`, separated by `/`; no leading `/`, no `..` |
 | `contact` | one email address: letters, digits and `.`, `_`, `%`, `+`, `-` before the `@`, a domain with at least one dot after it; no space, quote or line break (it goes into a request header) |
+| `api-key` | 8–128 letters, digits, `_` and `-` (it goes into an address's query, so nothing that needs escaping or could add a parameter) |
 
 **The SEC contact** (`sec-user-agent-contact`, kind `contact`; data-plane.md, decision 8): the email address the ingester declares to the SEC in its User-Agent (`AetherSpark <address>`), as the SEC's fair-access rules require. It is personal data: never in the repository, a log or a trace; CI uses a dummy. Until it is entered, `just up` starts everything but the ingester and says so (a missing secret file would become a root-owned folder in the container). Enter it once, in WSL2 or from PowerShell, then `just up`:
 
@@ -69,12 +70,18 @@ From PowerShell, `just secrets …` forwards to WSL2 (the distribution in `AETHE
 just secrets enter sec-user-agent-contact
 ```
 
+**The price provider's key** (`price-api-key`, kind `api-key`; prices.md, section 1): read by the price job only, sent in the address's query (the one way the provider documents), never printed. For the proof of concept it is the provider's published sample key; later the owner's own key from the paid plan, entered the same way over the earlier value. Until it is entered, `just prices fetch` fetches nothing and names this command. A suspected leak: rotate the key at the provider, enter the new one, and tell the provider in writing, as its terms ask.
+
+```
+just secrets enter price-api-key
+```
+
 ## Adding a secret
 1. Add an entry to `deploy/secrets.manifest.json`:
    - `name`: lower-case, the file name the service sees under `/run/secrets/`;
    - `consumers`: the Compose services allowed to read it; a tool on the host that reads it from the in-memory folder is named `host:<tool>` (for example `host:keycloak-admin`), and a secret read only by host tools needs no Compose file;
    - `rotation_days`: optional;
-   - exactly one of `generator` (`{"type": "random", "bytes": 32}`, at least 16 bytes); `entered` (`{"kind": "name"}`, or `password`, `address`, `path`, `contact`); or `derived`, a file built from generated or entered secrets, such as `"db-password={keycloak-db-password}\n"`. In a derived file, `{name|url}` percent-encodes the value, for a login inside an address.
+   - exactly one of `generator` (`{"type": "random", "bytes": 32}`, at least 16 bytes); `entered` (`{"kind": "name"}`, or `password`, `address`, `path`, `contact`, `api-key`); or `derived`, a file built from generated or entered secrets, such as `"db-password={keycloak-db-password}\n"`. In a derived file, `{name|url}` percent-encodes the value, for a login inside an address.
 2. In the Compose file: a top-level secret with the same name and `file:` in the in-memory folder; only its consumers list it.
 3. The lint refuses any other source, and CI's check refuses a secret outside the manifest or an entry nobody uses.
 

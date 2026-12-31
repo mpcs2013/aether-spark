@@ -158,6 +158,14 @@ def test_url_references_are_percent_encoded() -> None:
         ("contact", "research@example.org\r\nX-Other: 1", False),
         ("contact", "a@b@example.org", False),
         ("contact", "<research@example.org>", False),
+        ("api-key", "test-api-key", True),
+        ("api-key", "made_up-KEY-0001", True),
+        ("api-key", "short", False),
+        ("api-key", "key&limit=1x", False),
+        ("api-key", "key with space", False),
+        ("api-key", "key%26encoded", False),
+        ("api-key", "key\nnext-line", False),
+        ("api-key", "a" * 129, False),
     ],
 )
 def test_entered_values_have_their_kinds_form(kind: str, value: str, ok: bool) -> None:

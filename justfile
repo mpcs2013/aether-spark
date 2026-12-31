@@ -116,12 +116,14 @@ reload list:
 check-consistency:
     bash deploy/compose/stack/check-consistency.sh
 
-# Every licensed price on this machine deleted, as the price licence asks at its end (prices.md,
-# decision 3; after `just up`): the price store, the price folder, a store copy a restore set aside
-# and the reports that show prices, each confirmed; a dated record in logs/
+# fetch: one run of the price job, the full history or an increment by what the price store holds
+# (prices.md, section 1; after `just up` and `just secrets enter price-api-key`); counts in logs/.
+# purge: every licensed price on this machine deleted, as the price licence asks at its end
+# (prices.md, decision 3; after `just up`): the price store, the price folder, a store copy a restore
+# set aside and the reports that show prices, each confirmed; a dated record in logs/
 [unix]
 prices command:
-    bash deploy/compose/stack/prices.sh {{ if command == "purge" { "purge" } else { error("prices: the command is purge") } }}
+    bash deploy/compose/stack/prices.sh {{ if command == "fetch" { "fetch" } else if command == "purge" { "purge" } else { error("prices: the command is fetch or purge") } }}
 
 # The arguments' characters are checked here too, before any shell sees them (brief.sh checks their
 # exact form). A CIK or today's ticker, and YYYY-MM-DD (the end of that day in New York) or nothing
@@ -255,10 +257,11 @@ reload list:
 check-consistency:
     {{ wsl }} check-consistency
 
-# Every licensed price on the desktop deleted, in WSL2 (prices.md, decision 3; after `just up`)
+# The price job's run (fetch) or every licensed price on the desktop deleted (purge), in WSL2
+# (prices.md, section 1 and decision 3; after `just up`)
 [windows]
 prices command:
-    {{ wsl }} prices {{ if command == "purge" { "purge" } else { error("prices: the command is purge") } }}
+    {{ wsl }} prices {{ if command == "fetch" { "fetch" } else if command == "purge" { "purge" } else { error("prices: the command is fetch or purge") } }}
 
 # The arguments' characters are checked here, before PowerShell and WSL's shell see the line.
 # One company's figures as known on a date, in WSL2 (research-brief.md; the owner's only, ADR-0015)

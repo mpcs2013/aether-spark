@@ -64,6 +64,7 @@ updates:
       - /deploy/compose/stack/ntfy
       - /deploy/backup
       - /src/dotnet/AetherSpark.Ingester
+      - /src/dotnet/AetherSpark.PriceJob
       - /src/python/aetherspark-pipeline
       - /tests/stack/standin
       - /deploy/keycloak   # its base is ignored below
