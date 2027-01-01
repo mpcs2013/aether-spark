@@ -24,7 +24,7 @@ outcome() { if dc exec -T "$@" >/dev/null 2>&1; then echo ok; else echo fail; fi
 
 trap 'dc --profile egress-ops down --remove-orphans >/dev/null 2>&1' EXIT
 dc --profile egress-ops down --remove-orphans >/dev/null 2>&1
-out=$(dc up -d --build --wait egress-runtime client-runtime client-agent 2>&1) || { echo "$out"; echo "stack did not start"; exit 1; }
+out=$(dc up -d --build --wait egress-runtime client-runtime client-price-job client-other client-agent 2>&1) || { echo "$out"; echo "stack did not start"; exit 1; }
 
 # E1 allowed host through the runtime proxy
 check E1 "www.sec.gov via runtime proxy" 200 "$(connect client-runtime "$RT" https://www.sec.gov/)"
@@ -68,6 +68,16 @@ dc exec -T client-runtime curl -s -o /dev/null -m 15 --proxy "$RT" \
 rc=$?
 check E6b "other SNI inside an allowed tunnel" terminated "$( [ "$rc" -ne 0 ] && echo terminated || echo passed)"
 
+# E23 per-client lists (prices.md, section 5): the proxy knows a client by its fixed address and
+# gives it its own list only. The price job's list holds no host until the owner's observe run, so
+# its client reaches nothing yet; the stack test proves its allowed path, and a TLS name from the
+# other client's list inside an allowed tunnel, with a test list
+check E23 "price job's address: www.sec.gov refused" "200 403" "$(refused client-price-job "$RT" https://www.sec.gov/)"
+check E23 "price job's address: data.sec.gov refused" "200 403" "$(refused client-price-job "$RT" https://data.sec.gov/)"
+check E23 "price job's address: an unlisted host refused" "200 403" "$(refused client-price-job "$RT" https://example.com/)"
+check E23 "another address on the network: www.sec.gov refused" "200 403" "$(refused client-other "$RT" https://www.sec.gov/)"
+check E23 "another address on the network: data.sec.gov refused" "200 403" "$(refused client-other "$RT" https://data.sec.gov/)"
+
 # E7 no proxy network: neither proxy nor a direct route
 check E7 "agent via runtime proxy" 000 "$(connect client-agent "$RT" https://www.sec.gov/)"
 check E7 "agent direct" fail "$(outcome client-agent curl -s -m 10 https://www.sec.gov/)"
@@ -92,6 +102,12 @@ logs=$(dc logs --no-log-prefix egress-runtime 2>/dev/null)
 check E10 "tunnel logged with SNI" yes "$(grep -q 'target=www.sec.gov:443 sni=www.sec.gov .*result=TCP_TUNNEL' <<<"$logs" && echo yes || echo no)"
 check E10 "refusal logged" yes "$(grep -q 'target=example.com:443 .*result=TCP_DENIED' <<<"$logs" && echo yes || echo no)"
 check E10 "terminated SNI logged" yes "$(grep -q 'target=www.sec.gov:443 sni=example.com .*down=0' <<<"$logs" && echo yes || echo no)"
+check E10 "a refusal names the price job's address" yes "$(grep -q 'client=172.30.10.11 method=CONNECT target=www.sec.gov:443 .*result=TCP_DENIED' <<<"$logs" && echo yes || echo no)"
+# The SEC answers 403 itself, so E23's "200 403" alone cannot tell a refusal from a tunnel: these
+# two lines can (no tunnel from either address, whatever the host)
+check E10 "no tunnel from the price job's address" no "$(grep -q 'client=172\.30\.10\.11 .*result=TCP_TUNNEL' <<<"$logs" && echo yes || echo no)"
+check E10 "no tunnel from the other address" no "$(grep -qE 'client=172\.30\.10\.(1[3-9][0-9]|2[0-5][0-9]|12[89]) .*result=TCP_TUNNEL' <<<"$logs" && echo yes || echo no)"
+check E10 "a refusal names the other address" yes "$(grep -qE 'client=172\.30\.10\.(1[3-9][0-9]|2[0-5][0-9]|12[89]) method=CONNECT target=www.sec.gov:443 .*result=TCP_DENIED' <<<"$logs" && echo yes || echo no)"
 check E10 "no query strings" no "$(grep -q 'target=[^ ]*?' <<<"$logs" && echo yes || echo no)"
 
 echo "---"

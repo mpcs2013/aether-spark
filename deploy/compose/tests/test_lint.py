@@ -41,14 +41,30 @@ def _net(key: str) -> dict[str, Any]:
     }
     if rule["internal"]:
         net["internal"] = True
+    if rule.get("fixed_addresses"):
+        # As deploy/compose/egress/compose.yaml: Docker hands out the upper half only
+        net["ipam"] = {"config": [RUNTIME_IPAM]}
     return net
+
+
+RUNTIME_IPAM = {
+    "subnet": "172.30.10.0/24",
+    "gateway": "172.30.10.1",
+    "ip_range": "172.30.10.128/25",
+}
+
+
+def _attach(role: str, net: str) -> dict[str, Any]:
+    """A service's settings on a network: its role's fixed address where the matrix fixes one."""
+    fixed = (POLICY["networks"].get(net) or {}).get("fixed_addresses") or {}
+    return {"ipv4_address": fixed[role]} if role in fixed else {}
 
 
 def _service(role: str, *nets: str, **extra: Any) -> dict[str, Any]:
     service: dict[str, Any] = {
         "labels": {POLICY["role_label"]: role},
         "cap_drop": ["ALL"],
-        "networks": {n: {} for n in nets},
+        "networks": {n: _attach(role, n) for n in nets},
     }
     env = POLICY["phone_home"].get(role)
     if env:
@@ -567,16 +583,21 @@ def test_environment_as_list() -> None:
 
 TABLE = """\
 ## Literal allowlists
-| Proxy | Host | Reason |
+| List | Host | Reason |
 |---|---|---|
-| runtime | `www.sec.gov` | filings |
-| runtime | price host, *to confirm* | prices |
+| runtime-ingester | `www.sec.gov` | filings |
+| runtime-price-job | `prices.example` | prices |
+| runtime-price-job | bulk host, *to confirm* | bulk prices |
 | ops | `github.com`; release host, *to confirm* | releases |
 | ops | `pypi.org`, `files.pythonhosted.org` | packages |
 
 ## Builds
 """
-FILES = {"runtime": {"www.sec.gov"}, "ops": {"github.com", "pypi.org", "files.pythonhosted.org"}}
+FILES = {
+    "runtime-ingester": {"www.sec.gov"},
+    "runtime-price-job": {"prices.example"},
+    "ops": {"github.com", "pypi.org", "files.pythonhosted.org"},
+}
 
 
 def test_l2_table_and_files_agree() -> None:
@@ -584,10 +605,23 @@ def test_l2_table_and_files_agree() -> None:
 
 
 def test_l2_host_added_to_a_file_fails() -> None:
-    files = {**FILES, "runtime": {"www.sec.gov", "example.com"}}
+    files = {**FILES, "runtime-ingester": {"www.sec.gov", "example.com"}}
     assert lint.lint_allowlists(TABLE, files) == [
-        "runtime allowlist: example.com is in the file but not in the design note"
+        "runtime-ingester allowlist: example.com is in the file but not in the design note"
     ]
+
+
+def test_l2_a_host_in_the_other_clients_list_fails() -> None:
+    # The price job's host in the ingester's file: each list is compared on its own
+    files = {**FILES, "runtime-ingester": {"www.sec.gov", "prices.example"}}
+    assert lint.lint_allowlists(TABLE, files) == [
+        "runtime-ingester allowlist: prices.example is in the file but not in the design note"
+    ]
+
+
+def test_l2_the_old_single_runtime_list_is_malformed() -> None:
+    table = TABLE.replace("| runtime-ingester |", "| runtime |")
+    assert any("malformed" in f for f in lint.lint_allowlists(table, FILES))
 
 
 def test_l2_host_dropped_from_a_file_fails() -> None:
@@ -617,6 +651,198 @@ def test_l2_real_files_match_the_design_note() -> None:
         for p, f in lint.ALLOWLISTS.items()
     }
     assert lint.lint_allowlists(lint.DESIGN.read_text(encoding="utf-8"), files) == []
+
+
+# --- L2: the runtime proxy's clients --------------------------------------------------------------
+
+RUNTIME_CONF = lint.RUNTIME_CONF.read_text(encoding="utf-8")
+EGRESS_COMPOSE = lint.EGRESS_COMPOSE.read_text(encoding="utf-8")
+COMMON = lint.SQUID_COMMON.read_text(encoding="utf-8")
+PRICE_SNI = 'acl price_job_sni ssl::server_name --client-requested "/etc/squid/price-job.allowlist"'
+
+
+def _clients(
+    conf: str = RUNTIME_CONF, compose: str = EGRESS_COMPOSE, common: str = COMMON
+) -> list[str]:
+    findings: list[str] = lint.lint_runtime_clients(conf, compose, POLICY, common)
+    return findings
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        # Squid merges an ACL named twice: a /24 before the /32 makes the whole network the ingester
+        (
+            "acl ingester src 172.30.10.10/32",
+            "acl ingester src 172.30.10.0/24\nacl ingester src 172.30.10.10/32",
+            "acl ingester (src 172.30.10.0/24; src 172.30.10.10/32) is not one client's",
+        ),
+        # A host beside the list file, or a list ACL named twice
+        (
+            'acl ingester_host dstdomain -n "/etc/squid/ingester.allowlist"',
+            'acl ingester_host dstdomain -n api.other.example "/etc/squid/ingester.allowlist"',
+            "ingester's CONNECT hosts are not",
+        ),
+        (
+            PRICE_SNI,
+            PRICE_SNI + "\nacl price_job_sni ssl::server_name --client-requested www.sec.gov",
+            "price_job's TLS names are not",
+        ),
+        # The checks every tunnel needs, widened in the proxy's own file
+        (
+            "include /etc/squid/common.conf",
+            "include /etc/squid/common.conf\nacl tunnel all-of all",
+            "acl tunnel must be exactly",
+        ),
+        ("include /etc/squid/common.conf\n", "", "is missing"),
+    ],
+)
+def test_l2_runtime_clients_refuse_merged_or_widened_acls(
+    old: str, new: str, expected: str
+) -> None:
+    assert old in RUNTIME_CONF, old
+    findings = _clients(RUNTIME_CONF.replace(old, new))
+    assert any(expected in f for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    ("added", "expected"),
+    [
+        # The include comes before the clients' rules, so a rule there would win
+        ("http_access allow tunnel", "'http_access allow tunnel': only runtime.conf"),
+        ("ssl_bump splice all", "'ssl_bump splice all': only runtime.conf"),
+        ("acl ingester src 172.30.10.0/24", "acl ingester src: clients only in runtime.conf"),
+    ],
+)
+def test_l2_the_common_file_holds_no_client_or_rule(added: str, expected: str) -> None:
+    findings = _clients(common=COMMON + added + "\n")
+    assert any(expected in f for f in findings), findings
+
+
+def test_l2_the_real_common_file_is_read() -> None:
+    # Without it the tunnel ACL is not defined at all: the check is not vacuous
+    assert any("acl tunnel must be exactly" in f for f in _clients(common=""))
+
+
+@pytest.mark.parametrize(
+    ("ipam", "expected"),
+    [
+        ({"subnet": "172.30.10.0/24", "ip_range": "172.30.10.0/25"}, "outside the range"),
+        ({"subnet": "172.30.10.0/24"}, "need one ipam config"),
+        ({"subnet": "172.30.11.0/24", "ip_range": "172.30.11.128/25"}, "must be in 172.30.11.0/24"),
+    ],
+)
+def test_l1_fixed_addresses_are_never_handed_out(ipam: dict[str, str], expected: str) -> None:
+    project = _valid()
+    project["networks"]["egress-runtime"]["ipam"] = {"config": [ipam]}
+    findings = _findings(project)
+    assert any(expected in f for f in findings), findings
+
+
+def test_the_stack_tests_price_list_holds_only_test_names() -> None:
+    # tests/stack/price-job-test.allowlist replaces the real list in the stack test only: a name
+    # outside the reserved .test name could reach a real host
+    listed = lint.ROOT / "tests" / "stack" / "price-job-test.allowlist"
+    names = lint.file_allowlist(listed.read_text(encoding="utf-8").splitlines())
+    assert names and all(n.endswith(".test") for n in names), names
+
+
+def test_l2_the_real_runtime_clients_match_policy() -> None:
+    assert _clients() == []
+
+
+def test_l2_the_real_price_job_list_holds_no_host_yet() -> None:
+    # The provider's host goes on only after the owner's observe run (prices.md, decision 9)
+    text = lint.ALLOWLISTS["runtime-price-job"].read_text(encoding="utf-8")
+    assert lint.file_allowlist(text.splitlines()) == set()
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        # A whole subnet as a client: every container on the network would reach the SEC
+        ("src 172.30.10.10/32", "src 172.30.10.0/24", "(src 172.30.10.0/24) is not one client"),
+        ("src 172.30.10.11/32", "src 172.30.10.12/32", "(src 172.30.10.12/32) is not one client"),
+        # The lists swapped: the ingester would reach the provider, the price job the SEC
+        (
+            "allow ingester tunnel ingester_host",
+            "allow ingester tunnel price_job_host",
+            "ingester's CONNECT hosts are not /etc/squid/ingester.allowlist",
+        ),
+        (
+            "splice price_job price_job_sni",
+            "splice price_job ingester_sni",
+            "price_job's TLS names are not /etc/squid/price-job.allowlist",
+        ),
+        # The TLS name checked against a list other than the CONNECT's
+        (
+            'ingester_sni ssl::server_name --client-requested "/etc/squid/ingester.allowlist"',
+            'ingester_sni ssl::server_name --client-requested "/etc/squid/price-job.allowlist"',
+            "ingester's TLS names are not",
+        ),
+        # A splice of any name for a client, or an allow without the common tunnel rules
+        ("splice ingester ingester_sni", "splice ingester all", "ingester's TLS names are not"),
+        (
+            "allow price_job tunnel price_job_host",
+            "allow price_job price_job_host",
+            "price_job needs one",
+        ),
+        # A rule for every client at once
+        (
+            "http_access deny all",
+            "http_access allow tunnel\nhttp_access deny all",
+            "names no client",
+        ),
+    ],
+)
+def test_l2_runtime_clients_refuse(old: str, new: str, expected: str) -> None:
+    assert old in RUNTIME_CONF, old
+    findings = _clients(RUNTIME_CONF.replace(old, new))
+    assert any(expected in f for f in findings), findings
+
+
+def test_l2_a_client_without_an_acl_fails() -> None:
+    conf = RUNTIME_CONF.replace("acl price_job src 172.30.10.11/32\n", "")
+    assert any("role price-job (172.30.10.11) has no src acl" in f for f in _clients(conf))
+
+
+def test_l2_a_list_mounted_under_the_other_clients_name_fails() -> None:
+    swapped = EGRESS_COMPOSE.replace(
+        "./runtime-price-job.allowlist:/etc/squid/price-job.allowlist",
+        "./runtime-price-job.allowlist:/etc/squid/ingester.allowlist",
+    )
+    assert swapped != EGRESS_COMPOSE
+    findings = _clients(compose=swapped)
+    assert "compose.yaml: runtime-price-job.allowlist is mounted as ingester.allowlist" in findings
+    assert "compose.yaml: the list of price-job is not mounted" in findings
+
+
+# --- L1: fixed addresses on egress-runtime --------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("address", "ok"),
+    [
+        ("172.30.10.10", True),
+        ("172.30.10.11", False),  # the price job's: the ingester would reach the provider
+        (None, False),  # Docker's choice: a client the proxy does not know
+    ],
+)
+def test_l1_the_ingester_has_its_fixed_address(address: str | None, ok: bool) -> None:
+    project = _valid()
+    nets = project["services"]["ingester"]["networks"]
+    nets["egress-runtime"] = {"ipv4_address": address} if address else {}
+    findings = _findings(project)
+    assert (findings == []) is ok, findings
+    if not ok:
+        assert any("on egress-runtime the address must be 172.30.10.10" in f for f in findings)
+
+
+def test_l1_a_list_of_networks_has_no_address() -> None:
+    project = _valid()
+    nets = ["egress-runtime", "ingest", "auth-ingest", "obs-ingest"]
+    project["services"]["ingester"]["networks"] = nets
+    assert any("the address must be 172.30.10.10" in f for f in _findings(project))
 
 
 def test_main_exit_codes(tmp_path: Path) -> None:

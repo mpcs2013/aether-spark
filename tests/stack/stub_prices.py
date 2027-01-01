@@ -1,6 +1,8 @@
 """The stack test's stand-in for the price provider's API (tests/stack/run.sh; prices.md, section
-1): made-up securities, actions and prices only, never the provider's. Plain HTTP on the ingest
-network, reached by the price job without the proxy. Standard library only.
+1): made-up securities, actions and prices only, never the provider's. HTTPS on port 443 of
+egress-runtime under the reserved name api.prices.test, with a certificate from the test's own root
+(/tls), reached by the price job through the runtime proxy and its test list, as the provider will
+be. Standard library only.
 
 It answers `GET /v1.0/data/<tickers|actions|stocks>` as the provider's pages describe: CSV with the
 columns asked for (`fields`), the rows of the window `from`..`to` (the trade date; the last price
@@ -17,6 +19,7 @@ import hashlib
 import http.server
 import json
 import os
+import ssl
 import sys
 import urllib.parse
 from pathlib import Path
@@ -100,7 +103,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    server = http.server.ThreadingHTTPServer(("0.0.0.0", 8080), Handler)  # noqa: S104
+    # Port 443, the only one the runtime proxy tunnels to; TLS 1.2 or newer with the test's own
+    # certificate for the stand-in's name
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", 443), Handler)  # noqa: S104
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    context.load_cert_chain("/tls/tls.crt", "/tls/tls.key")
+    server.socket = context.wrap_socket(server.socket, server_side=True)
     print("price-stub listening", flush=True)
     server.serve_forever()
     return 0

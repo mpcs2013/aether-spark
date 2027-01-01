@@ -8,8 +8,21 @@ x-client: &client
   cap_add: [NET_RAW]   # for the ICMP test only
 
 services:
-  # Like the ingester: on the runtime proxy's network only
+  # Like the ingester: on the runtime proxy's network only, at the ingester's fixed address, so the
+  # proxy gives it the ingester's list (deploy/compose/egress/runtime.conf)
   client-runtime:
+    <<: *client
+    networks:
+      egress-runtime: { ipv4_address: 172.30.10.10 }
+
+  # Like the price job: at its fixed address, so the proxy gives it the price job's list
+  client-price-job:
+    <<: *client
+    networks:
+      egress-runtime: { ipv4_address: 172.30.10.11 }
+
+  # Any other container on the runtime network: an address Docker picks, which no list knows
+  client-other:
     <<: *client
     networks: [egress-runtime]
 

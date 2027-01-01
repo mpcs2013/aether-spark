@@ -1,0 +1,4 @@
+# The price job's hosts on the runtime proxy (docs/architecture/egress.md, "Literal allowlists").
+# None yet: the provider's API host, and its bulk host only if it is the provider's own, go here in
+# a small pull request of their own after the owner's "observe, then allow" run (prices.md,
+# decision 9). Until then the price job reaches nothing through the proxy.

@@ -1277,14 +1277,21 @@ ch_reloaded() { # within two reload periods
 }
 check "clickhouse serves the certificate in its volume after its reloads" ch_reloaded
 
-echo "--- the runtime egress proxy: part of the stack, the SEC hosts only (egress.md; data-plane.md section 7)"
-# A client on egress-runtime, as the ingester will be: through the proxy to an allowed host, and
-# refused elsewhere. The egress tests (tests/egress/run.sh, E1-E10) cover the proxy's rules in depth;
-# here only that the stack's own proxy is there and works. One request to the SEC per run.
+echo "--- the runtime egress proxy: part of the stack, one list per client by its fixed address (egress.md; prices.md, section 5)"
+# Throw-away clients on egress-runtime at the ingester's and the price job's fixed addresses (neither
+# runs yet: just up leaves the ingester out, and the price job is one-shot), and one at an address
+# Docker could hand out. The egress tests (tests/egress/run.sh, E1-E10, E23) cover the proxy's rules
+# in depth; here that the stack's own proxy gives each client its own list. One request to the SEC
+# per run. In this test the price job's list is the test's (tests/stack/price-job-test.allowlist).
 rt_proxy=http://172.30.10.2:3128
+ingester_ip=172.30.10.10
+price_job_ip=172.30.10.11
+other_ip=172.30.10.200 # in the range Docker hands out: known to no list
 rt_curl_image="$(sed -n 's/^ *image: *\(curlimages\/curl:[^ ]*\) *$/\1/p' "$repo/tests/egress/compose.test.yaml" | head -1)"
-on_runtime() { # curl's arguments, from a throw-away client on egress-runtime
-    docker run --rm --network "${COMPOSE_PROJECT_NAME}_egress-runtime" --read-only --cap-drop ALL \
+on_runtime() { # [--ip <address>] curl's arguments, from a throw-away client on egress-runtime
+    local ip=()
+    if [ "$1" = --ip ]; then ip=(--ip "$2"); shift 2; fi
+    docker run --rm --network "${COMPOSE_PROJECT_NAME}_egress-runtime" "${ip[@]}" --read-only --cap-drop ALL \
         --user "$AETHERSPARK_UID:$AETHERSPARK_GID" "$rt_curl_image" "$@"
 }
 check "the runtime proxy runs in the stack's own project" test -n "$(dc ps -q egress-runtime)"
@@ -1293,15 +1300,34 @@ check "the runtime proxy runs in the stack's own project" test -n "$(dc ps -q eg
 # ingester's entered secret (PR 3b). Any SEC answer over the tunnel means the client checked the TLS.
 sec_through_proxy() {
     local codes
-    codes="$(on_runtime -s -o /dev/null -m 15 -w '%{http_connect} %{http_code}' --proxy "$rt_proxy" https://www.sec.gov/)"
+    codes="$(on_runtime --ip "$ingester_ip" -s -o /dev/null -m 15 -w '%{http_connect} %{http_code}' --proxy "$rt_proxy" https://www.sec.gov/)"
     case "$codes" in
         "200 000" | "200 ") echo "tunnel open, no answer over TLS: $codes"; return 1 ;;
         "200 "*) return 0 ;;
         *) echo "tunnel and answer: $codes"; return 1 ;;
     esac
 }
-check "a client on egress-runtime reaches www.sec.gov through the proxy (TLS checked by the client)" sec_through_proxy
-refuse "a host not on the runtime list is refused" on_runtime -s -o /dev/null -m 15 --proxy "$rt_proxy" https://www.example.com/
+check "at the ingester's address, a client reaches www.sec.gov through the proxy (TLS checked by the client)" sec_through_proxy
+# A refusal is read from the proxy's own log, since the SEC answers 403 too: a TCP_DENIED line for the
+# client's address and the host, and never a tunnel between them. Arguments: the client's address,
+# the host, then how to run curl as that client (on_runtime --ip ..., or on_ingester)
+proxy_refuses() {
+    local ip="$1" host="$2" out
+    shift 2
+    "$@" -s -k -o /dev/null -m 15 --proxy "$rt_proxy" "https://$host/" >/dev/null 2>&1
+    out="$(dc logs --no-log-prefix egress-runtime 2>&1)" || { echo "the proxy's log not read"; return 1; }
+    grep -E "client=${ip//./\\.} method=CONNECT target=${host//./\\.}:443 .*result=TCP_DENIED" <<<"$out" >/dev/null \
+        || { echo "no refusal logged: $(grep -F "target=$host:443" <<<"$out" | tail -2)"; return 1; }
+    if grep -E "client=${ip//./\\.} method=CONNECT target=${host//./\\.}:443 .*result=TCP_TUNNEL" <<<"$out" >/dev/null; then
+        echo "a tunnel was opened"; return 1
+    fi
+}
+check "at the ingester's address, a host not on its list is refused" \
+    proxy_refuses "$ingester_ip" www.example.com on_runtime --ip "$ingester_ip"
+check "at the price job's address, www.sec.gov is refused: the SEC's hosts are the ingester's list" \
+    proxy_refuses "$price_job_ip" www.sec.gov on_runtime --ip "$price_job_ip"
+check "at an address Docker could hand out, www.sec.gov is refused: no list knows it" \
+    proxy_refuses "$other_ip" www.sec.gov on_runtime --ip "$other_ip"
 refuse "without the proxy, egress-runtime has no way out" on_runtime -s -o /dev/null -m 10 https://www.sec.gov/
 
 echo "--- the ingester: no listener, its two networks, rows only, its schema checked at start (data-plane.md; C5, D8, D10)"
@@ -1330,6 +1356,12 @@ ingester_networks() {
     [ "$got" = "${COMPOSE_PROJECT_NAME}_egress-runtime ${COMPOSE_PROJECT_NAME}_ingest " ] || { echo "networks: $got"; return 1; }
 }
 check "the ingester is on ingest and egress-runtime only" ingester_networks
+ingester_address() {
+    local got
+    got="$(docker inspect -f "{{(index .NetworkSettings.Networks \"${COMPOSE_PROJECT_NAME}_egress-runtime\").IPAddress}}" "$(dc ps -q ingester)")"
+    [ "$got" = "$ingester_ip" ] || { echo "address: $got"; return 1; }
+}
+check "the ingester has its fixed address on egress-runtime, the one the proxy's SEC list goes by" ingester_address
 ingester_no_listener() { # no listening TCP socket (state 0A) and no listening Unix socket (flag 00010000);
     # 127.0.0.11 (0B00007F) is Docker's own resolver, which listens in every container's namespace
     local found
@@ -1901,21 +1933,38 @@ prices_quote_nothing() { # T22: the planted value in no reason and no container'
 }
 check "the planted value is in no batch's reason and no container's log, and ClickHouse keeps no query or text log (B-P1)" prices_quote_nothing
 
-echo "--- the price job (prices.md, section 1; PR 3): the owner's fetch against a stand-in API, the key in no log"
+echo "--- the price job (prices.md, sections 1 and 5; PR 3): the owner's fetch through the runtime proxy to a stand-in API, the key in no log"
 # A made-up key of the api-key form; the stand-in gets only its SHA-256, so the key is in no
-# environment, and every log below is searched for it
+# environment, and every log below is searched for it. The stand-in is on egress-runtime under the
+# reserved name api.prices.test, over TLS from a root of the test's own; the price job reaches it
+# as it will the provider, through the runtime proxy, whose list for the price job's address is the
+# test's (tests/stack/price-job-test.allowlist), and trusts that root for the .test name only
 price_key="stack-test-key-$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 price_stub_name="${COMPOSE_PROJECT_NAME}-price-stub"
-mkdir -p "$work/price-stub"
+price_host=api.prices.test
+mkdir -p "$work/price-stub" "$work/price-tls"
 fetch_() {
-    AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_PRICES_STAND_IN=http://price-stub:8080/v1.0/data/ \
-        bash "$repo/deploy/compose/stack/prices.sh" fetch
+    AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_PRICES_STAND_IN="https://$price_host/v1.0/data/" \
+        AETHERSPARK_PRICES_STAND_IN_ROOT="$work/price-tls/root.crt" bash "$repo/deploy/compose/stack/prices.sh" fetch
 }
+price_tls() { # the stand-in's root and its certificate for the .test name, made by step in the PKI container
+    local out
+    out="$(on_pki "cd /tmp && step certificate create 'Price stand-in root' r.crt r.key --profile root-ca --no-password --insecure >/dev/null 2>&1 \
+        && step certificate create $price_host l.crt l.key --profile leaf --ca r.crt --ca-key r.key --san $price_host \
+            --not-after 24h --no-password --insecure >/dev/null 2>&1 \
+        && cat r.crt && echo ==== && cat l.crt && echo ==== && cat l.key" 2>/dev/null)" || { echo "no certificate made"; return 1; }
+    awk -v d="$work/price-tls" 'BEGIN { f = d "/root.crt" } /^====$/ { n++; f = d (n == 1 ? "/tls.crt" : "/tls.key"); next } { print > f }' <<<"$out"
+    chmod 0644 "$work/price-tls/root.crt" "$work/price-tls/tls.crt" && chmod 0600 "$work/price-tls/tls.key" || return 1
+    [ "$(grep -c 'BEGIN CERTIFICATE' "$work/price-tls/root.crt")" = 1 ] && grep -q 'PRIVATE KEY' "$work/price-tls/tls.key" \
+        || { echo "the certificates were not split"; return 1; }
+}
+check "the stand-in's certificate for $price_host comes from a root of the test's own" price_tls
 price_stub_up() {
-    docker run -d --name "$price_stub_name" --network "${COMPOSE_PROJECT_NAME}_ingest" --network-alias price-stub \
-        --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" \
+    docker run -d --name "$price_stub_name" --network "${COMPOSE_PROJECT_NAME}_egress-runtime" --network-alias "$price_host" \
+        --read-only --cap-drop ALL --user "$AETHERSPARK_UID:$AETHERSPARK_GID" --sysctl net.ipv4.ip_unprivileged_port_start=443 \
         -e STUB_KEY_SHA256="$(printf '%s' "$price_key" | sha256sum | cut -d' ' -f1)" \
         -v "$repo/tests/stack/stub_prices.py:/stub/stub_prices.py:ro" -v "$work/price-stub:/log" \
+        -v "$work/price-tls/tls.crt:/tls/tls.crt:ro" -v "$work/price-tls/tls.key:/tls/tls.key:ro" \
         "$py_image" python3 -I /stub/stub_prices.py >/dev/null || return 1
     for _ in $(seq 1 30); do
         docker logs "$price_stub_name" 2>&1 | grep -F 'price-stub listening' >/dev/null && return 0
@@ -1924,7 +1973,7 @@ price_stub_up() {
     docker logs "$price_stub_name" 2>&1 | tail -5
     return 1
 }
-check "the price API's stand-in starts on ingest (made-up rows only)" price_stub_up
+check "the price API's stand-in starts on egress-runtime as $price_host, over TLS (made-up rows only)" price_stub_up
 fetch_without_key() {
     local out rc=0
     out="$(fetch_ 2>&1)" || rc=$?
@@ -1984,6 +2033,46 @@ assert all(s.get("table") == "stocks" for s in seen if s["path"] == "tickers"), 
 EOF
 }
 check "... the stand-in saw the key, the columns, an explicit window and the limit in every request" price_stub_requests
+price_job_through_proxy() { # MAY 8: the job's requests are tunnels from its fixed address, and the
+    # proxy's log holds the host and port only, never the address's path or query with the key
+    local out
+    out="$(dc logs --no-log-prefix egress-runtime 2>&1)" || { echo "the proxy's log not read"; return 1; }
+    grep -E "client=${price_job_ip//./\\.} method=CONNECT target=${price_host//./\\.}:443 sni=${price_host//./\\.} .*result=TCP_TUNNEL" <<<"$out" >/dev/null \
+        || { echo "no tunnel from the price job's address: $(grep -F "$price_host" <<<"$out" | tail -2)"; return 1; }
+    if [[ "$out" == *"$price_key"* || "$out" == *api_key* || "$out" == */v1.0/data* ]]; then
+        echo "the proxy's log holds more than the host"; return 1
+    fi
+}
+check "... through the runtime proxy, from the price job's fixed address, with the key and the path in no line of its log" price_job_through_proxy
+on_ingester() { # curl's arguments, from the ingester's own address: in its network namespace if it
+    # runs, else a throw-away client at its address (a stopped container holds none)
+    local id
+    id="$(dc ps -q ingester)"
+    if [ -n "$id" ]; then
+        docker run --rm --network "container:$id" --read-only --cap-drop ALL \
+            --user "$AETHERSPARK_UID:$AETHERSPARK_GID" "$rt_curl_image" "$@"
+    else
+        on_runtime --ip "$ingester_ip" "$@"
+    fi
+}
+check "at the ingester's address, the price API's host is refused: it is the price job's list (prices.md, section 6)" \
+    proxy_refuses "$ingester_ip" "$price_host" on_ingester
+# The other client's name in the TLS hello of an allowed tunnel: each client's names are checked
+# against its own list, so Squid terminates it (with one list for both, it would splice it through)
+other_name_terminated() { # the client's address, the CONNECT's host, the TLS name, how to run curl
+    local ip="$1" connect="$2" name="$3" out
+    shift 3
+    if "$@" -s -k -o /dev/null -m 15 --proxy "$rt_proxy" --connect-to "$name:443:$connect:443" "https://$name/" >/dev/null 2>&1; then
+        echo "an answer came back through the tunnel"; return 1
+    fi
+    out="$(dc logs --no-log-prefix egress-runtime 2>&1)" || { echo "the proxy's log not read"; return 1; }
+    grep -E "client=${ip//./\\.} method=CONNECT target=${connect//./\\.}:443 sni=${name//./\\.} .*down=0" <<<"$out" >/dev/null \
+        || { echo "not logged as terminated: $(grep -F "sni=$name" <<<"$out" | tail -2)"; return 1; }
+}
+check "at the price job's address, a tunnel to the stand-in with the SEC's name inside is terminated" \
+    other_name_terminated "$price_job_ip" "$price_host" www.sec.gov on_runtime --ip "$price_job_ip"
+check "at the ingester's address, a tunnel to the SEC with the stand-in's name inside is terminated" \
+    other_name_terminated "$ingester_ip" www.sec.gov "$price_host" on_ingester
 price_job_environment() { # .NET's query-string redaction stays on and no crash dump is written
     local config env
     config="$(dc --profile prices config --format json)" || return 1

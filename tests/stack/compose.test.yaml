@@ -1,10 +1,17 @@
-# Test overlay (tests/stack/run.sh): adds the test route, an empty universe for the ingester, and a
-# stand-in for the NAS's backup server. Paths are relative to the first file's folder,
-# deploy/compose/stack/.
+# Test overlay (tests/stack/run.sh): adds the test route, the price job's test list on the runtime
+# proxy, an empty universe for the ingester, and a stand-in for the NAS's backup server. Paths are
+# relative to the first file's folder, deploy/compose/stack/.
 services:
   traefik:
     volumes:
       - ../../../tests/stack/test-route.yml:/etc/traefik/dynamic/test/test-route.yml:ro
+
+  # The runtime proxy gives the price job's address the test's list: the stand-in price API under
+  # .test only (tests/stack/price-job-test.allowlist), so the price job's requests take their real
+  # path through the proxy. The ingester's list is the real one (by the mount's target, as below)
+  egress-runtime:
+    volumes:
+      - ../../../tests/stack/price-job-test.allowlist:/etc/squid/price-job.allowlist:ro
 
   # The test's ingester has a dummy contact: it walks an empty universe, never the real dev universe
   # (Compose merges volumes by their target, so this replaces the stack's /universe mount)

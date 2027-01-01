@@ -161,15 +161,19 @@ fetch() {
     local state count tickers stocks actions status=0
     local -a plan stand_in=()
     echo "prices fetch, $(date -u +%Y-%m-%dT%H:%M:%SZ), on this machine"
-    # The stack test's stand-in API (plain HTTP on ingest, without the proxy, a small row limit so
-    # windows split): only with a folder that is not one of policy.json's, as purge's --yes, and
-    # with the test's own secrets folder, so the owner's real key never goes to a stand-in (the
-    # build's security review, finding 4)
+    # The stack test's stand-in API (HTTPS under .test, through the runtime proxy and its test list,
+    # its certificate from the test's own root; a small row limit so windows split): only with a
+    # folder that is not one of policy.json's, as purge's --yes, and with the test's own secrets
+    # folder, so the owner's real key never goes to a stand-in (the build's security review,
+    # finding 4). The job trusts that root for a .test host only (PriceSettings.Check)
     if [ -n "${AETHERSPARK_PRICES_STAND_IN:-}" ]; then
         [ "$real" = 0 ] || { echo "prices: a stand-in API is for the stack test's folder only: nothing fetched"; return 1; }
         [ -n "${AETHERSPARK_SECRETS_DIR:-}" ] && [ "$AETHERSPARK_SECRETS_DIR" != "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets" ] \
             || { echo "prices: a stand-in API needs the stack test's own secrets folder: nothing fetched"; return 1; }
-        stand_in=(-e "Prices__ApiBase=$AETHERSPARK_PRICES_STAND_IN" -e Prices__Proxy= -e Prices__RowLimit=4)
+        [ -f "${AETHERSPARK_PRICES_STAND_IN_ROOT:-}" ] \
+            || { echo "prices: a stand-in API needs its root (AETHERSPARK_PRICES_STAND_IN_ROOT): nothing fetched"; return 1; }
+        stand_in=(-e "Prices__ApiBase=$AETHERSPARK_PRICES_STAND_IN" -e Prices__RowLimit=4
+            -e Prices__ApiRootCertificateFile=/stand-in/root.crt -v "$AETHERSPARK_PRICES_STAND_IN_ROOT:/stand-in/root.crt:ro")
     fi
     state="$(docker exec "$ch" clickhouse-client --config-file /tmp/clickhouse/owner-client.xml --readonly 1 -q \
         "SELECT (SELECT count() FROM prices.daily), (SELECT max(last_updated) FROM prices.securities), (SELECT max(last_updated) FROM prices.daily), (SELECT max(action_date) FROM prices.actions) FORMAT TSV")" \

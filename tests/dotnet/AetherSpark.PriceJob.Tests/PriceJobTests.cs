@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Net;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
@@ -29,7 +31,7 @@ public sealed partial class PriceJobTests : IDisposable
     private PriceSettings Settings(int rowLimit = 10_000) => new PriceSettings
     {
         DatabaseHost = "unused",
-        ApiBase = new Uri("http://price-stub:8080/v1.0/data/"),
+        ApiBase = new Uri("https://api.prices.test/v1.0/data/"),
         PricesDirectory = folder,
         RowLimit = rowLimit,
         MinFreeBytes = 0,
@@ -255,17 +257,70 @@ public sealed partial class PriceJobTests : IDisposable
         Assert.Throws<SettingsException>(() => PricePlan.Parse(["fetch", "since", "2027-1-1", "2027-01-01", "2027-01-01"], Today));
     }
 
+    private const string RuntimeProxy = "http://172.30.10.2:3128";
+
     [Theory]
-    [InlineData("http://api.sharadar.com/v1.0/data/", null)]
-    [InlineData("http://price-stub:8080/v1.0/data/", "http://172.30.10.2:3128")]
-    [InlineData("https://api.sharadar.com/v1.0/data/?api_key=x", null)]
-    [InlineData("ftp://price-stub/v1.0/data/", null)]
-    [InlineData("http://stub.example.org/v1.0/data/", null)]
-    [InlineData("http://172.30.30.9:8080/v1.0/data/", null)]
-    public void SettingsThatWeakenTheDesignAreRefused(string api, string? proxy)
+    [InlineData("http://api.sharadar.com/v1.0/data/", RuntimeProxy, null)]
+    // The plain-HTTP stand-in without the proxy, allowed before PR 3's second part
+    [InlineData("http://price-stub:8080/v1.0/data/", null, null)]
+    [InlineData("http://price-stub:8080/v1.0/data/", RuntimeProxy, null)]
+    [InlineData("https://api.sharadar.com/v1.0/data/?api_key=x", RuntimeProxy, null)]
+    [InlineData("ftp://price-stub/v1.0/data/", RuntimeProxy, null)]
+    // No proxy: the runtime proxy's per-client list is the only way out
+    [InlineData("https://api.sharadar.com/v1.0/data/", null, null)]
+    // A root of its own for the provider, an address, or a name that only contains .test
+    [InlineData("https://api.sharadar.com/v1.0/data/", RuntimeProxy, "/stand-in/root.crt")]
+    [InlineData("https://172.30.30.9/v1.0/data/", RuntimeProxy, "/stand-in/root.crt")]
+    [InlineData("https://api.prices.test.example.org/v1.0/data/", RuntimeProxy, "/stand-in/root.crt")]
+    [InlineData("https://api.sharadar.com.test.example/v1.0/data/", RuntimeProxy, "/stand-in/root.crt")]
+    // A .test stand-in without its root: it would be checked against nothing it chains to
+    [InlineData("https://api.prices.test/v1.0/data/", RuntimeProxy, null)]
+    [InlineData("https://api.prices.test/v1.0/data/", null, "/stand-in/root.crt")]
+    public void SettingsThatWeakenTheDesignAreRefused(string api, string? proxy, string? root)
     {
-        var settings = Settings() with { ApiBase = new Uri(api), Proxy = proxy is null ? null : new Uri(proxy) };
+        var settings = Settings() with { ApiBase = new Uri(api), Proxy = proxy is null ? null : new Uri(proxy), ApiRootCertificateFile = root };
         Assert.Throws<SettingsException>(settings.Check);
+    }
+
+    [Theory]
+    [InlineData("https://api.sharadar.com/v1.0/data/", null)]
+    [InlineData("https://api.prices.test/v1.0/data/", "/stand-in/root.crt")]
+    [InlineData("https://API.Prices.TEST/v1.0/data/", "/stand-in/root.crt")]
+    public void TheProviderAndATestStandInThroughTheProxyAreAccepted(string api, string? root) =>
+        (Settings() with { ApiBase = new Uri(api), Proxy = new Uri(RuntimeProxy), ApiRootCertificateFile = root }).Check();
+
+    [Fact]
+    public void FromTheEnvironmentTheProxyIsRequired()
+    {
+        var env = new Dictionary<string, string> { ["Prices__DatabaseHost"] = "db" };
+        Assert.Throws<SettingsException>(() => PriceSettings.FromEnvironment(n => env.GetValueOrDefault(n)));
+        env["Prices__Proxy"] = RuntimeProxy;
+        Assert.Null(PriceSettings.FromEnvironment(n => env.GetValueOrDefault(n)).ApiRootCertificateFile);
+    }
+
+    [Fact]
+    public void AStandInsRootIsTheOnlyTrustAnchor()
+    {
+        var file = Path.Combine(folder, "root.crt");
+        using var key = ECDsa.Create();
+        var request = new CertificateRequest("CN=stand-in root", key, HashAlgorithmName.SHA256);
+        using var root = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1), DateTimeOffset.UtcNow.AddHours(1));
+        File.WriteAllText(file, root.ExportCertificatePem());
+        var policy = PriceHttp.StandInChain(file);
+        Assert.Equal(X509ChainTrustMode.CustomRootTrust, policy.TrustMode);
+        Assert.Equal(root.Thumbprint, Assert.Single(policy.CustomTrustStore).Thumbprint);
+
+        // Two certificates in the file: refused, so no second root comes in beside it
+        File.AppendAllText(file, root.ExportCertificatePem());
+        Assert.Throws<SettingsException>(() => PriceHttp.StandInChain(file));
+    }
+
+    [Fact]
+    public void WithoutAStandInsRootTheSystemsRootsCheckTheProvider()
+    {
+        using var handler = PriceHttp.PrimaryHandler(Settings() with { ApiBase = new Uri(PriceSettings.ProviderApi), Proxy = new Uri(RuntimeProxy) });
+        Assert.Null(handler.SslOptions.CertificateChainPolicy);
+        Assert.True(handler.UseProxy);
     }
 
     [Fact]

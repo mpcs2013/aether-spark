@@ -1,0 +1,4 @@
+# The stack test's list for the price job on the runtime proxy (tests/stack/compose.test.yaml), in
+# place of deploy/compose/egress/runtime-price-job.allowlist: the stand-in API only, under the
+# reserved .test name (RFC 6761), which no public host has. Never a real list's name.
+api.prices.test

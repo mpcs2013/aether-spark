@@ -27,7 +27,9 @@ services:
     labels: { aetherspark.role: runtime-proxy }   # its row in the membership matrix (deploy/compose/policy.json)
     volumes:
       - ./runtime.conf:/etc/squid/squid.conf:ro
-      - ./runtime.allowlist:/etc/squid/allowlist.txt:ro
+      # One list per client (runtime.conf): each reaches only its own hosts
+      - ./runtime-ingester.allowlist:/etc/squid/ingester.allowlist:ro
+      - ./runtime-price-job.allowlist:/etc/squid/price-job.allowlist:ro
     networks:
       egress-runtime: { ipv4_address: 172.30.10.2 }
       out-runtime: {}
@@ -76,7 +78,8 @@ services:
 networks:
   # Clients reach the proxies here; no route out (layer 1). The host is .1 (without `gateway`,
   # Docker would take the range's first address); clients get addresses from the upper half only,
-  # so the proxy's fixed address is never handed out first.
+  # so the fixed addresses in the lower half (the proxy's, and on egress-runtime the ingester's and
+  # the price job's, which the runtime proxy's lists go by) are never handed out to another.
   egress-runtime:
     internal: true
     enable_ipv6: false

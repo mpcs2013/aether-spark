@@ -32,7 +32,7 @@ flowchart LR
 ## Threats & controls
 | # | Threat | STRIDE | Control | ADR |
 |---|---|---|---|---|
-| T1 | Prompt/data exfiltration via an agent tool making outbound HTTP | I | No route out for agent, MCP, serving and database containers (internal networks; host firewall in CI and on the Spark); proxy only for ingestion jobs (runtime list, identifiers from the universe only) and owner-started jobs (ops list); no `fetch` MCP server. The router itself allows outbound from VLAN 20, so the control is on the host ([egress design](architecture/egress.md)) | 0012, 0008 |
+| T1 | Prompt/data exfiltration via an agent tool making outbound HTTP | I | No route out for agent, MCP, serving and database containers (internal networks; host firewall in CI and on the Spark); proxy only for ingestion jobs (runtime lists, one per client by its fixed address since 2027-01-01; identifiers from the universe only) and owner-started jobs (ops list); no `fetch` MCP server. The router itself allows outbound from VLAN 20, so the control is on the host ([egress design](architecture/egress.md)) | 0012, 0008 |
 | T2 | Prompt injection in filings/web content causes destructive tool calls | T/E | MCP read-only by default; write tools require human confirmation; tool allowlist per agent | 0008 |
 | T3 | Malicious/compromised model weights or pickle payloads | T | safetensors only; pin revision SHA; checksum verify; no `trust_remote_code` unless reviewed | 0006 |
 | T4 | Supply chain in containers / Python / NuGet | T | Pinned digests and SHAs, lockfiles, Grype scan in CI on every built or pinned image and both architectures (High/Critical fail unless excepted, weekly re-scan; ADR-0005 amendment 3), Dependabot PRs incl. images; agents cannot add packages | 0005, 0016 |
