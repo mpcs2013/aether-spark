@@ -4,7 +4,8 @@
                                       `docker compose -f ... --profile '*' config --format json`
     lint.py allowlists                L2: each allowlist file equals the design note's table, and
                                       the runtime proxy's clients and their lists (runtime.conf)
-                                      match policy.json's fixed addresses
+                                      match policy.json's fixed addresses; each proxy mounts the
+                                      shared rules from its checkout
 
 The rules for L1 come from policy.json (the network membership matrix and the Compose rules).
 Standard library only. Exit 0 when clean, 1 with findings, 2 on a usage or input error.
@@ -525,6 +526,26 @@ def lint_runtime_clients(
     return findings
 
 
+COMMON_MOUNT = "./squid-common.conf:/etc/squid/common.conf:ro"
+PROXY_SERVICES = ("egress-runtime", "egress-ops")
+
+
+def lint_common_mounts(compose: str) -> list[str]:
+    """L2: each proxy mounts the shared rules from its own checkout, read-only, over the image's
+    copy, so an image older than the checkout still starts with rules that match the proxy's own
+    file (the Spark's build.sh starts the ops proxy before it can rebuild the image: v0.2.8's copy
+    lacks the `tunnel` ACL that ops.conf needs, and Squid stops at start)."""
+    services = compose.split("\nservices:\n", 1)[-1].split("\nnetworks:\n", 1)[0]
+    findings: list[str] = []
+    for service in PROXY_SERVICES:
+        block = re.search(rf"^  {re.escape(service)}:\n((?:    .*\n|[ \t]*\n)*)", services, re.M)
+        if block is None:
+            findings.append(f"compose.yaml: service {service} not found")
+        elif not re.search(rf"^\s+- {re.escape(COMMON_MOUNT)}[ \t]*$", block.group(1), re.M):
+            findings.append(f"compose.yaml: {service} does not mount {COMMON_MOUNT}")
+    return findings
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 3 and argv[1] == "compose":
         try:
@@ -548,6 +569,7 @@ def main(argv: list[str]) -> int:
             json.loads(POLICY.read_text(encoding="utf-8")),
             SQUID_COMMON.read_text(encoding="utf-8"),
         )
+        findings += lint_common_mounts(EGRESS_COMPOSE.read_text(encoding="utf-8"))
         prefix, summary = "L2", ", ".join(f"{p} {len(h)} hosts" for p, h in files.items())
     else:
         print(__doc__, file=sys.stderr)
