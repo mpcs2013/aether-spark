@@ -319,7 +319,11 @@ services:
         target: /raw
         bind: { create_host_path: false }
       - { type: bind, source: ../../universe, target: /universe, read_only: true }
-    networks: [ingest, egress-runtime]
+    # The fixed address the runtime proxy's list for the ingester goes by (the SEC's hosts only;
+    # deploy/compose/egress/runtime.conf)
+    networks:
+      ingest: {}
+      egress-runtime: { ipv4_address: 172.30.10.10 }
     depends_on:
       postgres-data: { condition: service_healthy }
       egress-runtime: { condition: service_healthy }
@@ -444,7 +448,12 @@ services:
         source: "${AETHERSPARK_PRICES_DIR:-/srv/prices}"
         target: /prices
         bind: { create_host_path: false }
-    networks: [ingest, egress-runtime]
+    # The fixed address the runtime proxy's list for the price job goes by (the provider's hosts
+    # only; deploy/compose/egress/runtime.conf). One run at a time: prices.sh holds the owner lock,
+    # and a second container could not take the address
+    networks:
+      ingest: {}
+      egress-runtime: { ipv4_address: 172.30.10.11 }
     depends_on:
       postgres-data: { condition: service_healthy }
       egress-runtime: { condition: service_healthy }

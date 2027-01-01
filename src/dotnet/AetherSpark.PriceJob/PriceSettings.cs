@@ -5,7 +5,7 @@ namespace AetherSpark.Prices;
 /// <summary>
 /// Where the price job finds the provider, its key, the database and the price folder. The defaults
 /// are the stack's container paths (deploy/compose/stack/compose.yaml); the stack test overrides
-/// the API's address and the proxy. Read from <c>Prices__*</c> environment variables only, so no
+/// the API's address (a stand-in under .test, through the same proxy) and its root. Read from <c>Prices__*</c> environment variables only, so no
 /// configuration file or package can add a setting.
 /// </summary>
 public sealed record PriceSettings
@@ -15,8 +15,15 @@ public sealed record PriceSettings
     /// <summary>The provider's data route, ending in a slash: each table is a path below it.</summary>
     public Uri ApiBase { get; init; } = new(ProviderApi);
 
-    /// <summary>The runtime proxy (egress.md); none only against the stack test's stand-in API.</summary>
+    /// <summary>The runtime proxy (egress.md), always: it allows the price job's fixed address its own hosts only.</summary>
     public Uri? Proxy { get; init; }
+
+    /// <summary>
+    /// The stack test's stand-in API only: the root its certificate chains to, trusted for a host
+    /// under the reserved <c>.test</c> name (RFC 6761) and for nothing else. The provider's
+    /// certificate is always checked against the system's roots.
+    /// </summary>
+    public string? ApiRootCertificateFile { get; init; }
 
     /// <summary>The provider's key (an entered secret of kind api-key, prices.md section 1).</summary>
     public string ApiKeyFile { get; init; } = "/run/secrets/price-api-key";
@@ -84,6 +91,7 @@ public sealed record PriceSettings
         {
             ApiBase = Get("ApiBase") is { } api ? new Uri(api.EndsWith('/') ? api : api + "/", UriKind.Absolute) : defaults.ApiBase,
             Proxy = Get("Proxy") is { } proxy ? new Uri(proxy, UriKind.Absolute) : null,
+            ApiRootCertificateFile = Get("ApiRootCertificateFile"),
             ApiKeyFile = Get("ApiKeyFile") ?? defaults.ApiKeyFile,
             DatabaseHost = Get("DatabaseHost") ?? defaults.DatabaseHost,
             DatabasePort = Get("DatabasePort") is { } port ? int.Parse(port, CultureInfo.InvariantCulture) : defaults.DatabasePort,
@@ -102,8 +110,9 @@ public sealed record PriceSettings
     }
 
     /// <summary>
-    /// Refuses settings that would weaken the design: the provider over plain HTTP, a plain-HTTP
-    /// address through the proxy, a row limit above the documented default, an address with a query.
+    /// Refuses settings that would weaken the design: an address other than HTTPS, an address with
+    /// a query, no proxy, a root of its own for any host but a <c>.test</c> stand-in, a row limit
+    /// above the documented default.
     /// </summary>
     public void Check()
     {
@@ -117,20 +126,32 @@ public sealed record PriceSettings
             throw new SettingsException("Prices:ApiBase must be a plain address, without a query or user");
         }
 
-        // Plain HTTP only for the stack test's stand-in, which is reached without the proxy and is
-        // never the provider's host
-        var standIn = ApiBase.Scheme == Uri.UriSchemeHttp;
-        if (ApiBase.Scheme != Uri.UriSchemeHttps && !standIn)
+        // HTTPS only, the stack test's stand-in included (PR 3, second part): the key is in the
+        // address, which only the API's end of the TLS connection reads
+        if (ApiBase.Scheme != Uri.UriSchemeHttps)
         {
             throw new SettingsException("Prices:ApiBase must use https");
         }
 
-        // A stand-in is a container's one-word name on the stack's network (price-stub): never a
-        // dotted name, an IP address or the provider, so the key cannot go out in plain HTTP (the
-        // build's security review, finding 4)
-        if (standIn && (Proxy is not null || ApiBase.HostNameType != UriHostNameType.Dns || ApiBase.Host.Contains('.', StringComparison.Ordinal)))
+        // Only through the runtime proxy, which allows the price job's fixed address its own hosts
+        // (egress.md, per-client lists)
+        if (Proxy is null)
         {
-            throw new SettingsException("Prices:ApiBase may use http only for a stand-in's one-word name, reached without the proxy");
+            throw new SettingsException("Prices:Proxy is required: the provider is reached only through the runtime proxy");
+        }
+
+        // A root of its own only for the stack test's stand-in, under the reserved .test name, which
+        // no public host has and no real list holds; a .test host is never checked against the
+        // system's roots, so it needs one
+        var standIn = ApiBase.HostNameType == UriHostNameType.Dns && ApiBase.Host.EndsWith(".test", StringComparison.OrdinalIgnoreCase);
+        if (ApiRootCertificateFile is not null && !standIn)
+        {
+            throw new SettingsException("Prices:ApiRootCertificateFile is only for a stand-in under the reserved .test name");
+        }
+
+        if (standIn && ApiRootCertificateFile is null)
+        {
+            throw new SettingsException("Prices:ApiBase under .test needs the stand-in's root (Prices:ApiRootCertificateFile)");
         }
 
         if (MinFreeBytes < 0 || MaxAnswerBytes <= 0 || RequestSpacing < TimeSpan.Zero || RetryDelay < TimeSpan.Zero)

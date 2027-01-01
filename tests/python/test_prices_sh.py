@@ -131,10 +131,10 @@ def test_a_folder_not_named_prices_is_never_emptied(tmp_path: Path) -> None:
 # ---- fetch (prices.md, section 1; PR 3): what the store holds decides the job's command ----
 
 
-def _fetch(env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+def _fetch(env: dict[str, str], *args: str) -> subprocess.CompletedProcess[str]:
     assert BASH is not None
     return subprocess.run(  # noqa: S603 - the repository's script, with a stand-in docker
-        [BASH, str(SCRIPT), "fetch"],
+        [BASH, str(SCRIPT), "fetch", *args],
         env=env,
         capture_output=True,
         text=True,
@@ -207,22 +207,81 @@ def test_the_stand_in_api_is_passed_only_through_its_switch(tmp_path: Path) -> N
     assert done.returncode == 0, done.stdout + done.stderr
     assert "Prices__ApiBase" not in _job_call(tmp_path)
     (tmp_path / "calls").unlink()
-    env["AETHERSPARK_PRICES_STAND_IN"] = "http://price-stub:8080/v1.0/data/"
+    root = tmp_path / "stand-in-root.crt"
+    root.write_text("made-up root\n", encoding="utf-8")
+    env["AETHERSPARK_PRICES_STAND_IN"] = "https://api.prices.test/v1.0/data/"
+    env["AETHERSPARK_PRICES_STAND_IN_ROOT"] = str(root)
     done = _fetch(env)
     assert done.returncode == 0, done.stdout + done.stderr
     call = _job_call(tmp_path)
-    stand_in = "-e Prices__ApiBase=http://price-stub:8080/v1.0/data/ -e Prices__Proxy="
-    assert f"{stand_in} -e Prices__RowLimit=4" in call
+    # Through the proxy (the stack's own setting is kept), with the stand-in's root for .test only
+    assert "-e Prices__ApiBase=https://api.prices.test/v1.0/data/ -e Prices__RowLimit=4" in call
+    root_mount = f"-v {root}:/stand-in/root.crt:ro"
+    assert f"-e Prices__ApiRootCertificateFile=/stand-in/root.crt {root_mount}" in call
+    assert "Prices__Proxy" not in call
+
+
+def test_the_stand_in_api_needs_its_root(tmp_path: Path) -> None:
+    env = _with_key(_setup(tmp_path))
+    env["AETHERSPARK_PRICES_STAND_IN"] = "https://api.prices.test/v1.0/data/"
+    env["AETHERSPARK_PRICES_STAND_IN_ROOT"] = str(tmp_path / "missing.crt")
+    done = _fetch(env)
+    assert done.returncode == 1
+    assert "a stand-in API needs its root" in done.stdout
+    calls = tmp_path / "calls"
+    assert not calls.exists() or "run --rm" not in calls.read_text(encoding="utf-8")
+
+
+OVERLAY = ROOT / "tests" / "stack" / "compose.test.yaml"
+
+
+@pytest.mark.parametrize("given", ["tests/stack/compose.test.yaml", str(OVERLAY)])
+def test_an_overlay_is_added_to_every_compose_call(tmp_path: Path, given: str) -> None:
+    # The stack test's overlay, so the job's run keeps the runtime proxy the test started (without
+    # it, Compose recreated the proxy without the test's list: the stack test of PR 3's second part)
+    done = _fetch(_with_key(_setup(tmp_path)), "-f", given)
+    assert done.returncode == 0, done.stdout + done.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8").splitlines()
+    compose = [c for c in calls if c.startswith("compose ")]
+    assert any("run --rm" in c for c in compose), calls
+    assert all(f"-f {OVERLAY} " in c for c in compose), compose
+
+
+def test_the_purge_takes_the_overlay_after_yes(tmp_path: Path) -> None:
+    done = _purge(_setup(tmp_path), "--yes", "-f", "tests/stack/compose.test.yaml")
+    assert done.returncode == 0, done.stdout + done.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8").splitlines()
+    compose = [c for c in calls if c.startswith("compose ")]
+    assert compose, calls
+    assert all(f"-f {OVERLAY} " in c for c in compose), compose
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--yes"],
+        ["-f"],
+        ["-f", "tests/stack/no-such-overlay.yaml"],
+        ["-f", "tests/stack"],
+        ["--profile", "prices"],
+        ["-f", "tests/stack/compose.test.yaml", "extra"],
+    ],
+)
+def test_any_other_argument_is_refused_before_docker_runs(tmp_path: Path, args: list[str]) -> None:
+    done = _fetch(_with_key(_setup(tmp_path)), *args)
+    assert done.returncode == 1
+    assert "usage: just prices fetch | just prices purge" in done.stderr
+    assert not (tmp_path / "calls").exists()
 
 
 def test_the_stand_in_api_never_gets_the_default_secrets_folders_key(tmp_path: Path) -> None:
     # The owner's own secrets folder (no AETHERSPARK_SECRETS_DIR): the stand-in is refused, so the
-    # real key never goes to it in plain HTTP (the build's security review, finding 4)
+    # real key never goes to it (the build's security review, finding 4)
     env = _setup(tmp_path)
     del env["AETHERSPARK_SECRETS_DIR"]
     env["XDG_RUNTIME_DIR"] = str(tmp_path / "xdg")
     _with_key({"AETHERSPARK_SECRETS_DIR": str(tmp_path / "xdg" / "aetherspark" / "secrets")})
-    env["AETHERSPARK_PRICES_STAND_IN"] = "http://price-stub:8080/v1.0/data/"
+    env["AETHERSPARK_PRICES_STAND_IN"] = "https://api.prices.test/v1.0/data/"
     done = _fetch(env)
     assert done.returncode == 1
     assert "needs the stack test's own secrets folder" in done.stdout

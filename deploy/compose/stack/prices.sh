@@ -39,7 +39,18 @@ command="${1:-}"
 case "$command" in fetch | purge) shift ;; *) usage ;; esac
 yes=0
 if [ "$command" = purge ] && [ "${1:-}" = --yes ]; then yes=1; shift; fi
-[ "$#" -eq 0 ] || usage
+# Then only `-f <file>` (relative to the repository, or absolute), added to every Compose call as
+# up.sh and backup.sh add theirs: the stack test's overlay, so a container the job's run starts or
+# recreates is the one the test started. Without it, the first run through the proxy recreated the
+# runtime proxy without the test's list (the stack test of PR 3's second part)
+extra=()
+while [ "$#" -gt 0 ]; do
+    [ "$1" = -f ] && [ "$#" -ge 2 ] || usage
+    case "$2" in /*) overlay_file="$2" ;; *) overlay_file="$repo/$2" ;; esac
+    [ -f "$overlay_file" ] || usage
+    extra+=(-f "$overlay_file")
+    shift 2
+done
 
 # The price folder as up.sh picks it; only a folder named prices is ever emptied
 if [ -z "${AETHERSPARK_PRICES_DIR:-}" ]; then
@@ -69,7 +80,7 @@ fi
 reports="${AETHERSPARK_REPORTS_DIR:-$HOME/aetherspark-reports}"
 
 mapfile -t overlay < <(stack_overlay "$repo")
-compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${overlay[@]}")
+compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${overlay[@]}" "${extra[@]}")
 ch="$("${compose[@]}" ps -q clickhouse)"
 [ -n "$ch" ] || { echo "prices: ClickHouse is not running: just up first" >&2; exit 2; }
 project="$("${compose[@]}" config --format json | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["name"])')"
@@ -161,15 +172,19 @@ fetch() {
     local state count tickers stocks actions status=0
     local -a plan stand_in=()
     echo "prices fetch, $(date -u +%Y-%m-%dT%H:%M:%SZ), on this machine"
-    # The stack test's stand-in API (plain HTTP on ingest, without the proxy, a small row limit so
-    # windows split): only with a folder that is not one of policy.json's, as purge's --yes, and
-    # with the test's own secrets folder, so the owner's real key never goes to a stand-in (the
-    # build's security review, finding 4)
+    # The stack test's stand-in API (HTTPS under .test, through the runtime proxy and its test list,
+    # its certificate from the test's own root; a small row limit so windows split): only with a
+    # folder that is not one of policy.json's, as purge's --yes, and with the test's own secrets
+    # folder, so the owner's real key never goes to a stand-in (the build's security review,
+    # finding 4). The job trusts that root for a .test host only (PriceSettings.Check)
     if [ -n "${AETHERSPARK_PRICES_STAND_IN:-}" ]; then
         [ "$real" = 0 ] || { echo "prices: a stand-in API is for the stack test's folder only: nothing fetched"; return 1; }
         [ -n "${AETHERSPARK_SECRETS_DIR:-}" ] && [ "$AETHERSPARK_SECRETS_DIR" != "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets" ] \
             || { echo "prices: a stand-in API needs the stack test's own secrets folder: nothing fetched"; return 1; }
-        stand_in=(-e "Prices__ApiBase=$AETHERSPARK_PRICES_STAND_IN" -e Prices__Proxy= -e Prices__RowLimit=4)
+        [ -f "${AETHERSPARK_PRICES_STAND_IN_ROOT:-}" ] \
+            || { echo "prices: a stand-in API needs its root (AETHERSPARK_PRICES_STAND_IN_ROOT): nothing fetched"; return 1; }
+        stand_in=(-e "Prices__ApiBase=$AETHERSPARK_PRICES_STAND_IN" -e Prices__RowLimit=4
+            -e Prices__ApiRootCertificateFile=/stand-in/root.crt -v "$AETHERSPARK_PRICES_STAND_IN_ROOT:/stand-in/root.crt:ro")
     fi
     state="$(docker exec "$ch" clickhouse-client --config-file /tmp/clickhouse/owner-client.xml --readonly 1 -q \
         "SELECT (SELECT count() FROM prices.daily), (SELECT max(last_updated) FROM prices.securities), (SELECT max(last_updated) FROM prices.daily), (SELECT max(action_date) FROM prices.actions) FORMAT TSV")" \

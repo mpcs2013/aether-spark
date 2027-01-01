@@ -2,7 +2,9 @@
 
     lint.py compose <rendered.json>   L1: a Compose project rendered with
                                       `docker compose -f ... --profile '*' config --format json`
-    lint.py allowlists                L2: each proxy's allowlist file equals the design note's table
+    lint.py allowlists                L2: each allowlist file equals the design note's table, and
+                                      the runtime proxy's clients and their lists (runtime.conf)
+                                      match policy.json's fixed addresses
 
 The rules for L1 come from policy.json (the network membership matrix and the Compose rules).
 Standard library only. Exit 0 when clean, 1 with findings, 2 on a usage or input error.
@@ -10,6 +12,7 @@ Standard library only. Exit 0 when clean, 1 with findings, 2 on a usage or input
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import posixpath
 import re
@@ -21,10 +24,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = Path(__file__).with_name("policy.json")
 DESIGN = ROOT / "docs" / "architecture" / "egress.md"
+EGRESS = ROOT / "deploy" / "compose" / "egress"
+# One list per runtime client (the runtime proxy's lists go by the client's address, runtime.conf),
+# one for the ops proxy's clients; the names are the design note's "List" column
 ALLOWLISTS = {
-    "runtime": ROOT / "deploy" / "compose" / "egress" / "runtime.allowlist",
-    "ops": ROOT / "deploy" / "compose" / "egress" / "ops.allowlist",
+    "runtime-ingester": EGRESS / "runtime-ingester.allowlist",
+    "runtime-price-job": EGRESS / "runtime-price-job.allowlist",
+    "ops": EGRESS / "ops.allowlist",
 }
+RUNTIME_CONF = EGRESS / "runtime.conf"
+EGRESS_COMPOSE = EGRESS / "compose.yaml"
+RUNTIME_NET = "egress-runtime"
+RUNTIME_PROXY = "runtime-proxy"
 
 BRIDGE_NAME = "com.docker.network.bridge.name"
 # Bridge options that would bypass layer 3: routed or unprotected gateway modes, masquerade changes
@@ -66,6 +77,47 @@ def _environment(service: dict[str, Any]) -> dict[str, str]:
 def _service_networks(service: dict[str, Any]) -> list[str]:
     nets = service.get("networks") or {}
     return list(nets) if isinstance(nets, (dict, list)) else []
+
+
+def _address_findings(
+    where: str, role: str | None, service: dict[str, Any], net: str, rule: dict[str, Any] | None
+) -> list[str]:
+    """On a network whose matrix row fixes addresses, each member has its role's one address: the
+    runtime proxy's lists go by the client's address (runtime.conf), so a member with another
+    address, or a role without one, would reach another client's hosts or none."""
+    fixed: dict[str, str] = (rule or {}).get("fixed_addresses") or {}
+    if not fixed:
+        return []
+    want = fixed.get(role or "")
+    if want is None:
+        return [f"{where}: role {role} has no fixed address on {net} (policy.json)"]
+    nets = service.get("networks")
+    got = ((nets.get(net) or {}) if isinstance(nets, dict) else {}).get("ipv4_address")
+    if got != want:
+        return [f"{where}: on {net} the address must be {want} (policy.json), not {got!r}"]
+    return []
+
+
+def _range_findings(where: str, net: dict[str, Any], rule: dict[str, Any]) -> list[str]:
+    """A network with fixed addresses: each in its subnet and outside the range Docker hands out
+    (`ip_range`), so no other container can be given a client's address."""
+    fixed: dict[str, str] = rule.get("fixed_addresses") or {}
+    if not fixed:
+        return []
+    configs = (net.get("ipam") or {}).get("config") or []
+    if len(configs) != 1 or not configs[0].get("subnet") or not configs[0].get("ip_range"):
+        return [f"{where}: fixed addresses need one ipam config with a subnet and an ip_range"]
+    subnet = ipaddress.ip_network(configs[0]["subnet"])
+    handed_out = ipaddress.ip_network(configs[0]["ip_range"])
+    findings: list[str] = []
+    for role, address in sorted(fixed.items()):
+        ip = ipaddress.ip_address(address)
+        if ip not in subnet or ip in handed_out:
+            findings.append(
+                f"{where}: {role}'s fixed address {address} must be in {subnet} and outside "
+                f"the range Docker hands out ({handed_out})"
+            )
+    return findings
 
 
 def host_path_hit(source: str, forbidden: Iterable[str]) -> str | None:
@@ -159,6 +211,7 @@ def lint_compose(rendered: dict[str, Any], policy: dict[str, Any]) -> list[str]:
             findings.append(f"{where}: enable_ipv6 must be false")
         if bool(net.get("internal", False)) != rule["internal"]:
             findings.append(f"{where}: internal must be {str(rule['internal']).lower()}")
+        findings.extend(_range_findings(where, net, rule))
 
     empty: dict[str, list[str]] = {"dirs": [], "writers": [], "readers": []}
     stores = [(policy.get(key) or empty, what) for key, what in STORES]
@@ -294,6 +347,7 @@ def lint_compose(rendered: dict[str, Any], policy: dict[str, Any]) -> list[str]:
                     findings.append(f"{where}: network {net} is not declared")
                 elif net in matrix and role is not None and role not in matrix[net]["roles"]:
                     findings.append(f"{where}: role {role} may not join {net}")
+                findings.extend(_address_findings(where, role, service, net, matrix.get(net)))
                 if role is not None:
                     members.setdefault(net, set()).add(role)
             # A label alone does not make a proxy: roles with a way out are bound to an image
@@ -325,7 +379,7 @@ def lint_compose(rendered: dict[str, Any], policy: dict[str, Any]) -> list[str]:
 
 def design_allowlists(text: str) -> tuple[dict[str, set[str]], list[str]]:
     """The hosts per proxy in the design note's 'Literal allowlists' table, and malformed rows."""
-    lists: dict[str, set[str]] = {"runtime": set(), "ops": set()}
+    lists: dict[str, set[str]] = {name: set() for name in ALLOWLISTS}
     problems: list[str] = []
     if "## Literal allowlists" not in text:
         return lists, ["design note: section 'Literal allowlists' not found"]
@@ -334,7 +388,7 @@ def design_allowlists(text: str) -> tuple[dict[str, set[str]], list[str]]:
         if not line.startswith("|") or set(line) <= {"|", "-", " "}:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if cells[0] == "Proxy":
+        if cells[0] == "List":
             continue
         if len(cells) != 3 or cells[0] not in lists:
             problems.append(
@@ -365,6 +419,112 @@ def lint_allowlists(design_text: str, files: dict[str, set[str]]) -> list[str]:
     return findings
 
 
+ACL_LINE = re.compile(r"^acl\s+(\S+)\s+(\S+)\s+(.*)$")
+LIST_MOUNT = re.compile(r"\./runtime-([a-z-]+)\.allowlist:/etc/squid/([a-z-]+)\.allowlist:ro")
+SQUID_COMMON = EGRESS / "squid-common.conf"
+COMMON_INCLUDE = "include /etc/squid/common.conf"
+# The exact forms of a list's ACLs: the file alone, nothing added beside it
+LIST_FORMS = {"dstdomain": '-n "{}"', "ssl::server_name": '--client-requested "{}"'}
+TUNNEL_RULES = "CONNECT SSL_port !ip_literal !odd_name"
+
+
+def lint_runtime_clients(
+    conf: str, compose: str, policy: dict[str, Any], common: str = ""
+) -> list[str]:
+    """L2: the runtime proxy's clients are exactly the fixed addresses of policy.json (one /32 each,
+    nothing wider), and each client is allowed its own list, and only it, in the CONNECT and in the
+    TLS name; each list file is mounted under its own role's name. The included common file is read
+    in its place (Squid reads it there) and may hold no client, allow or splice. Squid merges the
+    lines of an ACL named twice, so every line counts, and a client's or a list's ACL has one."""
+    fixed = dict(policy["networks"][RUNTIME_NET].get("fixed_addresses") or {})
+    fixed.pop(RUNTIME_PROXY, None)
+    by_address = {address: role for role, address in fixed.items()}
+    findings: list[str] = []
+    lines: list[tuple[str, str]] = []
+    for raw in conf.splitlines():
+        line = raw.strip()
+        if line == COMMON_INCLUDE:
+            lines.extend(("squid-common.conf", c.strip()) for c in common.splitlines())
+        else:
+            lines.append(("runtime.conf", line))
+    acls: dict[str, list[tuple[str, str]]] = {}
+    rules: list[list[str]] = []
+    for where, line in lines:
+        match = ACL_LINE.match(line)
+        if match:
+            acls.setdefault(match.group(1), []).append((match.group(2), match.group(3)))
+            if where != "runtime.conf" and match.group(2) == "src":
+                findings.append(f"{where}: acl {match.group(1)} src: clients only in runtime.conf")
+        elif line.startswith(("http_access ", "ssl_bump ")):
+            rules.append(line.split())
+            if where != "runtime.conf" and line != "http_access deny manager":
+                findings.append(f"{where}: '{line}': only runtime.conf gives the proxy's rules")
+    if (where_common := [w for w, _ in lines if w == "squid-common.conf"]) == [] and common:
+        findings.append(f"runtime.conf: '{COMMON_INCLUDE}' is missing")
+    del where_common
+    # The checks every tunnel needs, defined once in the common file and never widened
+    if acls.get("tunnel") != [("all-of", TUNNEL_RULES)]:
+        findings.append(f"acl tunnel must be exactly 'all-of {TUNNEL_RULES}', defined once")
+    clients: dict[str, str] = {}
+    for name, defs in acls.items():
+        values = [value for kind, value in defs if kind == "src"]
+        if not values:
+            continue
+        roles = {
+            by_address.get(v.removesuffix("/32")) if v.endswith("/32") else None for v in values
+        }
+        if len(defs) != 1 or None in roles:
+            shown = "; ".join(f"{kind} {value}" for kind, value in defs)
+            findings.append(f"runtime.conf: acl {name} ({shown}) is not one client's fixed address")
+        else:
+            clients[name] = roles.pop() or ""
+    findings.extend(
+        f"runtime.conf: role {role} ({address}) has no src acl"
+        for role, address in sorted(fixed.items())
+        if role not in clients.values()
+    )
+
+    def list_of(acl: str, kind: str) -> str | None:
+        defs = acls.get(acl) or []
+        if len(defs) != 1 or defs[0][0] != kind:
+            return None
+        match = re.fullmatch(LIST_FORMS[kind].format('([^"]+)'), defs[0][1])
+        return match.group(1) if match else None
+
+    for name, role in sorted(clients.items()):
+        want = f"/etc/squid/{role}.allowlist"
+        allows = [r for r in rules if r[:3] == ["http_access", "allow", name]]
+        splices = [r for r in rules if r[:3] == ["ssl_bump", "splice", name]]
+        if len(allows) != 1 or len(allows[0]) != 5 or allows[0][3] != "tunnel":
+            findings.append(
+                f"runtime.conf: {name} needs one 'http_access allow {name} tunnel <hosts>'"
+            )
+        elif list_of(allows[0][4], "dstdomain") != want:
+            findings.append(f"runtime.conf: {name}'s CONNECT hosts are not {want}")
+        if len(splices) != 1 or len(splices[0]) != 4:
+            findings.append(f"runtime.conf: {name} needs one 'ssl_bump splice {name} <names>'")
+        elif list_of(splices[0][3], "ssl::server_name") != want:
+            findings.append(f"runtime.conf: {name}'s TLS names are not {want}")
+    # Every other allow or splice is a client the lists do not know
+    findings.extend(
+        f"runtime.conf: rule '{' '.join(r)}' names no client"
+        for r in rules
+        if r[:2] in (["http_access", "allow"], ["ssl_bump", "splice"]) and r[2] not in clients
+    )
+    mounts = LIST_MOUNT.findall(compose)
+    findings.extend(
+        f"compose.yaml: runtime-{src}.allowlist is mounted as {dst}.allowlist"
+        for src, dst in mounts
+        if src != dst
+    )
+    findings.extend(
+        f"compose.yaml: the list of {role} is not mounted"
+        for role in sorted(fixed)
+        if (role, role) not in mounts
+    )
+    return findings
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 3 and argv[1] == "compose":
         try:
@@ -382,6 +542,12 @@ def main(argv: list[str]) -> int:
             for p, f in ALLOWLISTS.items()
         }
         findings = lint_allowlists(DESIGN.read_text(encoding="utf-8"), files)
+        findings += lint_runtime_clients(
+            RUNTIME_CONF.read_text(encoding="utf-8"),
+            EGRESS_COMPOSE.read_text(encoding="utf-8"),
+            json.loads(POLICY.read_text(encoding="utf-8")),
+            SQUID_COMMON.read_text(encoding="utf-8"),
+        )
         prefix, summary = "L2", ", ".join(f"{p} {len(h)} hosts" for p, h in files.items())
     else:
         print(__doc__, file=sys.stderr)

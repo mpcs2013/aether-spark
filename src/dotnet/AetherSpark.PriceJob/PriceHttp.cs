@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Security;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.Extensions.Http.Resilience;
 using Polly;
 
@@ -9,7 +11,7 @@ namespace AetherSpark.Prices;
 /// no logging handler sees an address (which holds the key). From the outside in: a total timeout,
 /// retries with exponential backoff and jitter on 429, 408, 5xx and no answer (honouring Retry-After,
 /// at most two minutes), a timeout per attempt, the pace before each attempt, then the network.
-/// Redirects are never followed, cookies never kept; the proxy is the configured one or none.
+/// Redirects are never followed, cookies never kept; always through the configured proxy.
 /// </summary>
 public static class PriceHttp
 {
@@ -48,7 +50,7 @@ public static class PriceHttp
     public static SocketsHttpHandler PrimaryHandler(PriceSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        return new SocketsHttpHandler
+        var handler = new SocketsHttpHandler
         {
             AllowAutoRedirect = false,
             UseProxy = settings.Proxy is not null,
@@ -58,6 +60,35 @@ public static class PriceHttp
             ConnectTimeout = TimeSpan.FromSeconds(15),
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
         };
+        if (settings.ApiRootCertificateFile is { } rootFile)
+        {
+            handler.SslOptions = new SslClientAuthenticationOptions { CertificateChainPolicy = StandInChain(rootFile) };
+        }
+
+        return handler;
+    }
+
+    /// <summary>
+    /// The stack test's stand-in (a <c>.test</c> host only, <see cref="PriceSettings.Check"/>): its
+    /// chain must end in the given root and no other, the system's included; the host name is still
+    /// checked against the certificate.
+    /// </summary>
+    public static X509ChainPolicy StandInChain(string rootFile)
+    {
+        var roots = new X509Certificate2Collection();
+        roots.ImportFromPemFile(rootFile);
+        if (roots.Count != 1)
+        {
+            throw new SettingsException("Prices:ApiRootCertificateFile must hold exactly one certificate");
+        }
+
+        var policy = new X509ChainPolicy
+        {
+            TrustMode = X509ChainTrustMode.CustomRootTrust,
+            RevocationMode = X509RevocationMode.NoCheck,
+        };
+        policy.CustomTrustStore.AddRange(roots);
+        return policy;
     }
 }
 
