@@ -39,7 +39,18 @@ command="${1:-}"
 case "$command" in fetch | purge) shift ;; *) usage ;; esac
 yes=0
 if [ "$command" = purge ] && [ "${1:-}" = --yes ]; then yes=1; shift; fi
-[ "$#" -eq 0 ] || usage
+# Then only `-f <file>` (relative to the repository, or absolute), added to every Compose call as
+# up.sh and backup.sh add theirs: the stack test's overlay, so a container the job's run starts or
+# recreates is the one the test started. Without it, the first run through the proxy recreated the
+# runtime proxy without the test's list (the stack test of PR 3's second part)
+extra=()
+while [ "$#" -gt 0 ]; do
+    [ "$1" = -f ] && [ "$#" -ge 2 ] || usage
+    case "$2" in /*) overlay_file="$2" ;; *) overlay_file="$repo/$2" ;; esac
+    [ -f "$overlay_file" ] || usage
+    extra+=(-f "$overlay_file")
+    shift 2
+done
 
 # The price folder as up.sh picks it; only a folder named prices is ever emptied
 if [ -z "${AETHERSPARK_PRICES_DIR:-}" ]; then
@@ -69,7 +80,7 @@ fi
 reports="${AETHERSPARK_REPORTS_DIR:-$HOME/aetherspark-reports}"
 
 mapfile -t overlay < <(stack_overlay "$repo")
-compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${overlay[@]}")
+compose=(docker compose -f "$repo/deploy/compose/stack/compose.yaml" "${overlay[@]}" "${extra[@]}")
 ch="$("${compose[@]}" ps -q clickhouse)"
 [ -n "$ch" ] || { echo "prices: ClickHouse is not running: just up first" >&2; exit 2; }
 project="$("${compose[@]}" config --format json | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["name"])')"

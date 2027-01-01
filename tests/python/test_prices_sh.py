@@ -131,10 +131,10 @@ def test_a_folder_not_named_prices_is_never_emptied(tmp_path: Path) -> None:
 # ---- fetch (prices.md, section 1; PR 3): what the store holds decides the job's command ----
 
 
-def _fetch(env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+def _fetch(env: dict[str, str], *args: str) -> subprocess.CompletedProcess[str]:
     assert BASH is not None
     return subprocess.run(  # noqa: S603 - the repository's script, with a stand-in docker
-        [BASH, str(SCRIPT), "fetch"],
+        [BASH, str(SCRIPT), "fetch", *args],
         env=env,
         capture_output=True,
         text=True,
@@ -230,6 +230,48 @@ def test_the_stand_in_api_needs_its_root(tmp_path: Path) -> None:
     assert "a stand-in API needs its root" in done.stdout
     calls = tmp_path / "calls"
     assert not calls.exists() or "run --rm" not in calls.read_text(encoding="utf-8")
+
+
+OVERLAY = ROOT / "tests" / "stack" / "compose.test.yaml"
+
+
+@pytest.mark.parametrize("given", ["tests/stack/compose.test.yaml", str(OVERLAY)])
+def test_an_overlay_is_added_to_every_compose_call(tmp_path: Path, given: str) -> None:
+    # The stack test's overlay, so the job's run keeps the runtime proxy the test started (without
+    # it, Compose recreated the proxy without the test's list: the stack test of PR 3's second part)
+    done = _fetch(_with_key(_setup(tmp_path)), "-f", given)
+    assert done.returncode == 0, done.stdout + done.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8").splitlines()
+    compose = [c for c in calls if c.startswith("compose ")]
+    assert any("run --rm" in c for c in compose), calls
+    assert all(f"-f {OVERLAY} " in c for c in compose), compose
+
+
+def test_the_purge_takes_the_overlay_after_yes(tmp_path: Path) -> None:
+    done = _purge(_setup(tmp_path), "--yes", "-f", "tests/stack/compose.test.yaml")
+    assert done.returncode == 0, done.stdout + done.stderr
+    calls = (tmp_path / "calls").read_text(encoding="utf-8").splitlines()
+    compose = [c for c in calls if c.startswith("compose ")]
+    assert compose, calls
+    assert all(f"-f {OVERLAY} " in c for c in compose), compose
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--yes"],
+        ["-f"],
+        ["-f", "tests/stack/no-such-overlay.yaml"],
+        ["-f", "tests/stack"],
+        ["--profile", "prices"],
+        ["-f", "tests/stack/compose.test.yaml", "extra"],
+    ],
+)
+def test_any_other_argument_is_refused_before_docker_runs(tmp_path: Path, args: list[str]) -> None:
+    done = _fetch(_with_key(_setup(tmp_path)), *args)
+    assert done.returncode == 1
+    assert "usage: just prices fetch | just prices purge" in done.stderr
+    assert not (tmp_path / "calls").exists()
 
 
 def test_the_stand_in_api_never_gets_the_default_secrets_folders_key(tmp_path: Path) -> None:

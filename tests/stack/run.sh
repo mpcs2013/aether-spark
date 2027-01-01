@@ -1945,7 +1945,7 @@ price_host=api.prices.test
 mkdir -p "$work/price-stub" "$work/price-tls"
 fetch_() {
     AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_PRICES_STAND_IN="https://$price_host/v1.0/data/" \
-        AETHERSPARK_PRICES_STAND_IN_ROOT="$work/price-tls/root.crt" bash "$repo/deploy/compose/stack/prices.sh" fetch
+        AETHERSPARK_PRICES_STAND_IN_ROOT="$work/price-tls/root.crt" bash "$repo/deploy/compose/stack/prices.sh" fetch "${overlay[@]}"
 }
 price_tls() { # the stand-in's root and its certificate for the .test name, made by step in the PKI container
     local out
@@ -2003,7 +2003,12 @@ fetch_increment() { # the store holds the earlier batches, so the command asks f
     printf '%s\n' "$batch" >"$work/price-job-batch"
     price_batch_ends "$batch" "loaded tickers 1 actions 1 stocks 7 other 1"
 }
+runtime_proxy_id="$(dc ps -q egress-runtime)"
 check "just prices fetch runs the job: an increment from the store's dates, full windows split, one batch the worker loads" fetch_increment
+runtime_proxy_kept() { # the job's run left the proxy running as the test started it, with the test's list for the price job
+    [ -n "$runtime_proxy_id" ] && [ "$(dc ps -q egress-runtime)" = "$runtime_proxy_id" ] || { echo "the runtime proxy was recreated"; return 1; }
+}
+check "... and left the runtime proxy as the test started it (Compose did not recreate it without the test's list)" runtime_proxy_kept
 price_job_stored() {
     local batch
     batch="$(cat "$work/price-job-batch")" || return 1
@@ -3437,7 +3442,7 @@ bp1_dump_clean() { # the data Postgres's dump as plain SQL: the batches' rows, n
 check "B-P1: the data Postgres's dump holds the price batches' codes, never a planted value" bp1_dump_clean
 
 echo "--- prices purge (prices.md, decision 3): the store, the folder, a copy a restore set aside, the reports"
-purge_() { AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_REPORTS_DIR="$work/reports" bash "$repo/deploy/compose/stack/prices.sh" "$@"; }
+purge_() { AETHERSPARK_LOG_DIR="$work/logs" AETHERSPARK_REPORTS_DIR="$work/reports" bash "$repo/deploy/compose/stack/prices.sh" "$@" "${overlay[@]}"; }
 mkdir -p "$work/reports"
 printf 'a made-up report\n' >"$work/reports/valuation-stack-test.html"
 printf 'a made-up report\n' >"$work/reports/screen-stack-test.html"
