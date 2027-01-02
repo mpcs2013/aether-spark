@@ -22,13 +22,16 @@ public sealed record SubmissionsPage(string Name, DateOnly FilingFrom, DateOnly 
 public sealed record ListedTicker(string Symbol, string Exchange);
 
 /// <summary>
-/// A company's submissions index (data.sec.gov/submissions/CIK##########.json): its name, today's
-/// tickers, the recent filings and the older pages. The filings are columns of equal length; a
-/// row whose accession number or dates do not have their form is left out and counted.
+/// A company's submissions index (data.sec.gov/submissions/CIK##########.json): its name, its
+/// industry code, today's tickers, the recent filings and the older pages. The filings are columns
+/// of equal length; a row whose accession number or dates do not have their form is left out and
+/// counted. The industry code is the SEC's four-digit SIC code (the valuation's peers,
+/// docs/architecture/prices.md, decision 6), empty when the index gives none or another form.
 /// </summary>
 public sealed partial record Submissions(
     long Cik,
     string Name,
+    string Sic,
     IReadOnlyList<ListedTicker> Tickers,
     IReadOnlyList<SubmissionRow> Filings,
     IReadOnlyList<SubmissionsPage> Pages,
@@ -69,8 +72,15 @@ public sealed partial record Submissions(
             }
         }
 
-        return new Submissions(cik, name, ReadTickers(root), rows, pages, leftOut);
+        return new Submissions(cik, name, ReadSic(root), ReadTickers(root), rows, pages, leftOut);
     }
+
+    /// <summary>The four-digit SIC code, or empty: an absent, empty or other value is never stored.</summary>
+    private static string ReadSic(JsonElement root) =>
+        root.TryGetProperty("sic", out var sic) && sic.ValueKind == JsonValueKind.String
+            && SicPattern().IsMatch(sic.GetString()!)
+            ? sic.GetString()!
+            : "";
 
     /// <summary>An older page: the same columns as `filings.recent`, at the top.</summary>
     public static (IReadOnlyList<SubmissionRow> Rows, int LeftOut) ParsePage(ReadOnlySpan<byte> json)
@@ -177,4 +187,7 @@ public sealed partial record Submissions(
 
     [GeneratedRegex(@"^[A-Za-z0-9 .&-]{0,40}\z", RegexOptions.CultureInvariant)]
     private static partial Regex ExchangePattern();
+
+    [GeneratedRegex(@"^[0-9]{4}\z", RegexOptions.CultureInvariant)]
+    private static partial Regex SicPattern();
 }

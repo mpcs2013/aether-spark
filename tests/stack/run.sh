@@ -1601,6 +1601,11 @@ check "known_at keeps the true acceptance time of a filing accepted after 17:30 
     "select to_char(known_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') || ' ' || filed_date from ref.filings where accession_no = '0001234567-25-000002'"
 check "the company and its ticker are recorded" pgd_is "Stub Co STUB NYSE" ingester ingester "$pgd_tls" \
     "select i.name || ' ' || t.symbol || ' ' || t.exchange from ref.issuers i join ref.tickers t using (cik) where cik = 1234567 and t.valid_to is null"
+check "... with its industry code from the index, and none for the company whose index gives none (prices.md, decision 6)" \
+    pgd_is "1234567 7372, 2345678 none" ingester ingester "$pgd_tls" \
+    "select string_agg(cik || ' ' || coalesce(sic, 'none'), ', ' order by cik) from ref.issuers where cik in (1234567, 2345678)"
+refuse "the store refuses an industry code that is not four digits" pgdc ingester ingester "$pgd_tls" \
+    "update ref.issuers set sic = '357' where cik = 1234567"
 stub_second="$(sec_stub_lines)"
 check "a second walk hands off nothing new" \
     ingester_stub_run "; 0 filings handed off, 2 already stored, 1 stored under another company, 3 refused; 0 companies refused, 0 stopped"

@@ -68,7 +68,8 @@ public sealed partial class CompanyFetcher(
                 LogRowsLeftOut(logger, cik, leftOut);
             }
 
-            await recorder.RecordIssuerAsync(cik, submissions.Name, submissions.Tickers, cancellationToken).ConfigureAwait(false);
+            await recorder.RecordIssuerAsync(cik, submissions.Name, submissions.Sic, submissions.Tickers, cancellationToken)
+                .ConfigureAwait(false);
             var wanted = rows
                 .Where(r => SecNames.Forms.Contains(r.Form) && r.FilingDate >= settings.FiledFrom)
                 .DistinctBy(r => r.AccessionNo, StringComparer.Ordinal)

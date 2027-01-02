@@ -141,6 +141,7 @@ def _routes() -> dict[str, bytes]:
         {
             "cik": f"{CIK:010d}",
             "name": "Stub Co",
+            "sic": "7372",
             "tickers": ["STUB"],
             "exchanges": ["NYSE"],
             "filings": {"recent": columns, "files": []},
@@ -152,6 +153,7 @@ def _routes() -> dict[str, bytes]:
         {
             "cik": f"{PARTNER:010d}",
             "name": "Stub Partner Co",
+            "sic": "",  # the SEC's index gives some companies none
             "tickers": [],
             "exchanges": [],
             "filings": {"recent": joint, "files": []},

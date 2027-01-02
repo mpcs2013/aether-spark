@@ -102,6 +102,7 @@ public sealed class CompanyFetcherTests
             {
                 cik = "0001234567",
                 name = "Stub Co",
+                sic = "7372",
                 tickers = Tickers,
                 exchanges = Exchanges,
                 filings = new
@@ -142,7 +143,7 @@ public sealed class CompanyFetcherTests
 
         public List<(SubmissionRow Row, DateTimeOffset KnownAt, FilingJob Job)> Filings { get; } = [];
 
-        public (string Name, IReadOnlyList<ListedTicker> Tickers)? Issuer { get; private set; }
+        public (string Name, string Sic, IReadOnlyList<ListedTicker> Tickers)? Issuer { get; private set; }
 
         /// <summary>Filings another walk stores first: their record's write answers false.</summary>
         public HashSet<string> StoredElsewhere { get; init; } = new(StringComparer.Ordinal);
@@ -186,9 +187,10 @@ public sealed class CompanyFetcherTests
             return Task.CompletedTask;
         }
 
-        public Task RecordIssuerAsync(long cik, string name, IReadOnlyList<ListedTicker> tickers, CancellationToken cancellationToken)
+        public Task RecordIssuerAsync(long cik, string name, string sic, IReadOnlyList<ListedTicker> tickers,
+            CancellationToken cancellationToken)
         {
-            Issuer = (name, tickers);
+            Issuer = (name, sic, tickers);
             return Task.CompletedTask;
         }
 
@@ -303,6 +305,7 @@ public sealed class CompanyFetcherTests
         Assert.Equal(["primary", "instance", "schema", "linkbase"],
             recorder.Filings.Single(f => f.Row.AccessionNo == A.Accession).Job.Files.Select(f => f.Kind));
         Assert.Equal("Stub Co", recorder.Issuer!.Value.Name);
+        Assert.Equal("7372", recorder.Issuer.Value.Sic);
         Assert.Equal([new ListedTicker("STUB", "NYSE")], recorder.Issuer.Value.Tickers);
 
         // Nothing but the filings' folders in the raw folder; refusals logged with their reasons
