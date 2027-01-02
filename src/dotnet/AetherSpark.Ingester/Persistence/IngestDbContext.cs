@@ -38,10 +38,16 @@ public sealed class IngestDbContext(DbContextOptions<IngestDbContext> options) :
 
         modelBuilder.Entity<Issuer>(e =>
         {
-            e.ToTable("issuers", "ref", t => t.HasCheckConstraint("ck_issuers_cik", "cik BETWEEN 1 AND 9999999999"));
+            e.ToTable("issuers", "ref", t =>
+            {
+                t.HasCheckConstraint("ck_issuers_cik", "cik BETWEEN 1 AND 9999999999");
+                // Four digits or none: nothing else from the index ever reaches a peer group
+                t.HasCheckConstraint("ck_issuers_sic", "sic ~ '^[0-9]{4}$'");
+            });
             e.HasKey(x => x.Cik);
             e.Property(x => x.Cik).HasColumnName("cik").ValueGeneratedNever();
             e.Property(x => x.Name).HasColumnName("name");
+            e.Property(x => x.Sic).HasColumnName("sic");
             e.Property(x => x.FirstSeenAt).HasColumnName("first_seen_at");
             e.Property(x => x.UpdatedAt).HasColumnName("updated_at");
         });

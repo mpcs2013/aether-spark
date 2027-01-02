@@ -19,8 +19,12 @@ public interface IFilingRecorder
     /// <summary>That the company's index lists these stored filings (`ref.filing_companies`); rows already there stay.</summary>
     Task RecordListingsAsync(long cik, IReadOnlyCollection<string> accessionNos, CancellationToken cancellationToken);
 
-    /// <summary>The company and today's tickers; a ticker no longer listed gets its end date.</summary>
-    Task RecordIssuerAsync(long cik, string name, IReadOnlyList<ListedTicker> tickers, CancellationToken cancellationToken);
+    /// <summary>
+    /// The company (its name and industry code as the index gives them; an empty code is stored as
+    /// none) and today's tickers; a ticker no longer listed gets its end date.
+    /// </summary>
+    Task RecordIssuerAsync(long cik, string name, string sic, IReadOnlyList<ListedTicker> tickers,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// The filing, its files, its company's listing and its job in one transaction; false when it is
@@ -75,23 +79,27 @@ public sealed class FilingRecorder(IDbContextFactory<IngestDbContext> contexts, 
         }
     }
 
-    public async Task RecordIssuerAsync(long cik, string name, IReadOnlyList<ListedTicker> tickers,
+    public async Task RecordIssuerAsync(long cik, string name, string sic, IReadOnlyList<ListedTicker> tickers,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(tickers);
+        ArgumentNullException.ThrowIfNull(sic);
         var now = time.GetUtcNow();
         var today = DateOnly.FromDateTime(now.UtcDateTime);
+        string? code = sic.Length == 0 ? null : sic;
         var db = await contexts.CreateDbContextAsync(cancellationToken).ConfigureAwait(false);
         await using (db.ConfigureAwait(false))
         {
             var issuer = await db.Issuers.FindAsync([cik], cancellationToken).ConfigureAwait(false);
             if (issuer is null)
             {
-                db.Issuers.Add(new Issuer { Cik = cik, Name = name, FirstSeenAt = now, UpdatedAt = now });
+                db.Issuers.Add(new Issuer { Cik = cik, Name = name, Sic = code, FirstSeenAt = now, UpdatedAt = now });
             }
-            else if (!string.Equals(issuer.Name, name, StringComparison.Ordinal))
+            else if (!string.Equals(issuer.Name, name, StringComparison.Ordinal)
+                     || !string.Equals(issuer.Sic, code, StringComparison.Ordinal))
             {
                 issuer.Name = name;
+                issuer.Sic = code;
                 issuer.UpdatedAt = now;
             }
 

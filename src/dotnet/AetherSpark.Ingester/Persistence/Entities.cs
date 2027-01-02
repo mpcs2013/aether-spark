@@ -1,11 +1,17 @@
 namespace AetherSpark.Ingester.Persistence;
 
-/// <summary>A company, keyed by its CIK (ADR-0020); its name as the SEC's index last gave it.</summary>
+/// <summary>
+/// A company, keyed by its CIK (ADR-0020); its name and its industry code as the SEC's index last
+/// gave them.
+/// </summary>
 public sealed class Issuer
 {
     public long Cik { get; set; }
 
     public required string Name { get; set; }
+
+    /// <summary>The SEC's four-digit SIC code; null when the index gives none (prices.md, decision 6).</summary>
+    public string? Sic { get; set; }
 
     public DateTimeOffset FirstSeenAt { get; set; }
 

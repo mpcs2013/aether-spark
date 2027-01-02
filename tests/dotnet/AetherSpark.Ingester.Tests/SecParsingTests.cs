@@ -136,6 +136,7 @@ public sealed class SecParsingTests
 
         Assert.Equal(320193, submissions.Cik);
         Assert.Equal("Apple Inc.", submissions.Name);
+        Assert.Equal("3571", submissions.Sic);
         Assert.Equal([new ListedTicker("AAPL", "Nasdaq")], submissions.Tickers);
         Assert.Equal(6, submissions.Filings.Count);
         Assert.Equal(0, submissions.RowsLeftOut);
@@ -148,6 +149,23 @@ public sealed class SecParsingTests
         var page = Assert.Single(submissions.Pages);
         Assert.Equal("CIK0000320193-submissions-001.json", page.Name);
         Assert.Equal(new DateOnly(2015, 10, 5), page.FilingTo);
+    }
+
+    [Theory]
+    [InlineData("\"sic\": \"3571\",", "\"sic\": \"\",")]          // the SEC's empty code
+    [InlineData("\"sic\": \"3571\",", "\"sic\": \"357\",")]       // three digits
+    [InlineData("\"sic\": \"3571\",", "\"sic\": \"3571a\",")]     // more than digits
+    [InlineData("\"sic\": \"3571\",", "\"sic\": 3571,")]          // a number, not text
+    [InlineData("\"sic\": \"3571\",", "")]                        // none at all
+    public void AnIndustryCodeOfAnotherFormIsNeverKept(string from, string to)
+    {
+        var text = Encoding.UTF8.GetString(Fixture("apple-submissions-excerpt.json"));
+        Assert.Contains(from, text, StringComparison.Ordinal);
+
+        var submissions = Submissions.Parse(Encoding.UTF8.GetBytes(text.Replace(from, to, StringComparison.Ordinal)));
+
+        Assert.Equal("", submissions.Sic);
+        Assert.Equal("Apple Inc.", submissions.Name);
     }
 
     [Fact]

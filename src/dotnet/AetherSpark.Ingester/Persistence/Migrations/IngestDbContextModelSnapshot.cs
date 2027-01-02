@@ -17,7 +17,7 @@ namespace AetherSpark.Ingester.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -157,6 +157,10 @@ namespace AetherSpark.Ingester.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("name");
 
+                    b.Property<string>("Sic")
+                        .HasColumnType("text")
+                        .HasColumnName("sic");
+
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
@@ -166,6 +170,8 @@ namespace AetherSpark.Ingester.Persistence.Migrations
                     b.ToTable("issuers", "ref", t =>
                         {
                             t.HasCheckConstraint("ck_issuers_cik", "cik BETWEEN 1 AND 9999999999");
+
+                            t.HasCheckConstraint("ck_issuers_sic", "sic ~ '^[0-9]{4}$'");
                         });
                 });
 
