@@ -1,0 +1,5 @@
+valuation close 30 USD as traded on 2025-06-26 (VAA; Sharadar, batch 20250701T050000Z-0000c0de)
+valuation shares 2,000,000 stated at 2025-02-01 on the cover page of 10-K 0007654410-25-000001, accepted 2025-02-15 21:00:00 UTC; times 2 for the splits between that date and the close
+valuation market value 60,000,000 USD shares times the close
+valuation P/E 12.00 market value / net income of the FY ending 2024-12-31 (NetIncomeLoss, 5,000,000 USD, 10-K 0007654410-25-000001, accepted 2025-02-15 21:00:00 UTC)
+valuation P/S 1.20 market value / revenue of the FY ending 2024-12-31 (Revenues, 50,000,000 USD, 10-K 0007654410-25-000001, accepted 2025-02-15 21:00:00 UTC)

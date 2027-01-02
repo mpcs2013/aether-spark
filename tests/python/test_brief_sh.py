@@ -1,7 +1,8 @@
 """deploy/compose/stack/brief.sh (research-brief.md, WP4b.1) without a stack: a stand-in `docker`
-answers the container lookups, the data Postgres's company and job lines and ClickHouse's three
-queries (the moment, the figures, the flags), and records every call. The queries themselves run in
-the stack test (made-up and golden companies, tests/stack/brief/). Here: each wrong argument
+answers the container lookups, the data Postgres's company and job lines and ClickHouse's four
+queries (the moment, the figures, the valuation, the flags), and records every call. The queries
+themselves run in the stack test (made-up and golden companies, tests/stack/brief/). Here: each
+wrong argument
 refused before any store is asked; read-only ClickHouse calls with the interactive limits and the
 query files sent unchanged, every value only as a query parameter; the CIK and ticker reaching
 psql as arguments, never inside its command text; the refusals (an unknown company, a ticker with
@@ -34,7 +35,8 @@ pytestmark = pytest.mark.skipif(
 # SQL spans lines), then "END". `compose ... ps -q <service>` names "<service>-id" (nothing when
 # $NO_STORES is set). `exec postgres-data-id ...` prints $PG_REPLY. `exec clickhouse-id ...`
 # answers by the query it is given: the moment ($CH_HEADER), the figures ($CH_FIGURES, or fails
-# when $CH_FIGURES_FAIL is set), the flags ($CH_FLAGS, or fails when $CH_FLAGS_FAIL is set).
+# when $CH_FIGURES_FAIL is set), the valuation ($CH_VALUATION, or fails when $CH_VALUATION_FAIL is
+# set), the flags ($CH_FLAGS, or fails when $CH_FLAGS_FAIL is set).
 FAKE_DOCKER = r"""#!/bin/bash
 {
     echo CALL
@@ -48,6 +50,11 @@ fi
 if [ "$1" = exec ] && [ "$2" = postgres-data-id ]; then printf '%b' "$PG_REPLY"; exit 0; fi
 if [ "$1" = exec ] && [ "$2" = clickhouse-id ]; then
     case "$*" in
+        *valuation_as_of*)
+            if [ -n "$CH_VALUATION_FAIL" ]; then
+                echo "Code: 159. TIMEOUT_EXCEEDED" >&2; exit 159
+            fi
+            printf '%b' "$CH_VALUATION"; exit 0 ;;
         *company_anomalies_as_of*)
             if [ -n "$CH_FLAGS_FAIL" ]; then
                 printf 'Code: 241. MEMORY_LIMIT_EXCEEDED\033[31m\n' >&2; exit 241
@@ -71,6 +78,12 @@ FIGURE = (
     "20\toperating income\tFY ending 2024-12-31\t\t\t\tnot reported\t\t\t\t\t\n"
 )
 NOW = "2025-07-01 03:59:59.999\\t2025-06-30 23:59:59.999"
+# Made-up valuation lines (label, value, source or reason), as brief-valuation.sql gives them
+VALUATION = (
+    "close\t30 USD\tas traded on 2025-06-30 (BRFA; Sharadar, batch b1)\n"
+    "market value\t60,000,000 USD\tshares times the close\n"
+    "P/E\t\tnot meaningful: a loss\n"
+)
 
 
 def _escaped(text: str) -> str:
@@ -98,9 +111,11 @@ def _run(
         "CH_HEADER": f"{NOW}\\t50\\n",
         "CH_FIGURES": _escaped(FIGURE),
         "CH_FLAGS": "",
+        "CH_VALUATION": _escaped(VALUATION),
         "NO_STORES": "",
         "CH_FIGURES_FAIL": "",
         "CH_FLAGS_FAIL": "",
+        "CH_VALUATION_FAIL": "",
     }
     environment.update(env)
     result = subprocess.run(  # noqa: S603 - the script under test, with fixed arguments
@@ -161,7 +176,7 @@ def test_a_brief_reads_read_only_with_limits_and_every_value_as_a_parameter(
     result, calls = _run(tmp_path, "7654370", "2025-06-30")
     assert result.returncode == 0, result.stderr
     ch = _clickhouse(calls)
-    assert len(ch) == 3  # the moment, the figures, the flags
+    assert len(ch) == 4  # the moment, the figures, the valuation, the flags
     limits = [
         ("--readonly", "1"),
         ("--max_execution_time", "60"),
@@ -174,15 +189,21 @@ def test_a_brief_reads_read_only_with_limits_and_every_value_as_a_parameter(
         assert "-i" not in call
         for flag, value in limits:
             assert call[call.index(flag) + 1] == value
-    header, figures, flags = (c[c.index("-q") + 1] for c in ch)
+    header, figures, valuation, flags = (c[c.index("-q") + 1] for c in ch)
     for param in ["--param_kind=date", "--param_when=2025-06-30", "--param_cik=7654370"]:
         assert param in ch[0]
     assert "2025-06-30" not in header and "7654370" not in header
     # The query files are sent as they are (their last newline dropped), with only the format
-    for sent, name in [(figures, "brief.sql"), (flags, "brief-flags.sql")]:
+    for sent, name in [
+        (figures, "brief.sql"),
+        (valuation, "brief-valuation.sql"),
+        (flags, "brief-flags.sql"),
+    ]:
         assert sent == (QUERIES / name).read_text(encoding="utf-8").rstrip("\n") + " FORMAT TSV"
     assert "--param_as_of=2025-07-01 03:59:59.999" in ch[1]
-    shown = [a for a in ch[2] if a.startswith("--param_shown=")]
+    for param in ["--param_as_of=2025-07-01 03:59:59.999", "--param_cik=7654370"]:
+        assert param in ch[2]
+    shown = [a for a in ch[3] if a.startswith("--param_shown=")]
     assert shown == [f"--param_shown=[('{LABEL}','{HASH}','{ACC}')]"]
 
 
@@ -255,6 +276,55 @@ def test_flags_are_listed_beside_their_figure(tmp_path: Path) -> None:
     assert f"  {LABEL}: negative-value {ACC}" in result.stdout
 
 
+# --- The valuation (prices.md, section 4; WP4b.3 PR 4a): in the table only, each line marked ---
+
+
+def test_the_valuation_follows_the_figures_each_line_marked(tmp_path: Path) -> None:
+    result, _ = _run(tmp_path, "7654370", "2025-06-30")
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    marked = [line for line in lines if line.startswith("valuation ")]
+    assert len(marked) == 3
+    assert marked[0].split()[:4] == ["valuation", "close", "30", "USD"]
+    assert marked[0].endswith("as traded on 2025-06-30 (BRFA; Sharadar, batch b1)")
+    assert marked[2].endswith("not meaningful: a loss")
+    figure = next(i for i, line in enumerate(lines) if "1,000,000,000 USD" in line)
+    flags = next(i for i, line in enumerate(lines) if line.startswith("flags:"))
+    assert figure < lines.index(marked[0]) and lines.index(marked[-1]) < flags
+
+
+def test_a_refused_valuation_query_still_prints_the_rest_and_is_exit_1(tmp_path: Path) -> None:
+    result, _ = _run(tmp_path, "7654370", CH_VALUATION_FAIL="1")
+    assert result.returncode == 1
+    assert "1,000,000,000 USD" in result.stdout
+    assert "valuation: not computed (the query was refused, over its limits?)" in result.stdout
+    assert "flags: none" in result.stdout
+
+
+def test_a_refused_valuation_query_is_exit_1_with_no_figure_shown_too(tmp_path: Path) -> None:
+    empty = "20\toperating income\tFY ending 2024-12-31\t\t\t\tnot reported\t\t\t\t\t\n"
+    result, _ = _run(tmp_path, "7654370", CH_FIGURES=_escaped(empty), CH_VALUATION_FAIL="1")
+    assert result.returncode == 1
+    assert "flags: none (no figure shown)" in result.stdout
+
+
+def test_the_records_hold_no_valuation_and_ask_for_none(tmp_path: Path) -> None:
+    # The advisor refuses a record it does not know; it gets the ratios alone with PR 4c, never
+    # the close or the market value (T13)
+    result, calls = _run(tmp_path, "--tsv", "7654370", "2025-06-30")
+    assert result.returncode == 0, result.stderr
+    assert not any("valuation_as_of" in " ".join(c) for c in _clickhouse(calls))
+    assert "valuation" not in result.stdout and "Sharadar" not in result.stdout
+
+
+def test_the_valuation_lines_are_cleaned(tmp_path: Path) -> None:
+    hostile = "close\t30 USD\tas traded (\\033[31mX\\r)\n"
+    result, _ = _run(tmp_path, "7654370", CH_VALUATION=_escaped(hostile))
+    assert result.returncode == 0, result.stderr
+    assert "\x1b" not in result.stdout and "\r" not in result.stdout
+    assert "as traded (?[31mX?)" in result.stdout
+
+
 def test_what_the_stores_print_is_cleaned(tmp_path: Path) -> None:
     hostile = "Brief\\033[31m Co\\r"
     figures = _escaped(FIGURE.replace("Revenues", "Rev\x1b]0;x\x07enues"))
@@ -277,7 +347,7 @@ def test_a_figure_of_the_wrong_shape_is_never_sent_back_and_never_silently_unche
     assert "flags: not checked for 1 figures (an unexpected accession number or fact hash)" in (
         result.stdout
     )
-    assert len(_clickhouse(calls)) == 2  # no flags query: nothing well shaped to send
+    assert len(_clickhouse(calls)) == 3  # no flags query: nothing well shaped to send
 
 
 def test_one_figure_of_the_wrong_shape_beside_a_good_one(tmp_path: Path) -> None:
@@ -287,7 +357,7 @@ def test_one_figure_of_the_wrong_shape_beside_a_good_one(tmp_path: Path) -> None
     assert result.returncode == 1
     assert "flags: none" in result.stdout  # the good one was checked
     assert "flags: not checked for 1 figures" in result.stdout
-    assert len(_clickhouse(calls)) == 3
+    assert len(_clickhouse(calls)) == 4
 
 
 def test_a_moment_is_passed_as_given(tmp_path: Path) -> None:

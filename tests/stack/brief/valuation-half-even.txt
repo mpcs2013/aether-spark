@@ -1,0 +1,5 @@
+valuation close 10 USD as traded on 2025-06-30 (VKE; Sharadar, batch 20250701T050000Z-0000c0de)
+valuation shares 1,234,500 stated at 2025-02-01 on the cover page of 10-K 0007654424-25-000001, accepted 2025-02-15 21:00:00 UTC
+valuation market value 12,345,000 USD shares times the close
+valuation P/E 12.34 market value / net income of the FY ending 2024-12-31 (NetIncomeLoss, 1,000,000 USD, 10-K 0007654424-25-000001, accepted 2025-02-15 21:00:00 UTC)
+valuation P/S 1.23 market value / revenue of the FY ending 2024-12-31 (Revenues, 10,000,000 USD, 10-K 0007654424-25-000001, accepted 2025-02-15 21:00:00 UTC)
