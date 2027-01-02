@@ -47,7 +47,7 @@ RUN set -eu; \
         -o /out/step ./cmd/step; \
     /out/step-ca version; /out/step version
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 # zlib fixed for CVE-2026-4738 (Critical, 2026-11-08); Alpine 3.24.4 still ships 1.3.2. OpenSSL
 # 3.5.10-r0 (2026-12-01) clears nine CVEs the base's OpenSSL has (issue #31, the owner's choice of
 # 2026-12-06), as in clickhouse/Dockerfile. Floors, not exact versions (ADR-0005 amendment 5);
