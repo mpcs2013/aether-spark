@@ -817,6 +817,42 @@ def test_l2_a_list_mounted_under_the_other_clients_name_fails() -> None:
     assert "compose.yaml: the list of price-job is not mounted" in findings
 
 
+# --- L2: the shared rules mounted from the checkout (release v0.2.9) ------------------------------
+
+
+def test_l2_both_proxies_mount_the_shared_rules() -> None:
+    assert lint.lint_common_mounts(EGRESS_COMPOSE) == []
+
+
+@pytest.mark.parametrize("service", lint.PROXY_SERVICES)
+def test_l2_a_proxy_without_the_shared_rules_mounted_fails(service: str) -> None:
+    # Without it an older image's copy is read: v0.2.8's lacks `tunnel`, and the ops proxy that the
+    # Spark's build.sh starts before it can rebuild the image stops at start
+    services, networks = EGRESS_COMPOSE.split("\nnetworks:\n", 1)
+    head, block = services.split(f"\n  {service}:\n", 1)
+    block = block.replace(f"      - {lint.COMMON_MOUNT}\n", "", 1)
+    compose = f"{head}\n  {service}:\n{block}\nnetworks:\n{networks}"
+    assert compose != EGRESS_COMPOSE
+    assert lint.lint_common_mounts(compose) == [
+        f"compose.yaml: {service} does not mount {lint.COMMON_MOUNT}"
+    ]
+
+
+def test_l2_the_shared_rules_mounted_writable_fail() -> None:
+    compose = EGRESS_COMPOSE.replace(lint.COMMON_MOUNT, lint.COMMON_MOUNT.removesuffix(":ro"))
+    assert len(lint.lint_common_mounts(compose)) == 2
+
+
+def test_l2_the_mount_under_a_network_of_the_same_name_does_not_count() -> None:
+    # The top-level networks share the proxies' names; only the services' blocks count
+    services, networks = EGRESS_COMPOSE.split("\nnetworks:\n", 1)
+    no_runtime = services.replace(f"      - {lint.COMMON_MOUNT}\n", "", 1)
+    mount_line = f"      - {lint.COMMON_MOUNT}"
+    networks = networks.replace("    internal: true", "    internal: true\n" + mount_line, 1)
+    findings = lint.lint_common_mounts(no_runtime + "\nnetworks:\n" + networks)
+    assert findings == [f"compose.yaml: egress-runtime does not mount {lint.COMMON_MOUNT}"]
+
+
 # --- L1: fixed addresses on egress-runtime --------------------------------------------------------
 
 

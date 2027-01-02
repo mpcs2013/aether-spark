@@ -47,6 +47,8 @@ RUN set -eu; \
     squid -v | grep -q -- '--with-openssl'
 
 COPY entrypoint.sh /usr/local/bin/egress-proxy
+# A default only: Compose mounts the checkout's copy over it (compose.yaml), so a proxy's shared
+# rules always come from the same checkout as its own file, also in an image older than it
 COPY squid-common.conf /etc/squid/common.conf
 
 USER proxy

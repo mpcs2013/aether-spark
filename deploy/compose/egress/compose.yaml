@@ -27,6 +27,10 @@ services:
     labels: { aetherspark.role: runtime-proxy }   # its row in the membership matrix (deploy/compose/policy.json)
     volumes:
       - ./runtime.conf:/etc/squid/squid.conf:ro
+      # The shared rules from the same checkout as the proxy's own file, whatever the image's copy:
+      # an older image then still starts (the Spark's build.sh starts the ops proxy before it can
+      # rebuild the image, and v0.2.8's copy lacks the `tunnel` ACL that ops.conf needs)
+      - ./squid-common.conf:/etc/squid/common.conf:ro
       # One list per client (runtime.conf): each reaches only its own hosts
       - ./runtime-ingester.allowlist:/etc/squid/ingester.allowlist:ro
       - ./runtime-price-job.allowlist:/etc/squid/price-job.allowlist:ro
@@ -40,6 +44,7 @@ services:
     labels: { aetherspark.role: ops-proxy }
     volumes:
       - ./ops.conf:/etc/squid/squid.conf:ro
+      - ./squid-common.conf:/etc/squid/common.conf:ro
       - ./ops.allowlist:/etc/squid/allowlist.txt:ro
     networks:
       egress-ops: { ipv4_address: 172.30.20.2 }
