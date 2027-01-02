@@ -35,3 +35,25 @@ stack_base_images() {
     grep -rhoE '^FROM [^ ]+@sha256:[0-9a-f]{64}' "$1/deploy" "$1/src" --include=Dockerfile \
         | cut -d' ' -f2 | sort -u
 }
+
+# The stack lock's folder ($2, beside the in-memory secrets folder; up.sh, backup.sh and prices.sh),
+# ready for this account before the lock is taken, from the repository $1. After a restart of WSL or
+# Docker without `just down`, Docker makes that folder as root, with an empty folder for each secret
+# file, before `just up` has unsealed anything; the lock then stopped with a bare "Permission denied"
+# (2027-01-02). So first the secret store's own check, which names Docker's folder and the command
+# that removes it, then any other folder this account cannot write, named with the same command.
+stack_lock_ready() {
+    local repo=$1 dir=$2 command
+    python3 -I "$repo/deploy/secret-store/secret_store.py" ready || return 1
+    mkdir -p "$dir" 2>/dev/null || true
+    if [ -d "$dir" ] && [ -w "$dir" ]; then return 0; fi
+    if [ -n "${WSL_DISTRO_NAME:-}" ]; then
+        command="from PowerShell, wsl -d $WSL_DISTRO_NAME -u root -- rm -r '$dir'"
+    else
+        command="sudo rm -r '$dir'"
+    fi
+    echo "$dir cannot be made or written by $(id -un): another account made it (after a restart, Docker" \
+        "makes it as root before \`just up\`). If it holds only empty folders, remove it as root, then" \
+        "run the command again: $command" >&2
+    return 1
+}
