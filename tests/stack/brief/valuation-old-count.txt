@@ -1,0 +1,5 @@
+valuation close 10 USD as traded on 2025-06-30 (VEE; Sharadar, batch 20250701T050000Z-0000c0de)
+valuation shares 1,000,000 stated at 2023-01-15 on the cover page of 10-K 0007654414-23-000001, accepted 2023-02-15 21:00:00 UTC
+valuation market value not computed: no recent share count
+valuation P/E not computed: no market value
+valuation P/S not computed: no market value

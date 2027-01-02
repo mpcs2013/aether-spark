@@ -17,11 +17,14 @@ if [ "${AETHERSPARK_PLACE:-localhost}" = home.arpa ]; then
     export AETHERSPARK_ADMIN_SOURCE="$AETHERSPARK_ADMIN_SOURCE,172.30.30.1/32"
 fi
 export AETHERSPARK_UID="${AETHERSPARK_UID:-$(id -u)}" AETHERSPARK_GID="${AETHERSPARK_GID:-$(id -g)}"
+# shellcheck source=deploy/compose/stack/images.sh
+. "$repo/deploy/compose/stack/images.sh"
 # One at a time with the backup job (cutover.md, decision 5; deploy/backup/backup.sh, lock_file): a
 # start waits for a running backup or restore, up to 30 minutes, and holds the lock while it runs
-# the job itself, which then does not take it again
+# the job itself, which then does not take it again. Its folder is made ready first: after a restart,
+# Docker may have made it as root (images.sh, stack_lock_ready)
 lock_dir="$(dirname "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets}")"
-mkdir -p "$lock_dir"
+stack_lock_ready "$repo" "$lock_dir" || exit 2
 exec 9>"$lock_dir/stack.lock"
 flock -w 1800 9 || { echo "up: a backup or restore still runs after 30 minutes: try again when it ends" >&2; exit 2; }
 export AETHERSPARK_STACK_LOCK_HELD=1
@@ -30,8 +33,6 @@ export AETHERSPARK_STACK_LOCK_HELD=1
 # list and the check looks at no container (a failed start fails the boot service, which it reports)
 services_file="$lock_dir/stack-services.json"
 rm -f "$services_file"
-# shellcheck source=deploy/compose/stack/images.sh
-. "$repo/deploy/compose/stack/images.sh"
 mapfile -t extra < <(stack_overlay "$repo")
 for arg in "$@"; do
     if [ -f "$repo/$arg" ]; then extra+=("$repo/$arg"); else extra+=("$arg"); fi

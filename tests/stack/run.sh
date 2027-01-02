@@ -933,9 +933,10 @@ check "D9b: the cases' facts are removed" d9b_removed
 # The company brief (WP4b.1, research-brief.md) on made-up companies 7654370 to 7654382
 # (brief_cases.sql, brief_cases_pg.sql), inserted by the owner and removed after. Each expected
 # brief (tests/stack/brief/) was written by hand from the case, never from the command's output;
-# the comparison keeps the figure and flag lines, spaces squeezed (brief_norm).
+# the comparison keeps the figure and flag lines, spaces squeezed (brief_norm). The valuation's lines
+# (each starts with "valuation") are compared by their own cases, with the price store's (below).
 brief_() { bash "$repo/deploy/compose/stack/brief.sh" "$@"; }
-brief_norm() { awk '/^brief: / || /^as known on: / || /jobs queued or running/ || /^$/ {next} {gsub(/ +/, " "); sub(/^ /, ""); print}'; }
+brief_norm() { awk '/^brief: / || /^as known on: / || /jobs queued or running/ || /^valuation/ || /^$/ {next} {gsub(/ +/, " "); sub(/^ /, ""); print}'; }
 brief_is() { # the expected brief's name, then the brief's arguments
     local name=$1 out
     shift
@@ -1854,8 +1855,11 @@ echo "--- the price store and its loader (prices.md, decision 2, sections 1-3; P
 price_jobs() { python3 -I "$repo/tests/stack/price_jobs.py" "$@"; }
 sentinel="$(price_jobs sentinel)"
 price_files="$(find "$repo/deploy/compose/stack/clickhouse/migrations-prices" -name '*.sql' | wc -l)"
-check "the price store exists: its three tables and its own log, every file of migrations-prices/ in it" owner_ch \
-    "SELECT throwIf((SELECT count() FROM system.tables WHERE database = 'prices') != 4 OR (SELECT count() FROM prices.migrations) != $price_files)"
+# Its objects: the three tables, its log, and the views its migrations create (PR 4a on)
+price_views="$(cat "$repo"/deploy/compose/stack/clickhouse/migrations-prices/*.sql | grep -oE '^CREATE OR REPLACE VIEW prices\.[a-z_]+' | sort -u | wc -l)"
+price_objects=$((4 + price_views))
+check "the price store exists: its three tables, its own log and its $price_views views, every file of migrations-prices/ in it" owner_ch \
+    "SELECT throwIf((SELECT count() FROM system.tables WHERE database = 'prices') != $price_objects OR (SELECT count() FROM prices.migrations) != $price_files)"
 check "... and the main log holds none of the price store's files" owner_ch \
     "SELECT throwIf(count() != 0) FROM meta.migrations WHERE name IN (SELECT name FROM prices.migrations)"
 check "ClickHouse's start names the price store on a line of its own" bash -c \
@@ -2212,6 +2216,98 @@ pipeline_down() { # the store emptied as it was, so the restart below leaves the
             "$work/pipeline-jobs.sql" "$work/pipeline-results.txt" "$work/reload.txt" "$work/q.htm.saved"
 }
 check "the worker is removed with its test jobs and files" pipeline_down
+
+echo "--- the valuation in the brief (prices.md, decisions 4 and 5, section 4; WP4b.3 PR 4a): made-up companies and prices"
+# Made-up companies 7654410 to 7654419, their facts and their prices (tests/stack/valuation_cases.sql),
+# inserted by the owner; the facts are removed after, the prices go with the purge below. Each expected
+# block (tests/stack/brief/valuation-*.txt) was written by hand from the case, never from the
+# command's output; only the brief's valuation lines are compared, spaces squeezed.
+valuation_norm() { awk '/^valuation/ {gsub(/ +/, " "); print}'; }
+valuation_is() { # the expected block's name, then the brief's arguments
+    local name=$1 out
+    shift
+    out="$(brief_ "$@" 2>&1)" || { echo "exit $?: $out"; return 1; }
+    [ "$(printf '%s\n' "$out" | valuation_norm)" = "$(cat "$repo/tests/stack/brief/valuation-$name.txt")" ] ||
+        { diff <(printf '%s\n' "$out" | valuation_norm) "$repo/tests/stack/brief/valuation-$name.txt"; return 1; }
+}
+check "valuation: the owner inserts the cases' facts and prices" owner_ch "$(cat "$repo/tests/stack/valuation_cases.sql")"
+check "valuation: a 2-for-1 split between the cover page's date and the close doubles the count; market value, P/E and P/S with their filings" \
+    valuation_is split 7654410 2025-06-30
+check "valuation: a corrected close (a second version) counts, also for that day" valuation_is corrected 7654410 2025-06-27
+check "valuation: a millisecond before the day ends in New York, its close is not known yet" \
+    valuation_is day-not-ended 7654410 2025-06-28T03:59:59.998Z
+check "valuation: before the 10-K's acceptance, no share count and no ratio" valuation_is before-10k 7654410 2025-02-15T20:59:59.999Z
+check "valuation: a loss: P/E not meaningful, P/S computed" valuation_is loss 7654411 2025-06-30
+check "valuation: two share classes: nothing computed, no class's close or count shown as the company's" valuation_is classes 7654412 2025-06-30
+check "valuation: a halt longer than 5 market days: no recent price, the last close's day named" valuation_is halt 7654413 2025-06-30
+check "valuation: a cover page more than 15 months old: no recent share count" valuation_is old-count 7654414 2025-06-30
+check "valuation: no security at the provider" valuation_is no-price 7654415 2025-06-30
+check "valuation: a close before the cover page's date, a split between: the count divided" \
+    valuation_is close-before-count 7654416 2025-03-05
+check "valuation: one class member alone is the company's count; net income by the mapping's second item, its note shown" \
+    valuation_is one-class 7654417 2025-06-30
+check "valuation: revenue of zero: P/S not meaningful" valuation_is zero-revenue 7654418 2025-06-30
+check "valuation: another entity's shares and a warrant never count" valuation_is co-registrant 7654419 2025-06-30
+# The reviews' cases (2027-01-02)
+check "valuation: a last close 5 market days before the moment is recent" valuation_is five-days 7654420 2025-06-30
+check "valuation: 6 market days before, it is not" valuation_is six-days 7654421 2025-06-30
+check "valuation: a market holiday with one stray close is no market day" valuation_is holiday 7654422 2025-06-26
+check "valuation: a split before both dates is not applied; a split and a reverse split after the count are" \
+    valuation_is splits 7654423 2025-06-30
+check "valuation: a tie is rounded half to even (12.345 to 12.34)" valuation_is half-even 7654424 2025-06-30
+check "valuation: before a 10-K/A, the 10-K's net income" valuation_is amended-before 7654425 2025-03-31
+check "valuation: after it, the 10-K/A's" valuation_is amended-after 7654425 2025-06-30
+check "valuation: a 10-K accepted on a day with a close: both count at that day's end" valuation_is accepted-day 7654426 2025-03-03
+check "... a millisecond before its acceptance, neither the 10-K nor that day's close" \
+    valuation_is accepted-day-before 7654426 2025-03-03T20:59:59.999Z
+check "valuation: a secondary class listed only after the moment does not count" valuation_is class-later-before 7654427 2025-03-31
+check "... once it has a recent close, it does" valuation_is class-later-after 7654427 2025-06-30
+check "valuation: a secondary class gone long before the moment does not count" valuation_is class-gone 7654428 2025-06-30
+check "valuation: a split factor too small for 6 places is not computed" valuation_is factor-range 7654429 2025-06-30
+valuation_split_known() { # moment, split factor expected for 7654423 (its 1-for-4 split is dated 2025-05-01)
+    owner_ch "SELECT throwIf(split_factor != toDecimal128('$2', 6)) FROM prices.valuation_as_of(as_of = '$1', issuers = [7654423]) SETTINGS join_use_nulls = 0"
+}
+check "valuation: a split is not applied before its day has ended in New York" valuation_split_known '2025-05-02 03:59:59.998' 2
+check "... and is at its end" valuation_split_known '2025-05-02 03:59:59.999' 0.5
+# Point in time (prices.md, Tests, D1's rule for prices): at each moment around the cases' acceptances,
+# splits and days' ends, no close of a day not ended in New York and no filing accepted after it
+valuation_pit() {
+    local m later
+    for m in '2025-02-15 20:59:59.999' '2025-02-15 21:00:00.000' '2025-03-03 20:59:59.999' '2025-03-03 21:00:00.000' \
+             '2025-03-04 04:59:59.998' '2025-03-04 04:59:59.999' '2025-03-05 04:59:59.998' '2025-03-05 04:59:59.999' \
+             '2025-04-02 03:59:59.998' '2025-04-02 03:59:59.999' '2025-04-10 19:59:59.999' '2025-04-10 20:00:00.000' \
+             '2025-05-02 03:59:59.998' '2025-05-02 03:59:59.999' '2025-06-20 03:59:59.998' '2025-06-20 03:59:59.999' \
+             '2025-06-28 03:59:59.998' '2025-06-28 03:59:59.999' '2025-07-01 03:59:59.998' '2025-07-01 03:59:59.999'; do
+        later="$(owner_ch "WITH toDateTime64('$m', 3, 'UTC') AS t
+            SELECT countIf(close_date != toDate(0) AND close_date >= toDate(addMilliseconds(t, 1), 'America/New_York'))
+                 + countIf(shares_accession != '' AND shares_known_at > t)
+                 + countIf(net_income_accession != '' AND net_income_known_at > t)
+                 + countIf(revenue_accession != '' AND revenue_known_at > t)
+            FROM prices.valuation_as_of(as_of = '$m', issuers = range(7654410, 7654430)) SETTINGS join_use_nulls = 0")" || return 1
+        [ "$later" = 0 ] || { echo "at $m: $later values later than the moment"; return 1; }
+    done
+}
+check "valuation: at 20 moments, no value later than the moment (D1's rule for prices)" valuation_pit
+refuse "valuation: the view refuses to run with join_use_nulls = 1 (it would read a missing value as computed)" owner_ch \
+    "SELECT count() FROM prices.valuation_as_of(as_of = '2025-07-01 03:59:59.999', issuers = [7654410]) SETTINGS join_use_nulls = 1"
+valuation_tsv_clean() { # the advisor's records: no valuation line, and the brief asks for none
+    local out
+    out="$(brief_ --tsv 7654410 2025-06-30 2>&1)" || { echo "exit $?: $out"; return 1; }
+    ! grep -qE '^valuation|Sharadar' <<<"$out" || { echo "a valuation line in the records"; return 1; }
+}
+check "valuation: the brief's records (--tsv, the advisor's) hold none of it" valuation_tsv_clean
+# Only the migration owner reads the views (prices.md, section 3): the pipeline has the tables alone
+refuse "valuation: the pipeline cannot read the valuation view" chc pipeline pipeline \
+    "SELECT count() FROM prices.valuation_as_of(as_of = '2025-07-01 03:59:59.999', issuers = [7654410])"
+refuse "... nor the closes as of a moment" chc pipeline pipeline \
+    "SELECT count() FROM prices.close_as_of(as_of = '2025-07-01 03:59:59.999')"
+refuse "... nor the market days" chc pipeline pipeline \
+    "SELECT count() FROM prices.market_days(from = '2025-06-01', to = '2025-06-30')"
+valuation_removed() {
+    owner_ch "DELETE FROM research.facts WHERE cik BETWEEN 7654410 AND 7654419 SETTINGS lightweight_deletes_sync = 2" &&
+        owner_ch "SELECT throwIf(count() != 0) FROM research.facts WHERE cik BETWEEN 7654410 AND 7654419"
+}
+check "valuation: the cases' facts are removed" valuation_removed
 
 echo "--- the golden cases in the stack: real filings as real jobs; D1, D2 and the flagged rules on real data (data-plane.md, 5c2a)"
 # The golden excerpts (tests/golden/, 34 filings: c32 has no XBRL, c33 is c19-scale's filing) are
@@ -3470,7 +3566,7 @@ purge_all() {
 }
 check "the purge, confirmed, ends with a dated record and names no value" purge_all
 purged() {
-    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = 4 ] || { echo "the price store was not created again"; return 1; }
+    [ "$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")" = "$price_objects" ] || { echo "the price store was not created again"; return 1; }
     [ "$(owner_ch "SELECT count() FROM prices.daily") $(owner_ch "SELECT count() FROM prices.securities") $(owner_ch "SELECT count() FROM prices.actions")" = "0 0 0" ] || { echo "rows left"; return 1; }
     [ -z "$(find "$AETHERSPARK_PRICES_DIR" -mindepth 1)" ] || { echo "the price folder is not empty: $(find "$AETHERSPARK_PRICES_DIR" -mindepth 1 | head -5 | tr '\n' ' ')"; return 1; }
     ls "$work"/logs/check-consistency-*.log >/dev/null 2>&1 || { echo "the earlier owner logs are gone"; return 1; }
@@ -3875,7 +3971,7 @@ prices_back_empty() { # B-P1: no snapshot holds prices, so the price store comes
     tables="$(owner_ch "SELECT count() FROM system.tables WHERE database = 'prices'")"
     migrations="$(owner_ch "SELECT count() FROM prices.migrations")"
     rows="$(owner_ch "SELECT count() + (SELECT count() FROM prices.securities) + (SELECT count() FROM prices.actions) FROM prices.daily")"
-    [ "$tables $migrations $rows" = "4 $price_files 0" ] \
+    [ "$tables $migrations $rows" = "$price_objects $price_files 0" ] \
         || { echo "tables $tables, migrations $migrations of $price_files, rows $rows"; return 1; }
 }
 check "B6: the price store is back after the restore, from its own migrations, empty (B-P1)" prices_back_empty

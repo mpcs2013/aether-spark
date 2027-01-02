@@ -233,7 +233,8 @@ sys.exit(0 if secret_store.is_tmpfs(pathlib.Path(sys.argv[2])) else 1)' "$repo/d
 take_lock() { # the shared lock (see lock_file); up.sh holds it already when it calls run
     # up.sh's lock is its fd 9, inherited here: the setting alone does not skip the lock
     if [ "${AETHERSPARK_STACK_LOCK_HELD:-}" = 1 ] && [ /proc/self/fd/9 -ef "$lock_file" ]; then return 0; fi
-    mkdir -p "$(dirname "$lock_file")"
+    # Its folder made ready first: after a restart, Docker may have made it as root (images.sh)
+    stack_lock_ready "$repo" "$(dirname "$lock_file")" || exit 1
     exec 8>"$lock_file"
     flock -n 8 || { say "another backup, restore or start of the stack is running: try again when it ends" >&2; exit 1; }
 }

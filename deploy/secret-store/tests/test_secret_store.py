@@ -305,6 +305,40 @@ def test_clear_names_docker_made_folders_with_the_command_for_this_machine(
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="the in-memory folder exists only on Linux")
+def test_ready_names_docker_made_folders_before_the_stack_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """After a restart of WSL on 2027-01-02 the stack's lock, beside this folder, stopped `just up`
+    with a bare "Permission denied"; `ready` runs before it (images.sh, stack_lock_ready)."""
+    secrets = tmp_path / "aetherspark" / "secrets"
+    (secrets / "step-ca-password").mkdir(parents=True)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_DIR", str(secrets))
+    monkeypatch.setenv("WSL_DISTRO_NAME", "Ubuntu-24.04")
+    assert store.main(["ready"]) == 2
+    err = capsys.readouterr().err
+    assert "Docker created" in err
+    assert f"wsl -d Ubuntu-24.04 -u root -- rm -r '{secrets}'" in err
+    assert "run the command again" in err
+    assert (secrets / "step-ca-password").is_dir()  # nothing is removed
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the in-memory folder exists only on Linux")
+def test_ready_is_quiet_when_the_folder_is_clean_or_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    secrets = tmp_path / "aetherspark" / "secrets"
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setenv("AETHERSPARK_SECRETS_DIR", str(secrets))
+    assert store.main(["ready"]) == 0  # missing
+    secrets.mkdir(parents=True)
+    (secrets / "a-secret").write_text("x")
+    assert store.main(["ready"]) == 0  # ours, files only
+    out = capsys.readouterr()
+    assert out.out == "" and out.err == ""
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the in-memory folder exists only on Linux")
 def test_a_clean_secrets_folder_is_left_alone(tmp_path: Path) -> None:
     folder = tmp_path / "secrets"
     folder.mkdir()
