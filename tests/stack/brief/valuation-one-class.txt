@@ -1,0 +1,5 @@
+valuation close 10 USD as traded on 2025-06-30 (VHH; Sharadar, batch 20250701T050000Z-0000c0de)
+valuation shares 3,000,000 stated at 2025-02-01 on the cover page of 10-K 0007654417-25-000001, accepted 2025-02-15 21:00:00 UTC
+valuation market value 30,000,000 USD shares times the close
+valuation P/E 5.00 market value / net income of the FY ending 2024-12-31 (ProfitLoss [includes noncontrolling interests], 6,000,000 USD, 10-K 0007654417-25-000001, accepted 2025-02-15 21:00:00 UTC)
+valuation P/S 1.00 market value / revenue of the FY ending 2024-12-31 (RevenueFromContractWithCustomerExcludingAssessedTax, 30,000,000 USD, 10-K 0007654417-25-000001, accepted 2025-02-15 21:00:00 UTC)

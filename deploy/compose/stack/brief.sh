@@ -2,7 +2,8 @@
 # The sourced company brief (docs/architecture/research-brief.md; WP4b.1, UC-07): one company's
 # standard figures (revenue, operating income, net income, operating cash flow, cash, long-term
 # debt and equity: the screener's seven) as known at a moment, each with its unit, period, filing
-# and acceptance time, and the flags that belong to them. Read-only: ClickHouse as its
+# and acceptance time, and the flags that belong to them; in the table (not --tsv), the valuation
+# from the price store (docs/architecture/prices.md, section 4). Read-only: ClickHouse as its
 # migration owner with --readonly 1 and an interactive command's limits, the data Postgres inside a
 # read-only transaction. Nothing is written, and the script keeps no log of its own; Postgres's log
 # on a failed statement and Docker's in-memory event list may hold the CIK or ticker asked, never
@@ -26,7 +27,8 @@
 # runs this against the stores; its tests use made-up and golden companies only.
 #
 # Exit status: 0 the brief printed; 1 refused (an unknown company, a ticker with no or several
-# companies, a query over its limits; the figures are still printed when only the flags' query was);
+# companies, a query over its limits; the figures are still printed when only the flags' or the
+# valuation's query was);
 # 2 a wrong call, or the data Postgres or ClickHouse not running.
 set -euo pipefail
 export LC_ALL=C
@@ -44,6 +46,8 @@ clean() { tr -c '\t\n[:print:]' '?'; }
 
 # The arguments, before any store is asked
 tsv=0
+# The exit status when the brief is printed: 1 once a part of it could not be (the valuation's query)
+status=0
 if [ "${1:-}" = "--tsv" ]; then
     tsv=1
     shift
@@ -187,6 +191,21 @@ else
             printf "%-17s %-40s %18s %-4s %s%s%s\n", $2, $3, $4, $5, $6, (notes == "" ? "" : " [" notes "]"),
                    (source == "" ? "" : "  " source)
         }' | clean
+    # The valuation (docs/architecture/prices.md, section 4; WP4b.3 PR 4a): the close as traded and its
+    # day, the shares with their filing and split factor, market value, P/E and P/S, each with its
+    # source or the reason it is not computed; every line starts with "valuation". It shows the
+    # provider's licensed prices, so it is the owner's only (decision 7). Not in --tsv: the advisor
+    # refuses a record it does not know, and gets the ratios alone, never the close or the market
+    # value (T13), with PR 4c. A refused query leaves the rest of the brief and makes the exit 1.
+    echo
+    if valuation="$(ch_query --param_cik="$cik" --param_as_of="$as_of" -q "$(cat "$queries/brief-valuation.sql") FORMAT TSV")"; then
+        # label, value, source or reason
+        printf '%s\n' "$valuation" | awk -F'\t' '
+            NF >= 3 { printf "valuation %-13s %22s  %s\n", $1, $2, $3 }' | clean
+    else
+        echo "valuation: not computed (the query was refused, over its limits?)"
+        status=1
+    fi
 fi
 
 # The flags of the shown facts: label, fact hash and accession number of each figure with a value,
@@ -208,7 +227,7 @@ if [ -z "$shown" ]; then
         else
             echo "flags: none (no figure shown)"
         fi
-        exit 0
+        exit "$status"
     fi
 else
     flags="$(ch_query --param_cik="$cik" --param_as_of="$as_of" --param_shown="[$shown]" \
@@ -235,3 +254,4 @@ fi
 if [ "$tsv" = 1 ]; then
     printf 'end\t%s\t%s\n' "$(lines "$figures")" "$(lines "$flags")"
 fi
+exit "$status"

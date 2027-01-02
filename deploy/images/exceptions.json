@@ -1666,6 +1666,24 @@
       "expires": "2027-01-28"
     },
     {
+      "id": "CVE-2026-159452",
+      "target": "pipeline",
+      "package": "sqlite-libs",
+      "reason": "SQLite in the pipeline worker's image, a dependency of Python's Alpine runtime (for the standard library's sqlite3 module), held at 3.54.1 or later by the image's floor for SQLite's earlier fixes. CVE-2026-159452 is a heap overflow in SQLite's FTS5 full-text search, reached through a crafted database or crafted FTS5 shadow tables and a column-filtered MATCH query. The worker never opens a SQLite database: its stores are Postgres and ClickHouse, its code never imports sqlite3, and it drives Arelle's controller with the persistent configuration off and no plugin, so Arelle's xbrlDB plugin, the one installed module that imports sqlite3, is never loaded (checked in the image on 2027-01-02). Alpine has no fixed package yet (3.54.1-r2 in CI's build, scanned 2027-01-02). Review with the Keycloak image's entry for the same advisory.",
+      "issue": 31,
+      "approved": "2027-01-02",
+      "expires": "2027-01-28"
+    },
+    {
+      "id": "CVE-2026-159452",
+      "target": "python",
+      "package": "sqlite-libs",
+      "reason": "Egress tests' UDP test client only (tests/egress/udp.py imports socket, struct and sys, never sqlite; re-checked 2027-01-02), on throwaway CI runners and the desktop. CVE-2026-159452 is a heap overflow in SQLite's FTS5 full-text search, reached only through a crafted database or crafted FTS5 shadow tables, and nothing in the image opens a database. Python's 3.12.16-alpine3.24 image carries sqlite-libs 3.53.4-r0, and no SQLite package fixes the advisory yet (scanned 2027-01-02). Review with the Keycloak image's entry for the same advisory.",
+      "issue": 31,
+      "approved": "2027-01-02",
+      "expires": "2027-01-28"
+    },
+    {
       "id": "GO-2026-7037",
       "target": "ntfy",
       "package": "stdlib",
