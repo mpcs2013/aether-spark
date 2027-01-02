@@ -1,0 +1,5 @@
+valuation close 10 USD as traded on 2025-06-30 (VBB; Sharadar, batch 20250701T050000Z-0000c0de)
+valuation shares 2,000,000 stated at 2025-02-01 on the cover page of 10-K 0007654411-25-000001, accepted 2025-02-15 21:00:00 UTC
+valuation market value 20,000,000 USD shares times the close
+valuation P/E not meaningful: a loss
+valuation P/S 2.50 market value / revenue of the FY ending 2024-12-31 (Revenues, 8,000,000 USD, 10-K 0007654411-25-000001, accepted 2025-02-15 21:00:00 UTC)
