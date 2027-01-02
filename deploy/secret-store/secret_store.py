@@ -7,6 +7,8 @@
     enter NAME        type in an entered secret's value at a terminal; sealed with age
     unseal            decrypt them into the in-memory folder
     clear             empty and remove the in-memory folder
+    ready             stop if Docker has filled the in-memory folder's place (the folder named,
+                      with the command that removes it); nothing printed when clean
     check RENDERED... the manifest and the Compose secrets agree
 
 The manifest (deploy/secrets.manifest.json) holds names, consumers, rotation and generator rules,
@@ -554,7 +556,7 @@ def check(manifest: list[Secret], rendered: list[dict[str, Any]]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("generate", "clear"):
+    for command in ("generate", "clear", "ready"):
         sub.add_parser(command)
     uns = sub.add_parser("unseal")
     uns.add_argument("--only", action="append", help="only this secret (repeatable)")
@@ -602,6 +604,11 @@ def main(argv: list[str] | None = None) -> int:
                 )
         elif args.command == "clear":
             print("secrets: cleared" if clear() else "secrets: nothing to clear")
+        elif args.command == "ready":
+            # Before the stack's lock, which lives beside the in-memory folder (images.sh,
+            # stack_lock_ready): Docker's folders named with the command, not a bare "Permission
+            # denied" from the lock (after a restart of WSL on 2027-01-02). Quiet when clean
+            _refuse_docker_made(secret_dir(), "run the command again")
         else:
             projects = [json.loads(p.read_text(encoding="utf-8")) for p in args.rendered]
             findings = check(manifest, projects)

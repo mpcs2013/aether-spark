@@ -231,7 +231,8 @@ owner_lock prices-purge || exit $?
 # And the stack's lock (up.sh, backup.sh): no start, backup or restore meanwhile, so no restore sets a
 # store aside after the purge has looked for one
 lock_dir="$(dirname "${AETHERSPARK_SECRETS_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aetherspark/secrets}")"
-mkdir -p "$lock_dir"
+# Its folder made ready first: after a restart, Docker may have made it as root (images.sh)
+stack_lock_ready "$repo" "$lock_dir" || { echo "prices: nothing deleted" >&2; exit 1; }
 exec 8>"$lock_dir/stack.lock"
 flock -n 8 || { echo "prices: a start, backup or restore of the stack is running: nothing deleted; try again when it ends" >&2; exit 1; }
 owner_logged prices-purge purge
